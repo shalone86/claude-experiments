@@ -60,6 +60,7 @@ function bestPlay() {
 
 // ---- shop ----
 const recent = []; // the bot's last words, replayed to price a forge
+const bought = {}; // forges bought, over all runs
 function remember(play) {
   recent.push({ tiles: play.tiles.slice(), off: play.off, candle: S.candleSlot, hand: S.hand.filter(t => !play.tiles.includes(t)),
     wordsLeft: S.wordsLeft, gold: S.gold });
@@ -120,7 +121,7 @@ function shop() {
   let rerolls = 0;
   for (let guard = 0; guard < 30; guard++) {
     const b = bestBuy();
-    if (b) { TF.applyCardToTile(b.ci, b.uid); continue; }
+    if (b) { TF.applyCardToTile(b.ci, b.uid); bought[b.id] = (bought[b.id] || 0) + 1; continue; }
     const rc = S.rerollCost != null ? S.rerollCost : 5;
     if (rerolls < 3 && S.gold >= rc + 9) { TF.handleAction('reroll'); rerolls++; continue; }
     break;
@@ -190,5 +191,7 @@ console.log(JSON.stringify({
   beatitudeByTerrace: byT,
   beatitudeBeforeWinning: pct(inf.filter(r => !r.won).length),
   medianTerraceReached: reached[Math.floor(n / 2)],
+  lostAtTerrace: res.filter(r => !r.won && !r.infAt).reduce((m, r) => ((m[r.reached] = (m[r.reached] || 0) + 1), m), {}),
   secs: Math.round((Date.now() - t0) / 1000)
 }));
+if (process.env.VERBOSE) console.error('bought', JSON.stringify(Object.entries(bought).sort((a, b) => b[1] - a[1])));

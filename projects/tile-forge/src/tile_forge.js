@@ -107,7 +107,7 @@ const TileForge = (() => {
     mult_right_4: 'The letter to its right scores ×4.',
     mult_word_2: 'The whole word scores ×2.',
     mult_word_3: 'The whole word scores ×3.',
-    replay_self: 'This letter scores one extra time.',
+    replay_self: 'This letter scores one extra time. Its × forges fire up to 3 times; past that, replays repeat its points.',
     replay_left: 'The letter to its left scores one extra time.',
     replay_right: 'The letter to its right scores one extra time.',
     light_self: 'Brings a flame to this letter’s slot (×3 there). Stack more for a bigger blaze.',
@@ -123,7 +123,7 @@ const TileForge = (() => {
     wild_right: 'The letter on its right can be any letter while they sit together, and keeps its own forges. A letter can carry one wild forge.',
     grow_2: 'After each play, this letter’s points double, for good.',
     gold_3: '+$3 every time this letter scores.',
-    power_word: 'Raises the whole word’s score to the power of 1.25.',
+    power_word: 'Raises the whole word’s score to the power of 1.25, once for every time the tile scores. With enough replays this is the road to Beatitude.',
     hapax: 'Scores ×5 while it is the only copy of its letter in your bag. Burn the other copies to wake it; a clone puts it back to sleep.',
     anchorite: 'The whole word scores ×4 if no other tile in it has a forge.',
     capital: 'The whole word scores ×3 when this letter starts the word.',
@@ -527,6 +527,11 @@ const TileForge = (() => {
     return '';
   }
 
+  // A tile's × forges (neighbour and whole-word) fire at most this many times, however many replays
+  // it has; more replays only repeat its points. Without it, letter-wide replays turned every big ×
+  // stack into an infinite score. ^1.25 is not capped: it is the one road to Beatitude.
+  const MAX_MULT_FIRES = 3;
+
   function computeTriggers(tiles) {
     const len = tiles.length;
     // Compline: on the last word of a stage the letter scores 3 more times
@@ -672,7 +677,7 @@ const TileForge = (() => {
                     Math.pow(3, countMod(t, 'mult_left_3')) *
                     Math.pow(4, countMod(t, 'mult_left_4'));
       if (fLeft > 1 && j > 0) {
-        const effLeft = safePow(fLeft, Math.min(trig[j], 1024));
+        const effLeft = safePow(fLeft, Math.min(trig[j], MAX_MULT_FIRES));
         simVal[j - 1] = safeMul(simVal[j - 1], effLeft);
         steps.push({ uid: t.uid, label: `◀︎ ${fmtC(effLeft)}×`, cls: 'mult', wordScore });
       }
@@ -681,7 +686,7 @@ const TileForge = (() => {
                      Math.pow(3, countMod(t, 'mult_right_3')) *
                      Math.pow(4, countMod(t, 'mult_right_4'));
       if (fRight > 1 && j + 1 < len) {
-        const effRight = safePow(fRight, Math.min(trig[j], 1024));
+        const effRight = safePow(fRight, Math.min(trig[j], MAX_MULT_FIRES));
         simVal[j + 1] = safeMul(simVal[j + 1], effRight);
         steps.push({ uid: t.uid, label: `${fmtC(effRight)}× ▶︎`, cls: 'mult', wordScore });
       }
@@ -802,16 +807,10 @@ const TileForge = (() => {
         (j === 0 ? Math.pow(3, countMod(t, 'capital')) : 1) *
         (isPalindrome ? Math.pow(5, countMod(t, 'sator')) : 1);
       if (wordMult > 1) {
-        const kMax = trig[j];
-        const animIndiv = Math.min(kMax, 3);
-        for (let k = 0; k < animIndiv; k++) {
+        const fires = Math.min(trig[j], MAX_MULT_FIRES);
+        for (let k = 0; k < fires; k++) {
           wordScore = safeMul(wordScore, wordMult);
           steps.push({ uid: t.uid, label: `${wordMult}× Word!`, cls: 'mult', wordScore });
-        }
-        if (kMax > animIndiv) {
-          const rem = kMax - animIndiv;
-          wordScore = safeMul(wordScore, safePow(wordMult, rem));
-          steps.push({ uid: t.uid, label: `↻ ${fmtC(wordMult)}×W ×${fmtC(rem)}!`, cls: 'mult', wordScore });
         }
       }
     }
@@ -872,15 +871,17 @@ const TileForge = (() => {
       if (r < 0.91) return 'uncommon';
       return 'rare';
     }
+    // Legendary (^1.25, the road to Beatitude) is meant to be a rare find: 1 card in 500 on
+    // Terraces 6-7 and 1 in 400 in Endless (was 1 in 100 and 1 in 25).
     if (S.terrace <= 6) {
       if (r < 0.54) return 'common';
       if (r < 0.85) return 'uncommon';
-      if (r < 0.99) return 'rare';
+      if (r < 0.998) return 'rare';
       return 'legendary';
     }
     if (r < 0.45) return 'common';
     if (r < 0.77) return 'uncommon';
-    if (r < 0.96) return 'rare';
+    if (r < 0.9975) return 'rare';
     return 'legendary';
   }
 

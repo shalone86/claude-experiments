@@ -137,3 +137,28 @@ test('Beatitude still reachable: huge replay stacks give infinity', () => {
   const big = word('CAT', { 0: Array(40).fill('replay_self').concat(Array(12).fill('power_word')) });
   assert.equal(total(big), Infinity);
 });
+
+test('× forges fire at most 3 times, however many replays', () => {
+  // A carries ×2 word and 5 replays: the word doubles 3 times, A's points repeat 6 times
+  const tiles = word('CAT', { 1: ['mult_word_2', ...Array(5).fill('replay_self')] });
+  assert.equal(total(tiles), (30 + 10 * 6 + 10 + 30) * 8);
+});
+
+test('without ^1.25, even a huge replay and × stack stays finite', () => {
+  const stack = [...Array(12).fill('mult_right_4'), ...Array(12).fill('mult_left_4'), ...Array(8).fill('replay_self'),
+    'replay_left', 'replay_right', ...Array(10).fill('light_self')];
+  const tiles = word('EEL', { 0: stack, 1: stack });
+  assert.ok(isFinite(total(tiles)));
+});
+
+test('the menu demo still reaches Beatitude with S-T-A-R-E', () => {
+  TF.handleAction('demoCombo');
+  const St = TF._getState();
+  const pick = (ch) => St.hand.find(t => t.letter === ch);
+  St.line = ['S', 'T', 'A', 'R', 'E'].map(pick);
+  St.hand = St.hand.filter(t => !St.line.includes(t));
+  St.candleSlot = 2;
+  const v = g.inspectLine(St.line, TF.wildFlagsForLine, TF.auditCheck);
+  assert.ok(v.valid);
+  assert.equal(TF.computeScore(v, true).total, Infinity);
+});
