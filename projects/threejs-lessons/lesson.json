@@ -1,0 +1,643 @@
+{
+ "title": "What Is Advent?",
+ "slug": "what-is-advent",
+ "sample": true,
+ "stage": {
+  "set": "prayer-corner",
+  "cast": {
+   "dad": {
+    "character": "host",
+    "mark": "lectern-side",
+    "standin": true
+   },
+   "kid": {
+    "character": "child",
+    "mark": "rug",
+    "standin": true
+   }
+  },
+  "props": {
+   "wreath": {
+    "kit": "advent-wreath",
+    "mark": "table"
+   },
+   "star": {
+    "kit": "night-star",
+    "mark": "window",
+    "hidden": true
+   }
+  }
+ },
+ "sections": [
+  {
+   "id": "title",
+   "hold": 3.2,
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "card": "title"
+    }
+   ]
+  },
+  {
+   "id": "lead",
+   "say": "The Catechism tells us what the Church is doing in Advent.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "dad",
+     "card": "none"
+    },
+    {
+     "at": "Catechism",
+     "dad": "point"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.621,
+     "The"
+    ],
+    [
+     0.645,
+     1.165,
+     "Catechism"
+    ],
+    [
+     1.21,
+     1.564,
+     "tells"
+    ],
+    [
+     1.595,
+     1.825,
+     "us"
+    ],
+    [
+     1.845,
+     2.158,
+     "what"
+    ],
+    [
+     2.185,
+     2.456,
+     "the"
+    ],
+    [
+     2.48,
+     2.876,
+     "Church"
+    ],
+    [
+     2.91,
+     3.14,
+     "is"
+    ],
+    [
+     3.16,
+     3.514,
+     "doing"
+    ],
+    [
+     3.545,
+     3.775,
+     "in"
+    ],
+    [
+     3.795,
+     4.191,
+     "Advent."
+    ]
+   ],
+   "audio": "audio/lead.m4a"
+  },
+  {
+   "id": "quote",
+   "say": "by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.",
+   "quote": {
+    "cite": "Catechism 524",
+    "highlight": "the Saviour's first coming"
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "lectern",
+     "card": "quote",
+     "dad": "idle"
+    },
+    {
+     "at": "end",
+     "card": "none"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.63,
+     "by"
+    ],
+    [
+     0.655,
+     1.188,
+     "sharing"
+    ],
+    [
+     1.234,
+     1.515,
+     "in"
+    ],
+    [
+     1.539,
+     1.87,
+     "the"
+    ],
+    [
+     1.899,
+     2.28,
+     "long"
+    ],
+    [
+     2.313,
+     3.048,
+     "preparation"
+    ],
+    [
+     3.112,
+     3.443,
+     "for"
+    ],
+    [
+     3.472,
+     3.803,
+     "the"
+    ],
+    [
+     3.832,
+     4.466,
+     "Saviour's"
+    ],
+    [
+     4.521,
+     4.953,
+     "first"
+    ],
+    [
+     4.99,
+     5.473,
+     "coming,"
+    ],
+    [
+     5.795,
+     6.126,
+     "the"
+    ],
+    [
+     6.154,
+     6.738,
+     "faithful"
+    ],
+    [
+     6.789,
+     7.22,
+     "renew"
+    ],
+    [
+     7.258,
+     7.69,
+     "their"
+    ],
+    [
+     7.728,
+     8.21,
+     "ardent"
+    ],
+    [
+     8.252,
+     8.734,
+     "desire"
+    ],
+    [
+     8.776,
+     9.107,
+     "for"
+    ],
+    [
+     9.136,
+     9.467,
+     "his"
+    ],
+    [
+     9.496,
+     9.978,
+     "second"
+    ],
+    [
+     10.02,
+     10.503,
+     "coming."
+    ]
+   ],
+   "audio": "audio/quote.m4a"
+  },
+  {
+   "id": "explain",
+   "say": "Jesus came the first time as a baby in Bethlehem. He promised to come again at the end of time. In Advent we remember how long God's people waited for him, and we get our hearts ready for both comings!",
+   "cues": [
+    {
+     "at": "first time",
+     "camera": "window",
+     "show": "star"
+    },
+    {
+     "at": "come again",
+     "light": "window.dawn"
+    },
+    {
+     "at": "waited",
+     "camera": "wide",
+     "kid": {
+      "walk": "table-front"
+     }
+    },
+    {
+     "at": "both comings",
+     "camera": "wreath",
+     "dad": "idle"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.704,
+     "Jesus"
+    ],
+    [
+     0.735,
+     1.048,
+     "came"
+    ],
+    [
+     1.075,
+     1.346,
+     "the"
+    ],
+    [
+     1.37,
+     1.724,
+     "first"
+    ],
+    [
+     1.755,
+     2.068,
+     "time"
+    ],
+    [
+     2.095,
+     2.325,
+     "as"
+    ],
+    [
+     2.345,
+     2.534,
+     "a"
+    ],
+    [
+     2.55,
+     2.863,
+     "baby"
+    ],
+    [
+     2.89,
+     3.12,
+     "in"
+    ],
+    [
+     3.14,
+     3.66,
+     "Bethlehem."
+    ],
+    [
+     4.205,
+     4.435,
+     "He"
+    ],
+    [
+     4.455,
+     4.933,
+     "promised"
+    ],
+    [
+     4.975,
+     5.205,
+     "to"
+    ],
+    [
+     5.225,
+     5.538,
+     "come"
+    ],
+    [
+     5.565,
+     5.919,
+     "again"
+    ],
+    [
+     5.95,
+     6.18,
+     "at"
+    ],
+    [
+     6.2,
+     6.471,
+     "the"
+    ],
+    [
+     6.495,
+     6.766,
+     "end"
+    ],
+    [
+     6.79,
+     7.02,
+     "of"
+    ],
+    [
+     7.04,
+     7.353,
+     "time."
+    ],
+    [
+     7.88,
+     8.11,
+     "In"
+    ],
+    [
+     8.13,
+     8.526,
+     "Advent"
+    ],
+    [
+     8.56,
+     8.79,
+     "we"
+    ],
+    [
+     8.81,
+     9.288,
+     "remember"
+    ],
+    [
+     9.33,
+     9.601,
+     "how"
+    ],
+    [
+     9.625,
+     9.938,
+     "long"
+    ],
+    [
+     9.965,
+     10.319,
+     "God's"
+    ],
+    [
+     10.35,
+     10.746,
+     "people"
+    ],
+    [
+     10.78,
+     11.176,
+     "waited"
+    ],
+    [
+     11.21,
+     11.481,
+     "for"
+    ],
+    [
+     11.505,
+     11.776,
+     "him,"
+    ],
+    [
+     12.08,
+     12.351,
+     "and"
+    ],
+    [
+     12.375,
+     12.605,
+     "we"
+    ],
+    [
+     12.625,
+     12.896,
+     "get"
+    ],
+    [
+     12.92,
+     13.191,
+     "our"
+    ],
+    [
+     13.215,
+     13.611,
+     "hearts"
+    ],
+    [
+     13.645,
+     13.999,
+     "ready"
+    ],
+    [
+     14.03,
+     14.301,
+     "for"
+    ],
+    [
+     14.325,
+     14.638,
+     "both"
+    ],
+    [
+     14.665,
+     15.102,
+     "comings!"
+    ]
+   ],
+   "audio": "audio/explain.m4a"
+  },
+  {
+   "id": "light-candle",
+   "say": "Can you light the first purple candle? Tap it!",
+   "ask": {
+    "tap": "wreath.candle1",
+    "hint": 4,
+    "auto": 1.6,
+    "hold": 4,
+    "then": {
+     "light": "wreath.candle1",
+     "sound": "chime"
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wreath-close",
+     "kid": "point"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.621,
+     "Can"
+    ],
+    [
+     0.645,
+     0.916,
+     "you"
+    ],
+    [
+     0.94,
+     1.294,
+     "light"
+    ],
+    [
+     1.325,
+     1.596,
+     "the"
+    ],
+    [
+     1.62,
+     1.974,
+     "first"
+    ],
+    [
+     2.005,
+     2.401,
+     "purple"
+    ],
+    [
+     2.435,
+     2.831,
+     "candle?"
+    ],
+    [
+     3.365,
+     3.636,
+     "Tap"
+    ],
+    [
+     3.66,
+     3.89,
+     "it!"
+    ]
+   ],
+   "audio": "audio/light-candle.m4a"
+  },
+  {
+   "id": "well-done",
+   "say": "You lit it! One purple candle for the first week of Advent. Three more to go.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wreath",
+     "dad": "wave",
+     "kid": "idle"
+    },
+    {
+     "at": "Three more",
+     "camera": "end"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.621,
+     "You"
+    ],
+    [
+     0.645,
+     0.916,
+     "lit"
+    ],
+    [
+     0.94,
+     1.17,
+     "it!"
+    ],
+    [
+     1.69,
+     1.961,
+     "One"
+    ],
+    [
+     1.985,
+     2.381,
+     "purple"
+    ],
+    [
+     2.415,
+     2.811,
+     "candle"
+    ],
+    [
+     2.845,
+     3.116,
+     "for"
+    ],
+    [
+     3.14,
+     3.411,
+     "the"
+    ],
+    [
+     3.435,
+     3.789,
+     "first"
+    ],
+    [
+     3.82,
+     4.133,
+     "week"
+    ],
+    [
+     4.16,
+     4.39,
+     "of"
+    ],
+    [
+     4.41,
+     4.806,
+     "Advent."
+    ],
+    [
+     5.34,
+     5.694,
+     "Three"
+    ],
+    [
+     5.725,
+     6.038,
+     "more"
+    ],
+    [
+     6.065,
+     6.295,
+     "to"
+    ],
+    [
+     6.315,
+     6.545,
+     "go."
+    ]
+   ],
+   "audio": "audio/well-done.m4a"
+  }
+ ]
+}

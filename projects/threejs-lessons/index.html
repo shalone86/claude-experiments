@@ -1,0 +1,1112 @@
+<title>Advent Lesson Sample</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a dad's lesson for his kids, shown to him as a working preview
+   IDEA an Advent evening: violet dusk, one candle's gold, a rose accent
+   PICTURE the lesson itself playing, 16:9, at the top
+   COLOUR violet night ground, cream ink, candle gold, Gaudete rose
+   TYPE Baloo 2 + Nunito
+   LAYOUT title row, player full width, then what is real vs stand-in beside the lesson file, then the video export */
+:root{color-scheme:dark;--bg:#1b1229;--band:#231838;--panel:#2c2045;--ink:#fbf1e3;--muted:#cbbbe0;--gold:#f2b84b;--rose:#e58fb5;--violet:#9a6be0;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,'Segoe UI',sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2{font-family:'Baloo 2','Trebuchet MS',sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:10px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:16px}
+.top p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.chip{display:inline-block;font:800 13px/1 Nunito,sans-serif;background:var(--rose);color:#2a1030;border-radius:99px;padding:6px 10px;vertical-align:middle;margin-left:8px;position:relative;top:-6px}
+#stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#120c1e;box-shadow:0 0 0 1px var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .ov{cursor:pointer}
+#bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:var(--gold);color:#2a1a10;cursor:pointer;box-shadow:0 0 0 8px rgba(242,184,75,.25)}
+#bigplay svg{width:34px;height:34px;margin-left:6px}
+#bigplay:hover{box-shadow:0 0 0 12px rgba(242,184,75,.3)}
+#waitbar{position:absolute;left:12px;top:12px;display:flex;gap:10px;align-items:center;background:rgba(20,12,32,.82);border-radius:99px;padding:6px 6px 6px 14px;font-weight:800;font-size:14px}
+#waitbar button{font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.btn{font:800 15px Nunito,sans-serif;border-radius:10px;border:0;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#play{min-width:96px}
+#time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;white-space:nowrap}
+.track{position:relative;flex:1 1 260px;height:44px;display:flex;align-items:center}
+.track input{width:100%;margin:0;accent-color:var(--gold);position:relative;z-index:1;background:transparent}
+#marks{position:absolute;left:8px;right:8px;top:0;bottom:0;pointer-events:none}
+#marks i{position:absolute;top:50%;transform:translate(-50%,-50%)}
+#marks .sec{width:2px;height:16px;background:var(--muted);opacity:.55;top:calc(50% + 14px)}
+#marks .ask{width:12px;height:12px;background:var(--rose);transform:translate(-50%,-50%) rotate(45deg);top:calc(50% + 15px)}
+.seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.seg button,.tog{font:700 14px Nunito,sans-serif;background:transparent;color:var(--muted);border:0;padding:10px 13px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.tog{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.tog[aria-pressed=true]{color:var(--ink);background:var(--panel)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#chips button{font:700 14px/1 ui-monospace,Menlo,Consolas,monospace;background:var(--band);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:9px 11px;cursor:pointer;min-height:36px}
+#chips button b{font:800 12px Nunito,sans-serif;color:#2a1030;background:var(--rose);border-radius:99px;padding:2px 6px;margin-left:4px}
+#chips button[aria-current=true]{color:var(--ink);border-color:var(--gold)}
+.alt{background:var(--band)}
+.cols{display:grid;gap:28px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+ul.real{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+ul.real li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+ul.real .k{font:800 13px/1 Nunito,sans-serif;border-radius:99px;padding:6px 9px;white-space:nowrap;margin-top:2px}
+.k.code{background:#3d5a3f;color:#dff5df}.k.you{background:var(--rose);color:#2a1030}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:14px;font-variant-numeric:tabular-nums}
+td.big{color:var(--gold)}
+.note{color:var(--muted);font-size:15px;margin:10px 0 0}
+pre{margin:0;background:#140d20;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e6dbf5;overflow:auto;max-height:640px;white-space:pre}
+.ex{display:grid;gap:18px}
+@media(min-width:900px){.ex{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ex p{margin:0 0 12px;max-width:62ch}
+progress{width:100%;height:10px;accent-color:var(--gold);margin:12px 0 6px}
+#ex-msg{color:var(--muted);font-weight:700;min-height:1.5em;margin:0}
+#ex-video{width:100%;border-radius:12px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:600px){#bigplay{width:64px;height:64px}#bigplay svg{width:26px;height:26px}.seg button,.tog{padding:10px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#bigplay{box-shadow:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>What Is Advent?<span class="chip">Sample</span></h1>
+      <p>A three.js lesson: the room, the people and the candle are code, and only your voice would be files. When it asks, tap the candle.</p>
+    </div>
+  </div>
+  <div id="stage">
+    <button id="bigplay" type="button" aria-label="Play the lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></button>
+    <div id="waitbar" hidden><span>Waiting for a tap on the candle</span><button id="skip" type="button">Skip</button></div>
+  </div>
+  <div class="bar">
+    <button id="play" class="btn" type="button">Play</button>
+    <span id="time">0:00 / 0:00</span>
+    <div class="track"><input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Lesson time"><div id="marks"></div></div>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="How it plays">
+      <button type="button" data-mode="play" aria-pressed="true">Child plays along</button>
+      <button type="button" data-mode="watch" aria-pressed="false">Watch straight through</button>
+    </div>
+    <button id="cc" class="tog" type="button" aria-pressed="true">Captions</button>
+    <button id="tags" class="tog" type="button" aria-pressed="true">Stand-in labels</button>
+  </div>
+  <div id="chips" aria-label="Sections"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap cols">
+  <div>
+    <h2>What's real here</h2>
+    <ul class="real">
+      <li><span class="k code">code</span><span>The prayer corner, the wreath, the star, the lights and every camera move. Shared by all lessons; restyle it once.</span></li>
+      <li><span class="k you">yours</span><span>The two grey people stand in for your host and child. Each pose (idle, point, wave) would be one of your .vox files.</span></li>
+      <li><span class="k you">yours</span><span>The beeps stand in for your voice: one short recording per section, timed by the Lesson Studio as it does now.</span></li>
+      <li><span class="k you">yours</span><span>The first three lines come from your Advent lesson draft. The last two are mine, for you to rewrite.</span></li>
+    </ul>
+    <h2>How big it is</h2>
+    <table>
+      <tr><td>This lesson's file (staging, cues, word timings)</td><td id="sz-lesson">–</td></tr>
+      <tr><td>Your voice for it, as 48 kbps AAC</td><td id="sz-voice" class="big">–</td></tr>
+      <tr><td>The same <span id="sz-dur">0:51</span> as a 720p video</td><td id="sz-video">–</td></tr>
+      <tr><td>Player and three.js</td><td>shared</td></tr>
+    </table>
+    <p class="note">Forty lessons of about five minutes come to roughly 70 MB of voice, against several GB of video.</p>
+  </div>
+  <div>
+    <h2>The lesson file</h2>
+    <pre id="yml"># A three.js lesson: the same lesson.yml the Lesson Studio already uses, plus `stage:` and `cues:`.
+# SAMPLE: the words are placeholders for Shalone&#x27;s own recording, and both people are stand-ins for his voxel characters.
+title: What Is Advent?
+slug: what-is-advent
+sample: true
+
+stage:
+  set: prayer-corner          # a room from the shared kit: its marks (where people stand) and shots (camera spots)
+  cast:                       # people are always his: &lt;character&gt;-&lt;pose&gt;.vox from his Drawings library
+    dad:  { character: host,  mark: lectern-side, standin: true }
+    kid:  { character: child, mark: rug, standin: true }
+  props:                      # props may come from the kit (or be his .vox, which wins)
+    wreath: { kit: advent-wreath, mark: table }
+    star:   { kit: night-star, mark: window, hidden: true }
+
+sections:
+  - id: title
+    hold: 3.2                 # no recording: just the picture for a few seconds
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead
+    say: The Catechism tells us what the Church is doing in Advent.
+    cues:
+      - { at: 0, camera: dad, card: none }
+      - { at: Catechism, dad: point }
+
+  - id: quote
+    say: by sharing in the long preparation for the Saviour&#x27;s first coming, the faithful renew their ardent desire for his second coming.
+    quote: { cite: Catechism 524, highlight: &quot;the Saviour&#x27;s first coming&quot; }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: idle }
+      - { at: end, card: none }
+
+  - id: explain
+    say: &gt;-
+      Jesus came the first time as a baby in Bethlehem. He promised to come again at the end of time. In Advent we
+      remember how long God&#x27;s people waited for him, and we get our hearts ready for both comings!
+    cues:
+      - { at: first time, camera: window, show: star }
+      - { at: come again, light: window.dawn }
+      - { at: waited, camera: wide, kid: { walk: table-front } }
+      - { at: both comings, camera: wreath, dad: idle }
+
+  - id: light-candle
+    say: Can you light the first purple candle? Tap it!
+    ask:
+      tap: wreath.candle1     # what the child must tap
+      hint: 4                 # after 4 seconds with no tap, a ring shows where
+      auto: 1.6               # watching straight through (and the MP4): it lights itself 1.6 s after the question
+      hold: 4                 # seconds the video spends here
+      then: { light: wreath.candle1, sound: chime }
+    cues:
+      - { at: 0, camera: wreath-close, kid: point }
+
+  - id: well-done
+    say: You lit it! One purple candle for the first week of Advent. Three more to go.
+    cues:
+      - { at: 0, camera: wreath, dad: wave, kid: idle }
+      - { at: Three more, camera: end }
+</pre>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap ex">
+  <div>
+    <h2>Save it as a video</h2>
+    <p>For a TV, a USB stick or a DVD. The lesson plays straight through (the candle lights itself), and this browser draws it frame by frame into a 1280×720 MP4 with the sound. It takes about a minute in Chrome or Edge on a computer.</p>
+    <div class="row">
+      <button id="export" class="btn" type="button">Make the MP4</button>
+      <button id="ex-cancel" class="btn ghost" type="button" hidden>Stop</button>
+      <button id="ex-save" class="btn" type="button" hidden>Save MP4</button>
+    </div>
+    <progress id="ex-bar" max="1" value="0"></progress>
+    <p id="ex-msg" aria-live="polite"></p>
+  </div>
+  <video id="ex-video" controls playsinline hidden></video>
+</div></section>
+
+<script type="application/json" id="lesson-data">{"title":"What Is Advent?","slug":"what-is-advent","sample":true,"stage":{"set":"prayer-corner","cast":{"dad":{"character":"host","mark":"lectern-side","standin":true},"kid":{"character":"child","mark":"rug","standin":true}},"props":{"wreath":{"kit":"advent-wreath","mark":"table"},"star":{"kit":"night-star","mark":"window","hidden":true}}},"sections":[{"id":"title","hold":3.2,"cues":[{"at":0,"camera":"wide","card":"title"}]},{"id":"lead","say":"The Catechism tells us what the Church is doing in Advent.","cues":[{"at":0,"camera":"dad","card":"none"},{"at":"Catechism","dad":"point"}],"words":[[0.35,0.621,"The"],[0.645,1.165,"Catechism"],[1.21,1.564,"tells"],[1.595,1.825,"us"],[1.845,2.158,"what"],[2.185,2.456,"the"],[2.48,2.876,"Church"],[2.91,3.14,"is"],[3.16,3.514,"doing"],[3.545,3.775,"in"],[3.795,4.191,"Advent."]],"audio":"audio/lead.m4a"},{"id":"quote","say":"by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.","quote":{"cite":"Catechism 524","highlight":"the Saviour's first coming"},"cues":[{"at":0,"camera":"lectern","card":"quote","dad":"idle"},{"at":"end","card":"none"}],"words":[[0.35,0.63,"by"],[0.655,1.188,"sharing"],[1.234,1.515,"in"],[1.539,1.87,"the"],[1.899,2.28,"long"],[2.313,3.048,"preparation"],[3.112,3.443,"for"],[3.472,3.803,"the"],[3.832,4.466,"Saviour's"],[4.521,4.953,"first"],[4.99,5.473,"coming,"],[5.795,6.126,"the"],[6.154,6.738,"faithful"],[6.789,7.22,"renew"],[7.258,7.69,"their"],[7.728,8.21,"ardent"],[8.252,8.734,"desire"],[8.776,9.107,"for"],[9.136,9.467,"his"],[9.496,9.978,"second"],[10.02,10.503,"coming."]],"audio":"audio/quote.m4a"},{"id":"explain","say":"Jesus came the first time as a baby in Bethlehem. He promised to come again at the end of time. In Advent we remember how long God's people waited for him, and we get our hearts ready for both comings!","cues":[{"at":"first time","camera":"window","show":"star"},{"at":"come again","light":"window.dawn"},{"at":"waited","camera":"wide","kid":{"walk":"table-front"}},{"at":"both comings","camera":"wreath","dad":"idle"}],"words":[[0.35,0.704,"Jesus"],[0.735,1.048,"came"],[1.075,1.346,"the"],[1.37,1.724,"first"],[1.755,2.068,"time"],[2.095,2.325,"as"],[2.345,2.534,"a"],[2.55,2.863,"baby"],[2.89,3.12,"in"],[3.14,3.66,"Bethlehem."],[4.205,4.435,"He"],[4.455,4.933,"promised"],[4.975,5.205,"to"],[5.225,5.538,"come"],[5.565,5.919,"again"],[5.95,6.18,"at"],[6.2,6.471,"the"],[6.495,6.766,"end"],[6.79,7.02,"of"],[7.04,7.353,"time."],[7.88,8.11,"In"],[8.13,8.526,"Advent"],[8.56,8.79,"we"],[8.81,9.288,"remember"],[9.33,9.601,"how"],[9.625,9.938,"long"],[9.965,10.319,"God's"],[10.35,10.746,"people"],[10.78,11.176,"waited"],[11.21,11.481,"for"],[11.505,11.776,"him,"],[12.08,12.351,"and"],[12.375,12.605,"we"],[12.625,12.896,"get"],[12.92,13.191,"our"],[13.215,13.611,"hearts"],[13.645,13.999,"ready"],[14.03,14.301,"for"],[14.325,14.638,"both"],[14.665,15.102,"comings!"]],"audio":"audio/explain.m4a"},{"id":"light-candle","say":"Can you light the first purple candle? Tap it!","ask":{"tap":"wreath.candle1","hint":4,"auto":1.6,"hold":4,"then":{"light":"wreath.candle1","sound":"chime"}},"cues":[{"at":0,"camera":"wreath-close","kid":"point"}],"words":[[0.35,0.621,"Can"],[0.645,0.916,"you"],[0.94,1.294,"light"],[1.325,1.596,"the"],[1.62,1.974,"first"],[2.005,2.401,"purple"],[2.435,2.831,"candle?"],[3.365,3.636,"Tap"],[3.66,3.89,"it!"]],"audio":"audio/light-candle.m4a"},{"id":"well-done","say":"You lit it! One purple candle for the first week of Advent. Three more to go.","cues":[{"at":0,"camera":"wreath","dad":"wave","kid":"idle"},{"at":"Three more","camera":"end"}],"words":[[0.35,0.621,"You"],[0.645,0.916,"lit"],[0.94,1.17,"it!"],[1.69,1.961,"One"],[1.985,2.381,"purple"],[2.415,2.811,"candle"],[2.845,3.116,"for"],[3.14,3.411,"the"],[3.435,3.789,"first"],[3.82,4.133,"week"],[4.16,4.39,"of"],[4.41,4.806,"Advent."],[5.34,5.694,"Three"],[5.725,6.038,"more"],[6.065,6.295,"to"],[6.315,6.545,"go."]],"audio":"audio/well-done.m4a"}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Lesson core: turns a lesson file into a timeline, and the timeline into a three.js scene at any moment t.
+// Everything on screen is a pure function of t (plus `idle`, used only for flicker and breathing), so the player can
+// pause for a child's tap, seek anywhere, and the MP4 export can step frame by frame and get the same picture.
+// No DOM here: the same file runs in the browser and in node (headless tests). three.js r128 (Angelio's vendored copy).
+(function (root) {
+  "use strict";
+
+  // ───────── little helpers ─────────
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+
+  // ───────── 1. the timeline ─────────
+  // Sections play one after another. A section lasts as long as its recording (or `hold` seconds). An `ask` section
+  // plays its question, then waits for the child at `waitAt`; a right answer jumps the clock to `autoAt`, where the
+  // outcome happens. Played straight through (or exported), the clock just runs past, so the video shows the outcome.
+  function compile(lesson) {
+    const sections = [];
+    const cues = [];
+    const asks = [];
+    let t = 0;
+    for (const s of lesson.sections) {
+      const words = (s.words || []).map(([a, b, w]) => [t + a, t + b, w]);
+      const spoken = s.words && s.words.length ? s.words[s.words.length - 1][1] + 0.35 : 0;
+      let dur = s.ask ? spoken + (s.ask.hold ?? 4) : Math.max(spoken + (s.pad ?? 0.5), s.hold ?? 0);
+      const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s };
+      if (s.ask) {
+        const a = { ...s.ask, section: s.id, waitAt: t + spoken, autoAt: t + spoken + (s.ask.auto ?? 1.5) };
+        a.autoAt = Math.min(a.autoAt, sec.t1 - 0.3);
+        sec.ask = a; asks.push(a);
+        if (a.then) cues.push({ ...a.then, t: a.autoAt, from: s.id });
+      }
+      for (const c of s.cues || []) cues.push({ ...c, t: resolveAt(c.at, sec), from: s.id });
+      sections.push(sec);
+      t += dur;
+    }
+    cues.sort((a, b) => a.t - b.t);
+    return { lesson, sections, cues, asks, duration: t };
+  }
+
+  /** `at:` is seconds into the section, "end", or a phrase from the recording (its first word's time). */
+  function resolveAt(at, sec) {
+    if (at == null || at === 0 || at === "start") return sec.t0;
+    if (typeof at === "number") return sec.t0 + at;
+    if (at === "end") return sec.t1 - 0.05;
+    const want = norm(at).split(" ");
+    const got = sec.words.map((w) => norm(w[2]));
+    for (let i = 0; i + want.length <= got.length; i++) {
+      if (want.every((w, j) => got[i + j] === w)) return sec.words[i][0];
+    }
+    throw new Error(`Section "${sec.id}": I can't find "${at}" in the recording.`);
+  }
+
+  // ───────── 2. the kit: a voxel sculptor ─────────
+  class Vox {
+    constructor() { this.m = new Map(); }
+    set(x, y, z, c) { this.m.set(`${x},${y},${z}`, [x, y, z, typeof c === "function" ? c(x, y, z) : c]); }
+    box(x0, y0, z0, x1, y1, z1, c) { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) this.set(x, y, z, c); }
+    mesh(THREE, size, opts = {}) {
+      const list = [...this.m.values()];
+      const geo = new THREE.BoxGeometry(size, size, size);
+      const mat = new THREE.MeshLambertMaterial({ color: 0xffffff, ...opts.mat });
+      const mesh = new THREE.InstancedMesh(geo, mat, list.length);
+      const m4 = new THREE.Matrix4(), col = new THREE.Color();
+      list.forEach(([x, y, z, c], i) => {
+        m4.makeTranslation((x + 0.5) * size, (y + 0.5) * size, (z + 0.5) * size);
+        mesh.setMatrixAt(i, m4);
+        mesh.setColorAt(i, col.set(c));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.castShadow = opts.shadow !== false; mesh.receiveShadow = true;
+      return mesh;
+    }
+  }
+  const tint = (hex, amt) => (x, y, z) => {
+    const n = parseInt(hex.slice(1), 16), k = 1 + (hash(x, y, z) - 0.5) * 2 * amt;
+    const ch = (v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0");
+    return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255);
+  };
+
+  // ───────── 3. the stage ─────────
+  function buildStage(THREE, lesson, opts = {}) {
+    const tl = compile(lesson);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#120c1e");
+    scene.fog = new THREE.Fog("#120c1e", 7, 14);
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
+    const set = SETS[lesson.stage.set](THREE, scene);
+    const glowMats = [];
+    const glow = (color, size) => {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 1 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: "uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.2)*amt; gl_FragColor = vec4(color*a, a); }",
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      });
+      glowMats.push(mat);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
+      m.userData.billboard = true;
+      return m;
+    };
+
+    // props from the kit
+    const props = {};
+    for (const [name, p] of Object.entries(lesson.stage.props || {})) {
+      const built = PROPS[p.kit](THREE, { glow, Vox, tint });
+      const mark = set.marks[p.mark];
+      built.group.position.set(...mark.pos);
+      built.group.rotation.y = mark.face ?? 0;
+      scene.add(built.group);
+      props[name] = { ...built, spec: p };
+    }
+    // the cast: his characters. Stand-ins are built here only until his .vox models are loaded instead.
+    const cast = {};
+    for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
+      const fig = (opts.figures && opts.figures[name]) || standIn(THREE, c.character === "child" ? 0.68 : 1, name);
+      const mark = set.marks[c.mark];
+      fig.group.position.set(...mark.pos);
+      fig.group.rotation.y = mark.face ?? 0;
+      scene.add(fig.group);
+      cast[name] = { ...fig, spec: c, home: c.mark };
+    }
+
+    // the parts a cue can turn on: "wreath.candle1", "window.dawn"
+    const parts = {};
+    for (const [name, p] of Object.entries(props)) for (const [k, v] of Object.entries(p.parts || {})) parts[`${name}.${k}`] = v;
+    for (const [k, v] of Object.entries(set.parts || {})) parts[k] = v;
+
+    const v3 = (a) => new THREE.Vector3(...a);
+    function shot(name) {
+      if (set.shots[name]) return set.shots[name];
+      throw new Error(`No camera shot "${name}" in this set.`);
+    }
+
+    /** Where each actor is at time t: walks are worked out from their cues, in order. */
+    function actorAt(name, t) {
+      const a = cast[name];
+      let pos = set.marks[a.home].pos.slice(), face = set.marks[a.home].face ?? 0, pose = "idle", poseAt = 0, walk = null;
+      for (const c of tl.cues) {
+        if (c.t > t) break;
+        const v = c[name];
+        if (v == null) continue;
+        if (typeof v === "string") { pose = v; poseAt = c.t; continue; }
+        if (v.walk) {
+          const to = set.marks[v.walk], from = pos;
+          const dist = Math.hypot(to.pos[0] - from[0], to.pos[2] - from[2]);
+          const dur = dist / (v.speed ?? 0.85);
+          const k = clamp((t - c.t) / dur);
+          const heading = Math.atan2(to.pos[0] - from[0], to.pos[2] - from[2]);
+          if (k < 1) { walk = { phase: (t - c.t) * 6.5 }; face = heading; pos = [lerp(from[0], to.pos[0], k), 0, lerp(from[2], to.pos[2], k)]; }
+          else { pos = to.pos.slice(); face = to.face ?? heading; }
+        }
+      }
+      return { pos, face, pose, poseAt, walk };
+    }
+
+    /** Everything that depends on t (and only on t). */
+    function state(t) {
+      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, card: null, cardK: 0, section: null, ask: null };
+      let camPrev = null, camCur = null;
+      for (const c of tl.cues) {
+        if (c.t > t) break;
+        if (c.camera) { camPrev = camCur; camCur = c; }
+        if (c.show) st.shown[c.show] = c.t;
+        if (c.hide) st.shown[c.hide] = -c.t;
+        if (c.light) st.on[c.light] = c.t;
+        if (c.unlight) delete st.on[c.unlight];
+        if (c.card) st.card = c.card === "none" ? { off: c.t, was: st.card } : { kind: c.card, at: c.t, from: c.from };
+      }
+      st.camTo = camCur ? camCur.camera : "wide";
+      st.camFrom = camPrev ? camPrev.camera : st.camTo;
+      st.camK = camCur ? smooth((t - camCur.t) / (camCur.ease ?? (camPrev ? 1.4 : 0.01))) : 1;
+      st.section = tl.sections.find((s) => t >= s.t0 && t < s.t1) || tl.sections[tl.sections.length - 1];
+      for (const a of tl.asks) {
+        const s = tl.sections.find((x) => x.id === a.section);
+        if (t >= s.t0 && t < s.t1) st.ask = { ...a, t0: s.t0, t1: s.t1 };
+      }
+      return st;
+    }
+
+    const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+    function update(t, idle = t) {
+      const st = state(t);
+      // camera: ease from the last shot to this one
+      const A = shot(st.camFrom), B = shot(st.camTo), k = st.camK;
+      camera.position.copy(tmpA.fromArray(A.pos).lerp(tmpB.fromArray(B.pos), k));
+      const look = tmpA.fromArray(A.look).lerp(tmpB.fromArray(B.look), k);
+      // a slow drift so held shots breathe (a pure function of t)
+      camera.position.x += Math.sin(t * 0.21) * 0.03; camera.position.y += Math.sin(t * 0.17) * 0.015;
+      camera.lookAt(look);
+      // props appearing (a little pop) or hidden
+      for (const [name, p] of Object.entries(props)) {
+        const at = st.shown[name];
+        if (p.spec.hidden) {
+          const k = at != null && at >= 0 ? clamp((t - at) / 0.6) : 0;
+          p.group.visible = k > 0;
+          p.group.scale.setScalar(0.3 + 0.7 * smooth(k) + Math.sin(k * Math.PI) * 0.15);
+        } else p.group.visible = !(at != null && at < 0);
+        if (p.tick) p.tick(t, idle);
+      }
+      // parts switched on (candles, dawn light…), each with its own fade
+      for (const [key, part] of Object.entries(parts)) part.set(st.on[key] != null ? clamp((t - st.on[key]) / (part.fade ?? 0.5)) : 0, idle);
+      // people
+      for (const [name, a] of Object.entries(cast)) {
+        const s = actorAt(name, t);
+        a.group.position.set(s.pos[0], 0, s.pos[2]);
+        a.group.rotation.y = s.face;
+        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle);
+      }
+      // glows always face the camera
+      scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
+      if (set.tick) set.tick(t, idle);
+      return st;
+    }
+
+    /** What a tap can hit for an ask: "wreath.candle1" → its (generous) hit box. */
+    function target(key) {
+      const [prop, part] = key.split(".");
+      return props[prop] && props[prop].hits && props[prop].hits[part];
+    }
+    /** A point in the scene for the overlay: where to draw a label or a hint ring. */
+    function anchor(key) {
+      if (cast[key]) return cast[key].head.getWorldPosition(new THREE.Vector3());
+      const hit = target(key);
+      if (hit) return hit.getWorldPosition(new THREE.Vector3());
+      return null;
+    }
+
+    return { THREE, scene, camera, timeline: tl, update, state, target, anchor, cast, props, glowMats };
+  }
+
+  // ───────── 4. a stand-in person (until his .vox is loaded) ─────────
+  // A plain grey mannequin built from voxels, the size of his characters, with the poses a lesson asks for.
+  function standIn(THREE, scale, name) {
+    const V = 0.062 * scale;
+    const group = new THREE.Group();
+    const body = new Vox(), lArm = new Vox(), rArm = new Vox(), head = new Vox(), lLeg = new Vox(), rLeg = new Vox();
+    const grey = tint("#8c97a3", 0.06), dark = tint("#5d6670", 0.06), light = tint("#c5ccd4", 0.04);
+    // feet at y=0; 28 voxels tall at scale 1 (about 1.74 m)
+    lLeg.box(-3, -12, -1, -1, -1, 1, dark); rLeg.box(1, -12, -1, 3, -1, 1, dark);
+    body.box(-3, 12, -2, 3, 21, 2, grey);
+    body.box(-1, 22, -1, 1, 22, 1, light);
+    head.box(-3, 0, -3, 3, 5, 3, light);
+    head.set(-1, 3, 3, "#2a2f36"); head.set(1, 3, 3, "#2a2f36");
+    lArm.box(-1, -10, -1, 0, 0, 0, grey); rArm.box(0, -10, -1, 1, 0, 0, grey);
+    const part = (vx, x, y) => { const g = new THREE.Group(); const m = vx.mesh(THREE, V); g.add(m); g.position.set(x * V, y * V, 0); group.add(g); return g; };
+    const bodyG = part(body, 0, 0);
+    const legL = part(lLeg, 0, 12), legR = part(rLeg, 0, 12);
+    const armL = part(lArm, -4, 21), armR = part(rArm, 4, 21);
+    const headG = part(head, 0, 23);
+    const headTop = new THREE.Object3D(); headTop.position.set(0, 7 * V, 0); headG.add(headTop);
+    let last = "idle";
+    function pose(name, k, walk, idle) {
+      const breathe = Math.sin(idle * 1.9 + scale * 3) * 0.012;
+      bodyG.scale.y = 1 + breathe; headG.position.y = 23 * V * (1 + breathe);
+      legL.rotation.x = legR.rotation.x = 0;
+      if (walk) { const s = Math.sin(walk.phase) * 0.5; legL.rotation.x = s; legR.rotation.x = -s; }
+      // arms: each pose is a target angle, eased in over k
+      // point: arm out to the right and forward (about 50° right of where they face), a little down
+      const goal = { idle: [0, 0, 0.06, -0.06], point: [-1.0, 0.8, 0.06, -0.06], wave: [-2.6, 0.35 + Math.sin(idle * 7) * 0.35, 0.06, -0.06] }[name] || [0, 0, 0.06, -0.06];
+      armR.rotation.x = lerp(0, goal[0], k); armR.rotation.z = lerp(0, goal[1], k);
+      armL.rotation.z = goal[2]; armR.rotation.z += goal[3] * (1 - k);
+      if (walk) { const s = Math.sin(walk.phase) * 0.45; armL.rotation.x = -s; if (name === "idle") armR.rotation.x = s; }
+      last = name;
+    }
+    return { group, pose, head: headTop, standIn: true, label: name };
+  }
+
+  // ───────── 5. sets ─────────
+  const SETS = {
+    // A family prayer corner at night: plank floor, a window on the back wall, a table for the wreath, a lectern.
+    "prayer-corner"(THREE, scene) {
+      const box = (w, h, d, color, x, y, z, o = {}) => {
+        const { cast, ...mo } = o;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+        m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
+      };
+      // floor planks
+      for (let i = 0; i < 24; i++) {
+        const c = ["#6b4528", "#734b2b", "#5f3d23", "#7a5130"][i % 4];
+        box(0.26, 0.04, 6, c, -3.1 + i * 0.27, -0.02, 0, { cast: false });
+      }
+      // walls: back wall with a window opening, left wall, a darker skirting
+      const wall = "#d9c9b0", wx = 1.55, ww = 1.0, wy = 1.0, wh = 1.25;
+      box(wx - ww / 2 + 3.2, 3.2, 0.12, wall, (-3.2 + wx - ww / 2) / 2, 1.6, -2.56);
+      box(3.2 - (wx + ww / 2), 3.2, 0.12, wall, (wx + ww / 2 + 3.2) / 2, 1.6, -2.56);
+      box(ww, wy, 0.12, wall, wx, wy / 2, -2.56);
+      box(ww, 3.2 - wy - wh, 0.12, wall, wx, wy + wh + (3.2 - wy - wh) / 2, -2.56);
+      box(0.12, 3.2, 5.2, "#cfbea4", -3.2, 1.6, 0);
+      box(0.12, 3.2, 5.2, "#cfbea4", 3.2, 1.6, 0, { cast: false });
+      box(6.4, 0.14, 0.05, "#4a2f1c", 0, 0.07, -2.49);
+      box(0.05, 0.14, 5.2, "#4a2f1c", -3.13, 0.07, 0);
+      // window frame, sill and the sky behind it (night that can turn to dawn)
+      box(ww + 0.12, 0.08, 0.2, "#efe6d4", wx, wy - 0.02, -2.46);
+      box(ww + 0.12, 0.06, 0.16, "#efe6d4", wx, wy + wh, -2.5);
+      box(0.06, wh, 0.16, "#efe6d4", wx - ww / 2, wy + wh / 2, -2.5);
+      box(0.06, wh, 0.16, "#efe6d4", wx + ww / 2, wy + wh / 2, -2.5);
+      box(0.04, wh, 0.08, "#efe6d4", wx, wy + wh / 2, -2.52);
+      box(ww, 0.04, 0.08, "#efe6d4", wx, wy + wh * 0.55, -2.52);
+      const skyMat = new THREE.ShaderMaterial({
+        uniforms: { dawn: { value: 0 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: `uniform float dawn; varying vec2 vUv;
+          void main(){ vec3 nTop = vec3(0.04,0.05,0.16), nLow = vec3(0.13,0.12,0.33);
+            vec3 dTop = vec3(0.30,0.34,0.62), dLow = vec3(1.0,0.62,0.42);
+            vec3 c = mix(mix(nLow,nTop,vUv.y), mix(dLow,dTop,pow(vUv.y,0.8)), dawn); gl_FragColor = vec4(c,1.0); }`,
+      });
+      const sky = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), skyMat);
+      sky.position.set(wx, wy + wh / 2, -3.4); scene.add(sky);
+      // little stars outside
+      const stars = new Vox();
+      for (let i = 0; i < 26; i++) stars.set(Math.floor(hash(i, 1, 2) * 40) - 20, Math.floor(hash(i, 5, 9) * 30), 0, "#fff6d8");
+      const starMesh = stars.mesh(THREE, 0.018, { mat: { emissive: new THREE.Color("#fff6d8") }, shadow: false });
+      starMesh.position.set(wx, wy + 0.25, -3.3); scene.add(starMesh);
+      // table with an Advent-purple runner
+      box(1.3, 0.06, 0.75, "#8a5a32", 0.2, 0.74, -1.45);
+      for (const [x, z] of [[-0.38, -1.75], [0.78, -1.75], [-0.38, -1.15], [0.78, -1.15]]) box(0.06, 0.72, 0.06, "#6e4526", x, 0.36, z);
+      box(0.42, 0.012, 0.8, "#5b2d86", 0.2, 0.776, -1.45, { cast: false });
+      box(0.42, 0.25, 0.012, "#5b2d86", 0.2, 0.66, -1.06, { cast: false });
+      // lectern with an open book
+      box(0.1, 1.0, 0.1, "#6e4526", -1.55, 0.5, -0.85);
+      box(0.5, 0.05, 0.4, "#6e4526", -1.55, 0.03, -0.85);
+      const top = box(0.56, 0.05, 0.42, "#8a5a32", -1.55, 1.05, -0.85); top.rotation.x = 0.35;
+      const page = (x) => { const p = box(0.22, 0.02, 0.3, "#f4ecd8", -1.55 + x, 1.09, -0.84); p.rotation.x = 0.35; p.rotation.z = x > 0 ? -0.05 : 0.05; };
+      page(-0.115); page(0.115);
+      const ribbon = box(0.015, 0.005, 0.22, "#b8262f", -1.53, 1.1, -0.7, { cast: false }); ribbon.rotation.x = 0.6;
+      // a bookshelf on the left wall
+      box(0.32, 1.5, 1.0, "#5c3a21", -2.96, 0.75, 0.9);
+      const bookC = ["#2f5d8a", "#8c2f2f", "#d0a24a", "#3f6b3a", "#6a3d8a", "#c9c2b0"];
+      for (let row = 0; row < 3; row++) {
+        box(0.3, 0.03, 0.96, "#4a2f1c", -2.92, 0.32 + row * 0.42, 0.9);
+        let z = 0.45;
+        for (let i = 0; z < 1.32; i++) {
+          const w = 0.05 + hash(i, row, 3) * 0.04, h = 0.22 + hash(row, i, 7) * 0.1;
+          box(0.2, h, w, bookC[(i * 3 + row) % bookC.length], -2.88, 0.335 + row * 0.42 + h / 2, z, { cast: false });
+          z += w + 0.008;
+        }
+      }
+      // a wooden cross on the back wall, a round rug, a floor lamp
+      box(0.07, 0.55, 0.04, "#7a4b28", -0.55, 2.05, -2.48); box(0.34, 0.07, 0.04, "#7a4b28", -0.55, 2.17, -2.48);
+      const rug = new Vox();
+      for (let x = -14; x <= 14; x++) for (let z = -9; z <= 9; z++) {
+        const r = Math.hypot(x / 14, z / 9);
+        if (r <= 1) rug.set(x, 0, z, r > 0.86 ? "#7d2f3f" : r > 0.7 ? "#e2c27a" : tint("#a8455a", 0.05));
+      }
+      const rugM = rug.mesh(THREE, 0.06, { shadow: false }); rugM.scale.y = 0.15; rugM.position.set(0.9, 0, 0.55); scene.add(rugM);
+      box(0.05, 1.5, 0.05, "#2e2a26", 2.55, 0.75, -1.9); box(0.3, 0.05, 0.3, "#2e2a26", 2.55, 0.03, -1.9);
+      box(0.42, 0.28, 0.42, "#f2d7a1", 2.55, 1.58, -1.9, { emissive: new THREE.Color("#a8742c"), cast: false });
+
+      // light: warm lamp, a little moonlight through the window, soft fill
+      scene.add(new THREE.HemisphereLight("#ffd9b8", "#2a1a2e", 0.42));
+      const lamp = new THREE.PointLight("#ffc07a", 1.0, 6, 1.6); lamp.position.set(2.45, 1.55, -1.7); scene.add(lamp);
+      const key = new THREE.DirectionalLight("#ffd2a0", 0.42);
+      key.position.set(2.5, 3.2, 2.0); key.target.position.set(-0.6, 0.6, -1.2);
+      key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+      Object.assign(key.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 0.5, far: 10 });
+      key.shadow.bias = -0.002; key.shadow.normalBias = 0.02;
+      scene.add(key, key.target);
+      const moon = new THREE.DirectionalLight("#8fa2ff", 0.18); moon.position.set(1.5, 2.5, -4); scene.add(moon);
+
+      return {
+        marks: {
+          "lectern-side": { pos: [-2.1, 0, -0.9], face: 0.6 },
+          rug: { pos: [1.15, 0, 0.75], face: -0.3 },
+          "table-front": { pos: [0.95, 0, -0.95], face: -2.75 },
+          table: { pos: [0.2, 0.78, -1.45] },
+          window: { pos: [wx, wy + 0.82, -2.85] },
+        },
+        shots: {
+          wide: { pos: [0.7, 1.85, 3.7], look: [-0.3, 0.95, -1.1] },
+          dad: { pos: [-1.0, 1.6, 0.95], look: [-1.85, 1.35, -0.85] },
+          lectern: { pos: [-0.75, 1.8, 0.95], look: [-1.8, 1.25, -0.9] },
+          window: { pos: [0.75, 1.35, 0.55], look: [1.5, 1.65, -2.6] },
+          wreath: { pos: [-0.6, 1.5, 0.15], look: [0.2, 0.84, -1.45] },
+          "wreath-close": { pos: [-0.2, 1.36, -0.3], look: [0.18, 0.93, -1.45] },
+          end: { pos: [0.2, 2.15, 4.2], look: [-0.1, 0.9, -1.2] },
+        },
+        parts: {
+          "window.dawn": {
+            fade: 2.5,
+            set(k) { skyMat.uniforms.dawn.value = k * 0.85; moon.color.set("#8fa2ff").lerp(new THREE.Color("#ffb38a"), k); moon.intensity = 0.18 + k * 0.35; },
+          },
+        },
+        tick(t, idle) { lamp.intensity = 1.0 + Math.sin(idle * 2.3) * 0.02; },
+      };
+    },
+  };
+
+  // ───────── 6. props ─────────
+  const PROPS = {
+    // An Advent wreath: fir ring with berries, three purple candles and one rose one. candle1..4 can be lit.
+    "advent-wreath"(THREE, { glow, Vox, tint }) {
+      const V = 0.026, group = new THREE.Group();
+      const ring = new Vox();
+      const R = 8.2, r = 2.6;
+      for (let x = -12; x <= 12; x++) for (let z = -12; z <= 12; z++) for (let y = 0; y <= 5; y++) {
+        if (Math.hypot(Math.hypot(x, z) - R, (y - 1.6) * 1.15) <= r) {
+          const h = hash(x, y, z);
+          ring.set(x, y, z, h < 0.06 ? "#d63a3a" : h < 0.4 ? "#1f6b34" : h < 0.7 ? "#2b8741" : "#175a2a");
+        }
+      }
+      // a purple bow at the front
+      ring.box(-2, 3, 10, 2, 4, 11, "#6a35a0"); ring.set(-3, 4, 11, "#7d45b8"); ring.set(3, 4, 11, "#7d45b8"); ring.box(-1, 1, 11, -1, 2, 11, "#6a35a0"); ring.box(1, 1, 11, 1, 2, 11, "#6a35a0");
+      const ringM = ring.mesh(THREE, V); ringM.position.set(-0.5 * V, 0, -0.5 * V); group.add(ringM);
+      const parts = {}, hits = {};
+      const angles = [-Math.PI * 0.25, -Math.PI * 0.75, Math.PI * 0.75, Math.PI * 0.25]; // candle1 front left, then round
+      const colors = ["#6a2fa3", "#6a2fa3", "#e58fb5", "#6a2fa3"];
+      angles.forEach((a, i) => {
+        const cg = new THREE.Group();
+        const c = new Vox();
+        c.box(-1, 0, -1, 0, 8, 0, tint(colors[i], 0.05));
+        c.set(-1, 9, -1, "#3a2a20");
+        const cm = c.mesh(THREE, V); cg.add(cm);
+        cg.position.set(Math.sin(a) * R * V, 3 * V, Math.cos(a) * R * V);
+        group.add(cg);
+        // the flame: two voxels and a glow, and its light
+        const flame = new THREE.Group();
+        const outer = new THREE.Mesh(new THREE.BoxGeometry(V * 1.6, V * 3, V * 1.6), new THREE.MeshBasicMaterial({ color: "#ff9a2a" }));
+        const inner = new THREE.Mesh(new THREE.BoxGeometry(V * 0.9, V * 1.8, V * 0.9), new THREE.MeshBasicMaterial({ color: "#fff4c2" }));
+        outer.position.y = V * 11.6; inner.position.y = V * 11.2;
+        const halo = glow("#ffb347", 0.5); halo.position.y = V * 11.8;
+        flame.add(outer, inner, halo); flame.position.set(-0.5 * V, 0, -0.5 * V);
+        cg.add(flame);
+        const light = new THREE.PointLight("#ffa04a", 0, 2.2, 2); light.position.set(0, V * 12, 0); cg.add(light);
+        // a hit box bigger than the candle, for small fingers
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.16), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.y = 0.14; cg.add(hit);
+        hits[`candle${i + 1}`] = hit;
+        parts[`candle${i + 1}`] = {
+          fade: 0.45,
+          set(k, idle) {
+            flame.visible = k > 0.001;
+            const f = 1 + Math.sin(idle * 13 + i) * 0.08 + Math.sin(idle * 7.3 + i * 2) * 0.06;
+            flame.scale.set(k, k * f, k);
+            halo.material.uniforms.amt.value = k * (0.85 + Math.sin(idle * 9 + i) * 0.1);
+            light.intensity = k * 1.3 * f;
+          },
+        };
+      });
+      return { group, parts, hits };
+    },
+
+    // The star of Bethlehem, seen through the window.
+    "night-star"(THREE, { glow, Vox }) {
+      const group = new THREE.Group();
+      const s = new Vox();
+      for (let x = -7; x <= 7; x++) for (let y = -7; y <= 7; y++) {
+        const a = Math.atan2(y, x), r = Math.hypot(x, y);
+        const spike = 3.2 + 3.6 * Math.pow(Math.abs(Math.cos(a * 2.5)), 6);
+        if (r <= spike) s.set(x, y, 0, r < 2 ? "#fffbe6" : "#ffd35c");
+      }
+      const m = s.mesh(THREE, 0.022, { mat: { emissive: new THREE.Color("#ffcf4a") }, shadow: false });
+      group.add(m);
+      const g = glow("#ffd77a", 1.0); g.position.z = 0.02; group.add(g);
+      return { group, tick(t, idle) { m.rotation.z = Math.sin(idle * 0.6) * 0.06; g.material.uniforms.amt.value = 0.8 + Math.sin(idle * 2.1) * 0.15; } };
+    },
+  };
+
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+// Lesson player (browser): plays a lesson.json made by the Lesson Studio, lets a child answer the ask by tapping,
+// and saves the whole lesson as an MP4. The scene comes from core.js; this file adds the words on screen (captions,
+// title and quote cards, the tap ring), the sound, the clock and the export. Same drawOverlay() for screen and MP4.
+{
+  "use strict";
+  const LESSON = JSON.parse(document.getElementById("lesson-data").textContent);
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").trim();
+  const hashStr = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
+  const FONT_D = "'Baloo 2', 'Trebuchet MS', sans-serif", FONT_T = "Nunito, 'Segoe UI', sans-serif";
+
+  // ───────── the scene on screen ─────────
+  const box = $("stage");
+  const gl = document.createElement("canvas"), ov = document.createElement("canvas");
+  gl.className = "gl"; ov.className = "ov";
+  box.prepend(gl, ov);
+  const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const stage = LessonCore.buildStage(THREE, LESSON);
+  const TL = stage.timeline;
+  const octx = ov.getContext("2d");
+  let VW = 1280, scale = 1;
+  const fit = () => {
+    const w = box.clientWidth, h = Math.round(w * 9 / 16), dpr = Math.min(devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+    ov.width = Math.round(w * dpr); ov.height = Math.round(h * dpr);
+    stage.camera.aspect = w / h; stage.camera.updateProjectionMatrix();
+    VW = clamp(w, 720, 1280); scale = (w * dpr) / VW;   // small screens draw words relatively bigger
+  };
+  const ro = new ResizeObserver(fit); ro.observe(box); fit();
+
+  // ───────── captions: each section's words in short lines ─────────
+  const chunks = [];
+  for (const s of TL.sections) {
+    let cur = [];
+    const push = () => { if (cur.length) chunks.push({ sec: s, words: cur, a: cur[0][0], b: cur[cur.length - 1][1] }); cur = []; };
+    for (const w of s.words) {
+      cur.push(w);
+      const len = cur.map((x) => x[2]).join(" ").length;
+      if (/[.!?]$/.test(w[2]) || len > 40 || (/[,;]$/.test(w[2]) && len > 22)) push();
+    }
+    push();
+  }
+  for (let i = 0; i < chunks.length; i++) chunks[i].until = Math.min(chunks[i].b + 0.9, chunks[i + 1] && chunks[i + 1].sec === chunks[i].sec ? chunks[i + 1].a : Infinity, chunks[i].sec.t1);
+  // the quote card: which words are the highlighted phrase
+  for (const s of TL.sections) if (s.quote) {
+    const want = norm(s.quote.highlight || "").split(" ").filter(Boolean), got = s.words.map((w) => norm(w[2]));
+    s.hl = new Set();
+    for (let i = 0; want.length && i + want.length <= got.length; i++) if (want.every((w, j) => got[i + j] === w)) for (let j = 0; j < want.length; j++) s.hl.add(i + j);
+  }
+
+  // ───────── drawing the words and rings over the picture ─────────
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function project(cam, v, W, H) { const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, ok: p.z < 1 && Math.abs(p.x) < 1.2 && Math.abs(p.y) < 1.2 }; }
+  function wrap(c, words, maxW) {
+    const lines = []; let line = [], w = 0;
+    const sp = c.measureText(" ").width;
+    words.forEach((word, i) => {
+      const ww = c.measureText(word).width;
+      if (line.length && w + sp + ww > maxW) { lines.push(line); line = []; w = 0; }
+      line.push({ word, i, ww }); w += (line.length > 1 ? sp : 0) + ww;
+    });
+    if (line.length) lines.push(line);
+    return { lines, sp };
+  }
+  function cardK(st, t, kind) {
+    const c = st.card;
+    if (c && c.kind === kind) return smooth((t - c.at) / 0.5);
+    if (c && c.off != null && c.was && c.was.kind === kind) return 1 - smooth((t - c.off) / 0.5);
+    return 0;
+  }
+
+  /** Everything 2D, drawn in a VW-wide space: the same call for the screen and for each MP4 frame. */
+  function drawOverlay(c, st, t, o) {
+    const W = o.VW, H = W * 9 / 16, cam = o.camera;
+    c.save(); c.setTransform(o.scale, 0, 0, o.scale, 0, 0); c.clearRect(0, 0, W, H);
+    c.textBaseline = "alphabetic";
+    // title card
+    const kt = cardK(st, t, "title");
+    if (kt > 0) {
+      c.globalAlpha = kt;
+      const g = c.createLinearGradient(0, H * 0.45, 0, H);
+      g.addColorStop(0, "rgba(18,10,30,0)"); g.addColorStop(1, "rgba(18,10,30,0.85)");
+      c.fillStyle = g; c.fillRect(0, H * 0.45, W, H * 0.55);
+      const lift = (1 - kt) * 14;
+      c.fillStyle = "#f2b84b"; c.font = `800 24px ${FONT_T}`; c.fillText("A Catechism lesson for Advent", 56, H - 128 + lift);
+      c.fillStyle = "#fff4e0"; c.font = `800 72px ${FONT_D}`; c.fillText(LESSON.title, 52, H - 62 + lift);
+      c.globalAlpha = 1;
+    }
+    // quote card: the words light up as they are read
+    const kq = cardK(st, t, "quote");
+    const qs = TL.sections.find((s) => s.quote);
+    if (kq > 0 && qs) {
+      c.globalAlpha = kq;
+      c.font = `700 30px ${FONT_T}`;
+      const words = qs.words.map((w) => w[2]);
+      words[0] = "“…" + words[0]; words[words.length - 1] += "”";
+      const pw = Math.min(W * 0.46, 560), px = W - pw - 36, py = 34 + (1 - kq) * 12;
+      const { lines, sp } = wrap(c, words, pw - 64), lh = 40, ph = 62 + lines.length * lh + 46;
+      c.fillStyle = "rgba(255,246,228,0.95)"; rr(c, px, py, pw, ph, 20); c.fill();
+      c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, ph - 44);
+      lines.forEach((line, li) => {
+        let x = px + 32; const y = py + 64 + li * lh;
+        for (const { word, i, ww } of line) {
+          const said = t >= qs.words[i][0] - 0.05;
+          const hl = qs.hl && qs.hl.has(i);
+          c.globalAlpha = kq * (said ? 1 : 0.32);
+          c.fillStyle = hl ? "#6a2fa3" : "#2a1a3a";
+          c.font = `${hl ? 900 : 700} 30px ${FONT_T}`;
+          c.fillText(word, x, y);
+          if (hl && said) c.fillRect(x, y + 6, ww + (line[line.length - 1].i === i ? 0 : sp), 3);
+          x += ww + sp;
+        }
+      });
+      c.globalAlpha = kq; c.fillStyle = "#6a2fa3"; c.font = `800 22px ${FONT_T}`; c.textAlign = "right";
+      c.fillText(qs.quote.cite, px + pw - 30, py + ph - 24); c.textAlign = "left";
+      c.globalAlpha = 1;
+    }
+    // stand-in tags above the stand-ins' heads (on screen only)
+    if (o.tags) for (const [name, a] of Object.entries(stage.cast)) {
+      if (!a.standIn) continue;
+      const p = project(cam, o.stageRef.anchor(name), W, H);
+      if (!p.ok) continue;
+      const label = `Stand-in for your ${LESSON.stage.cast[name].character} .vox`;
+      c.font = `800 15px ${FONT_T}`;
+      const tw = c.measureText(label).width + 22, x = clamp(p.x - tw / 2, 8, W - tw - 8), y = clamp(p.y - 42, 8, H - 40);
+      c.fillStyle = "rgba(30,20,48,0.78)"; rr(c, x, y, tw, 28, 14); c.fill();
+      c.fillStyle = "#e9dcff"; c.fillText(label, x + 11, y + 19);
+    }
+    // the ask: a ring where to tap, the tap itself, sparkles after
+    if (st.ask) {
+      const a = st.ask, hit = o.stageRef.anchor(a.tap), p = project(cam, hit, W, H);
+      if (p.ok) {
+        let ring = 0, R = 40;
+        if (o.waitedFor >= 0) {                                        // a child is playing: hint after a few seconds
+          if (o.waitedFor > (a.hint ?? 4)) { ring = smooth((o.waitedFor - (a.hint ?? 4)) / 0.6); R = 38 + Math.sin(o.waitedFor * 5) * 5; }
+        } else if (o.watch && t >= a.waitAt - 0.2 && t < a.autoAt) {  // watching straight through: show where the tap lands
+          const k = clamp((t - a.waitAt + 0.2) / (a.autoAt - a.waitAt));
+          ring = Math.sin(Math.min(k, 0.999) * Math.PI) ** 0.5; R = 70 - 36 * smooth(k);
+        }
+        if (ring > 0) {
+          c.globalAlpha = ring; c.strokeStyle = "#f2b84b"; c.lineWidth = 6;
+          c.beginPath(); c.arc(p.x, p.y, R, 0, Math.PI * 2); c.stroke();
+          c.lineWidth = 2; c.strokeStyle = "#fff4e0"; c.beginPath(); c.arc(p.x, p.y, R + 9, 0, Math.PI * 2); c.stroke();
+          c.globalAlpha = 1;
+        }
+        const since = t - a.autoAt;
+        if (since >= 0 && since < 0.7) {                                // the tap ripple
+          const k = since / 0.7;
+          c.globalAlpha = 1 - k; c.strokeStyle = "#fff4e0"; c.lineWidth = 5;
+          c.beginPath(); c.arc(p.x, p.y, 20 + k * 60, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
+        }
+        if (since >= 0 && since < 1.8) {                                // sparkles rising from the flame
+          for (let i = 0; i < 12; i++) {
+            const r1 = hashStr("s" + i), r2 = hashStr("t" + i), k = clamp((since - r2 * 0.4) / 1.3);
+            if (k <= 0 || k >= 1) continue;
+            const ang = r1 * Math.PI * 2, dist = 26 + k * (50 + r2 * 50);
+            const x = p.x + Math.cos(ang) * dist, y = p.y - 50 + Math.sin(ang) * dist * 0.6 - k * 30, s = (1 - k) * (6 + r1 * 6);
+            c.globalAlpha = 1 - k; c.fillStyle = i % 3 ? "#ffd66b" : "#ffffff";
+            c.beginPath(); c.moveTo(x, y - s); c.lineTo(x + s * 0.3, y - s * 0.3); c.lineTo(x + s, y); c.lineTo(x + s * 0.3, y + s * 0.3);
+            c.lineTo(x, y + s); c.lineTo(x - s * 0.3, y + s * 0.3); c.lineTo(x - s, y); c.lineTo(x - s * 0.3, y - s * 0.3); c.fill();
+          }
+          c.globalAlpha = 1;
+        }
+      }
+    }
+    for (const m of o.misses || []) {                                   // gentle ring where a tap missed
+      const k = (o.now - m.at) / 0.5; if (k > 1) continue;
+      c.globalAlpha = 1 - k; c.strokeStyle = "#c7b8d9"; c.lineWidth = 3;
+      c.beginPath(); c.arc(m.x, m.y, 12 + k * 26, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
+    }
+    // captions, word by word (not during the quote card: it is the text)
+    if (o.cc && kq < 0.3) {
+      const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until);
+      if (ch) {
+        c.font = `800 30px ${FONT_T}`;
+        const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 40;
+        const widths = lines.map((l) => l.reduce((s, x) => s + x.ww, 0) + sp * (l.length - 1));
+        const bw = Math.max(...widths) + 44, bh = lines.length * lh + 22, bx = (W - bw) / 2, by = H - bh - 26;
+        c.fillStyle = "rgba(20,12,32,0.74)"; rr(c, bx, by, bw, bh, 16); c.fill();
+        lines.forEach((l, li) => {
+          let x = (W - widths[li]) / 2; const y = by + 41 + li * lh;
+          for (const { word, i, ww } of l) {
+            const [a, b] = ch.words[i];
+            c.fillStyle = t >= a && t < b + 0.08 ? "#f2b84b" : t >= a ? "#fff4e0" : "rgba(255,244,224,0.6)";
+            c.fillText(word, x, y); x += ww + sp;
+          }
+        });
+      }
+    }
+    // a small mark so a saved sample can't pass for the real thing
+    c.font = `800 15px ${FONT_T}`;
+    const badge = "Sample · beeps for your voice, grey stand-ins for your people";
+    const bw = c.measureText(badge).width + 22;
+    c.fillStyle = "rgba(20,12,32,0.6)"; rr(c, W - bw - 14, 14, bw, 26, 13); c.fill();
+    c.fillStyle = "#e9dcff"; c.fillText(badge, W - bw - 3, 32);
+    c.restore();
+  }
+
+  // ───────── sound: beeps where his recording will go, a chime when the candle lights ─────────
+  const SR = 48000;
+  let voiceBuf = null;
+  async function makeVoice() {
+    const off = new OfflineAudioContext(1, Math.ceil(TL.duration * SR), SR);
+    const out = off.createGain(); out.gain.value = 0.9;
+    const lp = off.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400;
+    lp.connect(out); out.connect(off.destination);
+    for (const s of TL.sections) for (const [a, b, w] of s.words) {
+      const n = Math.max(1, Math.round(w.replace(/[^a-z]/gi, "").length / 3.2)), step = (b - a) / n;
+      for (let k = 0; k < n; k++) {                                     // one soft blip per syllable-ish
+        const t0 = a + k * step, t1 = t0 + step * 0.85, f = (s.quote ? 150 : 185) * (1 + hashStr(w + k) * 0.35);
+        const o = off.createOscillator(), g = off.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(f, t0); o.frequency.linearRampToValueAtTime(f * 0.92, t1);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.025); g.gain.linearRampToValueAtTime(0, t1);
+        o.connect(g); g.connect(lp); o.start(t0); o.stop(t1 + 0.02);
+      }
+    }
+    for (const a of TL.asks) if (a.then && a.then.sound === "chime") {
+      [[1046.5, 0], [1568, 0.06], [2093, 0.12]].forEach(([f, d]) => {
+        const o = off.createOscillator(), g = off.createGain(), t0 = a.autoAt + d;
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.22, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t0 + 1.8);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 1.9);
+      });
+    }
+    voiceBuf = await off.startRendering();
+  }
+  const voiceReady = makeVoice().catch(() => null);
+
+  // ───────── the clock ─────────
+  let t = 0, playing = false, waiting = null, waitStart = 0, mode = "play", cc = true, tags = true, answered = new Set();
+  let actx = null, src = null, at0 = 0, t0 = 0, perf0 = 0;
+  const misses = [];
+  function startAudio(from) {
+    stopAudio();
+    t0 = from; perf0 = performance.now() / 1000;
+    if (actx && voiceBuf) {
+      src = actx.createBufferSource(); src.buffer = voiceBuf; src.connect(actx.destination);
+      src.start(0, Math.min(from, voiceBuf.duration - 0.01)); at0 = actx.currentTime;
+    }
+  }
+  function stopAudio() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } }
+  const clockNow = () => src ? t0 + (actx.currentTime - at0) : t0 + (performance.now() / 1000 - perf0);
+  async function play() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (actx && actx.state === "suspended") actx.resume().catch(() => {});
+    await voiceReady;
+    if (t >= TL.duration - 0.05) { t = 0; answered.clear(); }
+    playing = true; if (!waiting) startAudio(t);
+    ui();
+  }
+  function pause() { playing = false; stopAudio(); ui(); }
+  function seek(nt) { t = clamp(nt, 0, TL.duration); waiting = null; answered = new Set([...answered].filter((id) => TL.asks.find((a) => a.section === id).autoAt <= t)); if (playing) startAudio(t); ui(); }
+  function answer(a) { answered.add(a.section); waiting = null; t = a.autoAt; if (!playing) playing = true; startAudio(t); ui(); }
+
+  // a tap on the picture: during an ask it is the child's answer, otherwise play/pause
+  const ray = new THREE.Raycaster();
+  ov.addEventListener("pointerdown", (e) => {
+    const r = ov.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const st = stage.state(t), a = st.ask && TL.asks.find((q) => q.section === st.ask.section);
+    if (mode === "play" && a && t < a.autoAt && (waiting || playing)) {
+      ray.setFromCamera({ x: x / r.width * 2 - 1, y: -(y / r.height) * 2 + 1 }, stage.camera);
+      const hitBox = stage.target(a.tap);
+      const p = project(stage.camera, stage.anchor(a.tap), r.width, r.height);
+      const near = Math.hypot(p.x - x, p.y - y) < Math.max(34, r.width * 0.045);   // generous for small fingers
+      if ((hitBox && ray.intersectObject(hitBox).length) || near) return answer(a);
+      misses.push({ x: x * (VW / r.width), y: y * (VW / r.width), at: performance.now() / 1000 });
+      return;
+    }
+    playing ? pause() : play();
+  });
+
+  // ───────── controls ─────────
+  const scrub = $("scrub"), timeEl = $("time"), playBtn = $("play"), bigPlay = $("bigplay"), waitBar = $("waitbar");
+  scrub.max = TL.duration.toFixed(2);
+  const marks = $("marks");
+  marks.innerHTML = TL.sections.map((s) => `<i class="sec" style="left:${(s.t0 / TL.duration * 100).toFixed(2)}%"></i>`).join("")
+    + TL.asks.map((a) => `<i class="ask" title="Tap moment" style="left:${(a.waitAt / TL.duration * 100).toFixed(2)}%"></i>`).join("");
+  const chips = $("chips");
+  chips.innerHTML = TL.sections.map((s) => `<button type="button" data-t="${s.t0}" data-id="${s.id}">${s.id}${s.ask ? " <b>tap</b>" : ""}</button>`).join("");
+  chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) seek(+b.dataset.t); });
+  scrub.addEventListener("input", () => seek(+scrub.value));
+  playBtn.addEventListener("click", () => (playing ? pause() : play()));
+  bigPlay.addEventListener("click", play);
+  $("skip").addEventListener("click", () => waiting && answer(waiting));
+  $("cc").addEventListener("click", (e) => { cc = !cc; e.currentTarget.setAttribute("aria-pressed", cc); });
+  $("tags").addEventListener("click", (e) => { tags = !tags; e.currentTarget.setAttribute("aria-pressed", tags); });
+  for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    for (const x of document.querySelectorAll("[data-mode]")) x.setAttribute("aria-pressed", x === b);
+    if (mode === "watch" && waiting) { waiting = null; if (playing) startAudio(t); }
+    ui();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest && e.target.closest("button, input, textarea, select, a")) return;
+    if (e.key === " ") { e.preventDefault(); waiting ? answer(waiting) : playing ? pause() : play(); }
+  });
+  let lastSec = null;
+  function ui() {
+    playBtn.textContent = playing ? "Pause" : t >= TL.duration - 0.05 ? "Play again" : "Play";
+    playBtn.setAttribute("aria-label", playBtn.textContent);
+    bigPlay.hidden = playing || !!waiting;
+    waitBar.hidden = !waiting;
+  }
+
+  // ───────── the loop ─────────
+  function frame(nowMs) {
+    requestAnimationFrame(frame);
+    const now = nowMs / 1000;
+    if (playing && !waiting) {
+      let nt = clockNow();
+      if (mode === "play") for (const a of TL.asks) {
+        if (!answered.has(a.section) && t < a.waitAt && nt >= a.waitAt) { nt = a.waitAt; waiting = a; waitStart = now; stopAudio(); ui(); }
+      }
+      if (nt >= TL.duration) { nt = TL.duration; playing = false; stopAudio(); ui(); }
+      t = nt;
+    }
+    const st = stage.update(t, now);
+    renderer.render(stage.scene, stage.camera);
+    drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, waitedFor: waiting ? now - waitStart : -1,
+      watch: mode === "watch", misses, now });
+    if (document.activeElement !== scrub) scrub.value = t.toFixed(2);
+    timeEl.textContent = `${fmt(t)} / ${fmt(TL.duration)}`;
+    if (st.section.id !== lastSec) {
+      lastSec = st.section.id;
+      for (const b of chips.children) b.setAttribute("aria-current", b.dataset.id === lastSec);
+    }
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
+  ui();
+
+  // ───────── sizes ─────────
+  const spoken = TL.sections.reduce((s, x) => s + x.spoken, 0);
+  const kb = (n) => n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`;
+  $("sz-lesson").textContent = kb(new Blob([JSON.stringify(LESSON)]).size);
+  $("sz-voice").textContent = kb(spoken * 6000);                        // AAC voice at about 48 kbps
+  $("sz-video").textContent = kb(TL.duration * 2.5e6 / 8);               // the same minute as a 720p video
+  $("sz-dur").textContent = fmt(TL.duration);
+
+  // ───────── save as MP4 (WebCodecs + mp4-muxer, all in this browser) ─────────
+  const exBtn = $("export"), exMsg = $("ex-msg"), exBar = $("ex-bar"), exSave = $("ex-save"), exCancel = $("ex-cancel"), exVideo = $("ex-video");
+  let downloads = null, cancel = false, lastBlob = null;
+  (async () => { try { downloads = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { downloads = null; } })();
+  const loadScript = (url) => new Promise((ok, no) => { if (window.Mp4Muxer) return ok(); const s = document.createElement("script"); s.src = url; s.onload = ok; s.onerror = () => no(new Error("The video library didn't load.")); document.head.append(s); });
+  const say = (m) => { exMsg.textContent = m; };
+
+  exBtn.addEventListener("click", async () => {
+    if (!("VideoEncoder" in window) || !("VideoFrame" in window)) return say("This browser can't make video files. Chrome or Edge on a computer can, and so can the Mac route in the plan.");
+    exBtn.disabled = true; exCancel.hidden = false; exSave.hidden = true; exVideo.hidden = true; cancel = false;
+    const W = 1280, H = 720, FPS = 30, N = Math.ceil(TL.duration * FPS);
+    let xr = null;
+    try {
+      say("Getting ready…");
+      await loadScript("https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js");
+      await voiceReady;
+      let vcfg = null;
+      for (const codec of ["avc1.42001f", "avc1.4d401f", "avc1.640028"]) {
+        const cfg = { codec, width: W, height: H, bitrate: 3_000_000, framerate: FPS, avc: { format: "avc" } };
+        if ((await VideoEncoder.isConfigSupported(cfg).catch(() => ({}))).supported) { vcfg = cfg; break; }
+      }
+      if (!vcfg) throw new Error("This browser can't make H.264 video.");
+      let acfg = null;
+      if ("AudioEncoder" in window && voiceBuf) for (const cfg of [{ codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 1, bitrate: 96000 }, { codec: "opus", sampleRate: SR, numberOfChannels: 1, bitrate: 64000 }]) {
+        if ((await AudioEncoder.isConfigSupported(cfg).catch(() => ({}))).supported) { acfg = cfg; break; }
+      }
+      const muxer = new Mp4Muxer.Muxer({
+        target: new Mp4Muxer.ArrayBufferTarget(), fastStart: "in-memory", firstTimestampBehavior: "offset",
+        video: { codec: "avc", width: W, height: H, frameRate: FPS },
+        audio: acfg ? { codec: acfg.codec === "opus" ? "opus" : "aac", numberOfChannels: 1, sampleRate: SR } : undefined,
+      });
+      let fail = null;
+      const venc = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: (e) => { fail = e; } });
+      venc.configure(vcfg);
+      // a second, hidden stage at 1280×720: the clock runs straight through, frame by frame
+      const xc = document.createElement("canvas"); xc.width = W; xc.height = H;
+      xr = new THREE.WebGLRenderer({ canvas: xc, antialias: true, preserveDrawingBuffer: true });
+      xr.setPixelRatio(1); xr.setSize(W, H, false); xr.shadowMap.enabled = true; xr.shadowMap.type = THREE.PCFSoftShadowMap;
+      const xs = LessonCore.buildStage(THREE, LESSON);
+      xs.camera.aspect = W / H; xs.camera.updateProjectionMatrix();
+      const comp = document.createElement("canvas"); comp.width = W; comp.height = H;
+      const cc2 = comp.getContext("2d");
+      for (let i = 0; i < N; i++) {
+        if (cancel) throw new Error("cancelled");
+        if (fail) throw fail;
+        const ft = i / FPS, st = xs.update(ft, ft);
+        xr.render(xs.scene, xs.camera);
+        cc2.drawImage(xc, 0, 0);
+        drawOverlay(cc2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, waitedFor: -1, watch: true });
+        const vf = new VideoFrame(comp, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+        venc.encode(vf, { keyFrame: i % (FPS * 2) === 0 }); vf.close();
+        while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 4));
+        if (i % 6 === 0) { exBar.value = i / N * 0.95; say(`Drawing frame ${i} of ${N}`); await new Promise((r) => setTimeout(r, 0)); }
+      }
+      await venc.flush(); venc.close();
+      if (acfg) {
+        say("Adding the sound…");
+        const aenc = new AudioEncoder({ output: (ch, meta) => muxer.addAudioChunk(ch, meta), error: (e) => { fail = e; } });
+        aenc.configure(acfg);
+        const data = voiceBuf.getChannelData(0), step = 4800;
+        for (let i = 0; i < data.length; i += step) {
+          const n = Math.min(step, data.length - i);
+          const ad = new AudioData({ format: "f32-planar", sampleRate: SR, numberOfFrames: n, numberOfChannels: 1, timestamp: Math.round(i / SR * 1e6), data: data.slice(i, i + n) });
+          aenc.encode(ad); ad.close();
+        }
+        await aenc.flush(); aenc.close();
+        if (fail) throw fail;
+      }
+      muxer.finalize();
+      lastBlob = new Blob([muxer.target.buffer], { type: "video/mp4" });
+      exBar.value = 1;
+      say(`Done: ${fmt(TL.duration)} of 720p video, ${kb(lastBlob.size)}${acfg ? (acfg.codec === "opus" ? ", sound in Opus (this browser had no AAC; some TVs won't play it)" : "") : ", no sound (this browser can't encode audio)"}.`);
+      try { exVideo.src = URL.createObjectURL(lastBlob); exVideo.hidden = false; exVideo.onerror = () => { exVideo.hidden = true; }; } catch (e) {}
+      exSave.hidden = !downloads;
+      if (!downloads) say(exMsg.textContent + " Saving files isn't available in this view.");
+    } catch (e) {
+      exBar.value = 0;
+      say(e.message === "cancelled" ? "Stopped." : `That didn't work: ${e.message || e}`);
+    } finally {
+      if (xr) { xr.dispose(); xr.forceContextLoss(); }
+      exBtn.disabled = false; exCancel.hidden = true;
+    }
+  });
+  exCancel.addEventListener("click", () => { cancel = true; });
+  exSave.addEventListener("click", async () => {
+    if (!downloads || !lastBlob) return;
+    try { await downloads.save({ filename: `${LESSON.slug}-sample.mp4`, data: lastBlob }); say("Saved."); }
+    catch (e) {
+      const code = e && e.code;
+      if (code === "declined") say("Not saved.");
+      else if (code === "rate_limited") say("A save is already waiting for you. Try again in a moment.");
+      else if (code === "host_unavailable") { exSave.hidden = true; say("This app can't save files. Open the page in a browser on a computer to save it."); }
+      else { exSave.hidden = true; say("Saving files isn't available in this view."); }
+    }
+  });
+}
+
+</script>

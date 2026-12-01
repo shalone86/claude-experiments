@@ -1,0 +1,60 @@
+# A three.js lesson: the same lesson.yml the Lesson Studio already uses, plus `stage:` and `cues:`.
+# SAMPLE: the words are placeholders for Shalone's own recording, and both people are stand-ins for his voxel characters.
+title: What Is Advent?
+slug: what-is-advent
+sample: true
+
+stage:
+  set: prayer-corner          # a room from the shared kit: its marks (where people stand) and shots (camera spots)
+  cast:                       # people are always his: <character>-<pose>.vox from his Drawings library
+    dad:  { character: host,  mark: lectern-side, standin: true }
+    kid:  { character: child, mark: rug, standin: true }
+  props:                      # props may come from the kit (or be his .vox, which wins)
+    wreath: { kit: advent-wreath, mark: table }
+    star:   { kit: night-star, mark: window, hidden: true }
+
+sections:
+  - id: title
+    hold: 3.2                 # no recording: just the picture for a few seconds
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead
+    say: The Catechism tells us what the Church is doing in Advent.
+    cues:
+      - { at: 0, camera: dad, card: none }
+      - { at: Catechism, dad: point }
+
+  - id: quote
+    say: by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.
+    quote: { cite: Catechism 524, highlight: "the Saviour's first coming" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: idle }
+      - { at: end, card: none }
+
+  - id: explain
+    say: >-
+      Jesus came the first time as a baby in Bethlehem. He promised to come again at the end of time. In Advent we
+      remember how long God's people waited for him, and we get our hearts ready for both comings!
+    cues:
+      - { at: first time, camera: window, show: star }
+      - { at: come again, light: window.dawn }
+      - { at: waited, camera: wide, kid: { walk: table-front } }
+      - { at: both comings, camera: wreath, dad: idle }
+
+  - id: light-candle
+    say: Can you light the first purple candle? Tap it!
+    ask:
+      tap: wreath.candle1     # what the child must tap
+      hint: 4                 # after 4 seconds with no tap, a ring shows where
+      auto: 1.6               # watching straight through (and the MP4): it lights itself 1.6 s after the question
+      hold: 4                 # seconds the video spends here
+      then: { light: wreath.candle1, sound: chime }
+    cues:
+      - { at: 0, camera: wreath-close, kid: point }
+
+  - id: well-done
+    say: You lit it! One purple candle for the first week of Advent. Three more to go.
+    cues:
+      - { at: 0, camera: wreath, dad: wave, kid: idle }
+      - { at: Three more, camera: end }
