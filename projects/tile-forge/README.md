@@ -1,17 +1,18 @@
 # Tile Forge
 
-A casual-friendly yet deep "Scrabble Balatro" word roguelike spun out from *The Scriptorium Vigil*. Place tiles onto the 5-slot candlelit line, spell any valid Scrabble word for a single **Word Score**, and upgrade letters **Letter-Wide** in the Shop so every copy of a letter in your bag powers up together.
+A casual-friendly yet deep "Scrabble Balatro" word roguelike spun out from *The Scriptorium Vigil*. Place tiles onto the 5-slot candlelit line, spell any valid Scrabble word for a single **Word Score**, and upgrade letters **Letter-Wide** in the Shop so every copy of a letter in your bag powers up together. Whole-word forges are the exception: they go on the one tile you tap.
 
 ## Status and next steps
 
 - **Status:** Playable web game in the painted look, on desktop and portrait phones (`100dvh` no-scroll
   play screen). Live at https://shalonely.com/tileforge/ once `sh web/deploy.sh` has been run.
-- **Last worked on:** 2026-11-27. The painted look for the whole game, real censer smoke, smooth skies,
-  a blinding Beatitude at an infinite score, a tidier Menu, the home screen showing a newly picked
-  order, and painted tile icons.
+- **Last worked on:** 2026-12-01. Nine odd forges (Hapax, Anchorite, Capital, Sator, Marginalia, Ink
+  Blot, Alms Box, Compline, Palimpsest), whole-word forges on one tile, Beatitude made rare (× forges
+  fire up to 3 times, legendaries rarer), engine tests and a whole-run bot sim.
 - **Next steps:**
   1. After merging to `main`, publish with `sh web/deploy.sh` and check it on a phone.
-  2. Play-test endless balance (each stage's goal grows 30% in digits).
+  2. Play-test the nine new forges; the bot clears Terrace 7 more often than before (see Balance).
+  3. Maybe a seed box, so a run (and a lucky Beatitude) can be replayed.
 
 ## Play Online
 
@@ -71,8 +72,45 @@ Every forge is a glyph: what it does, plus an arrow toward the tile it hits. Hov
 
 Colours: blue points, red multiply, purple replay, gold light and money, green combos, clones and wilds.
 
+### The nine odd forges (Dec 2026)
+
+Rule-benders for players who dig: each one is simple alone and gets strange in the right company.
+
+| Forge | Glyph | Rarity | What it does | Plays well with |
+|---|---|---|---|---|
+| Hapax | `×5¹` | rare | ×5 while it's the only copy of its letter in your bag | Burn the other copies; a clone puts it to sleep |
+| Anchorite | `×4†` | uncommon, one tile | ×4 word if no other tile in the word is forged | Plain words, rare letters |
+| Illuminated Capital | `1st×3` | uncommon, one tile | ×3 word when it starts the word | Letters that start words (S, P, C) |
+| Sator Square | `×5↔` | rare, one tile | ×5 word for palindromes (NUN, NOON, LEVEL) | Wilds, the middle letter |
+| Marginalia | `¶` | rare | Left unplayed in your hand, adds its points to every word | Its own ×forges, Q and Z you can't place |
+| Ink Blot | `+●` | uncommon | Its points spill onto both neighbours before they multiply | Neighbour ×forges, replays |
+| Alms Box | `+10/$` | uncommon | +10 points for each $1 you hold | Saving gold, $3 forges |
+| Compline | `☾↻3` | uncommon | Replays 3 more times on the stage's last word | ^1.25, whole-word × |
+| Palimpsest | `◀≡` | rare | For that word, also has every forge of the tile on its left | A big stack next door (not wilds, no chains) |
+
 **Candlelight:** a real candle sits over one slot (×3) and moves after every word; the slots beside
 it glow warm (×2). Empty slots show their multiplier, and every flame flickers on its own rhythm.
+
+## Balance: Beatitude (Dec 2026)
+
+Beatitude should take training and luck. Two changes:
+
+- **× forges fire up to 3 times** (`MAX_MULT_FIRES` in `src/tile_forge.js`). Replays past that only repeat
+  a tile's points. Before, letter-wide replays raised a neighbour ×-stack to the power of its replay
+  count, so most strong builds broke the scale.
+- **Legendary (^1.25) is a rare find:** 1 card in 500 on Terraces 6–7 and 1 in 400 in Endless (was 1 in 100
+  and 1 in 25). ^1.25 is still uncapped, so it plus replays on its crowned tile is the road to infinity.
+
+What the bot did (`tools/run-sim.mjs`: plays the best word it can find, buys the forge that would have
+raised its last words most per dollar, runs on into Endless):
+
+| Rules | Runs | Clears Terrace 7 | Reaches Beatitude | Where |
+|---|---|---|---|---|
+| Before (Nov 27) | 60 | 42% | 38% | Terrace 6–10, 5% before clearing Terrace 7 |
+| New forges + one-tile, no tuning | 60 | 75% | 68% | Terrace 6–12 |
+| Now | 120 | 71% | 10% | Endless only, Terrace 10–12 |
+
+The bot loses mostly on Terraces 3–5; late goals rarely stop it, so raising them changed little.
 
 ## Screens and first-time tips
 
@@ -126,8 +164,9 @@ you run out of words. Menu → Sound has Music and Effects sliders, saved on the
 
 ## Core Mechanics
 
-- **Letter-Wide Forging:** Shop cards upgrade **ALL copies** of a letter in your bag (grouped as `×N` Letter Stacks on the Workbench). Mix `+Score`, `Multiply`, `Replay`, stackable `Candlelight` (`WARM ×2`, `BRIGHT ×3`, `BLAZING ×6+`), `Clone`, `Forge Combo` (digraphs/trigraphs), and `Wild` upgrades.
-- **31 Rarity-Tiered Upgrades:** `Common`, `Uncommon`, `Rare`, and `Legendary` (`Word ^1.25`), plus Workbench thinning (`🔥 Burn Tile`, `📑 Clone +1`, `🔗 Fuse 2 Tiles`).
+- **Letter-Wide Forging:** Shop cards upgrade **ALL copies** of a letter in your bag (grouped as `×N` Letter Stacks on the Workbench; copies with different forges get their own stack). **Whole-word forges go on one tile** (`×2W`, `×3W`, `^1.25`, Anchorite, Capital, Sator), so a common letter doesn't carry them six times over: you crown one copy and hope to draw it. Mix `+Score`, `Multiply`, `Replay`, stackable `Candlelight` (`WARM ×2`, `BRIGHT ×3`, `BLAZING ×6+`), `Clone`, `Forge Combo` (digraphs/trigraphs), and `Wild` upgrades.
+- **40 Rarity-Tiered Upgrades:** `Common`, `Uncommon`, `Rare`, and `Legendary` (`Word ^1.25`), plus Workbench thinning (`🔥 Burn Tile`, `📑 Clone +1`, `🔗 Fuse 2 Tiles`).
+- **Replays:** a replay repeats a tile's points every time, but its × forges (neighbour and whole-word) fire at most 3 times. `^1.25` fires every time, which is why it's the road to Beatitude.
 - **Wilds & Clones:** Max `2` Wild `?` tiles per run. Wilds keep their forges (a Wild `?` can't take new ones, and neighbours can't retrigger it). A letter can carry one wild forge (`◀?` or `?▶`), on top of any other forges; a tile made wild during play keeps its forges but can't make its own neighbour wild, so wilds don't chain. Every clone, paid ($11) or from a ⧉ forge, copies the tile with all its forges; the anti-spam Audits keep that in check.
 - **7 Terraces × 15 Audits + Anti-Spam Audits:** Each Terrace plays Vigil I → Vigil II → Audit, unlocking Endless mode after Terrace 7 (hitting `∞ Beatitude` ends the run). In Endless the goal's number of digits grows 30% each stage (`ENDLESS_*` in `src/core.js`): about 1e10 by Endless 9, 1e50 by Endless 12, and 1e300 (right next to infinity) at Endless 14. Steady upgrades can't keep up; only a real power engine (Word ^1.25 with replays) reaches the top, and surviving there means you break the scale. Playing the same word `>= 3` times (`Index Expurgatorius`) or relying on the same tile `>= 7` times (`Censored Glyph`) schedules a targeted Audit against that spam. A vowel-heavy build (70% of forges on vowels, or 60% of letters played are vowels) schedules `The Vowel Fast`: vowels score 0 and their forges don't fire for that Audit.
 - **Live Goal Scale (`10%`–`200%`) & 6 Religious Orders:** Open `⚙ Menu` to adjust the live goal multiplier anytime or join a stricter Order. Each adds to the last, gentlest first: **Benedictine** (the moderate Rule: base rules), **Franciscan** (poverty: -1 Swap), **Dominican** (study: goals ×1.35), **Cistercian** (simplicity: no Fusing), **Trappist** (silence: -1 Word), **Carthusian** (the strictest: shop prices +$2, goals ×1.75). In the code they keep their old ids (`white` … `gold`) so saved wins carry over.
@@ -148,8 +187,10 @@ you run out of words. Menu → Sound has Music and Effects sliders, saved on the
 | `src/audio/` | Music loops, embedded at build time |
 | `src/scenes.js` | Home, win, lose and endless-end screens, the censer, and first-time tips |
 | `src/core.js` | ENABLE lexicon unpacker, goal scaling, 15 Audits + anti-spam Audits, Candlelight, `DICT_DEFS` |
-| `src/tile_forge.js` | Tile Forge gameplay engine, 31 upgrades, 6 Religious Orders (difficulty), drag-and-drop, and Shop UI |
+| `src/tile_forge.js` | Tile Forge gameplay engine, 40 upgrades, 6 Religious Orders (difficulty), drag-and-drop, and Shop UI |
 | `src/lexicon.packed.txt` | Prefix-packed ~168k ENABLE Scrabble lexicon |
 | `build.py` | Bundles source files into standalone `index.html` and `tile-forge.html` |
+| `test/` | `node --test test/*.test.mjs`: each forge scored by the real engine (no dependencies) |
+| `tools/run-sim.mjs` | A bot plays whole runs on the real engine and counts wins and Beatitudes: `node tools/run-sim.mjs --runs 40` |
 | `web/wrangler.jsonc` | Cloudflare Workers static-asset config for `shalonely.com/tileforge*` |
 | `web/deploy.sh` | Build + publish script to Cloudflare Workers |
