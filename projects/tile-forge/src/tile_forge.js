@@ -18,8 +18,8 @@ const TileForge = (() => {
     mult_right_2: { id: 'mult_right_2', cat: 'mult',   rarity: 'common',    color: 'mult',   icon: '💎▶︎', name: '2× Right',     short: '2× right tile',                               chip: '2×▶︎',    cost: 6 },
     mult_right_3: { id: 'mult_right_3', cat: 'mult',   rarity: 'uncommon',  color: 'mult',   icon: '🔴▶︎', name: '3× Right',     short: '3× right tile',                               chip: '3×▶︎',    cost: 8 },
     mult_right_4: { id: 'mult_right_4', cat: 'mult',   rarity: 'rare',      color: 'mult',   icon: '🔥▶︎', name: '4× Right',     short: '4× right tile!',                              chip: '4×▶︎',    cost: 11 },
-    mult_word_2:  { id: 'mult_word_2',  cat: 'mult',   rarity: 'uncommon',  color: 'mult',   icon: '👑',   name: '2× Word',      short: '2× whole word!',                              chip: '2×W',    cost: 8 },
-    mult_word_3:  { id: 'mult_word_3',  cat: 'mult',   rarity: 'rare',      color: 'mult',   icon: '🌟',   name: '3× Word',      short: '3× whole word!',                              chip: '3×W',    cost: 12 },
+    mult_word_2:  { id: 'mult_word_2',  cat: 'mult',   rarity: 'uncommon',  color: 'mult',   icon: '👑',   name: '2× Word',      short: '2× whole word! (one tile)',                   chip: '2×W',    cost: 6 },
+    mult_word_3:  { id: 'mult_word_3',  cat: 'mult',   rarity: 'rare',      color: 'mult',   icon: '🌟',   name: '3× Word',      short: '3× whole word! (one tile)',                   chip: '3×W',    cost: 9 },
 
     // Replay (Purple)
     replay_self:  { id: 'replay_self',  cat: 'replay', rarity: 'uncommon',  color: 'echo',   icon: '🔁',   name: 'Replay Self',  short: 'Triggers +1 extra time',                      chip: '↻',      cost: 7 },
@@ -44,7 +44,18 @@ const TileForge = (() => {
     // Special Picks
     grow_2:       { id: 'grow_2',       cat: 'pts',    rarity: 'rare',      color: 'pts',    icon: '📈',   name: '2× Forever',   short: 'Doubles tile score after play',               chip: '📈',     cost: 10 },
     gold_3:       { id: 'gold_3',       cat: 'light',  rarity: 'common',    color: 'gold',   icon: '🪙',   name: '+$3 Gold',     short: '+$3 every trigger',                           chip: '+$3',    cost: 6 },
-    power_word:   { id: 'power_word',   cat: 'replay', rarity: 'legendary', color: 'echo',   icon: '⚡',   name: 'Word ^1.25',   short: 'Raises word score ^1.25!',                    chip: '^1.25',  cost: 15 }
+    power_word:   { id: 'power_word',   cat: 'replay', rarity: 'legendary', color: 'echo',   icon: '⚡',   name: 'Word ^1.25',   short: 'Raises word score ^1.25! (one tile)',         chip: '^1.25',  cost: 12 },
+
+    // Odd ones: forges that change the rules around them (Dec 2026)
+    hapax:        { id: 'hapax',        cat: 'mult',   rarity: 'rare',      color: 'mult',   icon: '¹',    name: 'Hapax',        short: '×5 if it’s your only copy of the letter',      chip: '×5¹',    cost: 10 },
+    anchorite:    { id: 'anchorite',    cat: 'mult',   rarity: 'uncommon',  color: 'mult',   icon: '†',    name: 'Anchorite',    short: '×4 word if no other tile is forged (one tile)', chip: '×4†',    cost: 7 },
+    capital:      { id: 'capital',      cat: 'mult',   rarity: 'uncommon',  color: 'mult',   icon: '❦',    name: 'Illuminated Capital', short: '×3 word when it starts the word (one tile)', chip: '1st×3', cost: 7 },
+    sator:        { id: 'sator',        cat: 'mult',   rarity: 'rare',      color: 'mult',   icon: '↔',    name: 'Sator Square', short: '×5 word for palindromes (one tile)',            chip: '×5↔',    cost: 8 },
+    marginalia:   { id: 'marginalia',   cat: 'pts',    rarity: 'rare',      color: 'pts',    icon: '¶',    name: 'Marginalia',   short: 'Unplayed in hand: adds its points to every word', chip: '¶',     cost: 9 },
+    inkblot:      { id: 'inkblot',      cat: 'pts',    rarity: 'uncommon',  color: 'pts',    icon: '●',    name: 'Ink Blot',     short: 'Its points spill onto both neighbours',       chip: '+●',     cost: 7 },
+    alms:         { id: 'alms',         cat: 'light',  rarity: 'uncommon',  color: 'gold',   icon: '🪙',   name: 'Alms Box',     short: '+10 points for each $1 you hold',             chip: '+10/$',  cost: 7 },
+    compline:     { id: 'compline',     cat: 'replay', rarity: 'uncommon',  color: 'echo',   icon: '☾',    name: 'Compline',     short: 'Replays 3 more times on your last word',      chip: '☾↻3',    cost: 7 },
+    palimpsest:   { id: 'palimpsest',   cat: 'util',   rarity: 'rare',      color: 'green',  icon: '≡',    name: 'Palimpsest',   short: 'Borrows the forges of the tile on its left',  chip: '◀≡',     cost: 10 }
   };
 
   const RARITY_META = {
@@ -75,7 +86,10 @@ const TileForge = (() => {
     forge_combo: ['self', 'TH'],
     clone_self: ['self', '⧉'], clone_left: ['left', '⧉'], clone_right: ['right', '⧉'],
     wild_self: ['self', '?'], wild_left: ['left', '?'], wild_right: ['right', '?'],
-    grow_2: ['self', '↑×2'], gold_3: ['self', '+$3'], power_word: ['both', '^1.25']
+    grow_2: ['self', '↑×2'], gold_3: ['self', '+$3'], power_word: ['both', '^1.25'],
+    hapax: ['self', '×5¹'], anchorite: ['both', '×4†'], capital: ['both', '1st×3'], sator: ['both', '×5↔'],
+    marginalia: ['both', '¶'], inkblot: ['both', '+●'], alms: ['self', '+10/$'], compline: ['self', '☾↻3'],
+    palimpsest: ['left', '≡']
   };
   // What each forge does, in plain words (tooltips).
   const TIPS = {
@@ -109,10 +123,23 @@ const TileForge = (() => {
     wild_right: 'The letter on its right can be any letter while they sit together, and keeps its own forges. A letter can carry one wild forge.',
     grow_2: 'After each play, this letter’s points double, for good.',
     gold_3: '+$3 every time this letter scores.',
-    power_word: 'Raises the whole word’s score to the power of 1.25.'
+    power_word: 'Raises the whole word’s score to the power of 1.25.',
+    hapax: 'Scores ×5 while it is the only copy of its letter in your bag. Burn the other copies to wake it; a clone puts it back to sleep.',
+    anchorite: 'The whole word scores ×4 if no other tile in it has a forge.',
+    capital: 'The whole word scores ×3 when this letter starts the word.',
+    sator: 'The whole word scores ×5 if it reads the same both ways (3+ letters, like NUN, NOON or LEVEL).',
+    marginalia: 'While it sits unplayed in your hand, every word you play gets this letter’s points (its own ×forges count).',
+    inkblot: 'When it scores, its points spill onto the letters on both sides of it, before they multiply.',
+    alms: '+10 points to this letter for every $1 you hold when you play it.',
+    compline: 'On your last word of a stage, this letter scores 3 more times.',
+    palimpsest: 'For that word, it also gets every forge of the letter on its left (not a wild forge, and no chains).'
   };
-  const ONE_COPY = new Set(['forge_combo', 'wild_self']);
-  const tipFor = (u) => TIPS[u.id] + (ONE_COPY.has(u.id) ? '' : ' Goes on every tile of the letter you pick.');
+  // Forges that go on one tile (the one you tap), not on every copy of the letter. The whole-word
+  // ones are here so stacking them on common letters isn't the only road to the late Terraces.
+  const ONE_COPY = new Set(['forge_combo', 'wild_self', 'mult_word_2', 'mult_word_3', 'power_word', 'anchorite', 'capital', 'sator']);
+  const tipFor = (u) => TIPS[u.id] + (ONE_COPY.has(u.id)
+    ? (u.immediate ? '' : ' Goes on the one tile you tap.')
+    : ' Goes on every tile of the letter you pick.');
   // Forge colours: blue points, red multiply, purple replay, gold light and money, green tricks.
   const FORGE_COL = { pts: '#1f4fa3', mult: '#b5301c', echo: '#7b3ba8', gold: '#a8730f', green: '#2e846c' };
   const TAG_H = { big: 34, inline: 19, mini: 15, tiny: 12 };
@@ -309,6 +336,9 @@ const TileForge = (() => {
   const letterKey = (t) => (t.lead ? 'Pb' : (t.wild ? '?' : t.letter));
   const countMod = (t, id) => (t && t.mods ? t.mods.filter(m => m === id).length : 0);
   const countWildsInBag = () => (S && S.bag ? S.bag.filter(t => !t.lead && t.wild).length : 0);
+  // Hapax: the only copy of its letter left in the bag
+  const isHapax = (t) => !!S && !t.lead && countMod(t, 'hapax') > 0 &&
+    S.bag.filter(b => !b.lead && letterKey(b) === letterKey(t)).length === 1;
   const isAudit = () => S.stageInTerrace === 2;
 
   function maybeScheduleAntiSpamAudit(notify = true) {
@@ -499,7 +529,9 @@ const TileForge = (() => {
 
   function computeTriggers(tiles) {
     const len = tiles.length;
-    const trig = tiles.map(t => Math.min(4096, 1 + countMod(t, 'replay_self')));
+    // Compline: on the last word of a stage the letter scores 3 more times
+    const lastWord = !!S && S.phase === 'play' && S.wordsLeft === 1;
+    const trig = tiles.map(t => Math.min(4096, 1 + countMod(t, 'replay_self') + (lastWord ? 3 * countMod(t, 'compline') : 0)));
 
     const pingPongPairs = new Set();
     for (let j = 0; j < len - 1; j++) {
@@ -545,7 +577,21 @@ const TileForge = (() => {
     const fasting = !!(audit && audit.id === 'vowel_fast');
     const fast = (t) => (t && fasting && !t.lead && tileCategory(t) === 'vowel' ? { ...t, val: 0, mods: [] } : t);
     if (fasting) v = { ...v, tiles: v.tiles.map(fast) };
-    const lineForLight = fasting ? S.line.map(fast) : S.line;
+    // Palimpsest: for this word the tile also carries every forge of the tile on its left (its own
+    // forges, not borrowed ones, so there are no chains; wild forges stay put). _src is the real tile.
+    if (v.tiles.some(t => countMod(t, 'palimpsest') > 0)) {
+      const own = v.tiles;
+      v = { ...v, tiles: own.map((t, j) => {
+        if (!countMod(t, 'palimpsest') || j === 0 || own[j - 1].lead) return t;
+        const borrowed = own[j - 1].mods.filter(m => m !== 'palimpsest' && m !== 'wild_left' && m !== 'wild_right');
+        return { ...t, mods: t.mods.concat(borrowed), _src: t._src || t };
+      }) };
+    }
+    const lineForLight = S.line.map(t => {
+      if (!t) return t;
+      const j = v.tiles.findIndex(w => w.uid === t.uid);
+      return j >= 0 ? v.tiles[j] : (fasting ? fast(t) : t);
+    });
     const snuffed = !!(audit && audit.id === 'snuffed');
     const noReplay = !!(audit && audit.id === 'no_replay');
     const isConsChar = ch => !!ch && /[A-Z]/.test(ch) && !'AEIOU'.includes(ch);
@@ -574,6 +620,26 @@ const TileForge = (() => {
       return t.val;
     });
 
+    // Alms Box: +10 points per $1 held
+    for (let j = 0; j < len; j++) {
+      const cAlms = countMod(v.tiles[j], 'alms');
+      if (cAlms > 0 && !v.tiles[j].lead && S.gold > 0) {
+        const gain = 10 * S.gold * cAlms;
+        simVal[j] += gain;
+        steps.push({ uid: v.tiles[j].uid, label: `+${fmtC(gain)} alms`, cls: 'gold', wordScore });
+      }
+    }
+    // Ink Blot: its points (before multiplying) spill onto both neighbours, once per time it scores
+    const blotSrc = simVal.slice();
+    for (let j = 0; j < len; j++) {
+      const cBlot = countMod(v.tiles[j], 'inkblot');
+      if (!cBlot || blotSrc[j] <= 0) continue;
+      const gain = safeMul(blotSrc[j] * cBlot, trig[j]);
+      if (j > 0) simVal[j - 1] += gain;
+      if (j + 1 < len) simVal[j + 1] += gain;
+      if (j > 0 || j + 1 < len) steps.push({ uid: v.tiles[j].uid, label: `◀︎ +${fmtC(gain)} ▶︎`, cls: 'pts', wordScore });
+    }
+
     // Pre-score additive neighbor buffs (+30 Left / +30 Right)
     for (let j = 0; j < len; j++) {
       const t = v.tiles[j];
@@ -594,10 +660,13 @@ const TileForge = (() => {
     // Pre-score self & neighbor multipliers
     for (let j = 0; j < len; j++) {
       const t = v.tiles[j];
-      const selfMult = Math.pow(2, countMod(t, 'mult_self_2')) * Math.pow(3, countMod(t, 'mult_self_3'));
+      const hapax = isHapax(t);
+      const selfMult = Math.pow(2, countMod(t, 'mult_self_2')) * Math.pow(3, countMod(t, 'mult_self_3')) *
+        (hapax ? Math.pow(5, countMod(t, 'hapax')) : 1);
       if (selfMult > 1) {
         simVal[j] = safeMul(simVal[j], selfMult);
       }
+      if (hapax && countMod(t, 'hapax') > 0) steps.push({ uid: t.uid, label: `¹ ×${Math.pow(5, countMod(t, 'hapax'))}`, cls: 'mult', wordScore });
 
       const fLeft = Math.pow(2, countMod(t, 'mult_left_2')) *
                     Math.pow(3, countMod(t, 'mult_left_3')) *
@@ -665,15 +734,16 @@ const TileForge = (() => {
       if (cGrow > 0) {
         const growMult = Math.pow(2, cGrow);
         const nextVal = safeMul(t.val, growMult);
-        if (!preview) t.val = nextVal;
+        if (!preview) (t._src || t).val = nextVal;
         steps.push({ uid: t.uid, label: `📈 → ${fmtC(nextVal)}`, cls: 'pts', wordScore });
       }
 
       if (!preview && cGrow > 0) {
         const k = letterKey(t);
+        const grown = (t._src || t).val;
         for (const b of S.bag) {
           if (!b.lead && letterKey(b) === k) {
-            b.val = isFinite(t.val) ? Math.max(b.val, t.val) : Infinity;
+            b.val = isFinite(grown) ? Math.max(b.val, grown) : Infinity;
           }
         }
       }
@@ -691,26 +761,46 @@ const TileForge = (() => {
           S.bag.push(c);
           clonedThisWord.push(c.letter);
         };
+        const real = (x) => (x && x._src) || x;
         for (let k = 0; k < countMod(t, 'clone_self'); k++) {
-          pushCleanClone(t);
+          pushCleanClone(real(t));
         }
         if (j > 0) {
           for (let k = 0; k < countMod(t, 'clone_left'); k++) {
-            pushCleanClone(v.tiles[j - 1]);
+            pushCleanClone(real(v.tiles[j - 1]));
           }
         }
         if (j + 1 < len) {
           for (let k = 0; k < countMod(t, 'clone_right'); k++) {
-            pushCleanClone(v.tiles[j + 1]);
+            pushCleanClone(real(v.tiles[j + 1]));
           }
         }
       }
     }
 
+    // Marginalia: letters left unplayed in the hand add their points (with their own ×forges)
+    for (const h of S.hand || []) {
+      const cM = countMod(h, 'marginalia');
+      if (!cM || h.lead) continue;
+      if (fasting && tileCategory(h) === 'vowel') continue;
+      if (audit && audit.id === 'censor_tile' && audit.censoredKey && letterKey(h) === audit.censoredKey) continue;
+      const pts = safeMul(h.val, cM * Math.pow(2, countMod(h, 'mult_self_2')) * Math.pow(3, countMod(h, 'mult_self_3')) *
+        (isHapax(h) ? Math.pow(5, countMod(h, 'hapax')) : 1));
+      if (pts > 0) {
+        wordScore = isFinite(wordScore) && isFinite(pts) ? wordScore + pts : Infinity;
+        steps.push({ uid: h.uid, label: `¶ +${fmtC(pts)}`, cls: 'pts', wordScore });
+      }
+    }
+
     // Pass 2a: Whole-word multipliers (applies to total word score regardless of slot order)
+    const isPalindrome = !!v.word && v.word.length >= 3 && v.word === [...v.word].reverse().join('');
+    const forgedCount = v.tiles.filter(t => !t.lead && t.mods.length > 0).length;
     for (let j = 0; j < len; j++) {
       const t = v.tiles[j];
-      const wordMult = Math.pow(2, countMod(t, 'mult_word_2')) * Math.pow(3, countMod(t, 'mult_word_3'));
+      const wordMult = Math.pow(2, countMod(t, 'mult_word_2')) * Math.pow(3, countMod(t, 'mult_word_3')) *
+        (forgedCount === 1 ? Math.pow(4, countMod(t, 'anchorite')) : 1) *
+        (j === 0 ? Math.pow(3, countMod(t, 'capital')) : 1) *
+        (isPalindrome ? Math.pow(5, countMod(t, 'sator')) : 1);
       if (wordMult > 1) {
         const kMax = trig[j];
         const animIndiv = Math.min(kMax, 3);
@@ -931,11 +1021,13 @@ const TileForge = (() => {
         ? `ALL ${targets.length} ${origLabel} tiles boosted +40 → ${fmtC(tile.val)}!`
         : `${origLabel} boosted +40 → ${fmtC(tile.val)}!`);
     } else {
-      targets.forEach(t => { t.mods.push(up.id); });
+      // Whole-word forges and the like go on the one tile you tapped; the rest go on every copy.
+      const hit = ONE_COPY.has(up.id) ? [tile] : targets;
+      hit.forEach(t => { t.mods.push(up.id); });
       SFX.chord();
-      showToast(targets.length > 1
-        ? `Forged ${up.name} onto ALL ${targets.length} ${origLabel} tiles!`
-        : `Forged ${up.name} onto ${origLabel}!`);
+      showToast(hit.length > 1
+        ? `Forged ${up.name} onto ALL ${hit.length} ${origLabel} tiles!`
+        : targets.length > 1 ? `Forged ${up.name} onto one ${origLabel}!` : `Forged ${up.name} onto ${origLabel}!`);
     }
     render();
   }
@@ -1049,11 +1141,11 @@ const TileForge = (() => {
   function tilePrimaryClass(t) {
     if (t.lead) return 'lead';
     if (!t.mods.length) return '';
-    if (t.mods.some(m => m === 'power_word' || m.startsWith('replay_'))) return 'mat-prism';
+    if (t.mods.some(m => m === 'power_word' || m.startsWith('replay_') || m === 'compline' || m === 'palimpsest')) return 'mat-prism';
     if (t.mods.some(m => m.startsWith('light_'))) return 'mat-lantern';
-    if (t.mods.some(m => m.startsWith('mult_'))) return 'mat-ruby';
-    if (t.mods.some(m => m === 'grow_2' || m.startsWith('add_'))) return 'mat-sapphire';
-    if (t.mods.some(m => m === 'gold_3')) return 'mat-gilded';
+    if (t.mods.some(m => m.startsWith('mult_') || m === 'hapax' || m === 'anchorite' || m === 'capital' || m === 'sator')) return 'mat-ruby';
+    if (t.mods.some(m => m === 'grow_2' || m.startsWith('add_') || m === 'inkblot' || m === 'marginalia')) return 'mat-sapphire';
+    if (t.mods.some(m => m === 'gold_3' || m === 'alms')) return 'mat-gilded';
     return 'mat-catalyst';
   }
 
@@ -1447,7 +1539,7 @@ const TileForge = (() => {
     showModal(
       'How to Play Tile Forge',
       `<p><b>✨ Everything Stacks:</b> Mix &amp; match <b>+Score</b>, <b>Multiply</b>, <b>Replay</b>, <b>Light</b> &amp; neighbors on any normal letter! <b>Wild ?</b> tiles are capped at <b>2 per run</b>, stay clean (no upgrades or replays), and <b>Clones</b> create clean un-modded copies.</p>
-       <p><b>🅰️ Letter-Wide &amp; Thinning:</b> Upgrades apply to <b>ALL copies</b> of a letter! Use <b>🔥 Burn Tile ($${burnCost})</b> to cut unwanted letters, <b>🔗 Fuse 2 Tiles ($${fuseCost})</b> to build digraphs/trigraphs, or <b>📑 Clone +1 ($${cloneCost})</b>.</p>
+       <p><b>🅰️ Letter-Wide &amp; Thinning:</b> Most upgrades apply to <b>ALL copies</b> of a letter. <b>Whole-word</b> forges (×2W, ×3W, ^1.25, Anchorite, Capital, Sator) go on <b>one tile</b>, so crown your best copy. Use <b>🔥 Burn Tile ($${burnCost})</b> to cut unwanted letters, <b>🔗 Fuse 2 Tiles ($${fuseCost})</b> to build digraphs/trigraphs, or <b>📑 Clone +1 ($${cloneCost})</b>.</p>
        <p><b>🏔️ Run Structure, Scale &amp; Anti-Spam Audits:</b> Ascend <b>7 Terraces</b> across <b>15 Audits</b>. Repeating the same word (3×) or tile (7×) schedules a targeted <b>Anti-Spam Audit</b> banning that word or glyph! Open <b>⚙ Menu</b> to tune <b>Goal Scale (10%–200%)</b> or join a stricter <b>Religious Order</b>.</p>
        <p><b>🕯️ Candlelight &amp; Controls:</b> Tap or drag letters onto the 5 slots (shift with <b>‹ ›</b> onto <b>BRIGHT ×3</b> / <b>WARM ×2</b>) and tap <b>WORD SCORE</b> to play! Directional <b>◀︎ / ▶︎</b> triangles show which neighbor gets buffed.</p>`,
       `<button class="btn gold" data-act="closeModal">Got It</button>`
@@ -1750,7 +1842,7 @@ const TileForge = (() => {
     for (const t of S.bag) {
       if (t.lead) continue;
       const key = letterKey(t);
-      const gk = key + (t.mods.length > 0 ? ':U' : ':C');
+      const gk = key + '|' + t.mods.slice().sort().join(',');
       if (!groups.has(gk)) groups.set(gk, { key, list: [] });
       groups.get(gk).list.push(t);
     }
@@ -1810,10 +1902,11 @@ const TileForge = (() => {
       let p = Math.max(1, t.val);
       p *= Math.pow(2, c('mult_self_2')) * Math.pow(3, c('mult_self_3')) * (1 + c('replay_self')) * Math.pow(2, c('grow_2')) *
         Math.pow(2, c('mult_word_2')) * Math.pow(3, c('mult_word_3')) * Math.pow(3, c('power_word')) * (c('light_self') ? 3 : 1);
-      p += 30 * (c('add_left_30') + c('add_right_30')) + 15 * c('gold_3');
+      p *= Math.pow(2.5, c('hapax')) * Math.pow(2, c('anchorite') + c('sator')) * Math.pow(1.8, c('capital')) * (1 + 1.5 * c('compline'));
+      p += 30 * (c('add_left_30') + c('add_right_30')) + 15 * c('gold_3') + 60 * c('alms') + p * (c('inkblot') + c('marginalia'));
       p *= 1 + 0.5 * (c('mult_left_2') + c('mult_right_2')) + (c('mult_left_3') + c('mult_right_3')) + 1.5 * (c('mult_left_4') + c('mult_right_4')) +
         0.6 * (c('replay_left') + c('replay_right')) + 0.5 * (c('light_left') + c('light_right')) + 1.5 * c('light_all') +
-        0.3 * (c('clone_self') + c('clone_left') + c('clone_right')) + 0.4 * (c('wild_left') + c('wild_right'));
+        0.3 * (c('clone_self') + c('clone_left') + c('clone_right')) + 0.4 * (c('wild_left') + c('wild_right')) + 0.8 * c('palimpsest');
       return p;
     };
     const strongStacks = [...allStacks].sort((a, b) => tilePower(b.tile) - tilePower(a.tile));
