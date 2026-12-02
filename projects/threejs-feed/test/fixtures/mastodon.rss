@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:webfeeds="http://webfeeds.org/rss/1.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel><title>#threejs</title><link>https://mastodon.social/tags/threejs</link><lastBuildDate>Wed, 02 Dec 2026 12:00:25 +0000</lastBuildDate>
+    <item><guid isPermaLink="true">https://mastodon.gamedev.test/@pixelsmith/1111</guid><link>https://mastodon.gamedev.test/@pixelsmith/1111</link><pubDate>Wed, 02 Dec 2026 12:00:25 +0000</pubDate>
+      <description>&lt;p&gt;Finally got cel-shaded outlines working on my little ferry boat scene! Post-processing pass with a Sobel filter. &lt;a href="https://mastodon.social/tags/threejs" class="mention hashtag"&gt;#&lt;span&gt;threejs&lt;/span&gt;&lt;/a&gt; &lt;a href="https://mastodon.social/tags/gamedev"&gt;#&lt;span&gt;gamedev&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</description>
+      <media:content url="https://files.mastodon.test/ferry.png" type="image/png" fileSize="912345" medium="image"><media:rating scheme="urn:simple">nonadult</media:rating><media:description type="plain">A toon-shaded ferry on blue water</media:description></media:content>
+      <category>threejs</category><category>gamedev</category></item>
+    <item><guid isPermaLink="true">https://mastodon.social/@mathdoodles/2222</guid><link>https://mastodon.social/@mathdoodles/2222</link><pubDate>Tue, 01 Dec 2026 17:30:00 +0000</pubDate>
+      <description>&lt;p&gt;A sequence plotted as a spiral staircase in 3D. Drag to orbit. &lt;a href="https://mastodon.social/tags/threejs"&gt;#threejs&lt;/a&gt;&lt;/p&gt;</description>
+      <media:content url="https://files.mastodon.test/spiral.mp4" type="video/mp4" fileSize="2345678" medium="image"><media:rating scheme="urn:simple">nonadult</media:rating></media:content>
+      <category>threejs</category></item>
+    <item><guid isPermaLink="true">https://mastodon.social/@quietbuilder/3333</guid><link>https://mastodon.social/@quietbuilder/3333</link><pubDate>Mon, 30 Nov 2026 09:10:00 +0000</pubDate>
+      <description>&lt;p&gt;Small win today: shadows no longer flicker when the camera moves. Turns out my shadow camera frustum was way too big. &lt;a href="https://mastodon.social/tags/threejs"&gt;#threejs&lt;/a&gt;&lt;/p&gt;</description>
+      <category>threejs</category></item>
+  </channel>
+</rss>

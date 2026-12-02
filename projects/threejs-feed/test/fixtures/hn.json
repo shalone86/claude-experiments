@@ -1,0 +1,5 @@
+{"hits":[
+{"title":"Show HN: Skyofsound – music that paints a 3D sky","url":"https://skyofsound.test/","objectID":"50729200","created_at":"2026-12-02T14:07:20Z","created_at_i":1796220440,"author":"sample_hn","points":42,"num_comments":12,"story_text":"Built with Three.js and the Web Audio API."},
+{"title":"Show HN: A browser flight sim in 30KB","url":"https://flight.test/","objectID":"50720000","created_at":"2026-12-01T19:00:00Z","created_at_i":1796151600,"author":"pilot","points":7,"num_comments":2,"story_text":"Rendering is three.js, physics is hand-rolled."},
+{"title":"Ask HN: Best laptop for travel?","url":null,"objectID":"50710000","created_at":"2026-12-01T10:00:00Z","created_at_i":1796119200,"author":"x","points":3,"num_comments":20,"story_text":"three options, js developer"}
+],"nbHits":3}

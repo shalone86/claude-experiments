@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'">
+  <title>Three Feed</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header id="top">
+    <div class="bar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="titles">
+          <h1>Three Feed</h1>
+          <p id="sub">Loading…</p>
+        </div>
+      </div>
+      <button id="btnRefresh" class="icon-btn" aria-label="Refresh">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btnSources" class="icon-btn" aria-label="Sources">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <nav id="chips" aria-label="Filter by source"></nav>
+  </header>
+
+  <div id="ptr" aria-hidden="true">
+    <div class="cube big"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <main id="feed" aria-live="polite"></main>
+  <div id="more"></div>
+
+  <div id="scrim" hidden></div>
+  <section id="sheet" hidden aria-label="Sources">
+    <div class="grab"></div>
+    <h2>Sources</h2>
+    <p class="hint">Turn sources on or off. Posts are fetched straight from each site by your phone. No account, no tracking.</p>
+    <ul id="srcList"></ul>
+    <div class="sheet-foot">
+      <button id="btnClear" class="text-btn">Clear saved posts</button>
+      <span id="ver">Three Feed 1.0</span>
+    </div>
+  </section>
+
+  <div id="toast" role="status"></div>
+
+  <script src="sources.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
