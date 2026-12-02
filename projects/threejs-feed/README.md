@@ -8,7 +8,7 @@ An Android app (sideloaded APK) that shows new three.js creations from around th
 
 ## Status and next steps
 
-- **Status:** v1.0 built and published as a GitHub release; not yet tried on a phone.
+- **Status:** v1.0 built (`apk/three-feed.apk`); not yet tried on a phone.
 - **Last worked on:** Dec 2, 2026. First version: feed, filters, pull to refresh, offline, sources panel.
 - **Next steps:**
   1. Install it on the phone and check which sources load (sliders icon shows each one).
@@ -47,7 +47,7 @@ Add or change sources in `web/sources.js` (each has a url and a parse function).
 
 ## Install on your phone
 
-1. On the phone, open the latest **Three Feed** release on this repo's Releases page and tap `three-feed.apk`.
+1. On the phone, open [`apk/three-feed.apk`](apk/three-feed.apk) on GitHub and tap the download button (Chrome may ask if you want to keep the file: tap **Download anyway**).
 2. Open the downloaded file (from the download notice, or Files → Downloads).
 3. If Android says Chrome isn't allowed to install apps: tap **Settings**, turn on **Allow from this source**, go back, tap **Install**.
 4. If Play Protect warns about an unknown app: tap **More details → Install anyway**.
@@ -68,6 +68,6 @@ sudo apt-get install -y android-sdk-platform-23 aapt apksigner zipalign dalvik-e
 KEYSTORE=/path/to/three-feed.keystore ./build.sh
 ```
 
-Output: `dist/three-feed.apk`. The signing key is **not** in git; it's kept in the Claude project files folder (`threejs-feed/three-feed.keystore`). Use the same key for every update, or Android will refuse to install over the old app.
+Output: `dist/three-feed.apk`; copy it to `apk/three-feed.apk` and commit to update the download link. The signing key is **not** in git; it's kept in the Claude project files folder (`threejs-feed/three-feed.keystore`). Use the same key for every update, or Android will refuse to install over the old app.
 
 Optional screen test (headless Chrome, sample feeds in `test/fixtures`): `HB=<folder with puppeteer-core and @sparticuz/chromium> node test/ui.test.cjs`. Icon: `python3 tools/make_icons.py`.

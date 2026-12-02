@@ -9,7 +9,7 @@ A home for random ideas and experiments. Each one lives in `projects/`.
 | [sdcason-liturgical-seasons](projects/sdcason-liturgical-seasons/) | sdcason.com homepage shows Advent, Christmas, Lent, Holy Week, Easter and Pentecost posts in season | Live |
 | [network-dashboard](projects/network-dashboard/) | Traffic, plays and downloads for all of Shalone's sites on one page (dashboard.shalonely.com) | Live |
 | [tile-forge](projects/tile-forge/) | Painted "Scrabble Balatro" word roguelike: forge every copy of a letter at once, climb seven terraces under six Religious Orders | Playable; nine new forges and rarer Beatitude on a branch (Dec 1); live at [shalonely.com/tileforge](https://shalonely.com/tileforge/) after `web/deploy.sh` |
-| [threejs-feed](projects/threejs-feed/) | Android app (APK) with one feed of new three.js creations from the forum, Reddit, Mastodon, Hacker News and more | v1.0 APK released; not yet tried on a phone |
+| [threejs-feed](projects/threejs-feed/) | Android app (APK) with one feed of new three.js creations from the forum, Reddit, Mastodon, Hacker News and more | v1.0 APK built; not yet tried on a phone |
 
 ## Picking up where you left off
 
