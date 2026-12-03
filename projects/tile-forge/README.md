@@ -5,12 +5,12 @@ A casual-friendly yet deep "Scrabble Balatro" word roguelike spun out from *The 
 ## Status and next steps
 
 - **Status:** Playable web game in the painted look, on desktop and portrait phones (`100dvh` no-scroll
-  play screen). Live at https://shalonely.com/tileforge/ once `sh web/deploy.sh` has been run.
-- **Last worked on:** 2026-12-01. Nine odd forges (Hapax, Anchorite, Capital, Sator, Marginalia, Ink
-  Blot, Alms Box, Compline, Palimpsest), whole-word forges on one tile, Beatitude made rare (× forges
-  fire up to 3 times, legendaries rarer), engine tests and a whole-run bot sim.
+  play screen). Live at https://shalonely.com/tileforge/.
+- **Last worked on:** 2026-12-03. A GitHub workflow that tests, builds and deploys from GitHub (on pushes
+  to `main` that touch Tile Forge, or by hand from a phone). Before that (Dec 1): nine odd forges, whole-word
+  forges on one tile, Beatitude made rare, engine tests and a whole-run bot sim.
 - **Next steps:**
-  1. After merging to `main`, publish with `sh web/deploy.sh` and check it on a phone.
+  1. Add the two Cloudflare secrets to the repo, run **Deploy Tile Forge**, and check it on a phone.
   2. Play-test the nine new forges; the bot clears Terrace 7 more often than before (see Balance).
   3. Maybe a seed box, so a run (and a lucky Beatitude) can be replayed.
 
@@ -33,6 +33,12 @@ sh web/deploy.sh
 ```
 
 Builds `tile-forge.html`, copies it to `web/public/tileforge/index.html`, and runs `wrangler deploy`.
+
+**From GitHub (no Mac needed):** `.github/workflows/tile-forge.yml` runs the tests and then the same
+`web/deploy.sh`. It runs by itself when a push to `main` changes `projects/tile-forge/`, or by hand:
+github.com > claude-experiments > **Actions** > **Deploy Tile Forge** > **Run workflow**. It only deploys
+`main`, and needs two repository secrets: `CLOUDFLARE_API_TOKEN` (Cloudflare's "Edit Cloudflare Workers"
+token template) and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## The look (painted, round 4)
 
