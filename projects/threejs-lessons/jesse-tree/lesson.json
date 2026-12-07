@@ -1,0 +1,3178 @@
+{
+ "title": "What Is a Jesse Tree?",
+ "slug": "what-is-a-jesse-tree",
+ "kicker": "A Catechism lesson for Advent",
+ "sample": true,
+ "voice": {
+  "tts": "kokoro",
+  "speaker": "am_michael"
+ },
+ "images": {
+  "jesse-window": {
+   "file": "images/jesse-window.jpg",
+   "credit": "Your picture"
+  },
+  "david": {
+   "file": "images/david.jpg",
+   "credit": "Your picture"
+  },
+  "nativity": {
+   "file": "images/nativity.jpg",
+   "credit": "Your picture"
+  },
+  "forefathers": {
+   "file": "images/forefathers.jpg",
+   "credit": "Your picture"
+  }
+ },
+ "stage": {
+  "set": "jesse-corner",
+  "cast": {
+   "dad": {
+    "body": "man-beard",
+    "mark": "lectern-side",
+    "standin": true
+   },
+   "kid": {
+    "body": "child",
+    "mark": "rug",
+    "standin": true
+   },
+   "s1": {
+    "body": "child-girl",
+    "mark": "class-a",
+    "pose": "sit",
+    "hidden": true,
+    "standin": true
+   },
+   "s2": {
+    "body": "child",
+    "mark": "class-b",
+    "pose": "sit",
+    "hidden": true,
+    "standin": true
+   }
+  },
+  "props": {
+   "tree": {
+    "kit": "jesse-tree",
+    "mark": "table",
+    "start": "empty",
+    "hang": {
+     "o1": "creation",
+     "o2": "noah",
+     "o3": "abraham",
+     "o4": "king-david",
+     "top": "nativity"
+    },
+    "more": [
+     "jacob",
+     "moses",
+     "ruth",
+     "isaiah",
+     "john-baptist"
+    ]
+   },
+   "icon": {
+    "kit": "picture-frame",
+    "mark": "icon-high",
+    "image": "jesse-window"
+   },
+   "board": {
+    "kit": "chalkboard",
+    "mark": "board",
+    "title": "Jesse Tree"
+   }
+  }
+ },
+ "sections": [
+  {
+   "id": "title",
+   "hold": 3.2,
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "card": "title"
+    }
+   ]
+  },
+  {
+   "id": "lead",
+   "say": "Look, a Jesse Tree! Lots of families make one in Advent. But why is it called a Jesse Tree? The prophet Isaiah tells us.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "tree",
+     "card": "none"
+    },
+    {
+     "at": "why is it called",
+     "camera": "dad",
+     "dad": "point"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.663,
+     "Look,"
+    ],
+    [
+     0.97,
+     1.159,
+     "a"
+    ],
+    [
+     1.175,
+     1.529,
+     "Jesse"
+    ],
+    [
+     1.56,
+     1.873,
+     "Tree!"
+    ],
+    [
+     2.4,
+     2.713,
+     "Lots"
+    ],
+    [
+     2.74,
+     2.97,
+     "of"
+    ],
+    [
+     2.99,
+     3.468,
+     "families"
+    ],
+    [
+     3.51,
+     3.823,
+     "make"
+    ],
+    [
+     3.85,
+     4.121,
+     "one"
+    ],
+    [
+     4.145,
+     4.375,
+     "in"
+    ],
+    [
+     4.395,
+     4.791,
+     "Advent."
+    ],
+    [
+     5.325,
+     5.596,
+     "But"
+    ],
+    [
+     5.62,
+     5.891,
+     "why"
+    ],
+    [
+     5.915,
+     6.145,
+     "is"
+    ],
+    [
+     6.165,
+     6.395,
+     "it"
+    ],
+    [
+     6.415,
+     6.811,
+     "called"
+    ],
+    [
+     6.845,
+     7.034,
+     "a"
+    ],
+    [
+     7.05,
+     7.404,
+     "Jesse"
+    ],
+    [
+     7.435,
+     7.748,
+     "Tree?"
+    ],
+    [
+     8.275,
+     8.546,
+     "The"
+    ],
+    [
+     8.57,
+     9.007,
+     "prophet"
+    ],
+    [
+     9.045,
+     9.441,
+     "Isaiah"
+    ],
+    [
+     9.475,
+     9.829,
+     "tells"
+    ],
+    [
+     9.86,
+     10.09,
+     "us."
+    ]
+   ]
+  },
+  {
+   "id": "quote",
+   "say": "There shall come forth a shoot from the stump of Jesse, and a branch shall grow out of his roots.",
+   "quote": {
+    "cite": "Isaiah 11:1, in Catechism 712",
+    "highlight": "stump of Jesse"
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "lectern",
+     "card": "quote",
+     "dad": "stand"
+    },
+    {
+     "at": "end",
+     "card": "none"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.744,
+     "There"
+    ],
+    [
+     0.778,
+     1.171,
+     "shall"
+    ],
+    [
+     1.206,
+     1.553,
+     "come"
+    ],
+    [
+     1.583,
+     1.977,
+     "forth"
+    ],
+    [
+     2.011,
+     2.221,
+     "a"
+    ],
+    [
+     2.239,
+     2.632,
+     "shoot"
+    ],
+    [
+     2.667,
+     3.014,
+     "from"
+    ],
+    [
+     3.044,
+     3.346,
+     "the"
+    ],
+    [
+     3.372,
+     3.766,
+     "stump"
+    ],
+    [
+     3.8,
+     4.056,
+     "of"
+    ],
+    [
+     4.078,
+     4.471,
+     "Jesse,"
+    ],
+    [
+     4.786,
+     5.087,
+     "and"
+    ],
+    [
+     5.113,
+     5.323,
+     "a"
+    ],
+    [
+     5.341,
+     5.781,
+     "branch"
+    ],
+    [
+     5.819,
+     6.212,
+     "shall"
+    ],
+    [
+     6.247,
+     6.594,
+     "grow"
+    ],
+    [
+     6.624,
+     6.926,
+     "out"
+    ],
+    [
+     6.952,
+     7.208,
+     "of"
+    ],
+    [
+     7.23,
+     7.532,
+     "his"
+    ],
+    [
+     7.558,
+     7.951,
+     "roots."
+    ]
+   ]
+  },
+  {
+   "id": "stump",
+   "say": "A stump is what's left when a tree is cut down. It looks finished. But Isaiah said a new branch would grow from Jesse's stump. And it did! That branch is Jesus, born into Jesse's family.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "stump"
+    },
+    {
+     "at": "new branch",
+     "light": "tree.shoot"
+    },
+    {
+     "at": "That branch",
+     "camera": "tree"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.539,
+     "A"
+    ],
+    [
+     0.555,
+     0.909,
+     "stump"
+    ],
+    [
+     0.94,
+     1.17,
+     "is"
+    ],
+    [
+     1.19,
+     1.586,
+     "what's"
+    ],
+    [
+     1.62,
+     1.933,
+     "left"
+    ],
+    [
+     1.96,
+     2.273,
+     "when"
+    ],
+    [
+     2.3,
+     2.489,
+     "a"
+    ],
+    [
+     2.505,
+     2.818,
+     "tree"
+    ],
+    [
+     2.845,
+     3.075,
+     "is"
+    ],
+    [
+     3.095,
+     3.366,
+     "cut"
+    ],
+    [
+     3.39,
+     3.703,
+     "down."
+    ],
+    [
+     4.23,
+     4.46,
+     "It"
+    ],
+    [
+     4.48,
+     4.834,
+     "looks"
+    ],
+    [
+     4.865,
+     5.343,
+     "finished."
+    ],
+    [
+     5.885,
+     6.156,
+     "But"
+    ],
+    [
+     6.18,
+     6.576,
+     "Isaiah"
+    ],
+    [
+     6.61,
+     6.923,
+     "said"
+    ],
+    [
+     6.95,
+     7.139,
+     "a"
+    ],
+    [
+     7.155,
+     7.426,
+     "new"
+    ],
+    [
+     7.45,
+     7.846,
+     "branch"
+    ],
+    [
+     7.88,
+     8.234,
+     "would"
+    ],
+    [
+     8.265,
+     8.578,
+     "grow"
+    ],
+    [
+     8.605,
+     8.918,
+     "from"
+    ],
+    [
+     8.945,
+     9.382,
+     "Jesse's"
+    ],
+    [
+     9.42,
+     9.774,
+     "stump."
+    ],
+    [
+     10.305,
+     10.576,
+     "And"
+    ],
+    [
+     10.6,
+     10.83,
+     "it"
+    ],
+    [
+     10.85,
+     11.121,
+     "did!"
+    ],
+    [
+     11.645,
+     11.958,
+     "That"
+    ],
+    [
+     11.985,
+     12.381,
+     "branch"
+    ],
+    [
+     12.415,
+     12.645,
+     "is"
+    ],
+    [
+     12.665,
+     13.019,
+     "Jesus,"
+    ],
+    [
+     13.33,
+     13.643,
+     "born"
+    ],
+    [
+     13.67,
+     13.983,
+     "into"
+    ],
+    [
+     14.01,
+     14.447,
+     "Jesse's"
+    ],
+    [
+     14.485,
+     14.881,
+     "family."
+    ]
+   ]
+  },
+  {
+   "id": "who-jesse",
+   "say": "So who was Jesse? He lived in Bethlehem. God sent the prophet Samuel to Jesse, to choose a king from among his sons. But the youngest son was out tending the sheep. His name was David, and he became King David!",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "kid": "stand"
+    },
+    {
+     "at": "youngest son",
+     "card": {
+      "image": "david",
+      "caption": "Samuel and young David"
+     }
+    },
+    {
+     "at": "King David",
+     "card": "none"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.58,
+     "So"
+    ],
+    [
+     0.6,
+     0.871,
+     "who"
+    ],
+    [
+     0.895,
+     1.166,
+     "was"
+    ],
+    [
+     1.19,
+     1.544,
+     "Jesse?"
+    ],
+    [
+     2.075,
+     2.305,
+     "He"
+    ],
+    [
+     2.325,
+     2.679,
+     "lived"
+    ],
+    [
+     2.71,
+     2.94,
+     "in"
+    ],
+    [
+     2.96,
+     3.48,
+     "Bethlehem."
+    ],
+    [
+     4.025,
+     4.296,
+     "God"
+    ],
+    [
+     4.32,
+     4.633,
+     "sent"
+    ],
+    [
+     4.66,
+     4.931,
+     "the"
+    ],
+    [
+     4.955,
+     5.392,
+     "prophet"
+    ],
+    [
+     5.43,
+     5.826,
+     "Samuel"
+    ],
+    [
+     5.86,
+     6.09,
+     "to"
+    ],
+    [
+     6.11,
+     6.464,
+     "Jesse,"
+    ],
+    [
+     6.775,
+     7.005,
+     "to"
+    ],
+    [
+     7.025,
+     7.421,
+     "choose"
+    ],
+    [
+     7.455,
+     7.644,
+     "a"
+    ],
+    [
+     7.66,
+     7.973,
+     "king"
+    ],
+    [
+     8.0,
+     8.313,
+     "from"
+    ],
+    [
+     8.34,
+     8.694,
+     "among"
+    ],
+    [
+     8.725,
+     8.996,
+     "his"
+    ],
+    [
+     9.02,
+     9.333,
+     "sons."
+    ],
+    [
+     9.86,
+     10.131,
+     "But"
+    ],
+    [
+     10.155,
+     10.426,
+     "the"
+    ],
+    [
+     10.45,
+     10.928,
+     "youngest"
+    ],
+    [
+     10.97,
+     11.241,
+     "son"
+    ],
+    [
+     11.265,
+     11.536,
+     "was"
+    ],
+    [
+     11.56,
+     11.831,
+     "out"
+    ],
+    [
+     11.855,
+     12.292,
+     "tending"
+    ],
+    [
+     12.33,
+     12.601,
+     "the"
+    ],
+    [
+     12.625,
+     12.979,
+     "sheep."
+    ],
+    [
+     13.51,
+     13.781,
+     "His"
+    ],
+    [
+     13.805,
+     14.118,
+     "name"
+    ],
+    [
+     14.145,
+     14.416,
+     "was"
+    ],
+    [
+     14.44,
+     14.794,
+     "David,"
+    ],
+    [
+     15.105,
+     15.376,
+     "and"
+    ],
+    [
+     15.4,
+     15.63,
+     "he"
+    ],
+    [
+     15.65,
+     16.046,
+     "became"
+    ],
+    [
+     16.08,
+     16.393,
+     "King"
+    ],
+    [
+     16.42,
+     16.774,
+     "David!"
+    ]
+   ]
+  },
+  {
+   "id": "who-was-jesse",
+   "say": "So, who was Jesse? One of the Three Kings, King David's dad, or a fisherman?",
+   "ask": {
+    "choose": [
+     {
+      "text": "One of the Three Kings",
+      "say": "one of the Three Kings"
+     },
+     {
+      "text": "King David's dad",
+      "say": "King David's dad"
+     },
+     {
+      "text": "A fisherman",
+      "say": "a fisherman"
+     }
+    ],
+    "answer": 2,
+    "recap": {
+     "say": "Who was Jesse?",
+     "words": [
+      [
+       0.35,
+       0.621,
+       "Who"
+      ],
+      [
+       0.645,
+       0.916,
+       "was"
+      ],
+      [
+       0.94,
+       1.294,
+       "Jesse?"
+      ]
+     ]
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.58,
+     "So,"
+    ],
+    [
+     0.88,
+     1.151,
+     "who"
+    ],
+    [
+     1.175,
+     1.446,
+     "was"
+    ],
+    [
+     1.47,
+     1.824,
+     "Jesse?"
+    ],
+    [
+     2.355,
+     2.626,
+     "One"
+    ],
+    [
+     2.65,
+     2.88,
+     "of"
+    ],
+    [
+     2.9,
+     3.171,
+     "the"
+    ],
+    [
+     3.195,
+     3.549,
+     "Three"
+    ],
+    [
+     3.58,
+     3.934,
+     "Kings,"
+    ],
+    [
+     4.245,
+     4.558,
+     "King"
+    ],
+    [
+     4.585,
+     5.022,
+     "David's"
+    ],
+    [
+     5.06,
+     5.331,
+     "dad,"
+    ],
+    [
+     5.635,
+     5.865,
+     "or"
+    ],
+    [
+     5.885,
+     6.074,
+     "a"
+    ],
+    [
+     6.09,
+     6.61,
+     "fisherman?"
+    ]
+   ]
+  },
+  {
+   "id": "family",
+   "say": "Right! Jesse was King David's dad. Their family grew and grew, and one day Jesus was born into it. Saint Matthew's Gospel lists the whole family, from Abraham all the way to Jesus.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "tree"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.704,
+     "Right!"
+    ],
+    [
+     1.235,
+     1.589,
+     "Jesse"
+    ],
+    [
+     1.62,
+     1.891,
+     "was"
+    ],
+    [
+     1.915,
+     2.228,
+     "King"
+    ],
+    [
+     2.255,
+     2.692,
+     "David's"
+    ],
+    [
+     2.73,
+     3.001,
+     "dad."
+    ],
+    [
+     3.525,
+     3.879,
+     "Their"
+    ],
+    [
+     3.91,
+     4.306,
+     "family"
+    ],
+    [
+     4.34,
+     4.653,
+     "grew"
+    ],
+    [
+     4.68,
+     4.951,
+     "and"
+    ],
+    [
+     4.975,
+     5.288,
+     "grew,"
+    ],
+    [
+     5.595,
+     5.866,
+     "and"
+    ],
+    [
+     5.89,
+     6.161,
+     "one"
+    ],
+    [
+     6.185,
+     6.456,
+     "day"
+    ],
+    [
+     6.48,
+     6.834,
+     "Jesus"
+    ],
+    [
+     6.865,
+     7.136,
+     "was"
+    ],
+    [
+     7.16,
+     7.473,
+     "born"
+    ],
+    [
+     7.5,
+     7.813,
+     "into"
+    ],
+    [
+     7.84,
+     8.07,
+     "it."
+    ],
+    [
+     8.59,
+     8.944,
+     "Saint"
+    ],
+    [
+     8.975,
+     9.495,
+     "Matthew's"
+    ],
+    [
+     9.54,
+     9.936,
+     "Gospel"
+    ],
+    [
+     9.97,
+     10.324,
+     "lists"
+    ],
+    [
+     10.355,
+     10.626,
+     "the"
+    ],
+    [
+     10.65,
+     11.004,
+     "whole"
+    ],
+    [
+     11.035,
+     11.431,
+     "family,"
+    ],
+    [
+     11.745,
+     12.058,
+     "from"
+    ],
+    [
+     12.085,
+     12.522,
+     "Abraham"
+    ],
+    [
+     12.56,
+     12.831,
+     "all"
+    ],
+    [
+     12.855,
+     13.126,
+     "the"
+    ],
+    [
+     13.15,
+     13.421,
+     "way"
+    ],
+    [
+     13.445,
+     13.675,
+     "to"
+    ],
+    [
+     13.695,
+     14.049,
+     "Jesus."
+    ]
+   ]
+  },
+  {
+   "id": "ornaments",
+   "say": "On a Jesse Tree, each ornament tells a story of how God got his people ready for Jesus. God got them ready for a very long time, and every story points to Jesus.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "tree",
+     "kid": {
+      "walk": "table-front"
+     }
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.58,
+     "On"
+    ],
+    [
+     0.6,
+     0.789,
+     "a"
+    ],
+    [
+     0.805,
+     1.159,
+     "Jesse"
+    ],
+    [
+     1.19,
+     1.503,
+     "Tree,"
+    ],
+    [
+     1.81,
+     2.123,
+     "each"
+    ],
+    [
+     2.15,
+     2.628,
+     "ornament"
+    ],
+    [
+     2.67,
+     3.024,
+     "tells"
+    ],
+    [
+     3.055,
+     3.244,
+     "a"
+    ],
+    [
+     3.26,
+     3.614,
+     "story"
+    ],
+    [
+     3.645,
+     3.875,
+     "of"
+    ],
+    [
+     3.895,
+     4.166,
+     "how"
+    ],
+    [
+     4.19,
+     4.461,
+     "God"
+    ],
+    [
+     4.485,
+     4.756,
+     "got"
+    ],
+    [
+     4.78,
+     5.051,
+     "his"
+    ],
+    [
+     5.075,
+     5.471,
+     "people"
+    ],
+    [
+     5.505,
+     5.859,
+     "ready"
+    ],
+    [
+     5.89,
+     6.161,
+     "for"
+    ],
+    [
+     6.185,
+     6.539,
+     "Jesus."
+    ],
+    [
+     7.07,
+     7.341,
+     "God"
+    ],
+    [
+     7.365,
+     7.636,
+     "got"
+    ],
+    [
+     7.66,
+     7.973,
+     "them"
+    ],
+    [
+     8.0,
+     8.354,
+     "ready"
+    ],
+    [
+     8.385,
+     8.656,
+     "for"
+    ],
+    [
+     8.68,
+     8.869,
+     "a"
+    ],
+    [
+     8.885,
+     9.198,
+     "very"
+    ],
+    [
+     9.225,
+     9.538,
+     "long"
+    ],
+    [
+     9.565,
+     9.878,
+     "time,"
+    ],
+    [
+     10.185,
+     10.456,
+     "and"
+    ],
+    [
+     10.48,
+     10.834,
+     "every"
+    ],
+    [
+     10.865,
+     11.219,
+     "story"
+    ],
+    [
+     11.25,
+     11.646,
+     "points"
+    ],
+    [
+     11.68,
+     11.91,
+     "to"
+    ],
+    [
+     11.93,
+     12.284,
+     "Jesus."
+    ]
+   ]
+  },
+  {
+   "id": "build",
+   "say": "Let's hang the first four, in story order! Creation came first. Then Noah's ark, then Abraham and the stars, then King David's harp.",
+   "ask": {
+    "build": [
+     {
+      "slot": "tree.o1",
+      "takes": "creation",
+      "label": "First"
+     },
+     {
+      "slot": "tree.o2",
+      "takes": "noah",
+      "label": "Second"
+     },
+     {
+      "slot": "tree.o3",
+      "takes": "abraham",
+      "label": "Third"
+     },
+     {
+      "slot": "tree.o4",
+      "takes": "king-david",
+      "label": "Fourth"
+     }
+    ],
+    "tray": {
+     "noah": {
+      "text": "Noah's ark",
+      "icon": "orn-noah",
+      "wrong": "Noah's ark comes second."
+     },
+     "king-david": {
+      "text": "King David",
+      "icon": "orn-king-david",
+      "wrong": "King David comes last."
+     },
+     "creation": {
+      "text": "Creation",
+      "icon": "orn-creation",
+      "wrong": "Creation comes first of all!"
+     },
+     "abraham": {
+      "text": "Abraham",
+      "icon": "orn-abraham",
+      "wrong": "Abraham comes after Noah."
+     }
+    },
+    "recap": {
+     "say": "What comes first in God's story? Noah's ark, Creation, or King David?",
+     "choose": [
+      {
+       "text": "Noah's ark",
+       "say": "Noah's ark",
+       "icon": "orn-noah"
+      },
+      {
+       "text": "Creation",
+       "icon": "orn-creation"
+      },
+      {
+       "text": "King David",
+       "icon": "orn-king-david"
+      }
+     ],
+     "answer": 2,
+     "words": [
+      [
+       0.35,
+       0.663,
+       "What"
+      ],
+      [
+       0.69,
+       1.044,
+       "comes"
+      ],
+      [
+       1.075,
+       1.429,
+       "first"
+      ],
+      [
+       1.46,
+       1.69,
+       "in"
+      ],
+      [
+       1.71,
+       2.064,
+       "God's"
+      ],
+      [
+       2.095,
+       2.449,
+       "story?"
+      ],
+      [
+       2.98,
+       3.376,
+       "Noah's"
+      ],
+      [
+       3.41,
+       3.681,
+       "ark,"
+      ],
+      [
+       3.985,
+       4.463,
+       "Creation,"
+      ],
+      [
+       4.785,
+       5.015,
+       "or"
+      ],
+      [
+       5.035,
+       5.348,
+       "King"
+      ],
+      [
+       5.375,
+       5.729,
+       "David?"
+      ]
+     ]
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "tree-close"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.704,
+     "Let's"
+    ],
+    [
+     0.735,
+     1.048,
+     "hang"
+    ],
+    [
+     1.075,
+     1.346,
+     "the"
+    ],
+    [
+     1.37,
+     1.724,
+     "first"
+    ],
+    [
+     1.755,
+     2.068,
+     "four,"
+    ],
+    [
+     2.375,
+     2.605,
+     "in"
+    ],
+    [
+     2.625,
+     2.979,
+     "story"
+    ],
+    [
+     3.01,
+     3.364,
+     "order!"
+    ],
+    [
+     3.895,
+     4.373,
+     "Creation"
+    ],
+    [
+     4.415,
+     4.728,
+     "came"
+    ],
+    [
+     4.755,
+     5.109,
+     "first."
+    ],
+    [
+     5.64,
+     5.953,
+     "Then"
+    ],
+    [
+     5.98,
+     6.376,
+     "Noah's"
+    ],
+    [
+     6.41,
+     6.681,
+     "ark,"
+    ],
+    [
+     6.985,
+     7.298,
+     "then"
+    ],
+    [
+     7.325,
+     7.762,
+     "Abraham"
+    ],
+    [
+     7.8,
+     8.071,
+     "and"
+    ],
+    [
+     8.095,
+     8.366,
+     "the"
+    ],
+    [
+     8.39,
+     8.744,
+     "stars,"
+    ],
+    [
+     9.055,
+     9.368,
+     "then"
+    ],
+    [
+     9.395,
+     9.708,
+     "King"
+    ],
+    [
+     9.735,
+     10.172,
+     "David's"
+    ],
+    [
+     10.21,
+     10.523,
+     "harp."
+    ]
+   ]
+  },
+  {
+   "id": "more",
+   "say": "Creation, Noah, Abraham, King David! Your family can hang one each day of Advent: Jacob, Moses, Ruth, Isaiah, John the Baptist, and many more.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "tree"
+    },
+    {
+     "at": "Jacob",
+     "light": "tree.more"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.828,
+     "Creation,"
+    ],
+    [
+     1.15,
+     1.463,
+     "Noah,"
+    ],
+    [
+     1.77,
+     2.207,
+     "Abraham,"
+    ],
+    [
+     2.525,
+     2.838,
+     "King"
+    ],
+    [
+     2.865,
+     3.219,
+     "David!"
+    ],
+    [
+     3.75,
+     4.063,
+     "Your"
+    ],
+    [
+     4.09,
+     4.486,
+     "family"
+    ],
+    [
+     4.52,
+     4.791,
+     "can"
+    ],
+    [
+     4.815,
+     5.128,
+     "hang"
+    ],
+    [
+     5.155,
+     5.426,
+     "one"
+    ],
+    [
+     5.45,
+     5.763,
+     "each"
+    ],
+    [
+     5.79,
+     6.061,
+     "day"
+    ],
+    [
+     6.085,
+     6.315,
+     "of"
+    ],
+    [
+     6.335,
+     6.731,
+     "Advent:"
+    ],
+    [
+     6.765,
+     7.119,
+     "Jacob,"
+    ],
+    [
+     7.43,
+     7.784,
+     "Moses,"
+    ],
+    [
+     8.095,
+     8.408,
+     "Ruth,"
+    ],
+    [
+     8.715,
+     9.111,
+     "Isaiah,"
+    ],
+    [
+     9.425,
+     9.738,
+     "John"
+    ],
+    [
+     9.765,
+     10.036,
+     "the"
+    ],
+    [
+     10.06,
+     10.497,
+     "Baptist,"
+    ],
+    [
+     10.815,
+     11.086,
+     "and"
+    ],
+    [
+     11.11,
+     11.423,
+     "many"
+    ],
+    [
+     11.45,
+     11.763,
+     "more."
+    ]
+   ]
+  },
+  {
+   "id": "top",
+   "say": "And who goes at the very top? Jesus! Tap the top of the tree to hang his ornament.",
+   "ask": {
+    "tap": "tree.top",
+    "q": "Tap the top of the tree.",
+    "hint": 4,
+    "auto": 1.6,
+    "hold": 3.5,
+    "then": {
+     "place": "tree.top",
+     "light": "tree.glow"
+    },
+    "recap": {
+     "say": "Who goes at the top of the Jesse Tree? Noah, Jesus, or Jesse?",
+     "choose": [
+      "Noah",
+      "Jesus",
+      "Jesse"
+     ],
+     "answer": 2,
+     "words": [
+      [
+       0.35,
+       0.621,
+       "Who"
+      ],
+      [
+       0.645,
+       0.958,
+       "goes"
+      ],
+      [
+       0.985,
+       1.215,
+       "at"
+      ],
+      [
+       1.235,
+       1.506,
+       "the"
+      ],
+      [
+       1.53,
+       1.801,
+       "top"
+      ],
+      [
+       1.825,
+       2.055,
+       "of"
+      ],
+      [
+       2.075,
+       2.346,
+       "the"
+      ],
+      [
+       2.37,
+       2.724,
+       "Jesse"
+      ],
+      [
+       2.755,
+       3.068,
+       "Tree?"
+      ],
+      [
+       3.595,
+       3.908,
+       "Noah,"
+      ],
+      [
+       4.215,
+       4.569,
+       "Jesus,"
+      ],
+      [
+       4.88,
+       5.11,
+       "or"
+      ],
+      [
+       5.13,
+       5.484,
+       "Jesse?"
+      ]
+     ]
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "tree-top",
+     "kid": "reach"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.621,
+     "And"
+    ],
+    [
+     0.645,
+     0.916,
+     "who"
+    ],
+    [
+     0.94,
+     1.253,
+     "goes"
+    ],
+    [
+     1.28,
+     1.51,
+     "at"
+    ],
+    [
+     1.53,
+     1.801,
+     "the"
+    ],
+    [
+     1.825,
+     2.138,
+     "very"
+    ],
+    [
+     2.165,
+     2.436,
+     "top?"
+    ],
+    [
+     2.96,
+     3.314,
+     "Jesus!"
+    ],
+    [
+     3.845,
+     4.116,
+     "Tap"
+    ],
+    [
+     4.14,
+     4.411,
+     "the"
+    ],
+    [
+     4.435,
+     4.706,
+     "top"
+    ],
+    [
+     4.73,
+     4.96,
+     "of"
+    ],
+    [
+     4.98,
+     5.251,
+     "the"
+    ],
+    [
+     5.275,
+     5.588,
+     "tree"
+    ],
+    [
+     5.615,
+     5.845,
+     "to"
+    ],
+    [
+     5.865,
+     6.178,
+     "hang"
+    ],
+    [
+     6.205,
+     6.476,
+     "his"
+    ],
+    [
+     6.5,
+     6.978,
+     "ornament."
+    ]
+   ]
+  },
+  {
+   "id": "hung",
+   "say": "There he is! Jesus, born in Bethlehem. The whole story leads to him.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "tree",
+     "dad": "wave",
+     "kid": "stand"
+    },
+    {
+     "at": "born in Bethlehem",
+     "card": {
+      "image": "nativity",
+      "caption": "The Nativity"
+     }
+    },
+    {
+     "at": "whole story",
+     "card": "none"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.704,
+     "There"
+    ],
+    [
+     0.735,
+     0.965,
+     "he"
+    ],
+    [
+     0.985,
+     1.215,
+     "is!"
+    ],
+    [
+     1.735,
+     2.089,
+     "Jesus,"
+    ],
+    [
+     2.4,
+     2.713,
+     "born"
+    ],
+    [
+     2.74,
+     2.97,
+     "in"
+    ],
+    [
+     2.99,
+     3.51,
+     "Bethlehem."
+    ],
+    [
+     4.055,
+     4.326,
+     "The"
+    ],
+    [
+     4.35,
+     4.704,
+     "whole"
+    ],
+    [
+     4.735,
+     5.089,
+     "story"
+    ],
+    [
+     5.12,
+     5.474,
+     "leads"
+    ],
+    [
+     5.505,
+     5.735,
+     "to"
+    ],
+    [
+     5.755,
+     6.026,
+     "him."
+    ]
+   ]
+  },
+  {
+   "id": "east",
+   "say": "In the East, Byzantine Catholics get ready for Christmas with a fast. Near the end of it come two Sundays for Jesus' family. First, the Sunday of the Holy Forefathers: Jesus' ancestors. Then the Sunday before Christmas, when we hear his family tree from Saint Matthew. Jesse is in it!",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "dad": "stand"
+    },
+    {
+     "at": "Holy Forefathers",
+     "card": {
+      "image": "forefathers",
+      "caption": "The Holy Forefathers"
+     }
+    },
+    {
+     "at": "Then the Sunday",
+     "card": "none",
+     "camera": "dad",
+     "dad": "point"
+    },
+    {
+     "at": "Jesse is in it",
+     "camera": "tree",
+     "dad": "stand"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.58,
+     "In"
+    ],
+    [
+     0.6,
+     0.871,
+     "the"
+    ],
+    [
+     0.895,
+     1.208,
+     "East,"
+    ],
+    [
+     1.515,
+     2.035,
+     "Byzantine"
+    ],
+    [
+     2.08,
+     2.6,
+     "Catholics"
+    ],
+    [
+     2.645,
+     2.916,
+     "get"
+    ],
+    [
+     2.94,
+     3.294,
+     "ready"
+    ],
+    [
+     3.325,
+     3.596,
+     "for"
+    ],
+    [
+     3.62,
+     4.14,
+     "Christmas"
+    ],
+    [
+     4.185,
+     4.498,
+     "with"
+    ],
+    [
+     4.525,
+     4.714,
+     "a"
+    ],
+    [
+     4.73,
+     5.043,
+     "fast."
+    ],
+    [
+     5.57,
+     5.883,
+     "Near"
+    ],
+    [
+     5.91,
+     6.181,
+     "the"
+    ],
+    [
+     6.205,
+     6.476,
+     "end"
+    ],
+    [
+     6.5,
+     6.73,
+     "of"
+    ],
+    [
+     6.75,
+     6.98,
+     "it"
+    ],
+    [
+     7.0,
+     7.313,
+     "come"
+    ],
+    [
+     7.34,
+     7.611,
+     "two"
+    ],
+    [
+     7.635,
+     8.072,
+     "Sundays"
+    ],
+    [
+     8.11,
+     8.381,
+     "for"
+    ],
+    [
+     8.405,
+     8.801,
+     "Jesus'"
+    ],
+    [
+     8.835,
+     9.231,
+     "family."
+    ],
+    [
+     9.765,
+     10.119,
+     "First,"
+    ],
+    [
+     10.43,
+     10.701,
+     "the"
+    ],
+    [
+     10.725,
+     11.121,
+     "Sunday"
+    ],
+    [
+     11.155,
+     11.385,
+     "of"
+    ],
+    [
+     11.405,
+     11.676,
+     "the"
+    ],
+    [
+     11.7,
+     12.013,
+     "Holy"
+    ],
+    [
+     12.04,
+     12.643,
+     "Forefathers:"
+    ],
+    [
+     12.695,
+     13.091,
+     "Jesus'"
+    ],
+    [
+     13.125,
+     13.645,
+     "ancestors."
+    ],
+    [
+     14.19,
+     14.503,
+     "Then"
+    ],
+    [
+     14.53,
+     14.801,
+     "the"
+    ],
+    [
+     14.825,
+     15.221,
+     "Sunday"
+    ],
+    [
+     15.255,
+     15.651,
+     "before"
+    ],
+    [
+     15.685,
+     16.205,
+     "Christmas,"
+    ],
+    [
+     16.53,
+     16.843,
+     "when"
+    ],
+    [
+     16.87,
+     17.1,
+     "we"
+    ],
+    [
+     17.12,
+     17.433,
+     "hear"
+    ],
+    [
+     17.46,
+     17.731,
+     "his"
+    ],
+    [
+     17.755,
+     18.151,
+     "family"
+    ],
+    [
+     18.185,
+     18.498,
+     "tree"
+    ],
+    [
+     18.525,
+     18.838,
+     "from"
+    ],
+    [
+     18.865,
+     19.219,
+     "Saint"
+    ],
+    [
+     19.25,
+     19.687,
+     "Matthew."
+    ],
+    [
+     20.225,
+     20.579,
+     "Jesse"
+    ],
+    [
+     20.61,
+     20.84,
+     "is"
+    ],
+    [
+     20.86,
+     21.09,
+     "in"
+    ],
+    [
+     21.11,
+     21.34,
+     "it!"
+    ]
+   ]
+  },
+  {
+   "id": "west",
+   "say": "In the West, the Church prays the O Antiphons at evening prayer, from December seventeenth to the twenty-third. On December nineteenth it prays: O Root of Jesse's stem, sign of God's love for all his people: come to save us without delay!",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "window"
+    },
+    {
+     "at": "O Root",
+     "camera": "tree"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.58,
+     "In"
+    ],
+    [
+     0.6,
+     0.871,
+     "the"
+    ],
+    [
+     0.895,
+     1.208,
+     "West,"
+    ],
+    [
+     1.515,
+     1.786,
+     "the"
+    ],
+    [
+     1.81,
+     2.206,
+     "Church"
+    ],
+    [
+     2.24,
+     2.594,
+     "prays"
+    ],
+    [
+     2.625,
+     2.896,
+     "the"
+    ],
+    [
+     2.92,
+     3.109,
+     "O"
+    ],
+    [
+     3.125,
+     3.645,
+     "Antiphons"
+    ],
+    [
+     3.69,
+     3.92,
+     "at"
+    ],
+    [
+     3.94,
+     4.377,
+     "evening"
+    ],
+    [
+     4.415,
+     4.811,
+     "prayer,"
+    ],
+    [
+     5.125,
+     5.438,
+     "from"
+    ],
+    [
+     5.465,
+     5.943,
+     "December"
+    ],
+    [
+     5.985,
+     6.588,
+     "seventeenth"
+    ],
+    [
+     6.64,
+     6.87,
+     "to"
+    ],
+    [
+     6.89,
+     7.161,
+     "the"
+    ],
+    [
+     7.185,
+     7.788,
+     "twenty-third."
+    ],
+    [
+     8.34,
+     8.57,
+     "On"
+    ],
+    [
+     8.59,
+     9.068,
+     "December"
+    ],
+    [
+     9.11,
+     9.671,
+     "nineteenth"
+    ],
+    [
+     9.72,
+     9.95,
+     "it"
+    ],
+    [
+     9.97,
+     10.324,
+     "prays:"
+    ],
+    [
+     10.355,
+     10.544,
+     "O"
+    ],
+    [
+     10.56,
+     10.873,
+     "Root"
+    ],
+    [
+     10.9,
+     11.13,
+     "of"
+    ],
+    [
+     11.15,
+     11.587,
+     "Jesse's"
+    ],
+    [
+     11.625,
+     11.938,
+     "stem,"
+    ],
+    [
+     12.245,
+     12.558,
+     "sign"
+    ],
+    [
+     12.585,
+     12.815,
+     "of"
+    ],
+    [
+     12.835,
+     13.189,
+     "God's"
+    ],
+    [
+     13.22,
+     13.533,
+     "love"
+    ],
+    [
+     13.56,
+     13.831,
+     "for"
+    ],
+    [
+     13.855,
+     14.126,
+     "all"
+    ],
+    [
+     14.15,
+     14.421,
+     "his"
+    ],
+    [
+     14.445,
+     14.841,
+     "people:"
+    ],
+    [
+     14.875,
+     15.188,
+     "come"
+    ],
+    [
+     15.215,
+     15.445,
+     "to"
+    ],
+    [
+     15.465,
+     15.778,
+     "save"
+    ],
+    [
+     15.805,
+     16.035,
+     "us"
+    ],
+    [
+     16.055,
+     16.492,
+     "without"
+    ],
+    [
+     16.53,
+     16.884,
+     "delay!"
+    ]
+   ]
+  },
+  {
+   "id": "teach",
+   "say": "Now you're the teacher! Your class wants to know what a Jesse Tree is. Which sentence goes on the board? It tells God's story, from Creation to Jesus. It holds the Easter eggs. Or, it's a tree that Jesse planted.",
+   "ask": {
+    "choose": [
+     {
+      "text": "A Jesse Tree tells God's story, from Creation to Jesus.",
+      "say": "It tells God's story"
+     },
+     {
+      "text": "A Jesse Tree holds the Easter eggs.",
+      "say": "Easter eggs"
+     },
+     {
+      "text": "A Jesse Tree is a tree that Jesse planted.",
+      "say": "a tree that Jesse planted"
+     }
+    ],
+    "answer": 1,
+    "write": "board",
+    "hold": 4.4,
+    "then": {
+     "kid": "reach",
+     "s1": "wave",
+     "s2": "wave"
+    },
+    "recap": {
+     "say": "What is a Jesse Tree?",
+     "words": [
+      [
+       0.35,
+       0.663,
+       "What"
+      ],
+      [
+       0.69,
+       0.92,
+       "is"
+      ],
+      [
+       0.94,
+       1.129,
+       "a"
+      ],
+      [
+       1.145,
+       1.499,
+       "Jesse"
+      ],
+      [
+       1.53,
+       1.843,
+       "Tree?"
+      ]
+     ]
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "class",
+     "show": [
+      "s1",
+      "s2"
+     ],
+     "kid": {
+      "walk": "board-side"
+     },
+     "dad": "stand"
+    },
+    {
+     "at": "Which sentence",
+     "camera": "board"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.621,
+     "Now"
+    ],
+    [
+     0.645,
+     1.041,
+     "you're"
+    ],
+    [
+     1.075,
+     1.346,
+     "the"
+    ],
+    [
+     1.37,
+     1.807,
+     "teacher!"
+    ],
+    [
+     2.345,
+     2.658,
+     "Your"
+    ],
+    [
+     2.685,
+     3.039,
+     "class"
+    ],
+    [
+     3.07,
+     3.424,
+     "wants"
+    ],
+    [
+     3.455,
+     3.685,
+     "to"
+    ],
+    [
+     3.705,
+     4.018,
+     "know"
+    ],
+    [
+     4.045,
+     4.358,
+     "what"
+    ],
+    [
+     4.385,
+     4.574,
+     "a"
+    ],
+    [
+     4.59,
+     4.944,
+     "Jesse"
+    ],
+    [
+     4.975,
+     5.288,
+     "Tree"
+    ],
+    [
+     5.315,
+     5.545,
+     "is."
+    ],
+    [
+     6.065,
+     6.419,
+     "Which"
+    ],
+    [
+     6.45,
+     6.928,
+     "sentence"
+    ],
+    [
+     6.97,
+     7.283,
+     "goes"
+    ],
+    [
+     7.31,
+     7.54,
+     "on"
+    ],
+    [
+     7.56,
+     7.831,
+     "the"
+    ],
+    [
+     7.855,
+     8.209,
+     "board?"
+    ],
+    [
+     8.74,
+     8.97,
+     "It"
+    ],
+    [
+     8.99,
+     9.344,
+     "tells"
+    ],
+    [
+     9.375,
+     9.729,
+     "God's"
+    ],
+    [
+     9.76,
+     10.114,
+     "story,"
+    ],
+    [
+     10.425,
+     10.738,
+     "from"
+    ],
+    [
+     10.765,
+     11.243,
+     "Creation"
+    ],
+    [
+     11.285,
+     11.515,
+     "to"
+    ],
+    [
+     11.535,
+     11.889,
+     "Jesus."
+    ],
+    [
+     12.42,
+     12.65,
+     "It"
+    ],
+    [
+     12.67,
+     13.024,
+     "holds"
+    ],
+    [
+     13.055,
+     13.326,
+     "the"
+    ],
+    [
+     13.35,
+     13.746,
+     "Easter"
+    ],
+    [
+     13.78,
+     14.093,
+     "eggs."
+    ],
+    [
+     14.62,
+     14.85,
+     "Or,"
+    ],
+    [
+     15.15,
+     15.463,
+     "it's"
+    ],
+    [
+     15.49,
+     15.679,
+     "a"
+    ],
+    [
+     15.695,
+     16.008,
+     "tree"
+    ],
+    [
+     16.035,
+     16.348,
+     "that"
+    ],
+    [
+     16.375,
+     16.729,
+     "Jesse"
+    ],
+    [
+     16.76,
+     17.197,
+     "planted."
+    ]
+   ]
+  },
+  {
+   "id": "taught",
+   "say": "Your class learned it! You're a great teacher.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "class"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.663,
+     "Your"
+    ],
+    [
+     0.69,
+     1.044,
+     "class"
+    ],
+    [
+     1.075,
+     1.512,
+     "learned"
+    ],
+    [
+     1.55,
+     1.78,
+     "it!"
+    ],
+    [
+     2.3,
+     2.696,
+     "You're"
+    ],
+    [
+     2.73,
+     2.919,
+     "a"
+    ],
+    [
+     2.935,
+     3.289,
+     "great"
+    ],
+    [
+     3.32,
+     3.757,
+     "teacher."
+    ]
+   ]
+  },
+  {
+   "id": "remember",
+   "say": "Let's remember! Four quick questions.",
+   "recap": "all",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "s1": "sit",
+     "s2": "sit",
+     "kid": "stand"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.704,
+     "Let's"
+    ],
+    [
+     0.735,
+     1.213,
+     "remember!"
+    ],
+    [
+     1.755,
+     2.068,
+     "Four"
+    ],
+    [
+     2.095,
+     2.449,
+     "quick"
+    ],
+    [
+     2.48,
+     3.0,
+     "questions."
+    ]
+   ]
+  },
+  {
+   "id": "goodbye",
+   "say": "Great remembering! Hang one ornament each day, and get your heart ready for Jesus. See you next time!",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "end",
+     "dad": "wave"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.704,
+     "Great"
+    ],
+    [
+     0.735,
+     1.338,
+     "remembering!"
+    ],
+    [
+     1.89,
+     2.203,
+     "Hang"
+    ],
+    [
+     2.23,
+     2.501,
+     "one"
+    ],
+    [
+     2.525,
+     3.003,
+     "ornament"
+    ],
+    [
+     3.045,
+     3.358,
+     "each"
+    ],
+    [
+     3.385,
+     3.656,
+     "day,"
+    ],
+    [
+     3.96,
+     4.231,
+     "and"
+    ],
+    [
+     4.255,
+     4.526,
+     "get"
+    ],
+    [
+     4.55,
+     4.863,
+     "your"
+    ],
+    [
+     4.89,
+     5.244,
+     "heart"
+    ],
+    [
+     5.275,
+     5.629,
+     "ready"
+    ],
+    [
+     5.66,
+     5.931,
+     "for"
+    ],
+    [
+     5.955,
+     6.309,
+     "Jesus."
+    ],
+    [
+     6.84,
+     7.111,
+     "See"
+    ],
+    [
+     7.135,
+     7.406,
+     "you"
+    ],
+    [
+     7.43,
+     7.743,
+     "next"
+    ],
+    [
+     7.77,
+     8.083,
+     "time!"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ccc712",
+   "label": "Catechism of the Catholic Church",
+   "url": "https://www.vatican.va/archive/ENG0015/__P22.HTM"
+  },
+  {
+   "id": "ccc",
+   "label": "Catechism of the Catholic Church",
+   "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+  },
+  {
+   "id": "samuel",
+   "label": "The Bible (NABRE)",
+   "url": "https://bible.usccb.org/bible/1samuel/16"
+  },
+  {
+   "id": "matthew1",
+   "label": "The Bible (NABRE)",
+   "url": "https://bible.usccb.org/bible/matthew/1"
+  },
+  {
+   "id": "matthew2",
+   "label": "The Bible (NABRE)",
+   "url": "https://bible.usccb.org/bible/matthew/2"
+  },
+  {
+   "id": "cop",
+   "label": "Christ \u2013 Our Pascha: Catechism of the Ukrainian Catholic Church",
+   "file": "../sources-local/ugcc-catechism.txt",
+   "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+  },
+  {
+   "id": "oca",
+   "label": "Orthodox Church in America: Sunday of the Holy Forefathers",
+   "url": "https://www.oca.org/saints/lives/2005/12/11/80-sunday-of-the-forefathers"
+  },
+  {
+   "id": "ststephen",
+   "label": "St. Stephen Byzantine Catholic Church",
+   "url": "https://saintstephenbyzantine.church/the-sunday-before-the-nativity-the-sunday-of-the-ancestors-of-christ-tone-3/"
+  },
+  {
+   "id": "stgeorge",
+   "label": "St. George Melkite Catholic Church, Milwaukee: bulletin for December 21, 2025",
+   "file": "../sources-local/st-george-bulletin-2025-12-21.txt",
+   "url": "https://byzantinemilwaukee.com/wp-content/uploads/bulletins/2025-12-21_Bulletin.pdf"
+  },
+  {
+   "id": "antiphons",
+   "label": "United States Conference of Catholic Bishops: O Antiphons of Advent",
+   "url": "https://www.usccb.org/prayers/o-antiphons-advent"
+  }
+ ],
+ "claims": [
+  {
+   "says": "The Jesse Tree is named for Isaiah's words about a shoot from the stump of Jesse.",
+   "in": [
+    "lead",
+    "quote",
+    "stump"
+   ],
+   "quotes": [
+    {
+     "from": "ccc712",
+     "cite": "CCC 712 (Isaiah 11:1)",
+     "text": "There shall come forth a shoot from the stump of Jesse, and a branch shall grow out of his roots.",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "The Catechism quotes Isaiah 11:1 in a paragraph about the Messiah God's people were waiting for. The Jesse Tree itself is a home custom, not a Church service."
+  },
+  {
+   "says": "Jesse lived in Bethlehem, and God chose a king from among his sons. The youngest was David, the shepherd.",
+   "in": [
+    "who-jesse",
+    "who-was-jesse"
+   ],
+   "quotes": [
+    {
+     "from": "samuel",
+     "cite": "1 Samuel 16:1",
+     "text": "I am sending you to Jesse of Bethlehem, for from among his sons I have decided on a king.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "samuel",
+     "cite": "1 Samuel 16:11",
+     "text": "There is still the youngest, but he is tending the sheep.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "matthew1",
+     "cite": "Matthew 1:6",
+     "text": "Jesse the father of David the king.",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "1 Samuel 16:12-13 goes on to tell how Samuel anointed that youngest son, David."
+  },
+  {
+   "says": "Jesus was born into Jesse's family, and Saint Matthew lists it from Abraham to Jesus.",
+   "in": [
+    "stump",
+    "family"
+   ],
+   "quotes": [
+    {
+     "from": "matthew1",
+     "cite": "Matthew 1:1",
+     "text": "The book of the genealogy of Jesus Christ, the son of David, the son of Abraham.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "matthew1",
+     "cite": "Matthew 1:6",
+     "text": "Jesse the father of David the king.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "matthew1",
+     "cite": "Matthew 1:16",
+     "text": "Jacob the father of Joseph, the husband of Mary. Of her was born Jesus who is called the Messiah.",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "says": "God got his people ready for Jesus for a very long time, and every story points to him.",
+   "in": [
+    "ornaments",
+    "more"
+   ],
+   "quotes": [
+    {
+     "from": "ccc",
+     "cite": "CCC 522",
+     "text": "The coming of God's Son to earth is an event of such immensity that God willed to prepare for it over centuries. He makes everything converge on Christ: all the rituals and sacrifices, figures and symbols of the \"First Covenant\".",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "ccc",
+     "cite": "CCC 524",
+     "text": "When the Church celebrates the liturgy of Advent each year, she makes present this ancient expectancy of the Messiah, for by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "The ornaments and their order come from your family's Jesse Tree Adventure sheet, the same 28 as on Angelio's Jesse Tree. Families use different lists."
+  },
+  {
+   "says": "The story goes in order. Creation, then Noah, then Abraham, then King David.",
+   "in": [
+    "build"
+   ],
+   "quotes": [],
+   "note": "This is the Bible's own order: Creation (Genesis 1), Noah (Genesis 6), Abraham (Genesis 12), and God's promise to King David (2 Samuel 7)."
+  },
+  {
+   "says": "Jesus goes at the top. He was born in Bethlehem, and the whole story leads to him.",
+   "in": [
+    "top",
+    "hung"
+   ],
+   "quotes": [
+    {
+     "from": "matthew2",
+     "cite": "Matthew 2:1",
+     "text": "When Jesus was born in Bethlehem of Judea, in the days of King Herod",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "matthew1",
+     "cite": "Matthew 1:16",
+     "text": "Jacob the father of Joseph, the husband of Mary. Of her was born Jesus who is called the Messiah.",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "Hanging the Nativity ornament last, at the top, is part of the custom; the sheet ends with it."
+  },
+  {
+   "says": "In the East, Byzantine Catholics get ready for Christmas with a fast.",
+   "in": [
+    "east"
+   ],
+   "quotes": [
+    {
+     "from": "cop",
+     "cite": "Christ \u2013 Our Pascha 175",
+     "text": "During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "says": "Two Sundays before Christmas remember Jesus' family. On the Sunday before Christmas we hear his family tree from Saint Matthew.",
+   "in": [
+    "east"
+   ],
+   "quotes": [
+    {
+     "from": "oca",
+     "cite": "OCA, Sunday of the Forefathers",
+     "text": "The Sunday that falls between December 11-17 is known as the Sunday of the Holy Forefathers. These are the ancestors of Christ according to the flesh",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "ststephen",
+     "cite": "St. Stephen's parish page",
+     "text": "The Sunday before the Nativity. The Sunday of the Ancestors of Christ.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "stgeorge",
+     "cite": "St. George bulletin, page 2",
+     "text": "Gospel: Genealogy, Mt 1:1-25",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "The OCA is Orthodox; Byzantine Catholics keep the same two Sundays. We didn't find them in Christ \u2013 Our Pascha (only its Nativity Fast pages were read). The St. George quote was read from the bulletin PDF, page 2."
+  },
+  {
+   "says": "In the West, the Church prays the O Antiphons from December 17 to 23, and December 19's is O Root of Jesse.",
+   "in": [
+    "west"
+   ],
+   "quotes": [
+    {
+     "from": "antiphons",
+     "cite": "USCCB, O Antiphons",
+     "text": "They are the antiphons that accompany the Magnificat canticle of Evening Prayer from December 17-23.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "antiphons",
+     "cite": "USCCB, December 19",
+     "text": "O Root of Jesse\u2019s stem, sign of God\u2019s love for all his people: come to save us without delay!",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "says": "A Jesse Tree tells God's story, from Creation to Jesus.",
+   "in": [
+    "teach"
+   ],
+   "quotes": [
+    {
+     "from": "ccc",
+     "cite": "CCC 522",
+     "text": "The coming of God's Son to earth is an event of such immensity that God willed to prepare for it over centuries. He makes everything converge on Christ: all the rituals and sacrifices, figures and symbols of the \"First Covenant\".",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "The Jesse Tree is a family custom; the Catechism teaches the long preparation it tells."
+  }
+ ]
+}

@@ -31,6 +31,11 @@ a USB stick or a DVD.
   4. Move it into Angelio: the 3D lesson type in the Lesson Studio (workshop), a player page in Watch & Sing, trip
      mode rows, and a Mac render command (headless Chrome frame stepping + ffmpeg).
 
+## Other lessons
+
+- [`jesse-tree/`](jesse-tree/): "What Is a Jesse Tree?", the same format with its own props (`kit.js`) and sources.
+  Sample only (Dec 7).
+
 ## Sources
 
 Each claim in `claims:` says what the lesson teaches, which sections say it, and the source's exact words behind it

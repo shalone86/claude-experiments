@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jesse Tree Lesson Sample</title>
+<meta name="claude:search" content="A short interactive 3D catechism lesson for children about the Jesse Tree. It plays like a video in a night prayer corner with an olive tree growing from Jesse's stump, and stops for the child to answer a quiz card, hang ornaments in story order, tap the top of the tree and pick a sentence for a chalkboard. Below the player, a Sources view lists the exact Bible, Catechism and Christ Our Pascha quotes behind each line, East and West.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a dad's lesson for his kids, shown to him as a working preview
+   IDEA the same Advent evening as the Advent sample (copied from its page), with the Jesse Tree on the table
+   PICTURE the lesson itself playing, 16:9, at the top
+   COLOUR violet night ground, cream ink, candle gold, Gaudete rose
+   TYPE Baloo 2 + Nunito
+   LAYOUT title row, player full width, then what is real vs stand-in beside the lesson file, then the video export */
+:root{color-scheme:dark;--bg:#1b1229;--band:#231838;--panel:#2c2045;--ink:#fbf1e3;--muted:#cbbbe0;--gold:#f2b84b;--rose:#e58fb5;--violet:#9a6be0;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,'Segoe UI',sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2{font-family:'Baloo 2','Trebuchet MS',sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:10px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:16px}
+.top p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.chip{display:inline-block;font:800 13px/1 Nunito,sans-serif;background:var(--rose);color:#2a1030;border-radius:99px;padding:6px 10px;vertical-align:middle;margin-left:8px;position:relative;top:-6px}
+#stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#120c1e;box-shadow:0 0 0 1px var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .ov{cursor:pointer}
+#bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:var(--gold);color:#2a1a10;cursor:pointer;box-shadow:0 0 0 8px rgba(242,184,75,.25)}
+#bigplay svg{width:34px;height:34px;margin-left:6px}
+#bigplay:hover{box-shadow:0 0 0 12px rgba(242,184,75,.3)}
+#waitbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);white-space:nowrap;display:flex;gap:10px;align-items:center;background:rgba(20,12,32,.82);border-radius:99px;padding:6px 6px 6px 14px;font-weight:800;font-size:14px}
+#waitbar button{font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.btn{font:800 15px Nunito,sans-serif;border-radius:10px;border:0;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#play{min-width:96px}
+#time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;white-space:nowrap}
+.track{position:relative;flex:1 1 260px;height:44px;display:flex;align-items:center}
+.track input{width:100%;margin:0;accent-color:var(--gold);position:relative;z-index:1;background:transparent}
+#marks{position:absolute;left:8px;right:8px;top:0;bottom:0;pointer-events:none}
+#marks i{position:absolute;top:50%;transform:translate(-50%,-50%)}
+#marks .sec{width:2px;height:16px;background:var(--muted);opacity:.55;top:calc(50% + 14px)}
+#marks .ask{width:12px;height:12px;background:var(--rose);transform:translate(-50%,-50%) rotate(45deg);top:calc(50% + 15px)}
+#marks .ask.recap{background:var(--gold);width:9px;height:9px}
+.seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.seg button,.tog{font:700 14px Nunito,sans-serif;background:transparent;color:var(--muted);border:0;padding:10px 13px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.tog{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.tog[aria-pressed=true]{color:var(--ink);background:var(--panel)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#chips button{font:700 14px/1 ui-monospace,Menlo,Consolas,monospace;background:var(--band);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:9px 11px;cursor:pointer;min-height:36px}
+#chips button b{font:800 12px Nunito,sans-serif;color:#2a1030;background:var(--rose);border-radius:99px;padding:2px 6px;margin-left:4px}
+#chips button[aria-current=true]{color:var(--ink);border-color:var(--gold)}
+.alt{background:var(--band)}
+.cols{display:grid;gap:28px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+ul.real{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+ul.real li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+ul.real .k{font:800 13px/1 Nunito,sans-serif;border-radius:99px;padding:6px 9px;white-space:nowrap;margin-top:2px}
+.k.code{background:#3d5a3f;color:#dff5df}.k.you{background:var(--rose);color:#2a1030}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:14px;font-variant-numeric:tabular-nums}
+td.big{color:var(--gold)}
+.note{color:var(--muted);font-size:15px;margin:10px 0 0}
+pre{margin:0;background:#140d20;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e6dbf5;overflow:auto;max-height:640px;white-space:pre}
+.ex{display:grid;gap:18px}
+@media(min-width:900px){.ex{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ex p{margin:0 0 12px;max-width:62ch}
+progress{width:100%;height:10px;accent-color:var(--gold);margin:12px 0 6px}
+#ex-msg{color:var(--muted);font-weight:700;min-height:1.5em;margin:0}
+#ex-video{width:100%;border-radius:12px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.three{display:grid;gap:28px}
+@media(min-width:900px){.three{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,0.9fr)}}
+ul.kinds{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.kinds li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:baseline}
+ul.kinds b{font:800 13px/1 Nunito,sans-serif;background:var(--rose);color:#2a1030;border-radius:99px;padding:5px 8px;text-align:center}
+ul.kinds b.g{background:var(--gold);color:#2a1a10}
+table.poses td{padding:7px 0}
+table.poses td:first-child{font-weight:800;color:var(--gold);width:3.6em;font-variant-numeric:tabular-nums}
+table.poses td:last-child{text-align:left;font-weight:600;white-space:normal;padding-left:0}
+.pick{display:inline-flex;align-items:center;gap:10px;font:800 15px Nunito,sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.pick:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.note code{font:700 13px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+#pic-msg{color:var(--muted);font-size:15px;margin:10px 0 0;min-height:1.5em}
+a.tog{display:inline-flex;align-items:center;text-decoration:none}
+#sources .lede{color:var(--muted);max-width:68ch;margin:0}
+#src-sum{font-weight:800;margin:8px 0 0}
+#claims{display:grid;gap:16px;margin-top:18px}
+@media(min-width:900px){#claims{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.claim{background:var(--panel);border-radius:14px;padding:16px 18px;box-shadow:0 0 0 1px var(--line)}
+.claim h3{font:800 19px/1.3 'Baloo 2','Trebuchet MS',sans-serif;margin:0 0 4px}
+.claim blockquote{margin:12px 0 0;padding:0 0 0 14px;border-left:3px solid var(--violet)}
+.claim blockquote p{margin:0;font-style:italic}
+.claim .by{margin:4px 0 0;font-size:14px;color:var(--muted);font-style:normal}
+.claim .by a{color:var(--gold);font-weight:800;text-underline-offset:3px}
+.claim .ok{color:#9fe0a8;font-weight:800}
+.claim .todo{color:var(--rose);font-weight:800}
+.claim .note{font-size:14.5px}
+.hear{font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;min-height:32px;cursor:pointer;margin-top:6px}
+@media(max-width:600px){#bigplay{width:64px;height:64px}#bigplay svg{width:26px;height:26px}.seg button,.tog{padding:10px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#bigplay{box-shadow:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>What Is a Jesse Tree?<span class="chip">Sample</span></h1>
+      <p>The Jesse Tree lesson, in the same format as the Advent one: four questions and a recap. When it asks, pick a card, hang the ornaments in story order, tap the top of the tree, or teach the class. Every line's source is under the lesson.</p>
+    </div>
+  </div>
+  <div id="stage">
+    <button id="bigplay" type="button" aria-label="Play the lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></button>
+    <div id="waitbar" hidden><span id="waittext">Waiting</span><button id="skip" type="button">Skip</button></div>
+  </div>
+  <div class="bar">
+    <button id="play" class="btn" type="button">Play</button>
+    <span id="time">0:00 / 0:00</span>
+    <div class="track"><input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Lesson time"><div id="marks"></div></div>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="How it plays">
+      <button type="button" data-mode="play" aria-pressed="true">Child plays along</button>
+      <button type="button" data-mode="watch" aria-pressed="false">Watch straight through</button>
+    </div>
+    <button id="cc" class="tog" type="button" aria-pressed="true">Captions</button>
+    <button id="tags" class="tog" type="button" aria-pressed="true">Stand-in labels</button>
+    <a class="tog" href="#sources">Sources for parents</a>
+  </div>
+  <div id="chips" aria-label="Sections"></div>
+</div></section>
+
+<section class="band alt" id="sources"><div class="wrap">
+  <h2>Where this comes from</h2>
+  <p class="lede">Every line the lesson teaches, with the Church's own words behind it. Quotes are exact, never reworded, and link to where you can read them. The plain notes are ours.</p>
+  <p id="src-sum"></p>
+  <div id="claims"></div>
+</div></section>
+
+<section class="band"><div class="wrap three">
+  <div>
+    <h2>The kinds of question</h2>
+    <ul class="kinds">
+      <li><b>tap</b><span>Touch the thing in the room: "tap the top of the tree".</span></li>
+      <li><b>quiz</b><span>Pick a card. The cards light up as the voice reads them.</span></li>
+      <li><b>build</b><span>Put the pieces in, one at a time. A wrong piece wiggles and says why.</span></li>
+      <li><b>teach</b><span>You're the teacher: the right sentence is chalked on the class board.</span></li>
+      <li><b class="g">recap</b><span>At the end, every question comes back, and the answers stay on screen.</span></li>
+    </ul>
+    <p class="note">Wrong answers just wiggle and wait. Watching straight through (and the video) answers each one by itself.</p>
+  </div>
+  <div>
+    <h2>Pose frames</h2>
+    <table class="poses">
+      <tr><td>1</td><td>stand</td></tr>
+      <tr><td>2, 3</td><td>walk (two steps)</td></tr>
+      <tr><td>4</td><td>kneel</td></tr>
+      <tr><td>5</td><td>sit</td></tr>
+      <tr><td>6</td><td>wave</td></tr>
+      <tr><td>7</td><td>reach</td></tr>
+      <tr><td>8</td><td>peek</td></tr>
+      <tr><td>9</td><td>hold (green #00FF00 hand voxel)</td></tr>
+      <tr><td>10</td><td>point (new, for the host)</td></tr>
+    </table>
+    <p class="note">One &lt;body&gt;-poses.vox per character. A cue like <code>dad: point</code> picks the frame.</p>
+  </div>
+  <div>
+    <h2>Real pictures</h2>
+    <p class="note" style="margin-top:0">Icons, paintings and photos go on the wall, on the screen as a card, or on the board. Try one of yours here.</p>
+    <p><label class="pick">Try your own picture<input id="pic" type="file" accept="image/*"></label></p>
+    <p id="pic-msg" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap cols">
+  <div>
+    <h2>What's real here</h2>
+    <ul class="real">
+      <li><span class="k code">code</span><span>The prayer corner, the class board, the picture frame, the lights and the camera moves are shared with the Advent lesson. The olive tree and the ornaments are Angelio's Jesse Tree props, from your family's sheet.</span></li>
+      <li><span class="k you">yours</span><span>The grey people stand in for your host, child and class: your pose files would replace them.</span></li>
+      <li><span class="k you">yours</span><span>No voice yet: beeps and captions stand in. Record any section and only that section changes; the timings follow your take.</span></li>
+      <li><span class="k you">yours</span><span>All the wording is my placeholder, for you to rewrite. Only the quotations are fixed.</span></li>
+      <li><span class="k you">yours</span><span>"Your picture" marks where a real picture goes.</span></li>
+    </ul>
+    <h2>How big it is</h2>
+    <table>
+      <tr><td>This lesson's file (staging, cues, word timings)</td><td id="sz-lesson">–</td></tr>
+      <tr><td>The voice for it, as 48 kbps AAC</td><td id="sz-voice" class="big">–</td></tr>
+      <tr><td>The same <span id="sz-dur">0:51</span> as a 720p video</td><td id="sz-video">–</td></tr>
+      <tr><td>Player and three.js</td><td>shared</td></tr>
+    </table>
+    <p class="note">Forty lessons of about five minutes come to roughly 70 MB of voice, against several GB of video.</p>
+  </div>
+  <div>
+    <h2>The lesson file</h2>
+    <pre id="yml"># A three.js lesson in the Advent sample&#x27;s format (../lesson.yml): the same sections, cues, questions, recap and
+# `claims:` for the parents&#x27; Sources view. SAMPLE: the wording is a placeholder (Claude&#x27;s) for Shalone to rewrite; the
+# voice is beeps until his recording (or the computer voice); the people are grey stand-ins for his &lt;body&gt;-poses.vox
+# files; the pictures are &quot;your picture&quot; cards. The tree and ornaments are the ones from Angelio&#x27;s Jesse Tree (his
+# family&#x27;s &quot;Jesse Tree Adventure&quot; sheet), drawn by kit.js; his own .vox uploads of them can replace them later.
+title: What Is a Jesse Tree?
+slug: what-is-a-jesse-tree
+kicker: A Catechism lesson for Advent
+sample: true
+voice: { tts: kokoro, speaker: am_michael }
+
+images:                       # his pictures, saved with the lesson
+  jesse-window: { file: images/jesse-window.jpg, credit: Your picture }    # a Tree of Jesse (window, painting, icon)
+  david: { file: images/david.jpg, credit: Your picture }                  # Samuel anoints young David
+  nativity: { file: images/nativity.jpg, credit: Your picture }
+  forefathers: { file: images/forefathers.jpg, credit: Your picture }      # an icon of the Holy Forefathers
+
+stage:
+  set: jesse-corner           # the Advent prayer corner, with camera spots for the tree (kit.js)
+  cast:
+    dad: { body: man-beard, mark: lectern-side, standin: true }
+    kid: { body: child, mark: rug, standin: true }
+    s1:  { body: child-girl, mark: class-a, pose: sit, hidden: true, standin: true }
+    s2:  { body: child, mark: class-b, pose: sit, hidden: true, standin: true }
+  props:
+    # The olive growing from Jesse&#x27;s stump, from Angelio. hang: which ornament goes on each hook (o1..o4 low on the
+    # tree, top on the very top); more: the ornaments that pop in when `tree.more` is lit. All ids are Angelio&#x27;s.
+    tree:
+      kit: jesse-tree
+      mark: table
+      start: empty
+      hang: { o1: creation, o2: noah, o3: abraham, o4: king-david, top: nativity }
+      more: [jacob, moses, ruth, isaiah, john-baptist]
+    icon:  { kit: picture-frame, mark: icon-high, image: jesse-window }
+    board: { kit: chalkboard, mark: board, title: Jesse Tree }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead
+    say: Look, a Jesse Tree! Lots of families make one in Advent. But why is it called a Jesse Tree? The prophet Isaiah tells us.
+    cues:
+      - { at: 0, camera: tree, card: none }
+      - { at: why is it called, camera: dad, dad: point }
+
+  - id: quote
+    say: There shall come forth a shoot from the stump of Jesse, and a branch shall grow out of his roots.
+    quote: { cite: &quot;Isaiah 11:1, in Catechism 712&quot;, highlight: stump of Jesse }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: stump
+    say: &gt;-
+      A stump is what&#x27;s left when a tree is cut down. It looks finished. But Isaiah said a new branch would grow from
+      Jesse&#x27;s stump. And it did! That branch is Jesus, born into Jesse&#x27;s family.
+    cues:
+      - { at: 0, camera: stump }
+      - { at: new branch, light: tree.shoot }
+      - { at: That branch, camera: tree }
+
+  - id: who-jesse
+    say: &gt;-
+      So who was Jesse? He lived in Bethlehem. God sent the prophet Samuel to Jesse, to choose a king from among his
+      sons. But the youngest son was out tending the sheep. His name was David, and he became King David!
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+      - { at: youngest son, card: { image: david, caption: Samuel and young David } }
+      - { at: King David, card: none }
+
+  # 1. quiz: pick a card
+  - id: who-was-jesse
+    say: So, who was Jesse? One of the Three Kings, King David&#x27;s dad, or a fisherman?
+    ask:
+      choose:
+        - { text: One of the Three Kings, say: one of the Three Kings }
+        - { text: &quot;King David&#x27;s dad&quot;, say: &quot;King David&#x27;s dad&quot; }
+        - { text: A fisherman, say: a fisherman }
+      answer: 2
+      recap: { say: &quot;Who was Jesse?&quot; }
+    cues:
+      - { at: 0, camera: wide }
+
+  - id: family
+    say: &gt;-
+      Right! Jesse was King David&#x27;s dad. Their family grew and grew, and one day Jesus was born into it. Saint
+      Matthew&#x27;s Gospel lists the whole family, from Abraham all the way to Jesus.
+    cues:
+      - { at: 0, camera: tree }
+
+  - id: ornaments
+    say: &gt;-
+      On a Jesse Tree, each ornament tells a story of how God got his people ready for Jesus. God got them ready for a
+      very long time, and every story points to Jesus.
+    cues:
+      - { at: 0, camera: tree, kid: { walk: table-front } }
+
+  # 2. build: hang the ornaments in story order; a wrong one wiggles and says where it goes
+  - id: build
+    say: &gt;-
+      Let&#x27;s hang the first four, in story order! Creation came first. Then Noah&#x27;s ark, then Abraham and the stars,
+      then King David&#x27;s harp.
+    ask:
+      build:
+        - { slot: tree.o1, takes: creation, label: First }
+        - { slot: tree.o2, takes: noah, label: Second }
+        - { slot: tree.o3, takes: abraham, label: Third }
+        - { slot: tree.o4, takes: king-david, label: Fourth }
+      tray:
+        noah: { text: &quot;Noah&#x27;s ark&quot;, icon: orn-noah, wrong: &quot;Noah&#x27;s ark comes second.&quot; }
+        king-david: { text: King David, icon: orn-king-david, wrong: King David comes last. }
+        creation: { text: Creation, icon: orn-creation, wrong: Creation comes first of all! }
+        abraham: { text: Abraham, icon: orn-abraham, wrong: Abraham comes after Noah. }
+      recap:
+        say: What comes first in God&#x27;s story? Noah&#x27;s ark, Creation, or King David?
+        choose:
+          - { text: &quot;Noah&#x27;s ark&quot;, say: &quot;Noah&#x27;s ark&quot;, icon: orn-noah }
+          - { text: Creation, icon: orn-creation }
+          - { text: King David, icon: orn-king-david }
+        answer: 2
+    cues:
+      - { at: 0, camera: tree-close }
+
+  - id: more
+    say: &gt;-
+      Creation, Noah, Abraham, King David! Your family can hang one each day of Advent: Jacob, Moses, Ruth, Isaiah,
+      John the Baptist, and many more.
+    cues:
+      - { at: 0, camera: tree }
+      - { at: Jacob, light: tree.more }
+
+  # 3. tap: touch the top of the tree
+  - id: top
+    say: And who goes at the very top? Jesus! Tap the top of the tree to hang his ornament.
+    ask:
+      tap: tree.top
+      q: Tap the top of the tree.
+      hint: 4
+      auto: 1.6
+      hold: 3.5
+      then: { place: tree.top, light: tree.glow }
+      recap:
+        say: Who goes at the top of the Jesse Tree? Noah, Jesus, or Jesse?
+        choose: [Noah, Jesus, Jesse]
+        answer: 2
+    cues:
+      - { at: 0, camera: tree-top, kid: reach }
+
+  - id: hung
+    say: There he is! Jesus, born in Bethlehem. The whole story leads to him.
+    cues:
+      - { at: 0, camera: tree, dad: wave, kid: stand }
+      - { at: born in Bethlehem, card: { image: nativity, caption: The Nativity } }
+      - { at: whole story, card: none }
+
+  - id: east
+    say: &gt;-
+      In the East, Byzantine Catholics get ready for Christmas with a fast. Near the end of it come two Sundays for
+      Jesus&#x27; family. First, the Sunday of the Holy Forefathers: Jesus&#x27; ancestors. Then the Sunday before Christmas,
+      when we hear his family tree from Saint Matthew. Jesse is in it!
+    cues:
+      - { at: 0, camera: wide, dad: stand }
+      - { at: Holy Forefathers, card: { image: forefathers, caption: The Holy Forefathers } }
+      - { at: Then the Sunday, card: none, camera: dad, dad: point }
+      - { at: Jesse is in it, camera: tree, dad: stand }
+
+  - id: west
+    say: &gt;-
+      In the West, the Church prays the O Antiphons at evening prayer, from December seventeenth to the
+      twenty-third. On December nineteenth it prays: O Root of Jesse&#x27;s stem, sign of God&#x27;s love for all his people:
+      come to save us without delay!
+    cues:
+      - { at: 0, camera: window }
+      - { at: O Root, camera: tree }
+
+  # 4. teach: the child is the teacher; the right sentence is chalked on the class board
+  - id: teach
+    say: &gt;-
+      Now you&#x27;re the teacher! Your class wants to know what a Jesse Tree is. Which sentence goes on the board? It
+      tells God&#x27;s story, from Creation to Jesus. It holds the Easter eggs. Or, it&#x27;s a tree that Jesse planted.
+    ask:
+      choose:
+        - { text: &quot;A Jesse Tree tells God&#x27;s story, from Creation to Jesus.&quot;, say: &quot;It tells God&#x27;s story&quot; }
+        - { text: A Jesse Tree holds the Easter eggs., say: Easter eggs }
+        - { text: A Jesse Tree is a tree that Jesse planted., say: a tree that Jesse planted }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: &quot;What is a Jesse Tree?&quot; }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You&#x27;re a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  # 5. remember: every question above comes back, one after another
+  - id: remember
+    say: Let&#x27;s remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Hang one ornament each day, and get your heart ready for Jesus. See you next time!
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+# Where each thing the lesson teaches comes from: parents open these under the lesson. Every `text` is the source&#x27;s
+# exact words, never a paraphrase (check_sources.py checks each one and records it in sources-checked.json; a quote
+# that isn&#x27;t there shows as &quot;not checked yet&quot;). `note:` lines are ours, not quotes.
+sources:
+  - { id: ccc712, label: Catechism of the Catholic Church, url: &quot;https://www.vatican.va/archive/ENG0015/__P22.HTM&quot; }
+  - { id: ccc, label: Catechism of the Catholic Church, url: &quot;https://www.vatican.va/archive/ENG0015/__P1L.HTM&quot; }
+  - { id: samuel, label: &quot;The Bible (NABRE)&quot;, url: &quot;https://bible.usccb.org/bible/1samuel/16&quot; }
+  - { id: matthew1, label: &quot;The Bible (NABRE)&quot;, url: &quot;https://bible.usccb.org/bible/matthew/1&quot; }
+  - { id: matthew2, label: &quot;The Bible (NABRE)&quot;, url: &quot;https://bible.usccb.org/bible/matthew/2&quot; }
+  - id: cop
+    label: &quot;Christ – Our Pascha: Catechism of the Ukrainian Catholic Church&quot;
+    file: ../sources-local/ugcc-catechism.txt     # made on the Mac: pdftotext -layout &lt;the PDF&gt; ../sources-local/ugcc-catechism.txt
+    url: &quot;https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf&quot;
+  - { id: oca, label: &quot;Orthodox Church in America: Sunday of the Holy Forefathers&quot;, url: &quot;https://www.oca.org/saints/lives/2005/12/11/80-sunday-of-the-forefathers&quot; }
+  - { id: ststephen, label: &quot;St. Stephen Byzantine Catholic Church&quot;, url: &quot;https://saintstephenbyzantine.church/the-sunday-before-the-nativity-the-sunday-of-the-ancestors-of-christ-tone-3/&quot; }
+  - id: stgeorge
+    label: &quot;St. George Melkite Catholic Church, Milwaukee: bulletin for December 21, 2025&quot;
+    file: ../sources-local/st-george-bulletin-2025-12-21.txt   # a PDF: pdftotext it there to let check_sources.py read it
+    url: &quot;https://byzantinemilwaukee.com/wp-content/uploads/bulletins/2025-12-21_Bulletin.pdf&quot;
+  - { id: antiphons, label: &quot;United States Conference of Catholic Bishops: O Antiphons of Advent&quot;, url: &quot;https://www.usccb.org/prayers/o-antiphons-advent&quot; }
+
+claims:
+  - says: The Jesse Tree is named for Isaiah&#x27;s words about a shoot from the stump of Jesse.
+    in: [lead, quote, stump]
+    quotes:
+      - { from: ccc712, cite: &quot;CCC 712 (Isaiah 11:1)&quot;, text: &quot;There shall come forth a shoot from the stump of Jesse, and a branch shall grow out of his roots.&quot; }
+    note: &gt;-
+      The Catechism quotes Isaiah 11:1 in a paragraph about the Messiah God&#x27;s people were waiting for. The Jesse Tree
+      itself is a home custom, not a Church service.
+
+  - says: Jesse lived in Bethlehem, and God chose a king from among his sons. The youngest was David, the shepherd.
+    in: [who-jesse, who-was-jesse]
+    quotes:
+      - { from: samuel, cite: 1 Samuel 16:1, text: &quot;I am sending you to Jesse of Bethlehem, for from among his sons I have decided on a king.&quot; }
+      - { from: samuel, cite: 1 Samuel 16:11, text: &quot;There is still the youngest, but he is tending the sheep.&quot; }
+      - { from: matthew1, cite: Matthew 1:6, text: &quot;Jesse the father of David the king.&quot; }
+    note: 1 Samuel 16:12-13 goes on to tell how Samuel anointed that youngest son, David.
+
+  - says: Jesus was born into Jesse&#x27;s family, and Saint Matthew lists it from Abraham to Jesus.
+    in: [stump, family]
+    quotes:
+      - { from: matthew1, cite: Matthew 1:1, text: &quot;The book of the genealogy of Jesus Christ, the son of David, the son of Abraham.&quot; }
+      - { from: matthew1, cite: Matthew 1:6, text: &quot;Jesse the father of David the king.&quot; }
+      - { from: matthew1, cite: Matthew 1:16, text: &quot;Jacob the father of Joseph, the husband of Mary. Of her was born Jesus who is called the Messiah.&quot; }
+
+  - says: God got his people ready for Jesus for a very long time, and every story points to him.
+    in: [ornaments, more]
+    quotes:
+      - { from: ccc, cite: CCC 522, text: &quot;The coming of God&#x27;s Son to earth is an event of such immensity that God willed to prepare for it over centuries. He makes everything converge on Christ: all the rituals and sacrifices, figures and symbols of the \&quot;First Covenant\&quot;.&quot; }
+      - { from: ccc, cite: CCC 524, text: &quot;When the Church celebrates the liturgy of Advent each year, she makes present this ancient expectancy of the Messiah, for by sharing in the long preparation for the Saviour&#x27;s first coming, the faithful renew their ardent desire for his second coming.&quot; }
+    note: &gt;-
+      The ornaments and their order come from your family&#x27;s Jesse Tree Adventure sheet, the same 28 as on Angelio&#x27;s
+      Jesse Tree. Families use different lists.
+
+  - says: The story goes in order. Creation, then Noah, then Abraham, then King David.
+    in: [build]
+    quotes: []
+    note: &gt;-
+      This is the Bible&#x27;s own order: Creation (Genesis 1), Noah (Genesis 6), Abraham (Genesis 12), and God&#x27;s promise
+      to King David (2 Samuel 7).
+
+  - says: Jesus goes at the top. He was born in Bethlehem, and the whole story leads to him.
+    in: [top, hung]
+    quotes:
+      - { from: matthew2, cite: Matthew 2:1, text: &quot;When Jesus was born in Bethlehem of Judea, in the days of King Herod&quot; }
+      - { from: matthew1, cite: Matthew 1:16, text: &quot;Jacob the father of Joseph, the husband of Mary. Of her was born Jesus who is called the Messiah.&quot; }
+    note: Hanging the Nativity ornament last, at the top, is part of the custom; the sheet ends with it.
+
+  - says: In the East, Byzantine Catholics get ready for Christmas with a fast.
+    in: [east]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 175, text: &quot;During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ&quot; }
+
+  - says: Two Sundays before Christmas remember Jesus&#x27; family. On the Sunday before Christmas we hear his family tree from Saint Matthew.
+    in: [east]
+    quotes:
+      - { from: oca, cite: &quot;OCA, Sunday of the Forefathers&quot;, text: &quot;The Sunday that falls between December 11-17 is known as the Sunday of the Holy Forefathers. These are the ancestors of Christ according to the flesh&quot; }
+      - { from: ststephen, cite: &quot;St. Stephen&#x27;s parish page&quot;, text: &quot;The Sunday before the Nativity. The Sunday of the Ancestors of Christ.&quot; }
+      - { from: stgeorge, cite: &quot;St. George bulletin, page 2&quot;, text: &quot;Gospel: Genealogy, Mt 1:1-25&quot; }
+    note: &gt;-
+      The OCA is Orthodox; Byzantine Catholics keep the same two Sundays. We didn&#x27;t find them in Christ – Our Pascha
+      (only its Nativity Fast pages were read). The St. George quote was read from the bulletin PDF, page 2.
+
+  - says: In the West, the Church prays the O Antiphons from December 17 to 23, and December 19&#x27;s is O Root of Jesse.
+    in: [west]
+    quotes:
+      - { from: antiphons, cite: &quot;USCCB, O Antiphons&quot;, text: &quot;They are the antiphons that accompany the Magnificat canticle of Evening Prayer from December 17-23.&quot; }
+      - { from: antiphons, cite: &quot;USCCB, December 19&quot;, text: &quot;O Root of Jesse’s stem, sign of God’s love for all his people: come to save us without delay!&quot; }
+
+  - says: A Jesse Tree tells God&#x27;s story, from Creation to Jesus.
+    in: [teach]
+    quotes:
+      - { from: ccc, cite: CCC 522, text: &quot;The coming of God&#x27;s Son to earth is an event of such immensity that God willed to prepare for it over centuries. He makes everything converge on Christ: all the rituals and sacrifices, figures and symbols of the \&quot;First Covenant\&quot;.&quot; }
+    note: The Jesse Tree is a family custom; the Catechism teaches the long preparation it tells.
+</pre>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap ex">
+  <div>
+    <h2>Save it as a video</h2>
+    <p>For a TV, a USB stick or a DVD. The lesson plays straight through (each question answers itself), and this browser draws it frame by frame into a 1280×720 MP4 with the sound. It takes about a minute in Chrome or Edge on a computer.</p>
+    <div class="row">
+      <button id="export" class="btn" type="button">Make the MP4</button>
+      <button id="ex-cancel" class="btn ghost" type="button" hidden>Stop</button>
+      <button id="ex-save" class="btn" type="button" hidden>Save MP4</button>
+    </div>
+    <progress id="ex-bar" max="1" value="0"></progress>
+    <p id="ex-msg" aria-live="polite"></p>
+  </div>
+  <video id="ex-video" controls playsinline hidden></video>
+</div></section>
+
+<script type="application/json" id="lesson-data">{"title":"What Is a Jesse Tree?","slug":"what-is-a-jesse-tree","kicker":"A Catechism lesson for Advent","sample":true,"voice":{"tts":"kokoro","speaker":"am_michael"},"images":{"jesse-window":{"file":"images/jesse-window.jpg","credit":"Your picture"},"david":{"file":"images/david.jpg","credit":"Your picture"},"nativity":{"file":"images/nativity.jpg","credit":"Your picture"},"forefathers":{"file":"images/forefathers.jpg","credit":"Your picture"}},"stage":{"set":"jesse-corner","cast":{"dad":{"body":"man-beard","mark":"lectern-side","standin":true},"kid":{"body":"child","mark":"rug","standin":true},"s1":{"body":"child-girl","mark":"class-a","pose":"sit","hidden":true,"standin":true},"s2":{"body":"child","mark":"class-b","pose":"sit","hidden":true,"standin":true}},"props":{"tree":{"kit":"jesse-tree","mark":"table","start":"empty","hang":{"o1":"creation","o2":"noah","o3":"abraham","o4":"king-david","top":"nativity"},"more":["jacob","moses","ruth","isaiah","john-baptist"]},"icon":{"kit":"picture-frame","mark":"icon-high","image":"jesse-window"},"board":{"kit":"chalkboard","mark":"board","title":"Jesse Tree"}}},"sections":[{"id":"title","hold":3.2,"cues":[{"at":0,"camera":"wide","card":"title"}]},{"id":"lead","say":"Look, a Jesse Tree! Lots of families make one in Advent. But why is it called a Jesse Tree? The prophet Isaiah tells us.","cues":[{"at":0,"camera":"tree","card":"none"},{"at":"why is it called","camera":"dad","dad":"point"}],"words":[[0.35,0.663,"Look,"],[0.97,1.159,"a"],[1.175,1.529,"Jesse"],[1.56,1.873,"Tree!"],[2.4,2.713,"Lots"],[2.74,2.97,"of"],[2.99,3.468,"families"],[3.51,3.823,"make"],[3.85,4.121,"one"],[4.145,4.375,"in"],[4.395,4.791,"Advent."],[5.325,5.596,"But"],[5.62,5.891,"why"],[5.915,6.145,"is"],[6.165,6.395,"it"],[6.415,6.811,"called"],[6.845,7.034,"a"],[7.05,7.404,"Jesse"],[7.435,7.748,"Tree?"],[8.275,8.546,"The"],[8.57,9.007,"prophet"],[9.045,9.441,"Isaiah"],[9.475,9.829,"tells"],[9.86,10.09,"us."]]},{"id":"quote","say":"There shall come forth a shoot from the stump of Jesse, and a branch shall grow out of his roots.","quote":{"cite":"Isaiah 11:1, in Catechism 712","highlight":"stump of Jesse"},"cues":[{"at":0,"camera":"lectern","card":"quote","dad":"stand"},{"at":"end","card":"none"}],"words":[[0.35,0.744,"There"],[0.778,1.171,"shall"],[1.206,1.553,"come"],[1.583,1.977,"forth"],[2.011,2.221,"a"],[2.239,2.632,"shoot"],[2.667,3.014,"from"],[3.044,3.346,"the"],[3.372,3.766,"stump"],[3.8,4.056,"of"],[4.078,4.471,"Jesse,"],[4.786,5.087,"and"],[5.113,5.323,"a"],[5.341,5.781,"branch"],[5.819,6.212,"shall"],[6.247,6.594,"grow"],[6.624,6.926,"out"],[6.952,7.208,"of"],[7.23,7.532,"his"],[7.558,7.951,"roots."]]},{"id":"stump","say":"A stump is what's left when a tree is cut down. It looks finished. But Isaiah said a new branch would grow from Jesse's stump. And it did! That branch is Jesus, born into Jesse's family.","cues":[{"at":0,"camera":"stump"},{"at":"new branch","light":"tree.shoot"},{"at":"That branch","camera":"tree"}],"words":[[0.35,0.539,"A"],[0.555,0.909,"stump"],[0.94,1.17,"is"],[1.19,1.586,"what's"],[1.62,1.933,"left"],[1.96,2.273,"when"],[2.3,2.489,"a"],[2.505,2.818,"tree"],[2.845,3.075,"is"],[3.095,3.366,"cut"],[3.39,3.703,"down."],[4.23,4.46,"It"],[4.48,4.834,"looks"],[4.865,5.343,"finished."],[5.885,6.156,"But"],[6.18,6.576,"Isaiah"],[6.61,6.923,"said"],[6.95,7.139,"a"],[7.155,7.426,"new"],[7.45,7.846,"branch"],[7.88,8.234,"would"],[8.265,8.578,"grow"],[8.605,8.918,"from"],[8.945,9.382,"Jesse's"],[9.42,9.774,"stump."],[10.305,10.576,"And"],[10.6,10.83,"it"],[10.85,11.121,"did!"],[11.645,11.958,"That"],[11.985,12.381,"branch"],[12.415,12.645,"is"],[12.665,13.019,"Jesus,"],[13.33,13.643,"born"],[13.67,13.983,"into"],[14.01,14.447,"Jesse's"],[14.485,14.881,"family."]]},{"id":"who-jesse","say":"So who was Jesse? He lived in Bethlehem. God sent the prophet Samuel to Jesse, to choose a king from among his sons. But the youngest son was out tending the sheep. His name was David, and he became King David!","cues":[{"at":0,"camera":"wide","kid":"stand"},{"at":"youngest son","card":{"image":"david","caption":"Samuel and young David"}},{"at":"King David","card":"none"}],"words":[[0.35,0.58,"So"],[0.6,0.871,"who"],[0.895,1.166,"was"],[1.19,1.544,"Jesse?"],[2.075,2.305,"He"],[2.325,2.679,"lived"],[2.71,2.94,"in"],[2.96,3.48,"Bethlehem."],[4.025,4.296,"God"],[4.32,4.633,"sent"],[4.66,4.931,"the"],[4.955,5.392,"prophet"],[5.43,5.826,"Samuel"],[5.86,6.09,"to"],[6.11,6.464,"Jesse,"],[6.775,7.005,"to"],[7.025,7.421,"choose"],[7.455,7.644,"a"],[7.66,7.973,"king"],[8.0,8.313,"from"],[8.34,8.694,"among"],[8.725,8.996,"his"],[9.02,9.333,"sons."],[9.86,10.131,"But"],[10.155,10.426,"the"],[10.45,10.928,"youngest"],[10.97,11.241,"son"],[11.265,11.536,"was"],[11.56,11.831,"out"],[11.855,12.292,"tending"],[12.33,12.601,"the"],[12.625,12.979,"sheep."],[13.51,13.781,"His"],[13.805,14.118,"name"],[14.145,14.416,"was"],[14.44,14.794,"David,"],[15.105,15.376,"and"],[15.4,15.63,"he"],[15.65,16.046,"became"],[16.08,16.393,"King"],[16.42,16.774,"David!"]]},{"id":"who-was-jesse","say":"So, who was Jesse? One of the Three Kings, King David's dad, or a fisherman?","ask":{"choose":[{"text":"One of the Three Kings","say":"one of the Three Kings"},{"text":"King David's dad","say":"King David's dad"},{"text":"A fisherman","say":"a fisherman"}],"answer":2,"recap":{"say":"Who was Jesse?","words":[[0.35,0.621,"Who"],[0.645,0.916,"was"],[0.94,1.294,"Jesse?"]]}},"cues":[{"at":0,"camera":"wide"}],"words":[[0.35,0.58,"So,"],[0.88,1.151,"who"],[1.175,1.446,"was"],[1.47,1.824,"Jesse?"],[2.355,2.626,"One"],[2.65,2.88,"of"],[2.9,3.171,"the"],[3.195,3.549,"Three"],[3.58,3.934,"Kings,"],[4.245,4.558,"King"],[4.585,5.022,"David's"],[5.06,5.331,"dad,"],[5.635,5.865,"or"],[5.885,6.074,"a"],[6.09,6.61,"fisherman?"]]},{"id":"family","say":"Right! Jesse was King David's dad. Their family grew and grew, and one day Jesus was born into it. Saint Matthew's Gospel lists the whole family, from Abraham all the way to Jesus.","cues":[{"at":0,"camera":"tree"}],"words":[[0.35,0.704,"Right!"],[1.235,1.589,"Jesse"],[1.62,1.891,"was"],[1.915,2.228,"King"],[2.255,2.692,"David's"],[2.73,3.001,"dad."],[3.525,3.879,"Their"],[3.91,4.306,"family"],[4.34,4.653,"grew"],[4.68,4.951,"and"],[4.975,5.288,"grew,"],[5.595,5.866,"and"],[5.89,6.161,"one"],[6.185,6.456,"day"],[6.48,6.834,"Jesus"],[6.865,7.136,"was"],[7.16,7.473,"born"],[7.5,7.813,"into"],[7.84,8.07,"it."],[8.59,8.944,"Saint"],[8.975,9.495,"Matthew's"],[9.54,9.936,"Gospel"],[9.97,10.324,"lists"],[10.355,10.626,"the"],[10.65,11.004,"whole"],[11.035,11.431,"family,"],[11.745,12.058,"from"],[12.085,12.522,"Abraham"],[12.56,12.831,"all"],[12.855,13.126,"the"],[13.15,13.421,"way"],[13.445,13.675,"to"],[13.695,14.049,"Jesus."]]},{"id":"ornaments","say":"On a Jesse Tree, each ornament tells a story of how God got his people ready for Jesus. God got them ready for a very long time, and every story points to Jesus.","cues":[{"at":0,"camera":"tree","kid":{"walk":"table-front"}}],"words":[[0.35,0.58,"On"],[0.6,0.789,"a"],[0.805,1.159,"Jesse"],[1.19,1.503,"Tree,"],[1.81,2.123,"each"],[2.15,2.628,"ornament"],[2.67,3.024,"tells"],[3.055,3.244,"a"],[3.26,3.614,"story"],[3.645,3.875,"of"],[3.895,4.166,"how"],[4.19,4.461,"God"],[4.485,4.756,"got"],[4.78,5.051,"his"],[5.075,5.471,"people"],[5.505,5.859,"ready"],[5.89,6.161,"for"],[6.185,6.539,"Jesus."],[7.07,7.341,"God"],[7.365,7.636,"got"],[7.66,7.973,"them"],[8.0,8.354,"ready"],[8.385,8.656,"for"],[8.68,8.869,"a"],[8.885,9.198,"very"],[9.225,9.538,"long"],[9.565,9.878,"time,"],[10.185,10.456,"and"],[10.48,10.834,"every"],[10.865,11.219,"story"],[11.25,11.646,"points"],[11.68,11.91,"to"],[11.93,12.284,"Jesus."]]},{"id":"build","say":"Let's hang the first four, in story order! Creation came first. Then Noah's ark, then Abraham and the stars, then King David's harp.","ask":{"build":[{"slot":"tree.o1","takes":"creation","label":"First"},{"slot":"tree.o2","takes":"noah","label":"Second"},{"slot":"tree.o3","takes":"abraham","label":"Third"},{"slot":"tree.o4","takes":"king-david","label":"Fourth"}],"tray":{"noah":{"text":"Noah's ark","icon":"orn-noah","wrong":"Noah's ark comes second."},"king-david":{"text":"King David","icon":"orn-king-david","wrong":"King David comes last."},"creation":{"text":"Creation","icon":"orn-creation","wrong":"Creation comes first of all!"},"abraham":{"text":"Abraham","icon":"orn-abraham","wrong":"Abraham comes after Noah."}},"recap":{"say":"What comes first in God's story? Noah's ark, Creation, or King David?","choose":[{"text":"Noah's ark","say":"Noah's ark","icon":"orn-noah"},{"text":"Creation","icon":"orn-creation"},{"text":"King David","icon":"orn-king-david"}],"answer":2,"words":[[0.35,0.663,"What"],[0.69,1.044,"comes"],[1.075,1.429,"first"],[1.46,1.69,"in"],[1.71,2.064,"God's"],[2.095,2.449,"story?"],[2.98,3.376,"Noah's"],[3.41,3.681,"ark,"],[3.985,4.463,"Creation,"],[4.785,5.015,"or"],[5.035,5.348,"King"],[5.375,5.729,"David?"]]}},"cues":[{"at":0,"camera":"tree-close"}],"words":[[0.35,0.704,"Let's"],[0.735,1.048,"hang"],[1.075,1.346,"the"],[1.37,1.724,"first"],[1.755,2.068,"four,"],[2.375,2.605,"in"],[2.625,2.979,"story"],[3.01,3.364,"order!"],[3.895,4.373,"Creation"],[4.415,4.728,"came"],[4.755,5.109,"first."],[5.64,5.953,"Then"],[5.98,6.376,"Noah's"],[6.41,6.681,"ark,"],[6.985,7.298,"then"],[7.325,7.762,"Abraham"],[7.8,8.071,"and"],[8.095,8.366,"the"],[8.39,8.744,"stars,"],[9.055,9.368,"then"],[9.395,9.708,"King"],[9.735,10.172,"David's"],[10.21,10.523,"harp."]]},{"id":"more","say":"Creation, Noah, Abraham, King David! Your family can hang one each day of Advent: Jacob, Moses, Ruth, Isaiah, John the Baptist, and many more.","cues":[{"at":0,"camera":"tree"},{"at":"Jacob","light":"tree.more"}],"words":[[0.35,0.828,"Creation,"],[1.15,1.463,"Noah,"],[1.77,2.207,"Abraham,"],[2.525,2.838,"King"],[2.865,3.219,"David!"],[3.75,4.063,"Your"],[4.09,4.486,"family"],[4.52,4.791,"can"],[4.815,5.128,"hang"],[5.155,5.426,"one"],[5.45,5.763,"each"],[5.79,6.061,"day"],[6.085,6.315,"of"],[6.335,6.731,"Advent:"],[6.765,7.119,"Jacob,"],[7.43,7.784,"Moses,"],[8.095,8.408,"Ruth,"],[8.715,9.111,"Isaiah,"],[9.425,9.738,"John"],[9.765,10.036,"the"],[10.06,10.497,"Baptist,"],[10.815,11.086,"and"],[11.11,11.423,"many"],[11.45,11.763,"more."]]},{"id":"top","say":"And who goes at the very top? Jesus! Tap the top of the tree to hang his ornament.","ask":{"tap":"tree.top","q":"Tap the top of the tree.","hint":4,"auto":1.6,"hold":3.5,"then":{"place":"tree.top","light":"tree.glow"},"recap":{"say":"Who goes at the top of the Jesse Tree? Noah, Jesus, or Jesse?","choose":["Noah","Jesus","Jesse"],"answer":2,"words":[[0.35,0.621,"Who"],[0.645,0.958,"goes"],[0.985,1.215,"at"],[1.235,1.506,"the"],[1.53,1.801,"top"],[1.825,2.055,"of"],[2.075,2.346,"the"],[2.37,2.724,"Jesse"],[2.755,3.068,"Tree?"],[3.595,3.908,"Noah,"],[4.215,4.569,"Jesus,"],[4.88,5.11,"or"],[5.13,5.484,"Jesse?"]]}},"cues":[{"at":0,"camera":"tree-top","kid":"reach"}],"words":[[0.35,0.621,"And"],[0.645,0.916,"who"],[0.94,1.253,"goes"],[1.28,1.51,"at"],[1.53,1.801,"the"],[1.825,2.138,"very"],[2.165,2.436,"top?"],[2.96,3.314,"Jesus!"],[3.845,4.116,"Tap"],[4.14,4.411,"the"],[4.435,4.706,"top"],[4.73,4.96,"of"],[4.98,5.251,"the"],[5.275,5.588,"tree"],[5.615,5.845,"to"],[5.865,6.178,"hang"],[6.205,6.476,"his"],[6.5,6.978,"ornament."]]},{"id":"hung","say":"There he is! Jesus, born in Bethlehem. The whole story leads to him.","cues":[{"at":0,"camera":"tree","dad":"wave","kid":"stand"},{"at":"born in Bethlehem","card":{"image":"nativity","caption":"The Nativity"}},{"at":"whole story","card":"none"}],"words":[[0.35,0.704,"There"],[0.735,0.965,"he"],[0.985,1.215,"is!"],[1.735,2.089,"Jesus,"],[2.4,2.713,"born"],[2.74,2.97,"in"],[2.99,3.51,"Bethlehem."],[4.055,4.326,"The"],[4.35,4.704,"whole"],[4.735,5.089,"story"],[5.12,5.474,"leads"],[5.505,5.735,"to"],[5.755,6.026,"him."]]},{"id":"east","say":"In the East, Byzantine Catholics get ready for Christmas with a fast. Near the end of it come two Sundays for Jesus' family. First, the Sunday of the Holy Forefathers: Jesus' ancestors. Then the Sunday before Christmas, when we hear his family tree from Saint Matthew. Jesse is in it!","cues":[{"at":0,"camera":"wide","dad":"stand"},{"at":"Holy Forefathers","card":{"image":"forefathers","caption":"The Holy Forefathers"}},{"at":"Then the Sunday","card":"none","camera":"dad","dad":"point"},{"at":"Jesse is in it","camera":"tree","dad":"stand"}],"words":[[0.35,0.58,"In"],[0.6,0.871,"the"],[0.895,1.208,"East,"],[1.515,2.035,"Byzantine"],[2.08,2.6,"Catholics"],[2.645,2.916,"get"],[2.94,3.294,"ready"],[3.325,3.596,"for"],[3.62,4.14,"Christmas"],[4.185,4.498,"with"],[4.525,4.714,"a"],[4.73,5.043,"fast."],[5.57,5.883,"Near"],[5.91,6.181,"the"],[6.205,6.476,"end"],[6.5,6.73,"of"],[6.75,6.98,"it"],[7.0,7.313,"come"],[7.34,7.611,"two"],[7.635,8.072,"Sundays"],[8.11,8.381,"for"],[8.405,8.801,"Jesus'"],[8.835,9.231,"family."],[9.765,10.119,"First,"],[10.43,10.701,"the"],[10.725,11.121,"Sunday"],[11.155,11.385,"of"],[11.405,11.676,"the"],[11.7,12.013,"Holy"],[12.04,12.643,"Forefathers:"],[12.695,13.091,"Jesus'"],[13.125,13.645,"ancestors."],[14.19,14.503,"Then"],[14.53,14.801,"the"],[14.825,15.221,"Sunday"],[15.255,15.651,"before"],[15.685,16.205,"Christmas,"],[16.53,16.843,"when"],[16.87,17.1,"we"],[17.12,17.433,"hear"],[17.46,17.731,"his"],[17.755,18.151,"family"],[18.185,18.498,"tree"],[18.525,18.838,"from"],[18.865,19.219,"Saint"],[19.25,19.687,"Matthew."],[20.225,20.579,"Jesse"],[20.61,20.84,"is"],[20.86,21.09,"in"],[21.11,21.34,"it!"]]},{"id":"west","say":"In the West, the Church prays the O Antiphons at evening prayer, from December seventeenth to the twenty-third. On December nineteenth it prays: O Root of Jesse's stem, sign of God's love for all his people: come to save us without delay!","cues":[{"at":0,"camera":"window"},{"at":"O Root","camera":"tree"}],"words":[[0.35,0.58,"In"],[0.6,0.871,"the"],[0.895,1.208,"West,"],[1.515,1.786,"the"],[1.81,2.206,"Church"],[2.24,2.594,"prays"],[2.625,2.896,"the"],[2.92,3.109,"O"],[3.125,3.645,"Antiphons"],[3.69,3.92,"at"],[3.94,4.377,"evening"],[4.415,4.811,"prayer,"],[5.125,5.438,"from"],[5.465,5.943,"December"],[5.985,6.588,"seventeenth"],[6.64,6.87,"to"],[6.89,7.161,"the"],[7.185,7.788,"twenty-third."],[8.34,8.57,"On"],[8.59,9.068,"December"],[9.11,9.671,"nineteenth"],[9.72,9.95,"it"],[9.97,10.324,"prays:"],[10.355,10.544,"O"],[10.56,10.873,"Root"],[10.9,11.13,"of"],[11.15,11.587,"Jesse's"],[11.625,11.938,"stem,"],[12.245,12.558,"sign"],[12.585,12.815,"of"],[12.835,13.189,"God's"],[13.22,13.533,"love"],[13.56,13.831,"for"],[13.855,14.126,"all"],[14.15,14.421,"his"],[14.445,14.841,"people:"],[14.875,15.188,"come"],[15.215,15.445,"to"],[15.465,15.778,"save"],[15.805,16.035,"us"],[16.055,16.492,"without"],[16.53,16.884,"delay!"]]},{"id":"teach","say":"Now you're the teacher! Your class wants to know what a Jesse Tree is. Which sentence goes on the board? It tells God's story, from Creation to Jesus. It holds the Easter eggs. Or, it's a tree that Jesse planted.","ask":{"choose":[{"text":"A Jesse Tree tells God's story, from Creation to Jesus.","say":"It tells God's story"},{"text":"A Jesse Tree holds the Easter eggs.","say":"Easter eggs"},{"text":"A Jesse Tree is a tree that Jesse planted.","say":"a tree that Jesse planted"}],"answer":1,"write":"board","hold":4.4,"then":{"kid":"reach","s1":"wave","s2":"wave"},"recap":{"say":"What is a Jesse Tree?","words":[[0.35,0.663,"What"],[0.69,0.92,"is"],[0.94,1.129,"a"],[1.145,1.499,"Jesse"],[1.53,1.843,"Tree?"]]}},"cues":[{"at":0,"camera":"class","show":["s1","s2"],"kid":{"walk":"board-side"},"dad":"stand"},{"at":"Which sentence","camera":"board"}],"words":[[0.35,0.621,"Now"],[0.645,1.041,"you're"],[1.075,1.346,"the"],[1.37,1.807,"teacher!"],[2.345,2.658,"Your"],[2.685,3.039,"class"],[3.07,3.424,"wants"],[3.455,3.685,"to"],[3.705,4.018,"know"],[4.045,4.358,"what"],[4.385,4.574,"a"],[4.59,4.944,"Jesse"],[4.975,5.288,"Tree"],[5.315,5.545,"is."],[6.065,6.419,"Which"],[6.45,6.928,"sentence"],[6.97,7.283,"goes"],[7.31,7.54,"on"],[7.56,7.831,"the"],[7.855,8.209,"board?"],[8.74,8.97,"It"],[8.99,9.344,"tells"],[9.375,9.729,"God's"],[9.76,10.114,"story,"],[10.425,10.738,"from"],[10.765,11.243,"Creation"],[11.285,11.515,"to"],[11.535,11.889,"Jesus."],[12.42,12.65,"It"],[12.67,13.024,"holds"],[13.055,13.326,"the"],[13.35,13.746,"Easter"],[13.78,14.093,"eggs."],[14.62,14.85,"Or,"],[15.15,15.463,"it's"],[15.49,15.679,"a"],[15.695,16.008,"tree"],[16.035,16.348,"that"],[16.375,16.729,"Jesse"],[16.76,17.197,"planted."]]},{"id":"taught","say":"Your class learned it! You're a great teacher.","cues":[{"at":0,"camera":"class"}],"words":[[0.35,0.663,"Your"],[0.69,1.044,"class"],[1.075,1.512,"learned"],[1.55,1.78,"it!"],[2.3,2.696,"You're"],[2.73,2.919,"a"],[2.935,3.289,"great"],[3.32,3.757,"teacher."]]},{"id":"remember","say":"Let's remember! Four quick questions.","recap":"all","cues":[{"at":0,"camera":"wide","s1":"sit","s2":"sit","kid":"stand"}],"words":[[0.35,0.704,"Let's"],[0.735,1.213,"remember!"],[1.755,2.068,"Four"],[2.095,2.449,"quick"],[2.48,3.0,"questions."]]},{"id":"goodbye","say":"Great remembering! Hang one ornament each day, and get your heart ready for Jesus. See you next time!","cues":[{"at":0,"camera":"end","dad":"wave"}],"words":[[0.35,0.704,"Great"],[0.735,1.338,"remembering!"],[1.89,2.203,"Hang"],[2.23,2.501,"one"],[2.525,3.003,"ornament"],[3.045,3.358,"each"],[3.385,3.656,"day,"],[3.96,4.231,"and"],[4.255,4.526,"get"],[4.55,4.863,"your"],[4.89,5.244,"heart"],[5.275,5.629,"ready"],[5.66,5.931,"for"],[5.955,6.309,"Jesus."],[6.84,7.111,"See"],[7.135,7.406,"you"],[7.43,7.743,"next"],[7.77,8.083,"time!"]]}],"sources":[{"id":"ccc712","label":"Catechism of the Catholic Church","url":"https://www.vatican.va/archive/ENG0015/__P22.HTM"},{"id":"ccc","label":"Catechism of the Catholic Church","url":"https://www.vatican.va/archive/ENG0015/__P1L.HTM"},{"id":"samuel","label":"The Bible (NABRE)","url":"https://bible.usccb.org/bible/1samuel/16"},{"id":"matthew1","label":"The Bible (NABRE)","url":"https://bible.usccb.org/bible/matthew/1"},{"id":"matthew2","label":"The Bible (NABRE)","url":"https://bible.usccb.org/bible/matthew/2"},{"id":"cop","label":"Christ \u2013 Our Pascha: Catechism of the Ukrainian Catholic Church","file":"../sources-local/ugcc-catechism.txt","url":"https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"},{"id":"oca","label":"Orthodox Church in America: Sunday of the Holy Forefathers","url":"https://www.oca.org/saints/lives/2005/12/11/80-sunday-of-the-forefathers"},{"id":"ststephen","label":"St. Stephen Byzantine Catholic Church","url":"https://saintstephenbyzantine.church/the-sunday-before-the-nativity-the-sunday-of-the-ancestors-of-christ-tone-3/"},{"id":"stgeorge","label":"St. George Melkite Catholic Church, Milwaukee: bulletin for December 21, 2025","file":"../sources-local/st-george-bulletin-2025-12-21.txt","url":"https://byzantinemilwaukee.com/wp-content/uploads/bulletins/2025-12-21_Bulletin.pdf"},{"id":"antiphons","label":"United States Conference of Catholic Bishops: O Antiphons of Advent","url":"https://www.usccb.org/prayers/o-antiphons-advent"}],"claims":[{"says":"The Jesse Tree is named for Isaiah's words about a shoot from the stump of Jesse.","in":["lead","quote","stump"],"quotes":[{"from":"ccc712","cite":"CCC 712 (Isaiah 11:1)","text":"There shall come forth a shoot from the stump of Jesse, and a branch shall grow out of his roots.","checked":"2026-12-07"}],"note":"The Catechism quotes Isaiah 11:1 in a paragraph about the Messiah God's people were waiting for. The Jesse Tree itself is a home custom, not a Church service."},{"says":"Jesse lived in Bethlehem, and God chose a king from among his sons. The youngest was David, the shepherd.","in":["who-jesse","who-was-jesse"],"quotes":[{"from":"samuel","cite":"1 Samuel 16:1","text":"I am sending you to Jesse of Bethlehem, for from among his sons I have decided on a king.","checked":"2026-12-07"},{"from":"samuel","cite":"1 Samuel 16:11","text":"There is still the youngest, but he is tending the sheep.","checked":"2026-12-07"},{"from":"matthew1","cite":"Matthew 1:6","text":"Jesse the father of David the king.","checked":"2026-12-07"}],"note":"1 Samuel 16:12-13 goes on to tell how Samuel anointed that youngest son, David."},{"says":"Jesus was born into Jesse's family, and Saint Matthew lists it from Abraham to Jesus.","in":["stump","family"],"quotes":[{"from":"matthew1","cite":"Matthew 1:1","text":"The book of the genealogy of Jesus Christ, the son of David, the son of Abraham.","checked":"2026-12-07"},{"from":"matthew1","cite":"Matthew 1:6","text":"Jesse the father of David the king.","checked":"2026-12-07"},{"from":"matthew1","cite":"Matthew 1:16","text":"Jacob the father of Joseph, the husband of Mary. Of her was born Jesus who is called the Messiah.","checked":"2026-12-07"}]},{"says":"God got his people ready for Jesus for a very long time, and every story points to him.","in":["ornaments","more"],"quotes":[{"from":"ccc","cite":"CCC 522","text":"The coming of God's Son to earth is an event of such immensity that God willed to prepare for it over centuries. He makes everything converge on Christ: all the rituals and sacrifices, figures and symbols of the \"First Covenant\".","checked":"2026-12-07"},{"from":"ccc","cite":"CCC 524","text":"When the Church celebrates the liturgy of Advent each year, she makes present this ancient expectancy of the Messiah, for by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.","checked":"2026-12-07"}],"note":"The ornaments and their order come from your family's Jesse Tree Adventure sheet, the same 28 as on Angelio's Jesse Tree. Families use different lists."},{"says":"The story goes in order. Creation, then Noah, then Abraham, then King David.","in":["build"],"quotes":[],"note":"This is the Bible's own order: Creation (Genesis 1), Noah (Genesis 6), Abraham (Genesis 12), and God's promise to King David (2 Samuel 7)."},{"says":"Jesus goes at the top. He was born in Bethlehem, and the whole story leads to him.","in":["top","hung"],"quotes":[{"from":"matthew2","cite":"Matthew 2:1","text":"When Jesus was born in Bethlehem of Judea, in the days of King Herod","checked":"2026-12-07"},{"from":"matthew1","cite":"Matthew 1:16","text":"Jacob the father of Joseph, the husband of Mary. Of her was born Jesus who is called the Messiah.","checked":"2026-12-07"}],"note":"Hanging the Nativity ornament last, at the top, is part of the custom; the sheet ends with it."},{"says":"In the East, Byzantine Catholics get ready for Christmas with a fast.","in":["east"],"quotes":[{"from":"cop","cite":"Christ \u2013 Our Pascha 175","text":"During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ","checked":"2026-12-07"}]},{"says":"Two Sundays before Christmas remember Jesus' family. On the Sunday before Christmas we hear his family tree from Saint Matthew.","in":["east"],"quotes":[{"from":"oca","cite":"OCA, Sunday of the Forefathers","text":"The Sunday that falls between December 11-17 is known as the Sunday of the Holy Forefathers. These are the ancestors of Christ according to the flesh","checked":"2026-12-07"},{"from":"ststephen","cite":"St. Stephen's parish page","text":"The Sunday before the Nativity. The Sunday of the Ancestors of Christ.","checked":"2026-12-07"},{"from":"stgeorge","cite":"St. George bulletin, page 2","text":"Gospel: Genealogy, Mt 1:1-25","checked":"2026-12-07"}],"note":"The OCA is Orthodox; Byzantine Catholics keep the same two Sundays. We didn't find them in Christ \u2013 Our Pascha (only its Nativity Fast pages were read). The St. George quote was read from the bulletin PDF, page 2."},{"says":"In the West, the Church prays the O Antiphons from December 17 to 23, and December 19's is O Root of Jesse.","in":["west"],"quotes":[{"from":"antiphons","cite":"USCCB, O Antiphons","text":"They are the antiphons that accompany the Magnificat canticle of Evening Prayer from December 17-23.","checked":"2026-12-07"},{"from":"antiphons","cite":"USCCB, December 19","text":"O Root of Jesse\u2019s stem, sign of God\u2019s love for all his people: come to save us without delay!","checked":"2026-12-07"}]},{"says":"A Jesse Tree tells God's story, from Creation to Jesus.","in":["teach"],"quotes":[{"from":"ccc","cite":"CCC 522","text":"The coming of God's Son to earth is an event of such immensity that God willed to prepare for it over centuries. He makes everything converge on Christ: all the rituals and sacrifices, figures and symbols of the \"First Covenant\".","checked":"2026-12-07"}],"note":"The Jesse Tree is a family custom; the Catechism teaches the long preparation it tells."}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Lesson core: turns a lesson file into a timeline, and the timeline into a three.js scene at any moment t.
+// Everything on screen is a pure function of t (plus `idle`, used only for flicker and breathing), so the player can
+// pause for a child's tap, seek anywhere, and the MP4 export can step frame by frame and get the same picture.
+// No DOM here: the same file runs in the browser and in node (headless tests). three.js r128 (Angelio's vendored copy).
+(function (root) {
+  "use strict";
+
+  // ───────── little helpers ─────────
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+
+  // ───────── 1. the timeline ─────────
+  // Sections play one after another. A section lasts as long as its voice (or `hold` seconds). A section with an
+  // `ask` plays its question, then waits for the child at `waitAt`; a right answer jumps the clock to `autoAt`, where
+  // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
+  // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
+  /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10 };
+  // The line shown with a question: its own `q:`, else the first sentence that asks something, else the last sentence.
+  const askLine = (say) => {
+    const ss = String(say || "").match(/[^.!?]+[.!?]+/g) || [String(say || "")];
+    return (ss.find((x) => x.includes("?")) || ss[ss.length - 1]).trim();
+  };
+
+  /** A section with `recap: all` is followed by every earlier question again (each ask's `recap:` block). */
+  function expand(lesson) {
+    const out = [], withRecap = lesson.sections.filter((s) => s.ask && s.ask.recap);
+    for (const s of lesson.sections) {
+      out.push(s);
+      if (s.recap !== "all") continue;
+      withRecap.forEach((q) => {
+        const r = q.ask.recap, own = q.ask.choose ? q.ask : {};
+        out.push({
+          id: `${q.id}-recap`, say: r.say, q: r.q, words: r.words, audio: r.audio, dur: r.dur, recapOf: q.id, cues: r.cues,
+          ask: { choose: r.choose || own.choose, answer: r.answer ?? own.answer, auto: r.auto ?? 1.4, hold: r.hold ?? 1.8 },
+        });
+      });
+    }
+    return out;
+  }
+
+  function compile(lesson) {
+    const sections = [], cues = [], asks = [];
+    const castNames = Object.keys((lesson.stage && lesson.stage.cast) || {});
+    let t = 0, recapAt = null;
+    for (const s of expand(lesson)) {
+      const words = (s.words || []).map(([a, b, w]) => [t + a, t + b, w]);
+      const lastWord = s.words && s.words.length ? s.words[s.words.length - 1][1] : 0;
+      const spoken = s.say ? Math.max(lastWord + 0.35, (s.dur || 0) + 0.1) : 0;
+      const A = s.ask;
+      const kind = !A ? null : A.tap ? "tap" : A.build ? "build" : A.write ? "teach" : "choose";
+      const n = kind === "build" ? A.build.length : 1;
+      const auto = A ? A.auto ?? 1.5 : 0, gap = A ? A.gap ?? 1.2 : 0;
+      const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? 0.5), s.hold ?? 0);
+      const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s, recapOf: s.recapOf };
+      if (s.recap === "all") recapAt = t;
+      if (A) {
+        const steps = [];
+        for (let i = 0; i < n; i++) {
+          const autoAt = Math.min(t + spoken + auto + i * gap, sec.t1 - 0.3);
+          steps.push({ i, id: `${s.id}#${i}`, section: s.id, waitAt: i ? autoAt - gap * 0.45 : t + spoken, autoAt });
+        }
+        const choices = (A.choose || []).map((c, i) => {
+          const o = typeof c === "string" ? { text: c } : { ...c };
+          o.right = i + 1 === A.answer; o.at = findAt(o.say || o.text, sec);
+          return o;
+        });
+        if ((kind === "choose" || kind === "teach") && !choices.some((c) => c.right)) throw new Error(`Question "${s.id}": answer must be a number from 1 to ${choices.length}.`);
+        const tray = kind === "build" ? Object.entries(A.tray).map(([id, p]) => ({ id, ...p })) : [];
+        const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
+          recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
+        sec.ask = a; asks.push(a);
+        if (A.sound !== "none") steps.forEach((st) => cues.push({ chime: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
+        if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
+        if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });
+        if (A.then) cues.push({ ...A.then, t: a.autoAt, from: s.id });
+      }
+      for (const c of s.cues || []) cues.push({ ...c, t: resolveAt(c.at, sec), from: s.id });
+      sections.push(sec);
+      t += dur;
+    }
+    for (const c of cues) for (const name of castNames) {
+      const v = c[name];
+      if (typeof v === "string" && !(v in POSES)) throw new Error(`"${name}: ${v}" in section "${c.from}": the poses are ${Object.keys(POSES).join(", ")}.`);
+    }
+    cues.sort((a, b) => a.t - b.t);
+    return { lesson, sections, cues, asks, duration: t, recapAt };
+  }
+
+  /** `at:` is seconds into the section, "end", or a phrase from the voice (its first word's time). */
+  function resolveAt(at, sec) {
+    if (at == null || at === 0 || at === "start") return sec.t0;
+    if (typeof at === "number") return sec.t0 + at;
+    if (at === "end") return sec.t1 - 0.05;
+    const found = findAt(at, sec);
+    if (found == null) throw new Error(`Section "${sec.id}": I can't find "${at}" in the voice.`);
+    return found;
+  }
+  function findAt(phrase, sec) {
+    const want = norm(phrase).split(" ").filter(Boolean);
+    const got = sec.words.map((w) => norm(w[2]));
+    for (let i = 0; want.length && i + want.length <= got.length; i++) {
+      if (want.every((w, j) => got[i + j] === w)) return sec.words[i][0];
+    }
+    return null;
+  }
+
+  // ───────── 2. the kit: a voxel sculptor ─────────
+  class Vox {
+    constructor() { this.m = new Map(); }
+    set(x, y, z, c) { this.m.set(`${x},${y},${z}`, [x, y, z, typeof c === "function" ? c(x, y, z) : c]); }
+    box(x0, y0, z0, x1, y1, z1, c) { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) this.set(x, y, z, c); }
+    mesh(THREE, size, opts = {}) {
+      const list = [...this.m.values()];
+      const geo = new THREE.BoxGeometry(size, size, size);
+      const mat = new THREE.MeshLambertMaterial({ color: 0xffffff, ...opts.mat });
+      const mesh = new THREE.InstancedMesh(geo, mat, list.length);
+      const m4 = new THREE.Matrix4(), col = new THREE.Color();
+      list.forEach(([x, y, z, c], i) => {
+        m4.makeTranslation((x + 0.5) * size, (y + 0.5) * size, (z + 0.5) * size);
+        mesh.setMatrixAt(i, m4);
+        mesh.setColorAt(i, col.set(c));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.castShadow = opts.shadow !== false; mesh.receiveShadow = true;
+      return mesh;
+    }
+  }
+  const tint = (hex, amt) => (x, y, z) => {
+    const n = parseInt(hex.slice(1), 16), k = 1 + (hash(x, y, z) - 0.5) * 2 * amt;
+    const ch = (v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0");
+    return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255);
+  };
+
+  // ───────── 3. the stage ─────────
+  /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
+   *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
+  function buildStage(THREE, lesson, opts = {}) {
+    const tl = compile(lesson);
+    const makeCanvas = opts.makeCanvas || ((w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; });
+    const images = opts.images || {};
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#120c1e");
+    scene.fog = new THREE.Fog("#120c1e", 7, 14);
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
+    const set = SETS[lesson.stage.set](THREE, scene);
+    const glowMats = [];
+    const glow = (color, size) => {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 1 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: "uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.2)*amt; gl_FragColor = vec4(color*a, a); }",
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      });
+      glowMats.push(mat);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
+      m.userData.billboard = true;
+      return m;
+    };
+
+    // props from the kit
+    const props = {};
+    for (const [name, p] of Object.entries(lesson.stage.props || {})) {
+      const built = PROPS[p.kit](THREE, { glow, Vox, tint, makeCanvas, spec: p });
+      const mark = set.marks[p.mark];
+      built.group.position.set(...mark.pos);
+      built.group.rotation.y = mark.face ?? 0;
+      scene.add(built.group);
+      props[name] = { ...built, spec: p };
+    }
+    // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
+    const cast = {};
+    for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
+      const fig = (opts.figures && opts.figures[name]) || standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const mark = set.marks[c.mark];
+      fig.group.position.set(...mark.pos);
+      fig.group.rotation.y = mark.face ?? 0;
+      scene.add(fig.group);
+      cast[name] = { ...fig, spec: c, home: c.mark };
+    }
+
+    // the parts a cue can turn on: "wreath.candle1", "window.dawn"
+    const parts = {};
+    for (const [name, p] of Object.entries(props)) for (const [k, v] of Object.entries(p.parts || {})) parts[`${name}.${k}`] = v;
+    for (const [k, v] of Object.entries(set.parts || {})) parts[k] = v;
+
+    function shot(name) {
+      if (set.shots[name]) return set.shots[name];
+      throw new Error(`No camera shot "${name}" in this set.`);
+    }
+
+    /** Where each actor is at time t, and its pose: walks are worked out from their cues, in order. */
+    function actorAt(name, t) {
+      const a = cast[name];
+      let pos = set.marks[a.home].pos.slice(), face = set.marks[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
+      for (const c of tl.cues) {
+        if (c.t > t) break;
+        const v = c[name];
+        if (v == null) continue;
+        if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
+        if (v.walk) {
+          const to = set.marks[v.walk], from = pos;
+          const dist = Math.hypot(to.pos[0] - from[0], to.pos[2] - from[2]);
+          const dur = dist / (v.speed ?? 0.85);
+          const k = clamp((t - c.t) / dur);
+          const heading = Math.atan2(to.pos[0] - from[0], to.pos[2] - from[2]);
+          if (k < 1) { walk = { phase: (t - c.t) * 6.5 }; face = heading; pos = [lerp(from[0], to.pos[0], k), 0, lerp(from[2], to.pos[2], k)]; }
+          else { pos = to.pos.slice(); face = to.face ?? heading; }
+        }
+      }
+      return { pos, face, pose, prev, poseAt, walk };
+    }
+
+    /** Everything that depends on t (and only on t). */
+    function state(t) {
+      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, placed: {}, written: {}, pictures: {}, card: null, section: null, ask: null };
+      let camPrev = null, camCur = null;
+      for (const c of tl.cues) {
+        if (c.t > t) break;
+        if (c.camera) { camPrev = camCur; camCur = c; }
+        if (c.show) for (const n of [].concat(c.show)) st.shown[n] = c.t;
+        if (c.hide) for (const n of [].concat(c.hide)) st.shown[n] = -c.t;
+        if (c.light) st.on[c.light] = c.t;
+        if (c.unlight) delete st.on[c.unlight];
+        if (c.place) st.placed[c.place] = c.t;
+        if (c.write) st.written[c.write] = { t: c.t, text: c.text };
+        if (c.picture) st.pictures[c.picture] = { image: c.image, t: c.t };
+        if (c.card) st.card = c.card === "none" ? { off: c.t, was: st.card }
+          : typeof c.card === "object" ? { kind: "image", ...c.card, at: c.t, from: c.from } : { kind: c.card, at: c.t, from: c.from };
+      }
+      st.camTo = camCur ? camCur.camera : "wide";
+      st.camFrom = camPrev ? camPrev.camera : st.camTo;
+      st.camK = camCur ? smooth((t - camCur.t) / (camCur.ease ?? (camPrev ? 1.4 : 0.01))) : 1;
+      st.section = tl.sections.find((s) => t >= s.t0 && t < s.t1) || tl.sections[tl.sections.length - 1];
+      st.ask = st.section.ask || null;
+      return st;
+    }
+
+    const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+    function update(t, idle = t) {
+      const st = state(t);
+      // camera: ease from the last shot to this one
+      const A = shot(st.camFrom), B = shot(st.camTo), k = st.camK;
+      camera.position.copy(tmpA.fromArray(A.pos).lerp(tmpB.fromArray(B.pos), k));
+      const look = tmpA.fromArray(A.look).lerp(tmpB.fromArray(B.look), k);
+      // a slow drift so held shots breathe (a pure function of t)
+      camera.position.x += Math.sin(t * 0.21) * 0.03; camera.position.y += Math.sin(t * 0.17) * 0.015;
+      camera.lookAt(look);
+      // props appearing (a little pop) or hidden, pieces placed, the board written, pictures shown
+      for (const [name, p] of Object.entries(props)) {
+        const at = st.shown[name];
+        if (p.spec.hidden) {
+          const k = at != null && at >= 0 ? clamp((t - at) / 0.6) : 0;
+          p.group.visible = k > 0;
+          p.group.scale.setScalar(0.3 + 0.7 * smooth(k) + Math.sin(k * Math.PI) * 0.15);
+        } else p.group.visible = !(at != null && at < 0);
+        if (p.places) for (const [k, pl] of Object.entries(p.places)) {
+          const when = st.placed[`${name}.${k}`];
+          pl.set(p.spec.start === "empty" ? (when != null ? clamp((t - when) / 0.5) : 0) : 1);
+        }
+        if (p.write) { const w = st.written[name]; p.write(w ? w.text : "", w ? clamp((t - w.t - 0.2) / (w.text.length / 22)) : 0); }
+        if (p.picture) { const pc = st.pictures[name] || (p.spec.image ? { image: p.spec.image, t: -9 } : null); p.picture(pc ? images[pc.image] || null : null, pc ? pc.image : null); }
+        if (p.tick) p.tick(t, idle);
+      }
+      // parts switched on (candles, dawn light…), each with its own fade
+      for (const [key, part] of Object.entries(parts)) part.set(st.on[key] != null ? clamp((t - st.on[key]) / (part.fade ?? 0.5)) : 0, idle);
+      // people: hidden ones pop in when shown
+      for (const [name, a] of Object.entries(cast)) {
+        const at = st.shown[name];
+        let vis = 1;
+        if (a.spec.hidden) vis = at != null && at >= 0 ? clamp((t - at) / 0.45) : 0;
+        else if (at != null && at < 0) vis = 0;
+        a.group.visible = vis > 0;
+        const s = actorAt(name, t);
+        a.group.position.set(s.pos[0], 0, s.pos[2]);
+        a.group.rotation.y = s.face;
+        a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
+        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
+      }
+      // glows always face the camera
+      scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
+      if (set.tick) set.tick(t, idle);
+      return st;
+    }
+
+    /** What a tap can hit: "wreath.candle1" → its (generous) hit box. */
+    function target(key) {
+      const [prop, part] = key.split(".");
+      return props[prop] && props[prop].hits && props[prop].hits[part];
+    }
+    /** A point in the scene for the overlay: where to draw a label or a hint ring. */
+    function anchor(key) {
+      if (cast[key]) return cast[key].head.getWorldPosition(new THREE.Vector3());
+      const [prop, part] = key.split(".");
+      const spot = props[prop] && props[prop].spots && props[prop].spots[part];
+      if (spot) return spot.getWorldPosition(new THREE.Vector3());
+      const hit = target(key);
+      if (hit) return hit.getWorldPosition(new THREE.Vector3());
+      return null;
+    }
+
+    return { THREE, scene, camera, timeline: tl, update, state, target, anchor, cast, props, glowMats, images };
+  }
+
+  // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────
+  // A plain grey mannequin built from voxels, the size of his characters, with his pose frames' names. His file swaps
+  // whole frames (stand = 1, walk = 2 and 3 in turn, … point = 10); the stand-in eases between them instead.
+  function standIn(THREE, scale, name) {
+    const V = 0.062 * scale;
+    const group = new THREE.Group();
+    const body = new Vox(), lArm = new Vox(), rArm = new Vox(), head = new Vox(), lLeg = new Vox(), rLeg = new Vox();
+    const grey = tint("#8c97a3", 0.06), dark = tint("#5d6670", 0.06), light = tint("#c5ccd4", 0.04);
+    // feet at y=0; 28 voxels tall at scale 1 (about 1.74 m)
+    lLeg.box(-3, -12, -1, -1, -1, 1, dark); rLeg.box(1, -12, -1, 3, -1, 1, dark);
+    body.box(-3, 0, -2, 3, 9, 2, grey);
+    body.box(-1, 10, -1, 1, 10, 1, light);
+    head.box(-3, 0, -3, 3, 5, 3, light);
+    head.set(-1, 3, 3, "#2a2f36"); head.set(1, 3, 3, "#2a2f36");
+    lArm.box(-1, -10, -1, 0, 0, 0, grey); rArm.box(0, -10, -1, 1, 0, 0, grey);
+    const hips = new THREE.Group(); group.add(hips);                 // everything above the legs hangs from the hips
+    const part = (vx, parent, x, y) => { const g = new THREE.Group(); g.add(vx.mesh(THREE, V)); g.position.set(x * V, y * V, 0); parent.add(g); return g; };
+    hips.position.y = 12 * V;
+    const torso = new THREE.Group(); hips.add(torso);
+    const bodyG = part(body, torso, 0, 0);
+    const legL = part(lLeg, hips, 0, 0), legR = part(rLeg, hips, 0, 0);
+    const armL = part(lArm, torso, -4, 9), armR = part(rArm, torso, 4, 9);
+    const headG = part(head, torso, 0, 11);
+    const headTop = new THREE.Object3D(); headTop.position.set(0, 7 * V, 0); headG.add(headTop);
+    // each pose: [right arm x, right arm z], [left arm x, left arm z], lean forward, hips down (voxels), legs x
+    const P = (idle) => ({
+      stand: [[0, -0.06], [0, 0.06], 0, 0, 0],
+      point: [[-1.0, 0.8], [0, 0.06], 0, 0, 0],
+      wave: [[-2.6, 0.35 + Math.sin(idle * 7) * 0.35], [0, 0.06], 0, 0, 0],
+      reach: [[-2.0, 0.1], [-0.3, 0.06], 0.12, 0, 0],
+      peek: [[-2.5, 0.95], [0, 0.06], 0.28, 0, 0],
+      hold: [[-1.25, 0.2], [-1.25, -0.2], 0, 0, 0],
+      sit: [[-0.6, -0.1], [-0.6, 0.1], 0, 10.5, -Math.PI / 2],
+      kneel: [[-0.25, -0.06], [-0.25, 0.06], 0, 5.5, 1.15],
+    });
+    function pose(name, k, walk, idle, prev) {
+      const all = P(idle), A = all[prev] || all.stand, B = all[name] || all.stand, e = smooth(k);
+      const L = (i, j) => lerp(j == null ? A[i] : A[i][j], j == null ? B[i] : B[i][j], e);
+      const breathe = Math.sin(idle * 1.9 + scale * 3) * 0.012;
+      bodyG.scale.y = 1 + breathe;
+      armR.rotation.x = L(0, 0); armR.rotation.z = L(0, 1);
+      armL.rotation.x = L(1, 0); armL.rotation.z = L(1, 1);
+      torso.rotation.x = L(2);
+      hips.position.y = (12 - L(3)) * V;
+      legL.rotation.x = legR.rotation.x = L(4);
+      if (name === "kneel") legR.rotation.x = lerp(A[4], 0.25, e);         // one knee up
+      if (walk) {                                                        // frames 2 and 3, in turn
+        const s = Math.sin(walk.phase) * 0.5;
+        legL.rotation.x = s; legR.rotation.x = -s;
+        armL.rotation.x = -s * 0.9; if (name === "stand") armR.rotation.x = s * 0.9;
+      }
+    }
+    return { group, pose, head: headTop, standIn: true, label: name };
+  }
+
+  // ───────── 5. sets ─────────
+  const SETS = {
+    // A family prayer corner at night: plank floor, a window on the back wall, a table for the wreath, a lectern.
+    "prayer-corner"(THREE, scene) {
+      const box = (w, h, d, color, x, y, z, o = {}) => {
+        const { cast, ...mo } = o;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+        m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
+      };
+      // floor planks
+      for (let i = 0; i < 24; i++) {
+        const c = ["#6b4528", "#734b2b", "#5f3d23", "#7a5130"][i % 4];
+        box(0.26, 0.04, 6, c, -3.1 + i * 0.27, -0.02, 0, { cast: false });
+      }
+      // walls: back wall with a window opening, left wall, a darker skirting
+      const wall = "#d9c9b0", wx = 1.55, ww = 1.0, wy = 1.0, wh = 1.25;
+      box(wx - ww / 2 + 3.2, 3.2, 0.12, wall, (-3.2 + wx - ww / 2) / 2, 1.6, -2.56);
+      box(3.2 - (wx + ww / 2), 3.2, 0.12, wall, (wx + ww / 2 + 3.2) / 2, 1.6, -2.56);
+      box(ww, wy, 0.12, wall, wx, wy / 2, -2.56);
+      box(ww, 3.2 - wy - wh, 0.12, wall, wx, wy + wh + (3.2 - wy - wh) / 2, -2.56);
+      box(0.12, 3.2, 5.2, "#cfbea4", -3.2, 1.6, 0);
+      box(0.12, 3.2, 5.2, "#cfbea4", 3.2, 1.6, 0, { cast: false });
+      box(6.4, 0.14, 0.05, "#4a2f1c", 0, 0.07, -2.49);
+      box(0.05, 0.14, 5.2, "#4a2f1c", -3.13, 0.07, 0);
+      // window frame, sill and the sky behind it (night that can turn to dawn)
+      box(ww + 0.12, 0.08, 0.2, "#efe6d4", wx, wy - 0.02, -2.46);
+      box(ww + 0.12, 0.06, 0.16, "#efe6d4", wx, wy + wh, -2.5);
+      box(0.06, wh, 0.16, "#efe6d4", wx - ww / 2, wy + wh / 2, -2.5);
+      box(0.06, wh, 0.16, "#efe6d4", wx + ww / 2, wy + wh / 2, -2.5);
+      box(0.04, wh, 0.08, "#efe6d4", wx, wy + wh / 2, -2.52);
+      box(ww, 0.04, 0.08, "#efe6d4", wx, wy + wh * 0.55, -2.52);
+      const skyMat = new THREE.ShaderMaterial({
+        uniforms: { dawn: { value: 0 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: `uniform float dawn; varying vec2 vUv;
+          void main(){ vec3 nTop = vec3(0.04,0.05,0.16), nLow = vec3(0.13,0.12,0.33);
+            vec3 dTop = vec3(0.30,0.34,0.62), dLow = vec3(1.0,0.62,0.42);
+            vec3 c = mix(mix(nLow,nTop,vUv.y), mix(dLow,dTop,pow(vUv.y,0.8)), dawn); gl_FragColor = vec4(c,1.0); }`,
+      });
+      const sky = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), skyMat);
+      sky.position.set(wx, wy + wh / 2, -3.4); scene.add(sky);
+      // little stars outside
+      const stars = new Vox();
+      for (let i = 0; i < 26; i++) stars.set(Math.floor(hash(i, 1, 2) * 40) - 20, Math.floor(hash(i, 5, 9) * 30), 0, "#fff6d8");
+      const starMesh = stars.mesh(THREE, 0.018, { mat: { emissive: new THREE.Color("#fff6d8") }, shadow: false });
+      starMesh.position.set(wx, wy + 0.25, -3.3); scene.add(starMesh);
+      // table with an Advent-purple runner
+      box(1.3, 0.06, 0.75, "#8a5a32", 0.2, 0.74, -1.45);
+      for (const [x, z] of [[-0.38, -1.75], [0.78, -1.75], [-0.38, -1.15], [0.78, -1.15]]) box(0.06, 0.72, 0.06, "#6e4526", x, 0.36, z);
+      box(0.42, 0.012, 0.8, "#5b2d86", 0.2, 0.776, -1.45, { cast: false });
+      box(0.42, 0.25, 0.012, "#5b2d86", 0.2, 0.66, -1.06, { cast: false });
+      // lectern with an open book
+      box(0.1, 1.0, 0.1, "#6e4526", -1.55, 0.5, -0.85);
+      box(0.5, 0.05, 0.4, "#6e4526", -1.55, 0.03, -0.85);
+      const top = box(0.56, 0.05, 0.42, "#8a5a32", -1.55, 1.05, -0.85); top.rotation.x = 0.35;
+      const page = (x) => { const p = box(0.22, 0.02, 0.3, "#f4ecd8", -1.55 + x, 1.09, -0.84); p.rotation.x = 0.35; p.rotation.z = x > 0 ? -0.05 : 0.05; };
+      page(-0.115); page(0.115);
+      const ribbon = box(0.015, 0.005, 0.22, "#b8262f", -1.53, 1.1, -0.7, { cast: false }); ribbon.rotation.x = 0.6;
+      // a bookshelf on the left wall
+      box(0.32, 1.5, 1.0, "#5c3a21", -2.96, 0.75, 0.9);
+      const bookC = ["#2f5d8a", "#8c2f2f", "#d0a24a", "#3f6b3a", "#6a3d8a", "#c9c2b0"];
+      for (let row = 0; row < 3; row++) {
+        box(0.3, 0.03, 0.96, "#4a2f1c", -2.92, 0.32 + row * 0.42, 0.9);
+        let z = 0.45;
+        for (let i = 0; z < 1.32; i++) {
+          const w = 0.05 + hash(i, row, 3) * 0.04, h = 0.22 + hash(row, i, 7) * 0.1;
+          box(0.2, h, w, bookC[(i * 3 + row) % bookC.length], -2.88, 0.335 + row * 0.42 + h / 2, z, { cast: false });
+          z += w + 0.008;
+        }
+      }
+      // a wooden cross on the back wall, a round rug, a floor lamp
+      box(0.07, 0.55, 0.04, "#7a4b28", -0.55, 2.05, -2.48); box(0.34, 0.07, 0.04, "#7a4b28", -0.55, 2.17, -2.48);
+      const rug = new Vox();
+      for (let x = -14; x <= 14; x++) for (let z = -9; z <= 9; z++) {
+        const r = Math.hypot(x / 14, z / 9);
+        if (r <= 1) rug.set(x, 0, z, r > 0.86 ? "#7d2f3f" : r > 0.7 ? "#e2c27a" : tint("#a8455a", 0.05));
+      }
+      const rugM = rug.mesh(THREE, 0.06, { shadow: false }); rugM.scale.y = 0.15; rugM.position.set(0.9, 0, 0.55); scene.add(rugM);
+      box(0.05, 1.5, 0.05, "#2e2a26", 2.55, 0.75, -1.9); box(0.3, 0.05, 0.3, "#2e2a26", 2.55, 0.03, -1.9);
+      box(0.42, 0.28, 0.42, "#f2d7a1", 2.55, 1.58, -1.9, { emissive: new THREE.Color("#a8742c"), cast: false });
+
+      // light: warm lamp, a little moonlight through the window, soft fill
+      scene.add(new THREE.HemisphereLight("#ffd9b8", "#2a1a2e", 0.42));
+      const lamp = new THREE.PointLight("#ffc07a", 1.0, 6, 1.6); lamp.position.set(2.45, 1.55, -1.7); scene.add(lamp);
+      const key = new THREE.DirectionalLight("#ffd2a0", 0.42);
+      key.position.set(2.5, 3.2, 2.0); key.target.position.set(-0.6, 0.6, -1.2);
+      key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+      Object.assign(key.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 0.5, far: 10 });
+      key.shadow.bias = -0.002; key.shadow.normalBias = 0.02;
+      scene.add(key, key.target);
+      const moon = new THREE.DirectionalLight("#8fa2ff", 0.18); moon.position.set(1.5, 2.5, -4); scene.add(moon);
+
+      return {
+        marks: {
+          "lectern-side": { pos: [-2.1, 0, -0.9], face: 0.6 },
+          rug: { pos: [1.15, 0, 0.75], face: -0.3 },
+          "table-front": { pos: [0.95, 0, -0.95], face: -2.75 },
+          table: { pos: [0.2, 0.78, -1.45] },
+          window: { pos: [wx, wy + 0.82, -2.85] },
+          icon: { pos: [0.22, 1.66, -2.49] },
+          board: { pos: [2.62, 0, 0.35], face: -Math.PI / 2 },
+          "board-side": { pos: [2.2, 0, 1.12], face: -2.2 },
+          "class-a": { pos: [1.15, 0, 0.85], face: 1.9 },
+          "class-b": { pos: [1.1, 0, 0.05], face: 1.38 },
+        },
+        shots: {
+          wide: { pos: [0.7, 1.85, 3.7], look: [-0.3, 0.95, -1.1] },
+          dad: { pos: [-1.0, 1.6, 0.95], look: [-1.85, 1.35, -0.85] },
+          lectern: { pos: [-0.75, 1.8, 0.95], look: [-1.8, 1.25, -0.9] },
+          window: { pos: [0.75, 1.35, 0.55], look: [1.5, 1.65, -2.6] },
+          wreath: { pos: [-0.6, 1.5, 0.15], look: [0.2, 0.84, -1.45] },
+          "wreath-close": { pos: [-0.2, 1.36, -0.3], look: [0.18, 0.93, -1.45] },
+          end: { pos: [0.2, 2.15, 4.2], look: [-0.1, 0.9, -1.2] },
+          icon: { pos: [0.1, 1.55, -0.85], look: [0.22, 1.5, -2.5] },
+          class: { pos: [-0.2, 1.75, 2.4], look: [2.3, 0.75, 0.2] },
+          board: { pos: [1.3, 1.45, -0.6], look: [2.62, 1.0, 0.65] },
+        },
+        parts: {
+          "window.dawn": {
+            fade: 2.5,
+            set(k) { skyMat.uniforms.dawn.value = k * 0.85; moon.color.set("#8fa2ff").lerp(new THREE.Color("#ffb38a"), k); moon.intensity = 0.18 + k * 0.35; },
+          },
+        },
+        tick(t, idle) { lamp.intensity = 1.0 + Math.sin(idle * 2.3) * 0.02; },
+      };
+    },
+  };
+
+  // ───────── 6. props ─────────
+  const PROPS = {
+    // An Advent wreath: fir ring with berries, three purple candles and one rose one. candle1..4 can be lit, and
+    // placed (`start: empty` leaves the four brass holders bare until a build question puts each candle in).
+    "advent-wreath"(THREE, { glow, Vox, tint }) {
+      const V = 0.026, group = new THREE.Group();
+      const ring = new Vox();
+      const R = 8.2, r = 2.6;
+      for (let x = -12; x <= 12; x++) for (let z = -12; z <= 12; z++) for (let y = 0; y <= 5; y++) {
+        if (Math.hypot(Math.hypot(x, z) - R, (y - 1.6) * 1.15) <= r) {
+          const h = hash(x, y, z);
+          ring.set(x, y, z, h < 0.06 ? "#d63a3a" : h < 0.4 ? "#1f6b34" : h < 0.7 ? "#2b8741" : "#175a2a");
+        }
+      }
+      // a purple bow at the front
+      ring.box(-2, 3, 10, 2, 4, 11, "#6a35a0"); ring.set(-3, 4, 11, "#7d45b8"); ring.set(3, 4, 11, "#7d45b8"); ring.box(-1, 1, 11, -1, 2, 11, "#6a35a0"); ring.box(1, 1, 11, 1, 2, 11, "#6a35a0");
+      const angles = [-Math.PI * 0.25, -Math.PI * 0.75, Math.PI * 0.75, Math.PI * 0.25]; // candle1 front left, then round
+      for (const a of angles) {                                          // a brass holder under each candle
+        const cx = Math.round(Math.sin(a) * R), cz = Math.round(Math.cos(a) * R);
+        ring.box(cx - 2, 3, cz - 2, cx + 1, 3, cz + 1, (x, y, z) => (hash(x, y, z) < 0.5 ? "#c9a24a" : "#b08a3a"));
+        for (let x = cx - 2; x <= cx + 1; x++) for (let z = cz - 2; z <= cz + 1; z++) for (let y = 4; y <= 6; y++) ring.m.delete(`${x},${y},${z}`);
+      }
+      const ringM = ring.mesh(THREE, V); ringM.position.set(-0.5 * V, 0, -0.5 * V); group.add(ringM);
+      const parts = {}, hits = {}, places = {}, spots = {};
+      const colors = ["#6a2fa3", "#6a2fa3", "#e58fb5", "#6a2fa3"];
+      angles.forEach((a, i) => {
+        const cg = new THREE.Group();
+        const c = new Vox();
+        c.box(-1, 0, -1, 0, 8, 0, tint(colors[i], 0.05));
+        c.set(-1, 9, -1, "#3a2a20");
+        const cm = c.mesh(THREE, V); cg.add(cm);
+        const baseY = 4 * V;
+        cg.position.set(Math.sin(a) * R * V, baseY, Math.cos(a) * R * V);
+        group.add(cg);
+        places[`candle${i + 1}`] = {
+          set(k) {                                                         // drops in from above with a little bounce
+            cg.visible = k > 0.001;
+            const e = smooth(k);
+            cg.position.y = baseY + (1 - e) * 0.3 + Math.sin(clamp((k - 0.6) / 0.4) * Math.PI) * 0.025;
+          },
+        };
+        // the flame: two voxels and a glow, and its light
+        const flame = new THREE.Group();
+        const outer = new THREE.Mesh(new THREE.BoxGeometry(V * 1.6, V * 3, V * 1.6), new THREE.MeshBasicMaterial({ color: "#ff9a2a" }));
+        const inner = new THREE.Mesh(new THREE.BoxGeometry(V * 0.9, V * 1.8, V * 0.9), new THREE.MeshBasicMaterial({ color: "#fff4c2" }));
+        outer.position.y = V * 11.6; inner.position.y = V * 11.2;
+        const halo = glow("#ffb347", 0.5); halo.position.y = V * 11.8;
+        flame.add(outer, inner, halo); flame.position.set(-0.5 * V, 0, -0.5 * V);
+        cg.add(flame);
+        const light = new THREE.PointLight("#ffa04a", 0, 2.2, 2); light.position.set(0, V * 12, 0); cg.add(light);
+        // a hit box bigger than the candle, for small fingers
+        const spot = new THREE.Object3D(); spot.position.set(cg.position.x, baseY + 0.14, cg.position.z); group.add(spot);
+        spots[`candle${i + 1}`] = spot;                                    // where the candle stands, placed or not
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.16), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.y = 0.14; cg.add(hit);
+        hits[`candle${i + 1}`] = hit;
+        parts[`candle${i + 1}`] = {
+          fade: 0.45,
+          set(k, idle) {
+            flame.visible = k > 0.001;
+            const f = 1 + Math.sin(idle * 13 + i) * 0.08 + Math.sin(idle * 7.3 + i * 2) * 0.06;
+            flame.scale.set(k, k * f, k);
+            halo.material.uniforms.amt.value = k * (0.85 + Math.sin(idle * 9 + i) * 0.1);
+            light.intensity = k * 1.3 * f;
+          },
+        };
+      });
+      return { group, parts, hits, places, spots };
+    },
+
+    // The star of Bethlehem, seen through the window.
+    "night-star"(THREE, { glow, Vox }) {
+      const group = new THREE.Group();
+      const s = new Vox();
+      for (let x = -7; x <= 7; x++) for (let y = -7; y <= 7; y++) {
+        const a = Math.atan2(y, x), r = Math.hypot(x, y);
+        const spike = 3.2 + 3.6 * Math.pow(Math.abs(Math.cos(a * 2.5)), 6);
+        if (r <= spike) s.set(x, y, 0, r < 2 ? "#fffbe6" : "#ffd35c");
+      }
+      const m = s.mesh(THREE, 0.022, { mat: { emissive: new THREE.Color("#ffcf4a") }, shadow: false });
+      group.add(m);
+      const g = glow("#ffd77a", 1.0); g.position.z = 0.02; group.add(g);
+      return { group, tick(t, idle) { m.rotation.z = Math.sin(idle * 0.6) * 0.06; g.material.uniforms.amt.value = 0.8 + Math.sin(idle * 2.1) * 0.15; } };
+    },
+
+    // A chalkboard on an easel, for "now you teach": `title` is chalked at the top; a teach question writes its answer.
+    chalkboard(THREE, { makeCanvas, spec }) {
+      const group = new THREE.Group(), bw = 1.1, bh = 0.72, by = 0.78;
+      const wood = new THREE.MeshLambertMaterial({ color: "#7a4b28" });
+      const add = (w, h, d, mat, x, y, z, rx = 0) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.rotation.x = rx;
+        m.castShadow = true; m.receiveShadow = true; group.add(m); return m;
+      };
+      add(0.05, 1.72, 0.05, wood, -0.46, 0.86, 0.02); add(0.05, 1.72, 0.05, wood, 0.46, 0.86, 0.02);
+      add(0.05, 1.7, 0.05, wood, 0, 0.8, -0.3, 0.33);
+      add(bw + 0.14, 0.04, 0.1, wood, 0, by - 0.05, 0.08);
+      add(bw + 0.08, bh + 0.08, 0.035, wood, 0, by + bh / 2, 0.05);
+      const chalk = new THREE.MeshLambertMaterial({ color: "#f4efe2" });
+      add(0.08, 0.018, 0.018, chalk, 0.3, by - 0.02, 0.1); add(0.06, 0.018, 0.018, chalk, 0.4, by - 0.02, 0.09);
+      const W = 1024, H = Math.round(W * bh / bw), cv = makeCanvas(W, H), c = cv.getContext("2d");
+      const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      const mat = new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#4a4a4a"), emissiveMap: tex });
+      const surf = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mat);
+      surf.position.set(0, by + bh / 2, 0.07); surf.receiveShadow = true; group.add(surf);
+      const FONT = "'Baloo 2', 'Trebuchet MS', sans-serif";
+      let drawn = null;
+      function write(text, k) {
+        const n = Math.round(text.length * clamp(k)), key = text.slice(0, n);
+        if (key === drawn) return;
+        drawn = key;
+        c.fillStyle = "#24392d"; c.fillRect(0, 0, W, H);
+        for (let i = 0; i < 16; i++) {                                    // old chalk smudges
+          c.fillStyle = `rgba(255,255,255,${0.025 + hash(i, 2, 3) * 0.03})`;
+          c.beginPath(); c.ellipse(hash(i, 1, 1) * W, hash(i, 4, 2) * H, 60 + hash(i, 3, 3) * 150, 18 + hash(i, 5, 5) * 40, hash(i, 6, 6) * 3, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "rgba(255,250,235,0.93)"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+        c.font = `800 104px ${FONT}`; c.fillText(spec.title || "", W / 2, 128);
+        c.fillRect(W / 2 - 150, 146, 300, 6);
+        c.textAlign = "left"; c.font = `800 70px ${FONT}`;
+        const lines = [], sp = c.measureText(" ").width; let line = "";
+        for (const word of text.split(" ")) { const tryL = line ? line + " " + word : word; if (line && c.measureText(tryL).width > W - 120) { lines.push(line); line = word; } else line = tryL; }
+        if (line) lines.push(line);
+        let left = n, y = 260, x = 60;
+        for (const l of lines) {
+          if (left <= 0) break;
+          const part = l.slice(0, left); left -= l.length + 1;
+          c.fillText(part, 60, y); x = 60 + c.measureText(part).width; y += 88;
+        }
+        if (n > 0 && n < text.length) { c.fillStyle = "#ffffff"; c.fillRect(x + 6, y - 88 - 34, 12, 34); }   // the chalk tip
+        tex.needsUpdate = true;
+      }
+      write("", 0);
+      return { group, write, hits: { surface: surf } };
+    },
+
+    // A framed picture on the wall: one of the lesson's real images (an icon, a painting, a photo).
+    "picture-frame"(THREE, { makeCanvas, spec }) {
+      const group = new THREE.Group(), w = spec.w ?? 0.44, h = spec.h ?? 0.56, b = 0.045;
+      const gold = new THREE.MeshLambertMaterial({ color: "#c79a3e", emissive: new THREE.Color("#3a2810") });
+      const add = (x, y, sx, sy) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, 0.04), gold); m.position.set(x, y, 0.02); m.castShadow = true; group.add(m); };
+      add(0, h / 2 + b / 2, w + 2 * b, b); add(0, -h / 2 - b / 2, w + 2 * b, b); add(-w / 2 - b / 2, 0, b, h); add(w / 2 + b / 2, 0, b, h);
+      const cv = makeCanvas(400, Math.round(400 * h / w)), tex = new THREE.CanvasTexture(cv);
+      tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      const surf = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#555555"), emissiveMap: tex }));
+      surf.position.z = 0.015; group.add(surf);
+      let last = undefined;
+      function picture(img, name) {
+        if (img === last) return;
+        last = img; drawPicture(cv.getContext("2d"), cv.width, cv.height, img, name); tex.needsUpdate = true;
+      }
+      return { group, picture, hits: { picture: surf } };
+    },
+  };
+
+  /** A real picture, cropped to fill w × h; until there is one, a plain card that says which picture goes here. */
+  function drawPicture(c, w, h, img, name) {
+    c.save();
+    if (img && (img.naturalWidth || img.width)) {
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, s = Math.max(w / iw, h / ih);
+      c.drawImage(img, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s);
+    } else {
+      const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#2b2350"); g.addColorStop(1, "#5a3f78");
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      c.strokeStyle = "rgba(255,240,210,0.55)"; c.lineWidth = Math.max(3, w / 90); c.setLineDash([w / 30, w / 45]);
+      c.strokeRect(w * 0.06, h * 0.06, w * 0.88, h * 0.88); c.setLineDash([]);
+      const cx = w / 2, cy = h * 0.4, r = Math.min(w, h) * 0.16;            // a little star over a stable roof
+      c.fillStyle = "#ffd35c"; c.beginPath();
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.42 : r; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+      c.fill();
+      c.fillStyle = "rgba(255,240,210,0.85)"; c.beginPath(); c.moveTo(w * 0.28, h * 0.68); c.lineTo(cx, h * 0.56); c.lineTo(w * 0.72, h * 0.68); c.closePath(); c.fill();
+      c.fillRect(w * 0.33, h * 0.68, w * 0.34, h * 0.1);
+      c.fillStyle = "#fff4e0"; c.textAlign = "center"; c.font = `800 ${Math.round(w / 9)}px Nunito, sans-serif`;
+      c.fillText("Your picture", cx, h * 0.88);
+    }
+    c.restore();
+  }
+
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+// Extra kit pieces for the Jesse Tree lesson, added to the shared kit (core.js) without changing it. Load after core.js.
+//   PROPS["jesse-tree"]  the olive growing from Jesse's cut stump, with hooks for ornaments (see lesson.yml `tree:`)
+//   SETS["jesse-corner"] the Advent prayer corner, plus camera spots for the tree and a higher spot for the picture
+//   LessonCore.icons     little front views of the ornaments for the question cards (build.py lets player.js use them)
+// The tree and the 28 ornaments are Angelio's (hub/public/js/jesse-models.js, copied Dec 7 2026, unchanged below): the
+// same props as on his Drawings checklist (group "Jesse Tree": jesse-olive-tree, jesse-<id>). They are props, never
+// people: each ornament stands for its story (Noah's ark, Abraham's stars, David's harp, an empty manger).
+(function (root) {
+  "use strict";
+  const LC = root.LessonCore, { PROPS, SETS } = LC;
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+
+  // ───────── Angelio's models, as they are there (MagicaVoxel numbers: z up, the front toward -y) ─────────
+  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+  const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const toHex = (c) => "#" + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+  const shade = (hex, k) => toHex(rgb(hex).map((v) => v * k));
+  /** A color with a little speckle from place to place. */
+  const tex = (hex, amt = 0.07) => (x, y, z) => shade(hex, 1 + (Math.round((hash(x, y, z) - 0.5) * 8) / 4) * amt); // 9 steps, so a palette stays small
+
+  const GOLD = "#e8b84a", WOOD = "#8a5a2e", WHITE = "#f6f3ea";
+
+  /** A tiny voxel sculptor (the same idea as course-scenes.js). */
+  class V {
+    constructor(lim) { this.lim = lim; this.m = new Map(); }
+    key(x, y, z) { return (x * 128 + y) * 128 + z; }
+    set(x, y, z, c) {
+      x = Math.round(x); y = Math.round(y); z = Math.round(z);
+      if (x < 0 || y < 0 || z < 0 || x >= this.lim || y >= this.lim || z >= this.lim) return;
+      this.m.set(this.key(x, y, z), [x, y, z, typeof c === "function" ? c(x, y, z) : c]);
+    }
+    has(x, y, z) { return this.m.has(this.key(x, y, z)); }
+    box(x0, y0, z0, x1, y1, z1, c) { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) this.set(x, y, z, c); }
+    ball(cx, cy, cz, r, c) { const R = Math.ceil(r); for (let x = -R; x <= R; x++) for (let y = -R; y <= R; y++) for (let z = -R; z <= R; z++) if (x * x + y * y + z * z <= r * r + 0.3) this.set(cx + x, cy + y, cz + z, c); }
+    ellipsoid(cx, cy, cz, rx, ry, rz, c) {
+      for (let x = -Math.ceil(rx); x <= rx; x++) for (let y = -Math.ceil(ry); y <= ry; y++) for (let z = -Math.ceil(rz); z <= rz; z++) if ((x / rx) ** 2 + (y / ry) ** 2 + (z / rz) ** 2 <= 1) this.set(cx + x, cy + y, cz + z, c);
+    }
+    disc(cx, cy, z, r, c, r0 = 0) { const R = Math.ceil(r); for (let x = -R; x <= R; x++) for (let y = -R; y <= R; y++) { const d = Math.hypot(x, y); if (d <= r + 0.2 && d >= r0) this.set(cx + x, cy + y, z, c); } }
+    /** A disc standing up, facing the viewer (in the x–z plane) at depth y. */
+    upright(cx, y, cz, r, c, r0 = 0) { const R = Math.ceil(r); for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) { const d = Math.hypot(x, z); if (d <= r + 0.2 && d >= r0) this.set(cx + x, y, cz + z, c); } }
+    cone(cx, cy, z0, z1, r0, r1, c) { for (let z = z0; z <= z1; z++) this.disc(cx, cy, z, z1 === z0 ? r0 : r0 + ((r1 - r0) * (z - z0)) / (z1 - z0), c); }
+    line(a, b, c, t = 1) {
+      const n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]), Math.abs(b[2] - a[2]))) * 2 || 1;
+      for (let i = 0; i <= n; i++) {
+        const p = a.map((v, k) => v + ((b[k] - v) * i) / n);
+        for (let x = 0; x < t; x++) for (let y = 0; y < t; y++) for (let z = 0; z < t; z++) this.set(p[0] + x, p[1] + y, p[2] + z, c);
+      }
+    }
+    /** Paint rows (from the top, "." empty) into the x–z plane at depth y, `t` voxels deep. */
+    bitmap(x0, y, zTop, rows, colors, t = 1) {
+      rows.forEach((row, r) => [...row].forEach((ch, i) => { if (ch !== ".") for (let d = 0; d < t; d++) this.set(x0 + i, y + d, zTop - r, typeof colors === "function" ? colors(ch, i, r) : colors[ch]); }));
+    }
+    voxels() { return [...this.m.values()].filter((p) => typeof p[3] === "string" && /^#[0-9a-f]{6}$/i.test(p[3])); }
+  }
+
+  /** A five-pointed-ish star facing the viewer. */
+  function star(v, cx, y, cz, c = "#ffd84a") {
+    v.bitmap(cx - 2, y, cz + 2, ["..*..", ".***.", "*****", ".***.", "*...*"].map((r, i) => (i === 4 ? ".*.*." : r)), { "*": c });
+    v.set(cx, y - 1, cz, "#fff6c0");
+  }
+
+  // ───────── the 28 ornaments (16 × 16 × 16, front toward y = 0) ─────────
+
+  const BUILD = {
+    creation(v) {
+      v.ball(8, 8, 7, 5.2, (x, y, z) => {
+        const land = hash(Math.floor(x / 2), Math.floor(y / 2), Math.floor(z / 2)) > 0.55;
+        const c = land ? "#4fae5a" : "#3f8fe0";
+        return x <= 8 ? shade(c, 1.1) : shade(land ? "#2f5a3a" : "#1f3a78", 1); // day on the left, night on the right
+      });
+      for (const [x, z] of [[11, 10], [12, 6], [10, 4]]) v.set(x, 2, z, "#fff6c0"); // night stars on the dark side
+      v.ball(3, 6, 13, 1.6, "#ffd23a"); v.set(3, 4, 13, "#fff3a0"); // the sun
+    },
+    "adam-eve"(v) {
+      v.ellipsoid(8, 8, 6, 4.6, 4.2, 4.4, (x, y, z) => (z < 4 ? "#a8242a" : hash(x, y, z) > 0.85 ? "#e8503a" : "#c8302e"));
+      v.line([8, 8, 10], [8, 8, 12], "#5a3a1e");
+      v.box(9, 8, 11, 11, 8, 12, "#4fae4f"); v.set(12, 8, 12, "#3f8f3f");
+    },
+    noah(v) {
+      const bands = ["#e04a3a", "#f2a33a", "#f2d63a", "#4fb85a", "#3f8fe0"];
+      bands.forEach((c, i) => v.upright(8, 13, 4, 7.6 - i * 0.9, c, 6.8 - i * 0.9));
+      for (let z = 1; z <= 4; z++) v.box(2 + (4 - z) * 0.6 + 1, 6, z, 13 - (4 - z) * 0.6 - 1, 10, z, tex("#8a5a2e", 0.06));
+      v.box(2, 6, 4, 13, 10, 4, tex("#7a4c24", 0.06));
+      v.box(5, 7, 5, 10, 9, 7, tex("#c08a52", 0.05));
+      v.box(4, 7, 8, 11, 9, 8, "#7a3a22");
+      v.set(6, 6, 6, "#3a2a1e"); v.set(9, 6, 6, "#3a2a1e"); // windows
+      for (let x = 0; x < 16; x++) for (let y = 4; y <= 12; y++) if (!v.has(x, y, 1) && hash(x, y, 0) > 0.5) v.set(x, y, 0, "#4f9ae0"); // water
+    },
+    abraham(v) {
+      v.upright(8, 8, 8, 6.6, tex("#1c2a5a", 0.08)); v.upright(8, 9, 8, 6.6, "#152044");
+      v.upright(8, 8, 8, 7.4, GOLD, 6.7); v.upright(8, 9, 8, 7.4, shade(GOLD, 0.8), 6.7);
+      for (let i = 0; i < 14; i++) { const x = 3 + Math.floor(hash(i, 1, 2) * 10), z = 3 + Math.floor(hash(2, i, 5) * 10); if (Math.hypot(x - 8, z - 8) < 6) v.set(x, 7, z, hash(i, i, i) > 0.5 ? "#fff6c0" : "#ffe27a"); }
+      star(v, 8, 7, 9);
+    },
+    isaac(v) {
+      for (let i = 0; i < 40; i++) { const x = 3 + hash(i, 3, 1) * 10, z = 2 + hash(1, i, 7) * 10; v.set(x, 11 + hash(i, 2, 2) * 2, z, hash(i, 5, 5) > 0.5 ? "#6a4a2a" : "#4f7a3a"); } // the thicket
+      v.ellipsoid(7, 8, 6, 4, 2.6, 2.6, tex("#efe6cf", 0.1));
+      v.box(11, 7, 6, 13, 9, 9, "#3a302a"); v.set(13, 6, 7, "#1e1a16"); // head and nose
+      for (const y of [7, 9]) { v.line([11, y, 10], [10, y, 12], "#8a6a3a"); v.line([10, y, 12], [9, y, 10], "#8a6a3a"); v.set(10, y, 9, "#8a6a3a"); } // curled horns
+      for (const [x, y] of [[5, 7], [5, 9], [9, 7], [9, 9]]) v.line([x, y, 1], [x, y, 4], "#3a302a");
+    },
+    jacob(v) {
+      for (const x of [5, 10]) v.line([x, 8, 1], [x, 8, 12], tex(WOOD, 0.08));
+      for (let z = 2; z <= 12; z += 2) v.line([6, 8, z], [9, 8, z], "#a87444");
+      v.ball(4, 8, 13, 1.8, "#ffffff"); v.ball(8, 8, 14, 2.1, "#f4f8ff"); v.ball(12, 8, 13, 1.8, "#ffffff");
+      v.set(8, 6, 15, "#ffe27a");
+    },
+    "joseph-egypt"(v) {
+      const stripes = ["#e04a3a", "#f2a33a", "#f2d63a", "#4fb85a", "#3f8fe0", "#7a4fc0"];
+      v.bitmap(0, 7, 13, [
+        ".....######.....", "...##########...", ".##############.", "################", "####.######.####", "###..######..###",
+        "##...######...##", ".....######.....", ".....######.....", "....########....", "....########....", "...##########...", "...##########...",
+      ], (ch, i) => stripes[Math.floor(i / 2.7) % stripes.length], 2);
+      v.box(6, 6, 12, 9, 6, 12, "#5a3a1e"); // the collar
+    },
+    moses(v) {
+      for (const [a, b] of [[[8, 8, 1], [6, 8, 5]], [[8, 8, 1], [10, 9, 5]], [[8, 8, 1], [8, 7, 6]]]) v.line(a, b, "#6a4a2a");
+      v.ball(8, 8, 6, 3.6, tex("#3f8f48", 0.12));
+      for (let i = 0; i < 26; i++) { const x = 4 + hash(i, 9, 1) * 8, y = 5 + hash(3, i, 1) * 6, z = 7 + hash(i, 4, i) * (6 - Math.abs(x - 8) * 0.6); v.set(x, y, z, z > 11 ? "#ffe27a" : z > 9 ? "#ffb43a" : "#ff7a1f"); }
+      v.set(8, 7, 13, "#fff3a0"); v.set(8, 7, 14, "#ffe27a");
+    },
+    israelites(v) {
+      for (let z = 1; z <= 7; z++) { const half = 6 - (z - 1) * 0.85; v.box(Math.round(8 - half), 5, z, Math.round(8 + half), 11, z, tex(z % 2 ? "#b08a5a" : "#9a7448", 0.05)); }
+      v.box(7, 5, 1, 8, 5, 4, "#3a2a1e"); // the door
+      v.line([2, 5, 1], [8, 5, 8], "#5a3a1e"); v.line([14, 5, 1], [8, 5, 8], "#5a3a1e");
+      v.ball(6, 8, 12, 2, "#f4f8ff"); v.ball(9, 8, 13, 2.3, "#ffffff"); v.ball(12, 8, 12, 1.7, "#eef3fb"); // the cloud of glory
+      v.set(9, 6, 13, "#ffe27a");
+    },
+    joshua(v) {
+      for (let x = 1; x <= 14; x++) { const h = x < 6 ? 9 : x < 9 ? 3 + (x % 2) : 6 + (x % 3); v.box(x, 10, 1, x, 12, h, tex("#d8c49a", 0.1)); } // the fallen wall
+      for (let i = 0; i <= 10; i++) { const x = 2 + i, z = 4 + Math.sin(i / 3.2) * 3 + i * 0.25, r = i > 7 ? (i - 6) * 0.7 : 0.6; v.upright(x, 6, z, r, i > 8 ? "#d8b878" : "#e8d4a8"); v.set(x, 7, z, "#c8a868"); }
+    },
+    ruth(v) {
+      for (let i = 0; i < 9; i++) {
+        const top = [3 + i * 1.2, 7 + hash(i, 1, 1) * 2, 12 + hash(i, 2, 2) * 2];
+        v.line([7 + hash(i, 3, 3) * 2, 8, 1], [8, 8, 5], "#d8b458");
+        v.line([8, 8, 5], [top[0], top[1], top[2] - 2], "#e0bc5a");
+        v.ellipsoid(top[0], top[1], top[2], 0.8, 0.8, 1.6, "#f2cf6a");
+      }
+      v.box(7, 7, 5, 9, 9, 5, "#8a5a2e");
+    },
+    samuel(v) {
+      v.ellipsoid(8, 8, 3, 5, 3.4, 2.2, tex("#c06a3a", 0.08));
+      v.box(12, 7, 3, 14, 9, 4, "#b05e32"); v.set(7, 8, 5, "#3a2418"); v.set(8, 8, 5, "#3a2418");
+      v.line([3, 8, 3], [2, 8, 5], "#a85a30"); v.line([2, 8, 5], [3, 8, 6], "#a85a30");
+      v.set(14, 8, 5, "#ff8a1f"); v.set(14, 8, 6, "#ffb43a"); v.set(14, 8, 7, "#ffe27a"); v.set(14, 8, 8, "#fff3a0");
+    },
+    "young-david"(v) {
+      v.box(7, 6, 6, 9, 8, 7, "#7a4a28"); // the pouch
+      v.line([7, 7, 7], [3, 7, 14], "#a87444"); v.line([9, 7, 7], [13, 7, 14], "#a87444");
+      v.set(3, 7, 15, "#5a3a1e"); v.set(13, 7, 15, "#5a3a1e");
+      for (let i = 0; i < 5; i++) v.ball(3 + i * 2.5, 8, 1.4, 1, shade("#9a9a92", 0.85 + i * 0.07));
+    },
+    "king-david"(v) {
+      v.line([4, 8, 1], [4, 8, 11], GOLD, 1); v.line([5, 8, 1], [5, 8, 11], shade(GOLD, 0.9));
+      for (let i = 0; i <= 8; i++) v.set(4 + i, 8, 11 - Math.round(Math.sin((i / 8) * Math.PI) * -1.5) - Math.round(i * 0.4), GOLD); // the neck
+      v.line([4, 8, 1], [12, 8, 7], WOOD, 1); v.line([5, 9, 1], [12, 9, 7], shade(WOOD, 0.85));
+      for (let x = 6; x <= 11; x += 1) { const lo = 1 + Math.round((x - 4) * 0.75), hi = 11 - Math.round((x - 4) * 0.4); for (let z = lo + 1; z < hi; z++) v.set(x, 7, z, "#f4efd8"); }
+      v.box(9, 7, 13, 14, 9, 13, GOLD); for (const x of [9, 11.5, 14]) v.set(x, 8, 14, GOLD); v.set(11, 6, 13, "#d0283a"); // the crown
+    },
+    solomon(v) {
+      v.box(1, 2, 1, 14, 14, 2, tex("#c8bca0", 0.05));
+      v.box(3, 5, 3, 12, 14, 10, tex("#efe4c8", 0.05));
+      v.box(3, 5, 11, 12, 14, 11, GOLD);
+      for (const x of [4, 11]) v.box(x, 3, 3, x, 3, 10, "#b8783a"); // Jachin and Boaz
+      v.box(7, 4, 3, 8, 4, 7, "#d8a838"); v.box(6, 4, 8, 9, 4, 8, GOLD);
+      for (let x = 3; x <= 12; x += 3) v.set(x, 5, 12, GOLD);
+    },
+    elijah(v) {
+      v.ellipsoid(7, 8, 9, 4, 2.2, 2.4, tex("#24222c", 0.12));
+      v.ball(11, 8, 11, 2, "#2a2832"); v.set(12, 6, 12, "#ffffff");
+      v.box(13, 8, 11, 14, 8, 11, "#4a4650"); // the beak
+      v.line([3, 8, 9], [1, 8, 10], "#1a1820", 2); // tail
+      v.ellipsoid(7, 9, 11, 3, 1, 1.5, "#34323c"); // wing
+      for (const x of [6, 8]) v.line([x, 8, 7], [x, 8, 5], "#3a3630");
+      v.ellipsoid(7, 8, 4, 2.6, 1.6, 1.3, tex("#d8a058", 0.08)); // the bread
+    },
+    isaiah(v) {
+      v.line([2, 8, 2], [10, 8, 10], "#4a4a52"); v.line([3, 8, 1], [11, 8, 9], "#5a5a62");
+      v.ball(3, 8, 2, 1, "#2a2a30");
+      v.ball(12, 8, 11, 1.8, (x, y, z) => (Math.hypot(x - 12, y - 8, z - 11) < 1 ? "#fff3a0" : "#ff6a1f"));
+      v.set(12, 6, 13, "#ffb43a"); v.set(13, 7, 14, "#ffe27a");
+    },
+    esther(v) {
+      v.line([2, 7, 1], [12, 7, 11], GOLD); v.ball(13, 7, 12, 1.4, "#ffd84a");
+      v.disc(8, 9, 6, 3.6, GOLD, 2.6); v.disc(8, 9, 7, 3.6, GOLD, 2.6);
+      for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; v.set(8 + Math.cos(a) * 3.2, 9 + Math.sin(a) * 3.2, 8, GOLD); v.set(8 + Math.cos(a) * 3.2, 9 + Math.sin(a) * 3.2, 9, i % 2 ? "#d0283a" : "#3a6ad0"); }
+    },
+    nehemiah(v) {
+      v.box(1, 8, 1, 14, 10, 8, (x, y, z) => ((z % 3 === 0) || ((x + (Math.floor(z / 3) % 2) * 2) % 4 === 0) ? "#a89878" : shade("#d8c49a", 0.92 + hash(x, y, z) * 0.16)));
+      for (let x = 1; x <= 14; x += 3) v.box(x, 8, 9, x + 1, 10, 10, tex("#d8c49a", 0.08));
+      v.box(10, 5, 9, 13, 6, 9, "#b8bcc4"); v.box(11, 5, 10, 12, 6, 10, "#b8bcc4"); v.set(12, 5, 11, "#c8ccd4"); // the trowel
+      v.line([9, 6, 9], [7, 6, 11], WOOD);
+    },
+    prophecy(v) {
+      v.box(4, 8, 3, 12, 8, 10, tex("#f2e2b8", 0.05));
+      for (let z = 4; z <= 9; z += 2) for (let x = 5; x <= 11; x++) if (hash(x, z, 1) > 0.25) v.set(x, 7, z, "#6a5a4a");
+      for (const x of [3, 13]) { v.box(x, 7, 2, x, 9, 11, WOOD); v.set(x, 8, 1, "#5a3a1e"); v.set(x, 8, 12, "#5a3a1e"); }
+      v.upright(8, 7, 13.5, 1.6, "#ffe27a"); v.set(8, 6, 13, "#fff6c0");
+      for (const [dx, dz] of [[-3, 0], [3, 0], [0, 2], [-2, 2], [2, 2]]) v.set(8 + dx, 7, 13 + dz, "#ffd23a");
+    },
+    zechariah(v) {
+      v.cone(8, 8, 2, 5, 1.2, 3.6, GOLD);
+      v.cone(8, 8, 6, 8, 3.2, 1, shade(GOLD, 0.9)); v.set(8, 8, 9, GOLD);
+      for (const [dx, dy] of [[-3, 0], [3, 0], [0, -3]]) v.line([8 + dx, 8 + dy, 5], [8, 8, 13], "#b89a4a");
+      v.disc(8, 8, 13, 1, GOLD);
+      v.ball(11, 7, 10, 1.4, "#e8e8ee"); v.ball(12, 7, 12.5, 1.2, "#f2f2f6"); v.ball(10.5, 7, 14, 0.9, "#ffffff");
+    },
+    gabriel(v) {
+      for (let i = 0; i <= 10; i++) { const x = 2 + i, z = 6 + i * 0.5; v.upright(x, 8, z, i > 7 ? (i - 6) * 0.65 : 0.5, i > 7 ? "#ffd84a" : GOLD); }
+      v.box(4, 7, 2, 9, 7, 5, WHITE); v.box(4, 7, 1, 9, 7, 1, GOLD); v.line([4, 7, 6], [4, 7, 5], GOLD); v.line([9, 7, 8], [9, 7, 5], GOLD);
+      v.set(6, 6, 3, "#3a6ad0"); v.set(7, 6, 3, "#3a6ad0"); v.set(6, 6, 4, "#3a6ad0"); // a blue mark on the banner
+    },
+    mary(v) {
+      v.line([8, 8, 1], [8, 8, 9], "#3f9a4a");
+      v.line([8, 8, 3], [5, 8, 6], "#4fae4f"); v.line([8, 8, 4], [11, 8, 7], "#4fae4f");
+      const bloom = (x, z) => { v.disc(x, 8, z, 1.1, "#fffdf2"); v.disc(x, 8, z + 1, 2, "#fffdf2", 1); v.disc(x, 8, z + 2, 2.3, WHITE, 1.5); v.set(x, 8, z + 1, "#f2c230"); v.set(x, 8, z + 2, "#f2c230"); };
+      bloom(8, 10); bloom(4, 7); bloom(12, 8);
+    },
+    elizabeth(v) {
+      v.ellipsoid(8, 8, 0, 7.5, 6, 2.5, tex("#8aa060", 0.1));
+      v.box(4, 6, 2, 11, 11, 8, tex("#e8dcc0", 0.06));
+      v.box(4, 6, 9, 11, 11, 9, "#c8b890"); for (let x = 4; x <= 11; x += 7) v.set(x, 6, 10, "#c8b890");
+      v.box(7, 5, 2, 8, 5, 5, "#ffd66b"); v.set(7, 5, 6, "#ffe9a0"); v.set(8, 5, 6, "#ffe9a0"); // the lit door
+      v.box(10, 5, 6, 10, 5, 7, "#ffd66b");
+    },
+    "john-baptist"(v) {
+      for (let x = -7; x <= 7; x++) for (let z = 0; z <= 7; z++) {
+        const r = Math.hypot(x, z), a = Math.atan2(z, x);
+        if (r <= 6.8 && a > 0.25 && a < Math.PI - 0.25) { const rib = Math.floor((a / Math.PI) * 9) % 2; v.set(8 + x, 8, 4 + z, rib ? "#f2c9a8" : "#e8a888"); v.set(8 + x, 9, 4 + z, "#d89878"); }
+      }
+      v.box(7, 7, 2, 9, 9, 4, "#e8a888");
+      for (const [x, z] of [[11, 2], [12, 1], [10, 1]]) v.set(x, 6, z, "#6ab4f0");
+    },
+    joseph(v) {
+      v.box(2, 8, 1, 3, 9, 13, "#b8bcc4"); v.box(2, 8, 1, 13, 9, 2, "#b8bcc4");
+      for (let x = 5; x <= 13; x += 2) v.set(x, 7, 2, "#6a6e76"); for (let z = 4; z <= 12; z += 2) v.set(3, 7, z, "#6a6e76");
+      v.line([7, 6, 4], [11, 6, 11], tex(WOOD, 0.08), 1); v.line([8, 6, 4], [12, 6, 11], shade(WOOD, 0.9));
+      v.box(9, 5, 11, 14, 7, 13, "#5a5e66");
+    },
+    magi(v) {
+      v.box(1, 6, 1, 5, 10, 5, "#e8b84a"); v.box(3, 6, 1, 3, 10, 5, "#d0283a");
+      v.box(6, 6, 1, 10, 10, 8, "#7a4fc0"); v.box(8, 6, 1, 8, 10, 8, GOLD); v.box(7, 6, 9, 9, 10, 9, shade("#7a4fc0", 0.8));
+      v.box(11, 6, 1, 14, 10, 6, "#3f8f5a"); v.box(11, 8, 1, 14, 8, 6, GOLD);
+      star(v, 8, 7, 13);
+    },
+    nativity(v) {
+      for (const x of [3, 12]) { v.line([x - 2, 8, 1], [x + 1, 8, 6], tex(WOOD, 0.08)); v.line([x + 2, 8, 1], [x - 1, 8, 6], tex(WOOD, 0.08)); }
+      v.box(3, 6, 5, 12, 10, 7, tex("#9a6a3a", 0.06));
+      for (let x = 3; x <= 12; x++) for (let y = 6; y <= 10; y++) v.set(x, y, 8, hash(x, y, 8) > 0.4 ? "#f2cf6a" : "#d8b458");
+      for (let i = 0; i < 8; i++) v.set(3 + hash(i, 1, 9) * 9, 6 + hash(9, i, 1) * 4, 9, "#e8c45a");
+      star(v, 8, 7, 13);
+    },
+  };
+
+  /** A gold loop on top, to hang it by. */
+  function addLoop(v) {
+    const top = Math.max(...v.voxels().map((p) => p[2]));
+    const near = v.voxels().filter((p) => p[2] === top);
+    const cx = Math.round(near.reduce((s, p) => s + p[0], 0) / near.length), cy = Math.round(near.reduce((s, p) => s + p[1], 0) / near.length);
+    v.set(cx, cy, top + 1, GOLD); v.set(cx - 1, cy, top + 2, GOLD); v.set(cx + 1, cy, top + 2, GOLD); v.set(cx, cy, top + 3, GOLD);
+  }
+
+  const done = (v, lim) => {
+    const voxels = v.voxels();
+    const top = Math.max(...voxels.map((p) => p[2])) + 1;
+    return { size: [lim, lim, top], voxels };
+  };
+
+  /** The built-in ornament for an id: {size, voxels} (or null). Without its loop for a verse scene (loop false). */
+  function buildOrnament(id, loop = true) {
+    const b = BUILD[id];
+    if (!b) return null;
+    const v = new V(20);
+    b(v);
+    if (loop) addLoop(v);
+    return done(v, 16);
+  }
+
+  /**
+   * The olive tree: an old cut stump with a new olive growing from it (Isaiah 11:1, a shoot from the stump of Jesse), a
+   * twisting silver-grey trunk and wide, low branches of grey-green leaves, on a patch of dry ground. 48 across.
+   */
+  function buildTree() {
+    const v = new V(48), C = 24;
+    v.disc(C, C, 0, 21, tex("#c8b48a", 0.08)); // dry ground
+    for (let i = 0; i < 14; i++) { const a = hash(i, 1, 3) * 6.28, r = 8 + hash(3, i, 1) * 12; v.ball(C + Math.cos(a) * r, C + Math.sin(a) * r, 0.5, 0.8 + hash(i, i, 2), tex("#a89a80", 0.1)); } // stones
+    // the old stump, cut flat, with its rings
+    const SX = C - 8, SY = C - 6; // in front, to the left, where it shows
+    for (let z = 1; z <= 4; z++) v.disc(SX, SY, z, 4.5 - z * 0.15, tex("#6a5440", 0.1));
+    v.disc(SX, SY, 5, 4.2, (x, y) => (Math.round(Math.hypot(x - SX, y - SY)) % 2 ? "#c8a878" : "#b08a5a"));
+    v.line([SX + 3, SY + 2, 3], [C - 1, C - 1, 2], tex("#6a5440", 0.1), 2); // a root running to the new tree
+    // the olive grows from the stump's side: three twisting stems that wind up and part
+    const stems = [[0.0, 1.0], [2.1, 0.9], [4.2, 1.1]];
+    const BARK = (x, y, z) => shade(hash(x, y, z) > 0.5 ? "#8a8270" : "#6e6858", 0.9 + Math.round(hash(z, x, y) * 4) * 0.05);
+    const tips = [];
+    stems.forEach(([phase, k], s) => {
+      let prev = [C + 1 + Math.cos(phase) * 2, C + Math.sin(phase) * 2, 1];
+      for (let z = 2; z <= 16; z++) {
+        const a = phase + z * 0.22 * k, r = 2 + z * 0.12;
+        const p = [C + 1 + Math.cos(a) * r, C + Math.sin(a) * r, z];
+        v.line(prev, p, BARK, z < 8 ? 3 : 2); prev = p;
+      }
+      // each stem parts into wide, low branches
+      for (let b = 0; b < 3; b++) {
+        const a = phase + b * 0.9 + s * 0.4, len = 9 + hash(s, b, 1) * 6, rise = 6 + hash(b, s, 2) * 7;
+        const end = [prev[0] + Math.cos(a) * len, prev[1] + Math.sin(a) * len * 0.75, prev[2] + rise];
+        const mid = [(prev[0] + end[0]) / 2 + Math.cos(a + 1.4) * 2, (prev[1] + end[1]) / 2, prev[2] + rise * 0.4];
+        v.line(prev, mid, BARK, 2); v.line(mid, end, BARK, 1);
+        tips.push(end, mid);
+      }
+    });
+    // leaves: clusters of narrow grey-green leaves, silver underneath, with a few dark olives
+    const LEAF = (x, y, z) => { const h = hash(x, y, z); return h > 0.97 ? "#3a3448" : h > 0.62 ? "#a8b494" : h > 0.3 ? "#7d8f69" : "#6a7a58"; };
+    tips.forEach(([x, y, z], i) => {
+      const rx = 4 + hash(i, 2, 7) * 2.5, rz = 2.4 + hash(i, 5, 1) * 1.4;
+      for (let dx = -Math.ceil(rx); dx <= rx; dx++) for (let dy = -Math.ceil(rx); dy <= rx; dy++) for (let dz = -Math.ceil(rz); dz <= rz; dz++) {
+        const d = (dx / rx) ** 2 + (dy / rx) ** 2 + (dz / rz) ** 2;
+        if (d <= 1 && (d > 0.45 || hash(x + dx, y + dy, z + dz) > 0.6) && hash(dx + i, dy, dz) > 0.22) v.set(x + dx, y + dy, z + dz, LEAF);
+      }
+    });
+    // the hidden insides don't need drawing
+    const all = v.voxels(), out = all.filter(([x, y, z]) => !(v.has(x + 1, y, z) && v.has(x - 1, y, z) && v.has(x, y + 1, z) && v.has(x, y - 1, z) && v.has(x, y, z + 1) && v.has(x, y, z - 1)));
+    const top = Math.max(...out.map((p) => p[2])) + 1;
+    return { size: [48, 48, top], voxels: out };
+  }
+
+  // ───────── into three.js ─────────
+  // MagicaVoxel (x, y, z) → three.js: x stays, z (up) becomes y, and the front (-y) turns to face the camera (+z).
+  // `o` is the MagicaVoxel point that lands on the mesh's origin.
+  function toMesh(THREE, list, size, o) {
+    const v = new LC.Vox();
+    for (const [x, y, z, c] of list) v.set(x - o[0], z - o[2], o[1] - y - 1, c);
+    return v.mesh(THREE, size);
+  }
+  const place = (p, size, o) => [(p[0] - o[0]) * size, (p[2] - o[2]) * size, (o[1] - p[1]) * size];
+
+  const ornCache = {};
+  const ornament = (id, loop = true) => (ornCache[id + loop] ??= buildOrnament(id, loop));
+
+  // Hooks on the tree, in the tree's MagicaVoxel numbers (48 across): a low row for the four the child hangs (left to
+  // right, in story order), a high row for `more:`, and the top. Each ornament hangs below its hook.
+  const LOW = [[18, 21], [25, 21], [32, 21], [39, 21]], HIGH = [[13, 28], [20, 28], [27, 28], [34, 28], [41, 28]], TOP = [27, 31];
+
+  // The Jesse Tree. spec.hang: { o1..o4, top: ornament id }; spec.more: ornament ids for the high row (up to 5).
+  // places: o1..o4 and top (`start: empty` leaves them bare until a question hangs them). parts: shoot (a new green
+  // shoot from the old stump), more (the high row pops in, one after another), glow (light around the top).
+  PROPS["jesse-tree"] = function (THREE, { glow, spec }) {
+    const S = spec.voxel ?? 0.017, OS = S * 0.42;                       // tree voxel; ornaments are smaller
+    const group = new THREE.Group(), O = [24, 24, 0];                    // the tree's middle, on the table
+    const tree = buildTree();
+    group.add(toMesh(THREE, tree.voxels, S, O));
+    const front = new Map();                                            // the nearest leaf in front of each column
+    for (const [x, y, z] of tree.voxels) { const k = x * 64 + z; if (!front.has(k) || y < front.get(k)) front.set(k, y); }
+    const depthAt = (x, z) => {                                         // just in front of the leaves an ornament covers
+      let y = 30;
+      for (let dx = -3; dx <= 3; dx++) for (let dz = -7; dz <= 0; dz++) { const f = front.get((x + dx) * 64 + z + dz); if (f != null) y = Math.min(y, f); }
+      return y - 1;
+    };
+    const parts = {}, places = {}, spots = {}, hits = {}, hung = [];
+    const hook = (id, [x, z], name) => {
+      const orn = ornament(id), top = orn.size[2];
+      const g = new THREE.Group();
+      g.add(toMesh(THREE, orn.voxels, OS, [8, 8, top]));
+      g.position.set(...place([x, depthAt(x, z), z], S, O));
+      group.add(g);
+      const spot = new THREE.Object3D(); spot.position.copy(g.position); spot.position.y -= top * OS * 0.5; group.add(spot);
+      if (name) {
+        spots[name] = spot;
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.15, 0.1), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.copy(spot.position); group.add(hit); hits[name] = hit;
+      }
+      const h = { g, y0: g.position.y, k: 1, i: hung.length }; hung.push(h);
+      return h;
+    };
+    const drop = (h) => (k) => {                                        // drops onto its hook with a little swing
+      h.k = k; h.g.visible = k > 0.001;
+      h.g.position.y = h.y0 + (1 - smooth(k)) * 0.12;
+    };
+    const ids = spec.hang || {};
+    LOW.forEach((p, i) => { const name = `o${i + 1}`; if (ids[name]) places[name] = { set: drop(hook(ids[name], p, name)) }; });
+
+    // the top: the last ornament stands on the very top (no loop); a small gold hook shows where it goes
+    const topId = ids.top || "nativity", topOrn = ornament(topId, false);
+    const topG = new THREE.Group();
+    topG.add(toMesh(THREE, topOrn.voxels, OS, [8, 8, 0]));
+    const topAt = place([TOP[0], 24, TOP[1]], S, O);
+    topG.position.set(...topAt); group.add(topG);
+    const topH = { g: topG, y0: topAt[1], k: 1, i: hung.length }; hung.push(topH);
+    places.top = { set: drop(topH) };
+    const ring = new LC.Vox(); [[0, 0], [-1, 1], [1, 1], [0, 2]].forEach(([x, y]) => ring.set(x, y, 0, GOLD));
+    const ringM = ring.mesh(THREE, S * 0.6); ringM.position.set(topAt[0] - S * 0.3, topAt[1], topAt[2]); group.add(ringM);
+    const topSpot = new THREE.Object3D(); topSpot.position.set(topAt[0], topAt[1] + topOrn.size[2] * OS * 0.5, topAt[2]); group.add(topSpot);
+    spots.top = topSpot;
+    const topHit = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.16), new THREE.MeshBasicMaterial({ visible: false }));
+    topHit.position.copy(topSpot.position); group.add(topHit); hits.top = topHit;
+    const halo = glow("#ffe6a0", 0.55); halo.position.copy(topSpot.position); halo.position.z += 0.03; group.add(halo);
+    const light = new THREE.PointLight("#ffd27a", 0, 1.6, 2); light.position.copy(topSpot.position); light.position.z += 0.1; group.add(light);
+    parts.glow = {
+      fade: 1.2,
+      set(k, idle) { halo.visible = k > 0.001; halo.material.uniforms.amt.value = k * (0.75 + Math.sin(idle * 2.2) * 0.12); light.intensity = k * 0.9; },
+    };
+
+    // more: the high row, popping in one after another as the part fades in
+    const more = (spec.more || []).slice(0, HIGH.length).map((id, i) => hook(id, HIGH[i]));
+    parts.more = {
+      fade: 3.2,
+      set(k) {
+        more.forEach((h, i) => {
+          const kk = clamp(k * (more.length + 0.6) - i);
+          h.k = kk; h.g.visible = kk > 0.001;
+          h.g.position.y = h.y0 + (1 - smooth(kk)) * 0.08;
+          h.g.scale.setScalar(0.5 + 0.5 * smooth(kk) + Math.sin(kk * Math.PI) * 0.12);
+        });
+      },
+    };
+
+    // shoot: a new green shoot from the old stump (Isaiah 11:1), with a soft glow
+    const SH = [16, 18, 5], sv = [];
+    for (let z = 0; z <= 5; z++) sv.push([SH[0] + (z > 3 ? 1 : 0), SH[1], SH[2] + z, z < 2 ? "#6f9a3a" : "#7fbf4a"]);
+    for (const [x, z] of [[-1, 3], [-2, 4], [2, 5], [3, 6], [0, 6], [1, 7]]) sv.push([SH[0] + x, SH[1], SH[2] + z, z > 5 ? "#a8e070" : "#8fd05a"]);
+    const shootG = new THREE.Group(); shootG.position.set(...place(SH, S, O)); group.add(shootG);
+    shootG.add(toMesh(THREE, sv, S, SH));
+    const sGlow = glow("#d8ffb0", 0.28); sGlow.position.set(0, S * 4, S * 2); shootG.add(sGlow);
+    parts.shoot = {
+      fade: 1.4,
+      set(k, idle) {
+        shootG.visible = k > 0.001; shootG.scale.set(0.4 + 0.6 * smooth(k), smooth(k), 0.4 + 0.6 * smooth(k));
+        sGlow.material.uniforms.amt.value = k * (0.55 + Math.sin(idle * 2.6) * 0.15);
+      },
+    };
+    const stump = new THREE.Object3D(); stump.position.set(...place([16, 18, 5], S, O)); group.add(stump); spots.stump = stump;
+
+    return {
+      group, parts, places, spots, hits,
+      tick(t, idle) {                                                    // hung ornaments sway a little
+        for (const h of hung) h.g.rotation.z = (1 - h.k) * Math.sin(h.k * 12) * 0.35 + Math.sin(idle * 1.3 + h.i * 1.9) * 0.025;
+      },
+    };
+  };
+
+  // The prayer corner from the shared kit, with camera spots for the Jesse Tree on the table, and a higher spot on
+  // the wall for the picture so the tree doesn't cover it.
+  SETS["jesse-corner"] = function (THREE, scene) {
+    const base = SETS["prayer-corner"](THREE, scene);
+    return {
+      ...base,
+      marks: { ...base.marks, "icon-high": { pos: [0.22, 1.86, -2.49] } },
+      shots: {
+        ...base.shots,
+        tree: { pos: [0.1, 1.42, -0.05], look: [0.25, 1.12, -1.42] },
+        "tree-close": { pos: [0.22, 1.24, -0.5], look: [0.3, 1.1, -1.42] },
+        "tree-top": { pos: [0.2, 1.5, -0.6], look: [0.25, 1.33, -1.45] },
+        stump: { pos: [-0.05, 1.08, -0.78], look: [0.08, 0.9, -1.36] },
+      },
+    };
+  };
+
+  // Card icons: each ornament's front view, drawn as little squares. A card asks for one as `icon: orn-<id>`.
+  const fronts = {};
+  function frontOf(id) {
+    if (fronts[id]) return fronts[id];
+    const o = ornament(id), cells = new Map();
+    for (const [x, y, z, c] of o.voxels) { const k = `${x},${z}`; if (!cells.has(k) || y < cells.get(k)[1]) cells.set(k, [x, y, z, c]); }
+    return (fronts[id] = { cells: [...cells.values()], h: o.size[2] });
+  }
+  LC.icons = LC.icons || {};
+  for (const id of Object.keys(BUILD)) {
+    LC.icons[`orn-${id}`] = (c, x, y, s) => {
+      const f = frontOf(id), p = 1.7 * s, x0 = x - 8 * p, y0 = y - (f.h / 2) * p;
+      for (const [cx, , cz, col] of f.cells) { c.fillStyle = col; c.fillRect(x0 + cx * p, y0 + (f.h - 1 - cz) * p, p + 0.5, p + 0.5); }
+    };
+  }
+  LC.jesse = { buildOrnament, buildTree, ORNAMENT_IDS: Object.keys(BUILD) };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+// Lesson player (browser): plays a lesson.json from the Lesson Studio. A child answers each ask by tapping the room,
+// picking a card or putting pieces in; watching straight through (and the MP4) answers them by itself.
+// The scene comes from core.js; this file adds the words and cards on screen, the sound, the clock and the export.
+// The same drawOverlay() draws the screen and each MP4 frame.
+{
+  "use strict";
+  const LESSON = JSON.parse(document.getElementById("lesson-data").textContent);
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").trim();
+  const hashStr = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
+  const FONT_D = "'Baloo 2', 'Trebuchet MS', sans-serif", FONT_T = "Nunito, 'Segoe UI', sans-serif";
+  const INK = "#2a1a3a", CREAM = "rgba(255,246,228,0.96)", GOLD = "#f2b84b", VIOLET = "#6a2fa3";
+  const newCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+
+  // the lesson's real pictures, once loaded (a picture picked on this page goes here too); shared with the MP4 stage
+  const IMAGES = {};
+  for (const [name, im] of Object.entries(LESSON.images || {})) {
+    if (!im.file || typeof Image === "undefined") continue;
+    const img = new Image();
+    img.onload = () => { if (!IMAGES[name]) IMAGES[name] = img; };
+    img.src = im.file;
+  }
+
+  // ───────── the scene on screen ─────────
+  const box = $("stage");
+  const gl = newCanvas(1280, 720), ov = newCanvas(1280, 720);
+  gl.className = "gl"; ov.className = "ov";
+  box.prepend(gl, ov);
+  const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const stage = LessonCore.buildStage(THREE, LESSON, { images: IMAGES, makeCanvas: newCanvas });
+  const TL = stage.timeline;
+  const STEPS = TL.asks.flatMap((a) => a.steps.map((s) => ({ ...s, ask: a })));
+  const RECAPS = TL.asks.filter((a) => a.recapOf);
+  const octx = ov.getContext("2d");
+  let VW = 1280, scale = 1;
+  const fit = () => {
+    const w = box.clientWidth, h = Math.round(w * 9 / 16), dpr = Math.min(devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+    ov.width = Math.round(w * dpr); ov.height = Math.round(h * dpr);
+    stage.camera.aspect = w / h; stage.camera.updateProjectionMatrix();
+    VW = clamp(w, 720, 1280); scale = (w * dpr) / VW;   // small screens draw words relatively bigger
+  };
+  const ro = new ResizeObserver(fit); ro.observe(box); fit();
+
+  // ───────── captions: each section's words in short lines ─────────
+  const chunks = [];
+  for (const s of TL.sections) {
+    let cur = [];
+    const push = () => { if (cur.length) chunks.push({ sec: s, words: cur, a: cur[0][0], b: cur[cur.length - 1][1] }); cur = []; };
+    for (const w of s.words) {
+      cur.push(w);
+      const len = cur.map((x) => x[2]).join(" ").length;
+      if (/[.!?]$/.test(w[2]) || len > 40 || (/[,;]$/.test(w[2]) && len > 22)) push();
+    }
+    push();
+  }
+  for (let i = 0; i < chunks.length; i++) chunks[i].until = Math.min(chunks[i].b + 0.9, chunks[i + 1] && chunks[i + 1].sec === chunks[i].sec ? chunks[i + 1].a : Infinity, chunks[i].sec.t1);
+  for (const s of TL.sections) if (s.quote) {                         // the quote card: which words are the highlighted phrase
+    const want = norm(s.quote.highlight || "").split(" ").filter(Boolean), got = s.words.map((w) => norm(w[2]));
+    s.hl = new Set();
+    for (let i = 0; want.length && i + want.length <= got.length; i++) if (want.every((w, j) => got[i + j] === w)) for (let j = 0; j < want.length; j++) s.hl.add(i + j);
+  }
+
+  // ───────── drawing helpers ─────────
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function project(cam, v, W, H) { if (!v) return { ok: false }; const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, ok: p.z < 1 && Math.abs(p.x) < 1.2 && Math.abs(p.y) < 1.2 }; }
+  function wrap(c, words, maxW) {
+    const lines = []; let line = [], w = 0;
+    const sp = c.measureText(" ").width;
+    words.forEach((word, i) => {
+      const ww = c.measureText(word).width;
+      if (line.length && w + sp + ww > maxW) { lines.push(line); line = []; w = 0; }
+      line.push({ word, i, ww }); w += (line.length > 1 ? sp : 0) + ww;
+    });
+    if (line.length) lines.push(line);
+    return { lines, sp };
+  }
+  const wrapText = (c, text, maxW) => wrap(c, String(text).split(" "), maxW).lines.map((l) => l.map((x) => x.word).join(" "));
+  function cardK(st, t, kind) {
+    const c = st.card;
+    if (c && c.kind === kind) return smooth((t - c.at) / 0.5);
+    if (c && c.off != null && c.was && c.was.kind === kind) return 1 - smooth((t - c.off) / 0.5);
+    return 0;
+  }
+  function sparkles(c, x, y, since, seed = "s", spread = 1) {
+    for (let i = 0; i < 12; i++) {
+      const r1 = hashStr(seed + i), r2 = hashStr(seed + "t" + i), k = clamp((since - r2 * 0.4) / 1.3);
+      if (k <= 0 || k >= 1) continue;
+      const ang = r1 * Math.PI * 2, dist = (26 + k * (50 + r2 * 50)) * spread;
+      const px = x + Math.cos(ang) * dist, py = y + Math.sin(ang) * dist * 0.6 - k * 30, s = (1 - k) * (6 + r1 * 6);
+      c.globalAlpha = 1 - k; c.fillStyle = i % 3 ? "#ffd66b" : "#ffffff";
+      c.beginPath(); c.moveTo(px, py - s); c.lineTo(px + s * 0.3, py - s * 0.3); c.lineTo(px + s, py); c.lineTo(px + s * 0.3, py + s * 0.3);
+      c.lineTo(px, py + s); c.lineTo(px - s * 0.3, py + s * 0.3); c.lineTo(px - s, py); c.lineTo(px - s * 0.3, py - s * 0.3); c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+  function ring(c, x, y, R, alpha) {
+    c.globalAlpha = alpha; c.strokeStyle = GOLD; c.lineWidth = 6;
+    c.beginPath(); c.arc(x, y, R, 0, Math.PI * 2); c.stroke();
+    c.lineWidth = 2; c.strokeStyle = "#fff4e0"; c.beginPath(); c.arc(x, y, R + 9, 0, Math.PI * 2); c.stroke();
+    c.globalAlpha = 1;
+  }
+  /** A ring that closes in on where the answer lands: shown when nobody is answering (watching, or the MP4). */
+  function pretend(c, x, y, t, from, to) {
+    if (t < from || t >= to) return;
+    const k = clamp((t - from) / (to - from));
+    ring(c, x, y, 70 - 36 * smooth(k), Math.sin(Math.min(k, 0.999) * Math.PI) ** 0.5);
+  }
+  // small drawn icons for cards: a candle in the wreath's colours
+  const ICONS = { ...(LessonCore.icons || {}),
+    "candle-violet": (c, x, y, s) => candle(c, x, y, s, "#7b4fc9", "#5a3596"),
+    "candle-rose": (c, x, y, s) => candle(c, x, y, s, "#e58fb5", "#c0668f"),
+  };
+  function candle(c, x, y, s, col, shade) {
+    c.fillStyle = col; rr(c, x - 8 * s, y - 10 * s, 16 * s, 34 * s, 3 * s); c.fill();
+    c.fillStyle = shade; c.fillRect(x + 3 * s, y - 10 * s, 5 * s, 34 * s);
+    c.fillStyle = "#3a2a2a"; c.fillRect(x - 1 * s, y - 15 * s, 2 * s, 5 * s);
+    c.fillStyle = "#ff9a2a"; c.beginPath(); c.ellipse(x, y - 21 * s, 5 * s, 8 * s, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#fff4c2"; c.beginPath(); c.ellipse(x, y - 19.5 * s, 2.4 * s, 4.2 * s, 0, 0, Math.PI * 2); c.fill();
+  }
+  // a picture drawn to fit a card, cached until a new picture arrives
+  const picCache = {};
+  function picCanvas(name, w, h) {
+    const img = IMAGES[name] || null, key = `${name}|${w}x${h}`, e = picCache[key];
+    if (e && e.img === img) return e.cv;
+    const cv = newCanvas(w, h);
+    LessonCore.drawPicture(cv.getContext("2d"), w, h, img, name);
+    picCache[key] = { img, cv };
+    return cv;
+  }
+
+  /** One card: a choice, a recap answer or a tray piece. look: idle | read | hover | right | dim. */
+  function drawCard(c, r, o) {
+    const { lines, font, lh, num, icon, look = "idle", alpha = 1, dx = 0, count } = o;
+    const lift = look === "read" || look === "hover" ? 1.04 : 1;
+    c.save();
+    c.globalAlpha = alpha * (look === "dim" ? 0.38 : 1);
+    c.translate(r.x + r.w / 2 + dx, r.y + r.h / 2); c.scale(lift * (o.pop ?? 1), lift * (o.pop ?? 1)); c.translate(-r.w / 2, -r.h / 2);
+    c.fillStyle = "rgba(10,5,20,0.28)"; rr(c, 2, 5, r.w, r.h, 18); c.fill();
+    c.fillStyle = look === "right" ? GOLD : CREAM; rr(c, 0, 0, r.w, r.h, 18); c.fill();
+    if (look === "read" || look === "hover") { c.strokeStyle = look === "read" ? GOLD : "#9a6be0"; c.lineWidth = 5; rr(c, 0, 0, r.w, r.h, 18); c.stroke(); }
+    let x = 16;
+    if (num != null || look === "right") {                             // the number to press, or a tick once it's right
+      c.fillStyle = look === "right" ? "#2a1a10" : VIOLET;
+      c.beginPath(); c.arc(x + 15, r.h / 2, 15, 0, Math.PI * 2); c.fill();
+      if (look === "right") {
+        c.strokeStyle = GOLD; c.lineWidth = 4; c.lineCap = "round"; c.beginPath();
+        c.moveTo(x + 8, r.h / 2 + 1); c.lineTo(x + 13, r.h / 2 + 6); c.lineTo(x + 22, r.h / 2 - 6); c.stroke(); c.lineCap = "butt";
+      } else { c.fillStyle = "#fff"; c.font = `900 17px ${FONT_T}`; c.textAlign = "center"; c.fillText(String(num), x + 15, r.h / 2 + 6); c.textAlign = "left"; }
+      x += 42;
+    }
+    if (icon && ICONS[icon]) { ICONS[icon](c, x + 12, r.h / 2 + 2, Math.min(1.25, r.h / 70)); x += 36; }
+    c.fillStyle = look === "right" ? "#2a1a10" : INK; c.font = font;
+    const top = r.h / 2 - (lines.length * lh) / 2 + lh * 0.74;
+    lines.forEach((l, i) => c.fillText(l, x, top + i * lh));
+    if (count != null) {                                                // how many of this piece are left
+      c.font = `900 18px ${FONT_T}`;
+      const s = `×${count}`, w = c.measureText(s).width + 14;
+      c.fillStyle = count ? VIOLET : "rgba(42,26,58,0.3)"; rr(c, r.w - w - 10, 10, w, 26, 13); c.fill();
+      c.fillStyle = "#fff"; c.fillText(s, r.w - w - 3, 29);
+    }
+    c.restore();
+  }
+
+  /** Where a question's cards go: a row for short answers, a column (left, or right during the recap) for sentences. */
+  function layoutCards(c, items, W, H, where) {
+    const short = items.length <= 4 && items.every((it) => it.text.length <= 16);
+    if (where === "row" || (where === "auto" && short)) {
+      let fs = 30;
+      const measure = () => items.map((it) => { c.font = `800 ${fs}px ${FONT_T}`; return c.measureText(it.text).width + 16 + 42 + (it.icon ? 36 : 0) + (it.count != null ? 50 : 0) + 18; });
+      let ws = measure(); const gap = 18;
+      while (ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1) > W - 80 && fs > 18) { fs -= 2; ws = measure(); }
+      ws = ws.map((w) => Math.max(w, 150));
+      const total = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), h = 84;
+      let x = (W - total) / 2;
+      return items.map((it, i) => { const r = { x, y: H - 214, w: ws[i], h, lines: [it.text], font: `800 ${fs}px ${FONT_T}`, lh: fs * 1.2 }; x += ws[i] + gap; return r; });
+    }
+    const w = where === "tray" ? 270 : where === "right" ? Math.min(W * 0.4, 460) : Math.min(W * 0.44, 520), gap = 14;
+    let fs = 25, rows, total;
+    const build = () => {
+      c.font = `800 ${fs}px ${FONT_T}`;
+      rows = items.map((it) => { const lines = wrapText(c, it.text, w - 58 - 16 - (it.icon ? 36 : 0) - (it.count != null ? 50 : 0)); return { lines, h: Math.max(lines.length * fs * 1.22 + 26, it.icon ? 78 : 0) }; });
+      total = rows.reduce((a, b) => a + b.h, 0) + gap * (rows.length - 1);
+    };
+    build();
+    while (total > H - 300 && fs > 16) { fs -= 1.5; build(); }
+    const x = where === "right" ? W - w - 28 : 32;
+    let y = where === "right" ? Math.max(96, (H - 170 - total) / 2) : where === "low" ? Math.max(70, H - 175 - total) : Math.max(70, (H - 230 - total) / 2);
+    return rows.map((row) => { const r = { x, y, w, h: row.h, lines: row.lines, font: `800 ${fs}px ${FONT_T}`, lh: fs * 1.22 }; y += row.h + gap; return r; });
+  }
+
+  /** Everything 2D, drawn in a VW-wide space: the same call for the screen and for each MP4 frame. */
+  function drawOverlay(c, st, t, o) {
+    const W = o.VW, H = W * 9 / 16, cam = o.camera, hits = o.hits || [];
+    const live = o.live;                                               // a child is playing along (not watching, not the MP4)
+    c.save(); c.setTransform(o.scale, 0, 0, o.scale, 0, 0); c.clearRect(0, 0, W, H);
+    c.textBaseline = "alphabetic";
+    const recapOn = TL.recapAt != null && t >= TL.recapAt;
+    if (recapOn) {                                                     // a soft dim behind the recap
+      c.fillStyle = `rgba(18,10,30,${0.32 * smooth((t - TL.recapAt) / 0.6) * (1 - smooth((t - TL.duration + 1.2) / 0.8))})`; c.fillRect(0, 0, W, H);
+    }
+    // title card
+    const kt = cardK(st, t, "title");
+    if (kt > 0) {
+      c.globalAlpha = kt;
+      const g = c.createLinearGradient(0, H * 0.45, 0, H);
+      g.addColorStop(0, "rgba(18,10,30,0)"); g.addColorStop(1, "rgba(18,10,30,0.85)");
+      c.fillStyle = g; c.fillRect(0, H * 0.45, W, H * 0.55);
+      const lift = (1 - kt) * 14;
+      c.fillStyle = GOLD; c.font = `800 24px ${FONT_T}`; c.fillText("A Catechism lesson for Advent", 56, H - 128 + lift);
+      c.fillStyle = "#fff4e0"; c.font = `800 72px ${FONT_D}`; c.fillText(LESSON.title, 52, H - 62 + lift);
+      c.globalAlpha = 1;
+    }
+    // picture card: one of the lesson's real pictures, with a caption
+    const ki = cardK(st, t, "image");
+    if (ki > 0) {
+      const cd = st.card.kind === "image" ? st.card : st.card.was;
+      const pw = Math.round(Math.min(W * 0.28, 330)), ph = Math.round(pw * 1.22), px = W - pw - 44, py = 58 + (1 - ki) * 14;
+      c.globalAlpha = ki;
+      c.fillStyle = "rgba(10,5,20,0.35)"; rr(c, px + 3, py + 7, pw + 24, ph + 70, 16); c.fill();
+      c.fillStyle = "#fbf1e3"; rr(c, px, py, pw + 24, ph + 70, 16); c.fill();
+      c.drawImage(picCanvas(cd.image, pw, ph), px + 12, py + 12, pw, ph);
+      c.fillStyle = INK; c.font = `800 26px ${FONT_D}`; c.textAlign = "center";
+      c.fillText(cd.caption || "", px + 12 + pw / 2, py + ph + 52); c.textAlign = "left";
+      c.globalAlpha = 1;
+    }
+    // quote card: the words light up as they are read
+    const kq = cardK(st, t, "quote");
+    const qs = TL.sections.find((s) => s.quote);
+    if (kq > 0 && qs) {
+      c.globalAlpha = kq;
+      c.font = `700 30px ${FONT_T}`;
+      const words = qs.words.map((w) => w[2]);
+      words[0] = "“…" + words[0]; words[words.length - 1] += "”";
+      const pw = Math.min(W * 0.46, 560), px = W - pw - 36, py = 34 + (1 - kq) * 12;
+      const { lines, sp } = wrap(c, words, pw - 64), lh = 40, ph = 62 + lines.length * lh + 46;
+      c.fillStyle = "rgba(255,246,228,0.95)"; rr(c, px, py, pw, ph, 20); c.fill();
+      c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, ph - 44);
+      lines.forEach((line, li) => {
+        let x = px + 32; const y = py + 64 + li * lh;
+        for (const { word, i, ww } of line) {
+          const said = t >= qs.words[i][0] - 0.05, hl = qs.hl && qs.hl.has(i);
+          c.globalAlpha = kq * (said ? 1 : 0.32);
+          c.fillStyle = hl ? VIOLET : INK;
+          c.font = `${hl ? 900 : 700} 30px ${FONT_T}`;
+          c.fillText(word, x, y);
+          if (hl && said) c.fillRect(x, y + 6, ww + (line[line.length - 1].i === i ? 0 : sp), 3);
+          x += ww + sp;
+        }
+      });
+      c.globalAlpha = kq; c.fillStyle = VIOLET; c.font = `800 22px ${FONT_T}`; c.textAlign = "right";
+      c.fillText(qs.quote.cite, px + pw - 30, py + ph - 24); c.textAlign = "left";
+      c.globalAlpha = 1;
+    }
+    // stand-in tags above the stand-ins' heads (on screen only)
+    if (o.tags && !recapOn) for (const [name, a] of Object.entries(stage.cast)) {
+      if (!a.standIn || !o.stageRef.cast[name].group.visible) continue;
+      const p = project(cam, o.stageRef.anchor(name), W, H);
+      if (!p.ok) continue;
+      const label = `Stand-in for ${LESSON.stage.cast[name].body}-poses.vox`;
+      c.font = `800 15px ${FONT_T}`;
+      const tw = c.measureText(label).width + 22, x = clamp(p.x - tw / 2, 8, W - tw - 8), y = clamp(p.y - 42, 8, H - 40);
+      c.fillStyle = "rgba(30,20,48,0.78)"; rr(c, x, y, tw, 28, 14); c.fill();
+      c.fillStyle = "#e9dcff"; c.fillText(label, x + 11, y + 19);
+    }
+
+    const a = st.ask;
+    // ── tap: a ring where to tap, the tap itself, sparkles after
+    if (a && a.kind === "tap") {
+      const s = a.steps[0], p = project(cam, o.stageRef.anchor(a.tap), W, H);
+      if (p.ok) {
+        if (live && o.waiting && o.waiting.id === s.id && o.waitedFor > (a.hint ?? 4)) ring(c, p.x, p.y, 38 + Math.sin(o.waitedFor * 5) * 5, smooth((o.waitedFor - (a.hint ?? 4)) / 0.6));
+        if (!live) pretend(c, p.x, p.y, t, s.waitAt - 0.2, s.autoAt);
+        const since = t - s.autoAt;
+        if (since >= 0 && since < 0.7) { const k = since / 0.7; c.globalAlpha = 1 - k; c.strokeStyle = "#fff4e0"; c.lineWidth = 5; c.beginPath(); c.arc(p.x, p.y, 20 + k * 60, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1; }
+        if (since >= 0 && since < 1.8) sparkles(c, p.x, p.y - 50, since);
+      }
+    }
+    // ── choose / teach (and each recap question): cards that light up as they are read; the right one turns gold
+    if (a && (a.kind === "choose" || a.kind === "teach")) {
+      const s = a.steps[0], done = t >= s.autoAt, since = t - s.autoAt;
+      const rects = layoutCards(c, a.choices, W, H, a.recapOf ? "right" : a.write ? "low" : "auto");
+      const base = a.recapOf ? a.t0 + 0.35 : s.waitAt - 0.6;
+      const end = a.kind === "teach" ? s.autoAt + 0.5 : a.t1 - 0.45;
+      const out = 1 - smooth((t - end) / 0.45);
+      const wrongs = (o.wrongs && o.wrongs.get(s.id)) || new Map();
+      if (a.recapOf) {                                                  // the question, over its cards
+        const r0 = rects[0];
+        c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 28px ${FONT_D}`;
+        wrapText(c, a.q, r0.w).forEach((l, i, arr) => c.fillText(l, r0.x, r0.y - 18 - (arr.length - 1 - i) * 32));
+        c.globalAlpha = 1;
+      }
+      a.choices.forEach((ch, i) => {
+        const r = rects[i], appear = (ch.at != null ? ch.at - 0.1 : base + i * 0.12), k = smooth((t - appear) / 0.25);
+        if (k <= 0 || out <= 0) return;
+        const next = a.choices[i + 1], readUntil = next && next.at != null ? next.at - 0.1 : (ch.at ?? 0) + 0.8;
+        const hov = live && !done && o.hover && o.hover.x >= r.x && o.hover.x <= r.x + r.w && o.hover.y >= r.y && o.hover.y <= r.y + r.h;
+        let look = done ? (ch.right ? "right" : "dim") : wrongs.has(i) ? "dim" : ch.at != null && t >= ch.at - 0.1 && t < readUntil ? "read" : hov ? "hover" : "idle";
+        const wt = wrongs.get(i), shake = wt != null ? (o.now - wt < 0.5 ? Math.sin((o.now - wt) * 40) * 9 * (1 - (o.now - wt) / 0.5) : 0) : 0;
+        let rect = r, alpha = k * out;
+        if (a.kind === "teach" && done && ch.right) {                   // the chosen sentence flies to the board
+          const b = project(cam, o.stageRef.anchor(`${a.write}.surface`), W, H), f = smooth(since / 0.55);
+          if (b.ok) rect = { x: r.x + (b.x - r.w / 2 - r.x) * f, y: r.y + (b.y - r.h / 2 - r.y) * f, w: r.w, h: r.h };
+          alpha = 1 - smooth((since - 0.3) / 0.3);
+        }
+        drawCard(c, rect, { lines: r.lines, font: r.font, lh: r.lh, num: i + 1, icon: ch.icon, look, alpha, dx: shake, pop: 0.85 + 0.15 * k });
+        if (live && !done && k > 0.6) hits.push({ kind: "choice", step: s, ask: a, i, num: i + 1, right: ch.right, x: r.x, y: r.y, w: r.w, h: r.h });
+      });
+      const ri = a.choices.findIndex((ch) => ch.right), rc = rects[ri];
+      if (!live) pretend(c, rc.x + rc.w / 2, rc.y + rc.h / 2, t, Math.max(s.waitAt - 0.2, s.autoAt - 1.1), s.autoAt);
+      if (since >= 0 && since < 1.8 && a.kind !== "teach") sparkles(c, rc.x + rc.w / 2, rc.y + rc.h / 2, since, "c" + a.section, 1.3);
+    }
+    // ── build: the next slot is ringed and named; the tray holds the pieces, with how many of each are left
+    if (a && a.kind === "build") {
+      const cur = a.steps.find((s) => t < s.autoAt) || null, spec = cur && a.build[cur.i];
+      const kin = smooth((t - (a.steps[0].waitAt - 0.8)) / 0.3) * (1 - smooth((t - a.autoAt - 0.6) / 0.4));
+      if (cur && t >= cur.waitAt - 0.3) {
+        const p = project(cam, o.stageRef.anchor(spec.slot), W, H);
+        if (p.ok) {
+          const pulse = 34 + Math.sin(o.now * 4) * 3;
+          c.globalAlpha = 0.9; c.setLineDash([8, 7]); c.strokeStyle = "#fff4e0"; c.lineWidth = 3;
+          c.beginPath(); c.arc(p.x, p.y, pulse, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+          c.font = `900 20px ${FONT_T}`; const lw = c.measureText(spec.label || "").width + 20;
+          c.fillStyle = VIOLET; rr(c, p.x - lw / 2, p.y - pulse - 40, lw, 30, 15); c.fill();
+          c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(spec.label || "", p.x, p.y - pulse - 18); c.textAlign = "left"; c.globalAlpha = 1;
+        }
+      }
+      for (const s of a.steps) {                                       // sparkles where each piece lands
+        const since = t - s.autoAt;
+        if (since >= 0 && since < 1.2) { const p = project(cam, o.stageRef.anchor(a.build[s.i].slot), W, H); if (p.ok) sparkles(c, p.x, p.y - 30, since, "b" + s.i, 0.7); }
+      }
+      if (kin > 0) {
+        const left = (id) => a.steps.filter((s) => t < s.autoAt && a.build[s.i].takes === id).length;
+        const items = a.tray.map((tr) => ({ text: tr.text, icon: tr.icon, count: left(tr.id) }));
+        const rects = layoutCards(c, items, W, H, "tray");
+        const wrongs = (o.wrongs && cur && o.wrongs.get(cur.id)) || new Map();
+        a.tray.forEach((tr, i) => {
+          const r = rects[i], wt = wrongs.get(tr.id);
+          const shake = wt != null && o.now - wt < 0.5 ? Math.sin((o.now - wt) * 40) * 9 * (1 - (o.now - wt) / 0.5) : 0;
+          const hov = live && o.hover && o.hover.x >= r.x && o.hover.x <= r.x + r.w && o.hover.y >= r.y && o.hover.y <= r.y + r.h;
+          const hint = live && cur && o.waiting && o.waiting.id === cur.id && o.waitedFor > (a.hint ?? 6) && spec.takes === tr.id;
+          drawCard(c, r, { lines: r.lines, font: r.font, lh: r.lh, num: i + 1, icon: tr.icon, count: items[i].count, look: hint ? "read" : hov && cur ? "hover" : "idle", alpha: kin, dx: shake });
+          if (live && cur && kin > 0.6) hits.push({ kind: "tray", step: cur, ask: a, id: tr.id, num: i + 1, x: r.x, y: r.y, w: r.w, h: r.h });
+        });
+        if (!live && cur) { const r = rects[a.tray.findIndex((tr) => tr.id === spec.takes)]; pretend(c, r.x + r.w / 2, r.y + r.h / 2, t, Math.max(cur.waitAt - 0.2, cur.autoAt - 0.9), cur.autoAt); }
+      }
+    }
+    // a gentle word after a wrong piece
+    if (o.note && o.now - o.note.at < 2.6) {
+      const k = Math.min(smooth((o.now - o.note.at) / 0.2), 1 - smooth((o.now - o.note.at - 2.2) / 0.4));
+      c.globalAlpha = k; c.font = `800 26px ${FONT_T}`;
+      const w = c.measureText(o.note.text).width + 40, x = (W - w) / 2, y = H - 290;
+      c.fillStyle = "#fbf1e3"; rr(c, x, y, w, 50, 25); c.fill();
+      c.fillStyle = VIOLET; c.fillText(o.note.text, x + 20, y + 34); c.globalAlpha = 1;
+    }
+    // ── the recap: every question again, its answer filled in as it's answered
+    if (recapOn && RECAPS.length) {
+      const k = smooth((t - TL.recapAt) / 0.5) * (1 - smooth((t - TL.duration + 1.0) / 0.8));
+      const last = RECAPS[RECAPS.length - 1], learned = t >= last.t1;
+      const pw = Math.min(W * (learned ? 0.5 : 0.44), learned ? 600 : 500), px = learned ? (W - pw) / 2 : 28, py = 28;
+      let fs = 22, lines, total;
+      const measure = () => {
+        lines = RECAPS.map((r) => {
+          c.font = `800 ${fs}px ${FONT_T}`; const q = wrapText(c, r.q, pw - 124);
+          c.font = `900 ${fs}px ${FONT_T}`; const ans = wrapText(c, r.choices.find((x) => x.right).text, pw - 124);
+          return { r, q, ans, h: (q.length + ans.length) * fs * 1.25 + 16 };
+        });
+        total = 76 + lines.reduce((s, l) => s + l.h, 0) + 18;
+      };
+      measure();
+      while (total > H - 150 && fs > 14) { fs -= 1; measure(); }
+      c.globalAlpha = k;
+      c.fillStyle = "rgba(10,5,20,0.3)"; rr(c, px + 3, py + 6, pw, total, 20); c.fill();
+      c.fillStyle = CREAM; rr(c, px, py, pw, total, 20); c.fill();
+      c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, total - 44);
+      c.fillStyle = VIOLET; c.font = `800 34px ${FONT_D}`; c.fillText(learned ? "What we learned" : "Let's remember", px + 30, py + 50);
+      let y = py + 76;
+      lines.forEach((l, i) => {
+        const r = l.r, s = r.steps[0], shown = t >= s.autoAt, now = st.section.id === r.section, ahead = t < r.t0;
+        c.globalAlpha = k * (ahead ? 0.45 : 1);
+        if (now && !shown) { c.fillStyle = "rgba(154,107,224,0.18)"; rr(c, px + 14, y - 6, pw - 28, l.h, 10); c.fill(); }
+        c.fillStyle = shown ? "#3d8a4f" : VIOLET; c.beginPath(); c.arc(px + 44, y + fs * 0.55, 13, 0, Math.PI * 2); c.fill();
+        const cy = y + fs * 0.55;
+        if (shown) { c.strokeStyle = "#fff"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(px + 38, cy); c.lineTo(px + 42, cy + 4); c.lineTo(px + 50, cy - 5); c.stroke(); c.lineCap = "butt"; }
+        else { c.fillStyle = "#fff"; c.font = `900 15px ${FONT_T}`; c.textAlign = "center"; c.fillText(String(i + 1), px + 44, cy + 5); c.textAlign = "left"; }
+        c.fillStyle = INK; c.font = `800 ${fs}px ${FONT_T}`;
+        l.q.forEach((q, j) => c.fillText(q, px + 68, y + fs * 0.9 + j * fs * 1.25));
+        if (shown) {
+          c.globalAlpha = k * smooth((t - s.autoAt) / 0.4);
+          c.fillStyle = "#8a5a00"; c.font = `900 ${fs}px ${FONT_T}`;
+          l.ans.forEach((q, j) => c.fillText(q, px + 68, y + fs * 0.9 + (l.q.length + j) * fs * 1.25));
+          if (o.firstTry && o.firstTry.get(s.id)) {                    // a star for a first-try answer (playing along only)
+            const sx = px + pw - 34, sy = y + fs * 0.6;
+            c.fillStyle = GOLD; c.beginPath();
+            for (let j = 0; j < 10; j++) { const an = -Math.PI / 2 + j * Math.PI / 5, rr2 = j % 2 ? 6 : 14; c.lineTo(sx + Math.cos(an) * rr2, sy + Math.sin(an) * rr2); }
+            c.fill();
+          }
+        }
+        y += l.h;
+      });
+      c.globalAlpha = 1;
+    }
+    for (const m of o.misses || []) {                                   // gentle ring where a tap missed
+      const k = (o.now - m.at) / 0.5; if (k > 1) continue;
+      c.globalAlpha = 1 - k; c.strokeStyle = "#c7b8d9"; c.lineWidth = 3;
+      c.beginPath(); c.arc(m.x, m.y, 12 + k * 26, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
+    }
+    // captions, word by word (not during the quote card: it is the text)
+    if (o.cc && kq < 0.3) {
+      const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until);
+      if (ch) {
+        c.font = `800 30px ${FONT_T}`;
+        const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 40;
+        const widths = lines.map((l) => l.reduce((s, x) => s + x.ww, 0) + sp * (l.length - 1));
+        const bw = Math.max(...widths) + 44, bh = lines.length * lh + 22, bx = (W - bw) / 2, by = H - bh - 26;
+        c.fillStyle = "rgba(20,12,32,0.74)"; rr(c, bx, by, bw, bh, 16); c.fill();
+        lines.forEach((l, li) => {
+          let x = (W - widths[li]) / 2; const y = by + 41 + li * lh;
+          for (const { word, i, ww } of l) {
+            const [wa, wb] = ch.words[i];
+            c.fillStyle = t >= wa && t < wb + 0.08 ? GOLD : t >= wa ? "#fff4e0" : "rgba(255,244,224,0.6)";
+            c.fillText(word, x, y); x += ww + sp;
+          }
+        });
+      }
+    }
+    // a small mark so a saved sample can't pass for the real thing
+    c.font = `800 15px ${FONT_T}`;
+    const badge = "Sample · computer voice · stand-in people";
+    const bw = c.measureText(badge).width + 22;
+    c.fillStyle = "rgba(20,12,32,0.6)"; rr(c, W - bw - 14, 14, bw, 26, 13); c.fill();
+    c.fillStyle = "#e9dcff"; c.fillText(badge, W - bw - 3, 32);
+    c.restore();
+    return hits;
+  }
+
+  // ───────── sound: the voice files at their sections (beeps where a file is missing), chimes, chalk ─────────
+  const SR = 48000;
+  let voiceBuf = null, voiceKind = "none";
+  async function makeVoice() {
+    const off = new OfflineAudioContext(1, Math.ceil((TL.duration + 0.5) * SR), SR);
+    const out = off.createGain(); out.gain.value = 0.95; out.connect(off.destination);
+    const lp = off.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(out);
+    const files = await Promise.all(TL.sections.map(async (s) => {
+      if (!s.audio || !s.words.length) return null;
+      try { const r = await fetch(s.audio); if (!r.ok) return null; return await off.decodeAudioData(await r.arrayBuffer()); } catch (e) { return null; }
+    }));
+    let got = 0, missing = 0;
+    TL.sections.forEach((s, si) => {
+      if (!s.words.length) return;
+      if (files[si]) { const b = off.createBufferSource(); b.buffer = files[si]; b.connect(out); b.start(s.t0); got++; return; }
+      missing++;
+      for (const [a, b, w] of s.words) {                                // one soft blip per syllable-ish, where the voice goes
+        const n = Math.max(1, Math.round(w.replace(/[^a-z]/gi, "").length / 3.2)), step = (b - a) / n;
+        for (let k = 0; k < n; k++) {
+          const t0 = a + k * step, t1 = t0 + step * 0.85, f = (s.quote ? 150 : 185) * (1 + hashStr(w + k) * 0.35);
+          const o = off.createOscillator(), g = off.createGain();
+          o.type = "triangle"; o.frequency.setValueAtTime(f, t0); o.frequency.linearRampToValueAtTime(f * 0.92, t1);
+          g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.025); g.gain.linearRampToValueAtTime(0, t1);
+          o.connect(g); g.connect(lp); o.start(t0); o.stop(t1 + 0.02);
+        }
+      }
+    });
+    voiceKind = got && !missing ? "voice" : got ? "some" : "beeps";
+    for (const cue of TL.cues) {
+      if (cue.chime) [[1046.5, 0], [1568, 0.06], [2093, 0.12]].forEach(([f, d]) => {   // a little bell when an answer lands
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + d;
+        o.type = "sine"; o.frequency.value = f * cue.chime;
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t0 + 1.6);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 1.7);
+      });
+      if (cue.write) {                                                  // chalk on the board, a scratch per few letters
+        const dur = cue.text.length / 22, noise = off.createBuffer(1, SR * 0.08, SR), d = noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (hashStr("n" + i) * 2 - 1);
+        const bp = off.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 3200; bp.Q.value = 0.8; bp.connect(out);
+        for (let x = 0; x < dur; x += 0.11 + hashStr("w" + x) * 0.07) {
+          const b = off.createBufferSource(), g = off.createGain(), t0 = cue.t + 0.2 + x;
+          b.buffer = noise; b.playbackRate.value = 0.8 + hashStr("r" + x) * 0.5;
+          g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.05, t0 + 0.01); g.gain.linearRampToValueAtTime(0, t0 + 0.07);
+          b.connect(g); g.connect(bp); b.start(t0); b.stop(t0 + 0.08);
+        }
+      }
+    }
+    voiceBuf = await off.startRendering();
+  }
+  const voiceReady = makeVoice().catch(() => null);
+
+  // ───────── the clock ─────────
+  let t = 0, playing = false, waiting = null, waitStart = 0, mode = "play", cc = true, tags = true;
+  let answered = new Set(), wrongs = new Map(), firstTry = new Map(), note = null, hover = null, lastHits = [];
+  let actx = null, src = null, at0 = 0, t0 = 0, perf0 = 0;
+  const misses = [];
+  function startAudio(from) {
+    stopAudio();
+    t0 = from; perf0 = performance.now() / 1000;
+    if (actx && voiceBuf) {
+      src = actx.createBufferSource(); src.buffer = voiceBuf; src.connect(actx.destination);
+      src.start(0, Math.min(from, voiceBuf.duration - 0.01)); at0 = actx.currentTime;
+    }
+  }
+  function stopAudio() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } }
+  const clockNow = () => src ? t0 + (actx.currentTime - at0) : t0 + (performance.now() / 1000 - perf0);
+  async function play() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (actx && actx.state === "suspended") actx.resume().catch(() => {});
+    await voiceReady;
+    if (t >= TL.duration - 0.05) { t = 0; answered.clear(); wrongs.clear(); firstTry.clear(); }
+    playing = true; if (!waiting) startAudio(t);
+    ui();
+  }
+  function pause() { playing = false; stopAudio(); ui(); }
+  function seek(nt) {
+    t = clamp(nt, 0, TL.duration); waiting = null;
+    for (const s of STEPS) if (s.autoAt > t) { answered.delete(s.id); wrongs.delete(s.id); firstTry.delete(s.id); }
+    if (playing) startAudio(t); ui();
+  }
+  function answer(step, byChild) {
+    if (byChild) firstTry.set(step.id, !wrongs.has(step.id));
+    answered.add(step.id); waiting = null; note = null; t = step.autoAt; playing = true; startAudio(t); ui();
+  }
+  function boop() {                                                     // a soft "not that one"
+    if (!actx) return;
+    [[392, 0], [311, 0.12]].forEach(([f, d]) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t1 = actx.currentTime + d;
+      o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t1); g.gain.linearRampToValueAtTime(0.12, t1 + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t1 + 0.22);
+      o.connect(g); g.connect(actx.destination); o.start(t1); o.stop(t1 + 0.25);
+    });
+  }
+  function wrong(step, key, text) {
+    const m = wrongs.get(step.id) || new Map(); m.set(key, performance.now() / 1000); wrongs.set(step.id, m);
+    if (text) note = { text, at: performance.now() / 1000 };
+    boop();
+  }
+  function pick(h) {
+    if (h.kind === "choice") return h.right ? answer(h.step, true) : wrong(h.step, h.i);
+    if (h.kind === "tray") {
+      const spec = h.ask.build[h.step.i];
+      if (h.id === spec.takes) return answer(h.step, true);
+      const tr = h.ask.tray.find((x) => x.id === h.id);
+      wrong(h.step, h.id, spec.wrong || (tr && tr.wrong) || "Not that one. Try another!");
+    }
+  }
+
+  // a tap on the picture: a card or a piece, the thing in the room the ask wants, or play/pause
+  const ray = new THREE.Raycaster();
+  const toV = (e) => { const r = ov.getBoundingClientRect(); return { x: (e.clientX - r.left) * VW / r.width, y: (e.clientY - r.top) * VW / r.width, r, px: e.clientX - r.left, py: e.clientY - r.top }; };
+  const hitAt = (v) => lastHits.find((h) => v.x >= h.x && v.x <= h.x + h.w && v.y >= h.y && v.y <= h.y + h.h);
+  ov.addEventListener("pointermove", (e) => { hover = toV(e); ov.style.cursor = hitAt(hover) ? "pointer" : ""; });
+  ov.addEventListener("pointerleave", () => { hover = null; });
+  ov.addEventListener("pointerdown", (e) => {
+    const v = toV(e);
+    if (mode === "play") {
+      const h = hitAt(v);
+      if (h) return pick(h);
+      const a = stage.state(t).ask;
+      if (a && t < a.autoAt && (waiting || playing)) {
+        if (a.kind === "tap") {
+          ray.setFromCamera({ x: v.px / v.r.width * 2 - 1, y: -(v.py / v.r.height) * 2 + 1 }, stage.camera);
+          const hitBox = stage.target(a.tap), p = project(stage.camera, stage.anchor(a.tap), v.r.width, v.r.height);
+          const near = p.ok && Math.hypot(p.x - v.px, p.y - v.py) < Math.max(34, v.r.width * 0.045);   // generous for small fingers
+          if ((hitBox && ray.intersectObject(hitBox).length) || near) return answer(a.steps[0], true);
+        }
+        if (waiting) { misses.push({ x: v.x, y: v.y, at: performance.now() / 1000 }); return; }
+      }
+    }
+    playing ? pause() : play();
+  });
+
+  // ───────── controls ─────────
+  const scrub = $("scrub"), timeEl = $("time"), playBtn = $("play"), bigPlay = $("bigplay"), waitBar = $("waitbar"), waitText = $("waittext");
+  const KIND = { tap: "tap", choose: "quiz", build: "build", teach: "teach" };
+  const WAIT = { tap: "Waiting for a tap", choose: "Waiting for a pick", teach: "Waiting for a pick", build: "Waiting for the next piece" };
+  scrub.max = TL.duration.toFixed(2);
+  $("marks").innerHTML = TL.sections.filter((s) => !s.recapOf).map((s) => `<i class="sec" style="left:${(s.t0 / TL.duration * 100).toFixed(2)}%"></i>`).join("")
+    + TL.asks.map((a) => `<i class="ask${a.recapOf ? " recap" : ""}" title="${a.recapOf ? "recap" : KIND[a.kind]}" style="left:${(a.waitAt / TL.duration * 100).toFixed(2)}%"></i>`).join("");
+  const chips = $("chips");
+  chips.innerHTML = TL.sections.filter((s) => !s.recapOf).map((s) => {
+    const tag = s.ask ? KIND[s.ask.kind] : s.src.recap === "all" ? "recap" : "";
+    return `<button type="button" data-t="${s.t0}" data-id="${s.id}">${s.id}${tag ? ` <b>${tag}</b>` : ""}</button>`;
+  }).join("");
+  chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) seek(+b.dataset.t); });
+
+  // Sources for parents: each thing the lesson teaches, with the exact words behind it and whether each quote has been
+  // matched word for word to its source (check_sources.py). Lesson text only goes in through esc().
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const SRC = Object.fromEntries((LESSON.sources || []).map((x) => [x.id, x]));
+  const day = (d) => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  const quotes = (LESSON.claims || []).flatMap((c) => c.quotes);
+  const nOk = quotes.filter((q) => q.checked).length;
+  $("src-sum").textContent = !quotes.length ? "" : nOk === quotes.length ? `All ${quotes.length} quotes are matched word for word to their sources.`
+    : `${nOk} of ${quotes.length} quotes are matched word for word to their sources; ${quotes.length - nOk} ${quotes.length - nOk === 1 ? "is" : "are"} not checked yet.`;
+  $("claims").innerHTML = (LESSON.claims || []).map((c) => {
+    const first = TL.sections.find((x) => (c.in || []).includes(x.id) && !x.recapOf);
+    return `<article class="claim"><h3>${esc(c.says)}</h3>`
+      + (first ? `<button class="hear" type="button" data-t="${first.t0}">Hear it in the lesson</button>` : "")
+      + c.quotes.map((q) => {
+        const src = SRC[q.from] || {}, link = /^https:\/\//.test(src.url || "") ? src.url : null;
+        const cite = link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(q.cite)}</a>` : esc(q.cite);
+        const mark = q.checked ? `<span class="ok">✓ matched word for word, ${esc(day(q.checked))}</span>`
+          : `<span class="todo">Not checked yet against the book</span>`;
+        return `<blockquote><p>“${esc(q.text)}”</p><p class="by">${cite}, ${esc(src.label || "")}. ${mark}</p></blockquote>`;
+      }).join("")
+      + (c.note ? `<p class="note">${esc(c.note)}</p>` : "") + "</article>";
+  }).join("");
+  $("claims").addEventListener("click", (e) => {
+    const b = e.target.closest(".hear"); if (!b) return;
+    seek(+b.dataset.t); $("stage").scrollIntoView({ behavior: "smooth", block: "center" }); if (!playing) play();
+  });
+  scrub.addEventListener("input", () => seek(+scrub.value));
+  playBtn.addEventListener("click", () => (playing ? pause() : play()));
+  bigPlay.addEventListener("click", play);
+  $("skip").addEventListener("click", () => waiting && answer(waiting, false));
+  $("cc").addEventListener("click", (e) => { cc = !cc; e.currentTarget.setAttribute("aria-pressed", cc); });
+  $("tags").addEventListener("click", (e) => { tags = !tags; e.currentTarget.setAttribute("aria-pressed", tags); });
+  for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    for (const x of document.querySelectorAll("[data-mode]")) x.setAttribute("aria-pressed", x === b);
+    if (mode === "watch" && waiting) { waiting = null; if (playing) startAudio(t); }
+    ui();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest && e.target.closest("button, input, textarea, select, a")) return;
+    if (e.key === " ") { e.preventDefault(); waiting ? answer(waiting, false) : playing ? pause() : play(); return; }
+    const n = +e.key, h = n && lastHits.find((x) => x.num === n);   // number keys pick a card
+    if (h && mode === "play") pick(h);
+  });
+  const pic = $("pic");                                                // try a real picture in place of the "your picture" card
+  if (pic) pic.addEventListener("change", () => {
+    const f = pic.files && pic.files[0], name = Object.keys(LESSON.images || {})[0];
+    if (!f || !name) return;
+    const img = new Image();
+    img.onload = () => { IMAGES[name] = img; $("pic-msg").textContent = "Shown on the wall and in the picture card. Nothing is uploaded."; };
+    img.onerror = () => { $("pic-msg").textContent = "That file isn't a picture this browser can show."; };
+    img.src = URL.createObjectURL(f);
+  });
+  let lastSec = null;
+  function ui() {
+    playBtn.textContent = playing ? "Pause" : t >= TL.duration - 0.05 ? "Play again" : "Play";
+    playBtn.setAttribute("aria-label", playBtn.textContent);
+    bigPlay.hidden = playing || !!waiting;
+    waitBar.hidden = !waiting;
+    if (waiting) waitText.textContent = WAIT[waiting.ask.kind] || "Waiting";
+  }
+
+  // ───────── the loop ─────────
+  function frame(nowMs) {
+    requestAnimationFrame(frame);
+    const now = nowMs / 1000;
+    if (playing && !waiting) {
+      let nt = clockNow();
+      if (mode === "play") for (const s of STEPS) {
+        if (!answered.has(s.id) && t < s.waitAt && nt >= s.waitAt) { nt = s.waitAt; waiting = s; waitStart = now; stopAudio(); ui(); break; }
+      }
+      if (nt >= TL.duration) { nt = TL.duration; playing = false; stopAudio(); ui(); }
+      t = nt;
+    }
+    const st = stage.update(t, now);
+    renderer.render(stage.scene, stage.camera);
+    lastHits = drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, live: mode === "play",
+      waiting, waitedFor: waiting ? now - waitStart : -1, misses, now: performance.now() / 1000, wrongs, firstTry, note, hover, hits: [] });
+    if (document.activeElement !== scrub) scrub.value = t.toFixed(2);
+    timeEl.textContent = `${fmt(t)} / ${fmt(TL.duration)}`;
+    if (st.section.id !== lastSec) {
+      lastSec = st.section.id;
+      const id = st.section.recapOf ? TL.sections.find((s) => s.src.recap === "all").id : lastSec;
+      for (const b of chips.children) b.setAttribute("aria-current", b.dataset.id === id);
+    }
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
+  ui();
+  window.LessonPlayer = { get t() { return t; }, get waiting() { return waiting; }, get hits() { return lastHits; }, stage, steps: STEPS, sections: TL.sections };
+
+  // ───────── sizes ─────────
+  const spoken = TL.sections.reduce((s, x) => s + x.spoken, 0);
+  const kb = (n) => n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`;
+  $("sz-lesson").textContent = kb(new Blob([JSON.stringify(LESSON)]).size);
+  $("sz-voice").textContent = kb((LESSON.voice && LESSON.voice.bytes) || spoken * 6000);
+  $("sz-video").textContent = kb(TL.duration * 2.5e6 / 8);               // the same minutes as a 720p video
+  $("sz-dur").textContent = fmt(TL.duration);
+
+  // ───────── save as MP4 (WebCodecs + mp4-muxer, all in this browser) ─────────
+  const exBtn = $("export"), exMsg = $("ex-msg"), exBar = $("ex-bar"), exSave = $("ex-save"), exCancel = $("ex-cancel"), exVideo = $("ex-video");
+  let downloads = null, cancel = false, lastBlob = null;
+  (async () => { try { downloads = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { downloads = null; } })();
+  const loadScript = (url) => new Promise((ok, no) => { if (window.Mp4Muxer) return ok(); const s = document.createElement("script"); s.src = url; s.onload = ok; s.onerror = () => no(new Error("The video library didn't load.")); document.head.append(s); });
+  const say = (m) => { exMsg.textContent = m; };
+
+  exBtn.addEventListener("click", async () => {
+    if (!("VideoEncoder" in window) || !("VideoFrame" in window)) return say("This browser can't make video files. Chrome or Edge on a computer can, and so can the Mac route in the plan.");
+    exBtn.disabled = true; exCancel.hidden = false; exSave.hidden = true; exVideo.hidden = true; cancel = false;
+    const W = 1280, H = 720, FPS = 30, N = Math.ceil(TL.duration * FPS);
+    let xr = null;
+    try {
+      say("Getting ready…");
+      await loadScript("https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js");
+      await voiceReady;
+      let vcfg = null;
+      for (const codec of ["avc1.42001f", "avc1.4d401f", "avc1.640028"]) {
+        const cfg = { codec, width: W, height: H, bitrate: 3_000_000, framerate: FPS, avc: { format: "avc" } };
+        if ((await VideoEncoder.isConfigSupported(cfg).catch(() => ({}))).supported) { vcfg = cfg; break; }
+      }
+      if (!vcfg) throw new Error("This browser can't make H.264 video.");
+      let acfg = null;
+      if ("AudioEncoder" in window && voiceBuf) for (const cfg of [{ codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 1, bitrate: 96000 }, { codec: "opus", sampleRate: SR, numberOfChannels: 1, bitrate: 64000 }]) {
+        if ((await AudioEncoder.isConfigSupported(cfg).catch(() => ({}))).supported) { acfg = cfg; break; }
+      }
+      const muxer = new Mp4Muxer.Muxer({
+        target: new Mp4Muxer.ArrayBufferTarget(), fastStart: "in-memory", firstTimestampBehavior: "offset",
+        video: { codec: "avc", width: W, height: H, frameRate: FPS },
+        audio: acfg ? { codec: acfg.codec === "opus" ? "opus" : "aac", numberOfChannels: 1, sampleRate: SR } : undefined,
+      });
+      let fail = null;
+      const venc = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: (e) => { fail = e; } });
+      venc.configure(vcfg);
+      // a second, hidden stage at 1280×720: the clock runs straight through, frame by frame, every ask answering itself
+      const xc = newCanvas(W, H);
+      xr = new THREE.WebGLRenderer({ canvas: xc, antialias: true, preserveDrawingBuffer: true });
+      xr.setPixelRatio(1); xr.setSize(W, H, false); xr.shadowMap.enabled = true; xr.shadowMap.type = THREE.PCFSoftShadowMap;
+      const xs = LessonCore.buildStage(THREE, LESSON, { images: IMAGES, makeCanvas: newCanvas });
+      xs.camera.aspect = W / H; xs.camera.updateProjectionMatrix();
+      const comp = newCanvas(W, H), cc2 = comp.getContext("2d");
+      for (let i = 0; i < N; i++) {
+        if (cancel) throw new Error("cancelled");
+        if (fail) throw fail;
+        const ft = i / FPS, st = xs.update(ft, ft);
+        xr.render(xs.scene, xs.camera);
+        cc2.drawImage(xc, 0, 0);
+        drawOverlay(cc2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft });
+        const vf = new VideoFrame(comp, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+        venc.encode(vf, { keyFrame: i % (FPS * 2) === 0 }); vf.close();
+        while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 4));
+        if (i % 6 === 0) { exBar.value = i / N * 0.95; say(`Drawing frame ${i} of ${N}`); await new Promise((r) => setTimeout(r, 0)); }
+      }
+      await venc.flush(); venc.close();
+      if (acfg) {
+        say("Adding the sound…");
+        const aenc = new AudioEncoder({ output: (ch, meta) => muxer.addAudioChunk(ch, meta), error: (e) => { fail = e; } });
+        aenc.configure(acfg);
+        const data = voiceBuf.getChannelData(0), step = 4800, end = Math.min(data.length, Math.ceil(TL.duration * SR));
+        for (let i = 0; i < end; i += step) {
+          const n = Math.min(step, end - i);
+          const ad = new AudioData({ format: "f32-planar", sampleRate: SR, numberOfFrames: n, numberOfChannels: 1, timestamp: Math.round(i / SR * 1e6), data: data.slice(i, i + n) });
+          aenc.encode(ad); ad.close();
+        }
+        await aenc.flush(); aenc.close();
+        if (fail) throw fail;
+      }
+      muxer.finalize();
+      lastBlob = new Blob([muxer.target.buffer], { type: "video/mp4" });
+      exBar.value = 1;
+      say(`Done: ${fmt(TL.duration)} of 720p video, ${kb(lastBlob.size)}${acfg ? (acfg.codec === "opus" ? ", sound in Opus (this browser had no AAC; some TVs won't play it)" : "") : ", no sound (this browser can't encode audio)"}.`);
+      try { exVideo.src = URL.createObjectURL(lastBlob); exVideo.hidden = false; exVideo.onerror = () => { exVideo.hidden = true; }; } catch (e) {}
+      exSave.hidden = !downloads;
+      if (!downloads) say(exMsg.textContent + " Saving files isn't available in this view.");
+    } catch (e) {
+      exBar.value = 0;
+      say(e.message === "cancelled" ? "Stopped." : `That didn't work: ${e.message || e}`);
+    } finally {
+      if (xr) { xr.dispose(); xr.forceContextLoss(); }
+      exBtn.disabled = false; exCancel.hidden = true;
+    }
+  });
+  exCancel.addEventListener("click", () => { cancel = true; });
+  exSave.addEventListener("click", async () => {
+    if (!downloads || !lastBlob) return;
+    try { await downloads.save({ filename: `${LESSON.slug}-sample.mp4`, data: lastBlob }); say("Saved."); }
+    catch (e) {
+      const code = e && e.code;
+      if (code === "declined") say("Not saved.");
+      else if (code === "rate_limited") say("A save is already waiting for you. Try again in a moment.");
+      else if (code === "host_unavailable") { exSave.hidden = true; say("This app can't save files. Open the page in a browser on a computer to save it."); }
+      else { exSave.hidden = true; say("Saving files isn't available in this view."); }
+    }
+  });
+}
+
+</script>
