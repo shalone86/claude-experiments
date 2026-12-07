@@ -11,7 +11,7 @@ questions and a recap, and a Sources view for parents with the exact quotes.
 
 - **Status:** Sample only, unmerged. About 4 minutes, 17 sections. 25 quotes in 9 claims, all matched word for word
   to the pages online. No voice yet (needs the computer voice installed), grey stand-ins for his people and the
-  creche figures.
+  creche figures. Private sample page: https://claude.ai/artifact/NxN52zWA6cB6NEpTcs8hST
 - **Last worked on:** 2026-12-07. First version: the stable, the magi, the star, the three gifts, the chalked door
   (20 + C + M + B + 27), and the class.
 - **Next steps:**
