@@ -6,7 +6,8 @@ churches, with a six-candle wreath, four click-along questions, a recap and a So
 ## Status and next steps
 
 - **Status:** Sample only, not merged or deployed. No voice yet (beeps where the computer voice would speak); all
-  wording is a placeholder for his. Grey stand-ins for his voxel people.
+  wording is a placeholder for his. Grey stand-ins for his voxel people. Private sample page:
+  https://claude.ai/artifact/FV3ivvDq33ae6Z3UqBYzQ7
 - **Last worked on:** 2026-12-07. Script with 4 questions (quiz, build six candles, tap to light, teach the class) and a
   recap; new `fast-wreath` prop (`candles: 6`, or 7); Sources view line by line (18 quotes matched on the source pages,
   3 Christ – Our Pascha quotes still to check against the book); `check-sources.mjs` for that check.
