@@ -1,0 +1,13 @@
+{
+  "name": "threejs-lessons-tests",
+  "private": true,
+  "description": "Headless checks only (not part of the lesson page): render frames and run the player without a browser.",
+  "devDependencies": {
+    "@fontsource/baloo-2": "5.0.17",
+    "@fontsource/nunito": "5.0.17",
+    "@napi-rs/canvas": "0.1.65",
+    "gl": "8.1.6",
+    "pngjs": "7.0.0",
+    "three": "0.128.0"
+  }
+}
