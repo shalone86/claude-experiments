@@ -27,7 +27,7 @@ h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:10px}
 #bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:var(--gold);color:#2a1a10;cursor:pointer;box-shadow:0 0 0 8px rgba(242,184,75,.25)}
 #bigplay svg{width:34px;height:34px;margin-left:6px}
 #bigplay:hover{box-shadow:0 0 0 12px rgba(242,184,75,.3)}
-#waitbar{position:absolute;left:12px;top:12px;display:flex;gap:10px;align-items:center;background:rgba(20,12,32,.82);border-radius:99px;padding:6px 6px 6px 14px;font-weight:800;font-size:14px}
+#waitbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);white-space:nowrap;display:flex;gap:10px;align-items:center;background:rgba(20,12,32,.82);border-radius:99px;padding:6px 6px 6px 14px;font-weight:800;font-size:14px}
 #waitbar button{font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
 .btn{font:800 15px Nunito,sans-serif;border-radius:10px;border:0;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
@@ -41,6 +41,7 @@ h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:10px}
 #marks i{position:absolute;top:50%;transform:translate(-50%,-50%)}
 #marks .sec{width:2px;height:16px;background:var(--muted);opacity:.55;top:calc(50% + 14px)}
 #marks .ask{width:12px;height:12px;background:var(--rose);transform:translate(-50%,-50%) rotate(45deg);top:calc(50% + 15px)}
+#marks .ask.recap{background:var(--gold);width:9px;height:9px}
 .seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
 .seg button,.tog{font:700 14px Nunito,sans-serif;background:transparent;color:var(--muted);border:0;padding:10px 13px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
@@ -70,6 +71,20 @@ progress{width:100%;height:10px;accent-color:var(--gold);margin:12px 0 6px}
 #ex-msg{color:var(--muted);font-weight:700;min-height:1.5em;margin:0}
 #ex-video{width:100%;border-radius:12px;background:#000;box-shadow:0 0 0 1px var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
+.three{display:grid;gap:28px}
+@media(min-width:900px){.three{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,0.9fr)}}
+ul.kinds{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.kinds li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:baseline}
+ul.kinds b{font:800 13px/1 Nunito,sans-serif;background:var(--rose);color:#2a1030;border-radius:99px;padding:5px 8px;text-align:center}
+ul.kinds b.g{background:var(--gold);color:#2a1a10}
+table.poses td{padding:7px 0}
+table.poses td:first-child{font-weight:800;color:var(--gold);width:3.6em;font-variant-numeric:tabular-nums}
+table.poses td:last-child{text-align:left;font-weight:600;white-space:normal;padding-left:0}
+.pick{display:inline-flex;align-items:center;gap:10px;font:800 15px Nunito,sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.pick:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.note code{font:700 13px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+#pic-msg{color:var(--muted);font-size:15px;margin:10px 0 0;min-height:1.5em}
 @media(max-width:600px){#bigplay{width:64px;height:64px}#bigplay svg{width:26px;height:26px}.seg button,.tog{padding:10px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#bigplay{box-shadow:none}}
 </style>
@@ -78,12 +93,12 @@ progress{width:100%;height:10px;accent-color:var(--gold);margin:12px 0 6px}
   <div class="top">
     <div>
       <h1>What Is Advent?<span class="chip">Sample</span></h1>
-      <p>A three.js lesson: the room, the people and the candle are code, and only your voice would be files. When it asks, tap the candle.</p>
+      <p>A three.js lesson with four questions and a recap at the end. When it asks, tap the room, pick a card, or put the candles on.</p>
     </div>
   </div>
   <div id="stage">
     <button id="bigplay" type="button" aria-label="Play the lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></button>
-    <div id="waitbar" hidden><span>Waiting for a tap on the candle</span><button id="skip" type="button">Skip</button></div>
+    <div id="waitbar" hidden><span id="waittext">Waiting</span><button id="skip" type="button">Skip</button></div>
   </div>
   <div class="bar">
     <button id="play" class="btn" type="button">Play</button>
@@ -101,19 +116,55 @@ progress{width:100%;height:10px;accent-color:var(--gold);margin:12px 0 6px}
   <div id="chips" aria-label="Sections"></div>
 </div></section>
 
-<section class="band alt"><div class="wrap cols">
+<section class="band alt"><div class="wrap three">
+  <div>
+    <h2>The kinds of question</h2>
+    <ul class="kinds">
+      <li><b>tap</b><span>Touch the thing in the room: "light the first candle".</span></li>
+      <li><b>quiz</b><span>Pick a card. The cards light up as the voice reads them.</span></li>
+      <li><b>build</b><span>Put the pieces in, one at a time. A wrong piece wiggles and says why.</span></li>
+      <li><b>teach</b><span>You're the teacher: the right sentence is chalked on the class board.</span></li>
+      <li><b class="g">recap</b><span>At the end, every question comes back, and the answers stay on screen.</span></li>
+    </ul>
+    <p class="note">Wrong answers just wiggle and wait. Watching straight through (and the video) answers each one by itself.</p>
+  </div>
+  <div>
+    <h2>Pose frames</h2>
+    <table class="poses">
+      <tr><td>1</td><td>stand</td></tr>
+      <tr><td>2, 3</td><td>walk (two steps)</td></tr>
+      <tr><td>4</td><td>kneel</td></tr>
+      <tr><td>5</td><td>sit</td></tr>
+      <tr><td>6</td><td>wave</td></tr>
+      <tr><td>7</td><td>reach</td></tr>
+      <tr><td>8</td><td>peek</td></tr>
+      <tr><td>9</td><td>hold (green #00FF00 hand voxel)</td></tr>
+      <tr><td>10</td><td>point (new, for the host)</td></tr>
+    </table>
+    <p class="note">One &lt;body&gt;-poses.vox per character. A cue like <code>dad: point</code> picks the frame.</p>
+  </div>
+  <div>
+    <h2>Real pictures</h2>
+    <p class="note" style="margin-top:0">Icons, paintings and photos go on the wall, on the screen as a card, or on the board. Try one of yours here.</p>
+    <p><label class="pick">Try your own picture<input id="pic" type="file" accept="image/*"></label></p>
+    <p id="pic-msg" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
   <div>
     <h2>What's real here</h2>
     <ul class="real">
-      <li><span class="k code">code</span><span>The prayer corner, the wreath, the star, the lights and every camera move. Shared by all lessons; restyle it once.</span></li>
-      <li><span class="k you">yours</span><span>The two grey people stand in for your host and child. Each pose (idle, point, wave) would be one of your .vox files.</span></li>
-      <li><span class="k you">yours</span><span>The beeps stand in for your voice: one short recording per section, timed by the Lesson Studio as it does now.</span></li>
-      <li><span class="k you">yours</span><span>The first three lines come from your Advent lesson draft. The last two are mine, for you to rewrite.</span></li>
+      <li><span class="k code">code</span><span>The prayer corner, the wreath, the class board, the picture frame, the lights and every camera move. Shared by all lessons.</span></li>
+      <li><span class="k you">yours</span><span>The grey people stand in for your host, child and class: your pose files would replace them.</span></li>
+      <li><span class="k you">yours</span><span>The voice is a computer voice for now. Record any section and only that section changes; the timings follow your take.</span></li>
+      <li><span class="k you">yours</span><span>The first lines come from your Advent draft. The questions and their answers are my placeholder wording, for you to rewrite.</span></li>
+      <li><span class="k you">yours</span><span>"Your picture" marks where a real picture goes.</span></li>
     </ul>
     <h2>How big it is</h2>
     <table>
       <tr><td>This lesson's file (staging, cues, word timings)</td><td id="sz-lesson">–</td></tr>
-      <tr><td>Your voice for it, as 48 kbps AAC</td><td id="sz-voice" class="big">–</td></tr>
+      <tr><td>The voice for it, as 48 kbps AAC</td><td id="sz-voice" class="big">–</td></tr>
       <tr><td>The same <span id="sz-dur">0:51</span> as a 720p video</td><td id="sz-video">–</td></tr>
       <tr><td>Player and three.js</td><td>shared</td></tr>
     </table>
@@ -125,10 +176,10 @@ progress{width:100%;height:10px;accent-color:var(--gold);margin:12px 0 6px}
   </div>
 </div></section>
 
-<section class="band"><div class="wrap ex">
+<section class="band alt"><div class="wrap ex">
   <div>
     <h2>Save it as a video</h2>
-    <p>For a TV, a USB stick or a DVD. The lesson plays straight through (the candle lights itself), and this browser draws it frame by frame into a 1280×720 MP4 with the sound. It takes about a minute in Chrome or Edge on a computer.</p>
+    <p>For a TV, a USB stick or a DVD. The lesson plays straight through (each question answers itself), and this browser draws it frame by frame into a 1280×720 MP4 with the sound. It takes about a minute in Chrome or Edge on a computer.</p>
     <div class="row">
       <button id="export" class="btn" type="button">Make the MP4</button>
       <button id="ex-cancel" class="btn ghost" type="button" hidden>Stop</button>

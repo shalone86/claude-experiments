@@ -2,6 +2,7 @@
 const fs = require("fs"), path = require("path");
 const createGL = require("gl");
 const { PNG } = require("pngjs");
+const { createCanvas } = require("@napi-rs/canvas");
 global.THREE = require("three");
 const dir = process.argv[2];
 require(path.join(dir, "core.js"));
@@ -15,7 +16,9 @@ renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-const stage = LessonCore.buildStage(THREE, lesson);
+// napi canvases have a data() method that headless-gl mistakes for ImageData; hide it
+const makeCanvas = (w, h) => { const c = createCanvas(w, h); Object.defineProperty(c, "data", { value: undefined }); return c; };
+const stage = LessonCore.buildStage(THREE, lesson, { makeCanvas });
 stage.camera.aspect = W / H; stage.camera.updateProjectionMatrix();
 const times = (process.argv[3] || "1,5,12,22,27,32,36,40,42.5,47,50.5").split(",").map(Number);
 const out = process.argv[4] || "/tmp";
@@ -30,5 +33,5 @@ for (const t of times) {
   fs.writeFileSync(f, PNG.sync.write(png));
   // where the overlay would put things, to check the projection math too
   const a = stage.anchor("wreath.candle1").project(stage.camera);
-  console.log(t, st.section.id, st.camTo, st.card && st.card.kind, st.ask ? "ask" : "", "candle1 on screen at", ((a.x + 1) / 2 * W).toFixed(0), ((1 - a.y) / 2 * H).toFixed(0), f);
+  console.log(t, st.section.id, st.camTo, st.card && st.card.kind, st.ask ? st.ask.kind : "", "candle1 on screen at", ((a.x + 1) / 2 * W).toFixed(0), ((1 - a.y) / 2 * H).toFixed(0), f);
 }

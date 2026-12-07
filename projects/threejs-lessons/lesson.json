@@ -2,29 +2,65 @@
  "title": "What Is Advent?",
  "slug": "what-is-advent",
  "sample": true,
+ "voice": {
+  "tts": "kokoro",
+  "speaker": "am_michael",
+  "bytes": 613156
+ },
+ "images": {
+  "nativity": {
+   "file": "images/nativity.jpg",
+   "credit": "Your picture"
+  }
+ },
  "stage": {
   "set": "prayer-corner",
   "cast": {
    "dad": {
-    "character": "host",
+    "body": "man-beard",
     "mark": "lectern-side",
     "standin": true
    },
    "kid": {
-    "character": "child",
+    "body": "child",
     "mark": "rug",
+    "standin": true
+   },
+   "s1": {
+    "body": "child-girl",
+    "mark": "class-a",
+    "pose": "sit",
+    "hidden": true,
+    "standin": true
+   },
+   "s2": {
+    "body": "child",
+    "mark": "class-b",
+    "pose": "sit",
+    "hidden": true,
     "standin": true
    }
   },
   "props": {
    "wreath": {
     "kit": "advent-wreath",
-    "mark": "table"
+    "mark": "table",
+    "start": "empty"
    },
    "star": {
     "kit": "night-star",
     "mark": "window",
     "hidden": true
+   },
+   "icon": {
+    "kit": "picture-frame",
+    "mark": "icon",
+    "image": "nativity"
+   },
+   "board": {
+    "kit": "chalkboard",
+    "mark": "board",
+    "title": "Advent"
    }
   }
  },
@@ -56,62 +92,63 @@
    ],
    "words": [
     [
-     0.35,
-     0.621,
+     0.21,
+     0.386,
      "The"
     ],
     [
-     0.645,
-     1.165,
+     0.397,
+     1.115,
      "Catechism"
     ],
     [
-     1.21,
-     1.564,
+     1.16,
+     1.472,
      "tells"
     ],
     [
-     1.595,
-     1.825,
+     1.492,
+     1.668,
      "us"
     ],
     [
-     1.845,
-     2.158,
+     1.679,
+     1.923,
      "what"
     ],
     [
-     2.185,
-     2.456,
+     1.938,
+     2.114,
      "the"
     ],
     [
-     2.48,
-     2.876,
+     2.125,
+     2.505,
      "Church"
     ],
     [
-     2.91,
-     3.14,
+     2.529,
+     2.705,
      "is"
     ],
     [
-     3.16,
-     3.514,
+     2.716,
+     3.027,
      "doing"
     ],
     [
-     3.545,
-     3.775,
+     3.047,
+     3.223,
      "in"
     ],
     [
-     3.795,
-     4.191,
+     3.235,
+     3.681,
      "Advent."
     ]
    ],
-   "audio": "audio/lead.m4a"
+   "audio": "audio/lead.m4a",
+   "dur": 3.99
   },
   {
    "id": "quote",
@@ -125,7 +162,7 @@
      "at": 0,
      "camera": "lectern",
      "card": "quote",
-     "dad": "idle"
+     "dad": "stand"
     },
     {
      "at": "end",
@@ -134,112 +171,113 @@
    ],
    "words": [
     [
-     0.35,
-     0.63,
+     0.243,
+     0.475,
      "by"
     ],
     [
-     0.655,
-     1.188,
+     0.489,
+     0.85,
      "sharing"
     ],
     [
-     1.234,
-     1.515,
+     0.873,
+     1.04,
      "in"
     ],
     [
-     1.539,
-     1.87,
+     1.05,
+     1.218,
      "the"
     ],
     [
-     1.899,
-     2.28,
+     1.228,
+     1.46,
      "long"
     ],
     [
-     2.313,
-     3.048,
+     1.475,
+     2.221,
      "preparation"
     ],
     [
-     3.112,
-     3.443,
+     2.268,
+     2.5,
      "for"
     ],
     [
-     3.472,
-     3.803,
+     2.515,
+     2.682,
      "the"
     ],
     [
-     3.832,
-     4.466,
+     2.692,
+     3.181,
      "Saviour's"
     ],
     [
-     4.521,
-     4.953,
+     3.212,
+     3.508,
      "first"
     ],
     [
-     4.99,
-     5.473,
+     3.527,
+     3.887,
      "coming,"
     ],
     [
-     5.795,
-     6.126,
+     4.582,
+     4.763,
      "the"
     ],
     [
-     6.154,
-     6.738,
+     4.774,
+     5.301,
      "faithful"
     ],
     [
-     6.789,
-     7.22,
+     5.334,
+     5.653,
      "renew"
     ],
     [
-     7.258,
-     7.69,
+     5.673,
+     5.923,
      "their"
     ],
     [
-     7.728,
-     8.21,
+     5.939,
+     6.396,
      "ardent"
     ],
     [
-     8.252,
-     8.734,
+     6.425,
+     6.882,
      "desire"
     ],
     [
-     8.776,
-     9.107,
+     6.912,
+     7.161,
      "for"
     ],
     [
-     9.136,
-     9.467,
+     7.177,
+     7.426,
      "his"
     ],
     [
-     9.496,
-     9.978,
+     7.442,
+     7.9,
      "second"
     ],
     [
-     10.02,
-     10.503,
+     7.929,
+     8.317,
      "coming."
     ]
    ],
-   "audio": "audio/quote.m4a"
+   "audio": "audio/quote.m4a",
+   "dur": 8.598
   },
   {
    "id": "explain",
@@ -247,11 +285,20 @@
    "cues": [
     {
      "at": "first time",
-     "camera": "window",
-     "show": "star"
+     "camera": "icon",
+     "card": {
+      "image": "nativity",
+      "caption": "The Nativity"
+     }
     },
     {
      "at": "come again",
+     "camera": "window",
+     "card": "none",
+     "show": "star"
+    },
+    {
+     "at": "end of time",
      "light": "window.dawn"
     },
     {
@@ -260,384 +307,1300 @@
      "kid": {
       "walk": "table-front"
      }
-    },
-    {
-     "at": "both comings",
-     "camera": "wreath",
-     "dad": "idle"
     }
    ],
    "words": [
     [
-     0.35,
-     0.704,
+     0.26,
+     0.677,
      "Jesus"
     ],
     [
-     0.735,
-     1.048,
+     0.703,
+     0.994,
      "came"
     ],
     [
-     1.075,
-     1.346,
+     1.012,
+     1.176,
      "the"
     ],
     [
-     1.37,
-     1.724,
+     1.187,
+     1.477,
      "first"
     ],
     [
-     1.755,
-     2.068,
+     1.496,
+     1.786,
      "time"
     ],
     [
-     2.095,
-     2.325,
+     1.804,
+     1.969,
      "as"
     ],
     [
-     2.345,
-     2.534,
+     1.979,
+     2.143,
      "a"
     ],
     [
-     2.55,
-     2.863,
+     2.154,
+     2.507,
      "baby"
     ],
     [
-     2.89,
-     3.12,
+     2.53,
+     2.694,
      "in"
     ],
     [
-     3.14,
-     3.66,
+     2.704,
+     3.247,
      "Bethlehem."
     ],
     [
-     4.205,
-     4.435,
+     3.967,
+     4.119,
      "He"
     ],
     [
-     4.455,
-     4.933,
+     4.129,
+     4.574,
      "promised"
     ],
     [
-     4.975,
-     5.205,
+     4.602,
+     4.754,
      "to"
     ],
     [
-     5.225,
-     5.538,
+     4.764,
+     4.974,
      "come"
     ],
     [
-     5.565,
-     5.919,
+     4.988,
+     5.257,
      "again"
     ],
     [
-     5.95,
-     6.18,
+     5.274,
+     5.426,
      "at"
     ],
     [
-     6.2,
-     6.471,
+     5.436,
+     5.588,
      "the"
     ],
     [
-     6.495,
-     6.766,
+     5.598,
+     5.808,
      "end"
     ],
     [
-     6.79,
-     7.02,
+     5.822,
+     5.974,
      "of"
     ],
     [
-     7.04,
-     7.353,
+     5.984,
+     6.253,
      "time."
     ],
     [
-     7.88,
-     8.11,
+     6.91,
+     7.084,
      "In"
     ],
     [
-     8.13,
-     8.526,
+     7.095,
+     7.536,
      "Advent"
     ],
     [
-     8.56,
-     8.79,
+     7.564,
+     7.738,
      "we"
     ],
     [
-     8.81,
-     9.288,
+     7.749,
+     8.257,
      "remember"
     ],
     [
-     9.33,
-     9.601,
+     8.29,
+     8.53,
      "how"
     ],
     [
-     9.625,
-     9.938,
+     8.546,
+     8.787,
      "long"
     ],
     [
-     9.965,
-     10.319,
+     8.802,
+     9.109,
      "God's"
     ],
     [
-     10.35,
-     10.746,
+     9.129,
+     9.503,
      "people"
     ],
     [
-     10.78,
-     11.176,
+     9.527,
+     9.969,
      "waited"
     ],
     [
-     11.21,
-     11.481,
+     9.997,
+     10.237,
      "for"
     ],
     [
-     11.505,
-     11.776,
+     10.253,
+     10.493,
      "him,"
     ],
     [
-     12.08,
-     12.351,
+     11.089,
+     11.294,
      "and"
     ],
     [
-     12.375,
-     12.605,
+     11.307,
+     11.455,
      "we"
     ],
     [
-     12.625,
-     12.896,
+     11.464,
+     11.669,
      "get"
     ],
     [
-     12.92,
-     13.191,
+     11.683,
+     11.887,
      "our"
     ],
     [
-     13.215,
-     13.611,
+     11.901,
+     12.219,
      "hearts"
     ],
     [
-     13.645,
-     13.999,
+     12.24,
+     12.502,
      "ready"
     ],
     [
-     14.03,
-     14.301,
+     12.518,
+     12.723,
      "for"
     ],
     [
-     14.325,
-     14.638,
+     12.736,
+     12.998,
      "both"
     ],
     [
-     14.665,
-     15.102,
+     13.015,
+     13.391,
      "comings!"
     ]
    ],
-   "audio": "audio/explain.m4a"
+   "audio": "audio/explain.m4a",
+   "dur": 13.505
+  },
+  {
+   "id": "comings",
+   "say": "So, Advent gets us ready for how many comings of Jesus? One, two, or three?",
+   "ask": {
+    "choose": [
+     "One",
+     "Two",
+     "Three"
+    ],
+    "answer": 2,
+    "recap": {
+     "say": "How many comings of Jesus does Advent get us ready for?",
+     "words": [
+      [
+       0.26,
+       0.489,
+       "How"
+      ],
+      [
+       0.504,
+       0.797,
+       "many"
+      ],
+      [
+       0.816,
+       1.237,
+       "comings"
+      ],
+      [
+       1.264,
+       1.43,
+       "of"
+      ],
+      [
+       1.44,
+       1.861,
+       "Jesus"
+      ],
+      [
+       1.888,
+       2.118,
+       "does"
+      ],
+      [
+       2.132,
+       2.553,
+       "Advent"
+      ],
+      [
+       2.58,
+       2.81,
+       "get"
+      ],
+      [
+       2.824,
+       2.99,
+       "us"
+      ],
+      [
+       3.001,
+       3.294,
+       "ready"
+      ],
+      [
+       3.313,
+       3.543,
+       "for?"
+      ]
+     ],
+     "audio": "audio/comings-recap.m4a",
+     "dur": 3.798
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide"
+    }
+   ],
+   "words": [
+    [
+     0.214,
+     0.49,
+     "So,"
+    ],
+    [
+     0.641,
+     1.036,
+     "Advent"
+    ],
+    [
+     1.061,
+     1.336,
+     "gets"
+    ],
+    [
+     1.354,
+     1.51,
+     "us"
+    ],
+    [
+     1.519,
+     1.795,
+     "ready"
+    ],
+    [
+     1.812,
+     2.028,
+     "for"
+    ],
+    [
+     2.041,
+     2.257,
+     "how"
+    ],
+    [
+     2.271,
+     2.546,
+     "many"
+    ],
+    [
+     2.564,
+     2.958,
+     "comings"
+    ],
+    [
+     2.984,
+     3.139,
+     "of"
+    ],
+    [
+     3.149,
+     3.544,
+     "Jesus?"
+    ],
+    [
+     4.11,
+     4.397,
+     "One,"
+    ],
+    [
+     4.416,
+     4.623,
+     "two,"
+    ],
+    [
+     4.636,
+     4.844,
+     "or"
+    ],
+    [
+     4.857,
+     5.145,
+     "three?"
+    ]
+   ],
+   "audio": "audio/comings.m4a",
+   "dur": 5.441
+  },
+  {
+   "id": "build",
+   "say": "Two comings! Now let's build our wreath. It gets three purple candles, and one pink candle for the third week, when we rejoice. Put them on, week by week.",
+   "ask": {
+    "build": [
+     {
+      "slot": "wreath.candle1",
+      "takes": "purple",
+      "label": "Week 1"
+     },
+     {
+      "slot": "wreath.candle2",
+      "takes": "purple",
+      "label": "Week 2"
+     },
+     {
+      "slot": "wreath.candle3",
+      "takes": "pink",
+      "label": "Week 3",
+      "wrong": "Week 3 gets the pink one!"
+     },
+     {
+      "slot": "wreath.candle4",
+      "takes": "purple",
+      "label": "Week 4"
+     }
+    ],
+    "tray": {
+     "purple": {
+      "text": "Purple",
+      "icon": "candle-violet"
+     },
+     "pink": {
+      "text": "Pink",
+      "icon": "candle-rose",
+      "wrong": "Pink waits for week 3."
+     }
+    },
+    "recap": {
+     "say": "Which week gets the pink candle? Week one, week three, or week four?",
+     "choose": [
+      {
+       "text": "Week 1",
+       "say": "week one"
+      },
+      {
+       "text": "Week 3",
+       "say": "week three"
+      },
+      {
+       "text": "Week 4",
+       "say": "week four"
+      }
+     ],
+     "answer": 2,
+     "words": [
+      [
+       0.264,
+       0.531,
+       "Which"
+      ],
+      [
+       0.548,
+       0.756,
+       "week"
+      ],
+      [
+       0.77,
+       1.036,
+       "gets"
+      ],
+      [
+       1.053,
+       1.204,
+       "the"
+      ],
+      [
+       1.213,
+       1.48,
+       "pink"
+      ],
+      [
+       1.497,
+       1.879,
+       "candle?"
+      ],
+      [
+       2.559,
+       2.827,
+       "Week"
+      ],
+      [
+       2.844,
+       3.112,
+       "one,"
+      ],
+      [
+       3.13,
+       3.398,
+       "week"
+      ],
+      [
+       3.415,
+       3.683,
+       "three,"
+      ],
+      [
+       3.7,
+       3.894,
+       "or"
+      ],
+      [
+       3.906,
+       4.174,
+       "week"
+      ],
+      [
+       4.191,
+       4.459,
+       "four?"
+      ]
+     ],
+     "audio": "audio/build-recap.m4a",
+     "dur": 4.63
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wreath"
+    },
+    {
+     "at": "build our wreath",
+     "camera": "wreath-close"
+    }
+   ],
+   "words": [
+    [
+     0.186,
+     0.384,
+     "Two"
+    ],
+    [
+     0.397,
+     0.9,
+     "comings!"
+    ],
+    [
+     1.598,
+     1.833,
+     "Now"
+    ],
+    [
+     1.848,
+     2.149,
+     "let's"
+    ],
+    [
+     2.168,
+     2.469,
+     "build"
+    ],
+    [
+     2.488,
+     2.723,
+     "our"
+    ],
+    [
+     2.738,
+     2.974,
+     "wreath."
+    ],
+    [
+     3.586,
+     3.754,
+     "It"
+    ],
+    [
+     3.765,
+     4.062,
+     "gets"
+    ],
+    [
+     4.081,
+     4.314,
+     "three"
+    ],
+    [
+     4.329,
+     4.692,
+     "purple"
+    ],
+    [
+     4.715,
+     5.207,
+     "candles,"
+    ],
+    [
+     5.543,
+     5.762,
+     "and"
+    ],
+    [
+     5.776,
+     5.995,
+     "one"
+    ],
+    [
+     6.009,
+     6.289,
+     "pink"
+    ],
+    [
+     6.307,
+     6.708,
+     "candle"
+    ],
+    [
+     6.734,
+     6.952,
+     "for"
+    ],
+    [
+     6.966,
+     7.124,
+     "the"
+    ],
+    [
+     7.135,
+     7.353,
+     "third"
+    ],
+    [
+     7.367,
+     7.586,
+     "week,"
+    ],
+    [
+     8.053,
+     8.285,
+     "when"
+    ],
+    [
+     8.299,
+     8.467,
+     "we"
+    ],
+    [
+     8.478,
+     8.967,
+     "rejoice."
+    ],
+    [
+     9.446,
+     9.684,
+     "Put"
+    ],
+    [
+     9.699,
+     9.937,
+     "them"
+    ],
+    [
+     9.952,
+     10.124,
+     "on,"
+    ],
+    [
+     10.135,
+     10.373,
+     "week"
+    ],
+    [
+     10.388,
+     10.626,
+     "by"
+    ],
+    [
+     10.641,
+     10.879,
+     "week."
+    ]
+   ],
+   "audio": "audio/build.m4a",
+   "dur": 11.243
   },
   {
    "id": "light-candle",
-   "say": "Can you light the first purple candle? Tap it!",
+   "say": "Now light the first purple candle. Tap it!",
    "ask": {
     "tap": "wreath.candle1",
+    "q": "Light the first purple candle.",
     "hint": 4,
     "auto": 1.6,
-    "hold": 4,
+    "hold": 3.5,
     "then": {
-     "light": "wreath.candle1",
-     "sound": "chime"
+     "light": "wreath.candle1"
+    },
+    "recap": {
+     "say": "Which candle do we light first? Purple, or pink?",
+     "choose": [
+      {
+       "text": "Purple",
+       "icon": "candle-violet"
+      },
+      {
+       "text": "Pink",
+       "icon": "candle-rose"
+      }
+     ],
+     "answer": 1,
+     "words": [
+      [
+       0.261,
+       0.521,
+       "Which"
+      ],
+      [
+       0.537,
+       0.91,
+       "candle"
+      ],
+      [
+       0.934,
+       1.08,
+       "do"
+      ],
+      [
+       1.09,
+       1.236,
+       "we"
+      ],
+      [
+       1.246,
+       1.505,
+       "light"
+      ],
+      [
+       1.522,
+       1.781,
+       "first?"
+      ],
+      [
+       2.54,
+       2.946,
+       "Purple,"
+      ],
+      [
+       2.972,
+       3.16,
+       "or"
+      ],
+      [
+       3.172,
+       3.505,
+       "pink?"
+      ]
+     ],
+     "audio": "audio/light-candle-recap.m4a",
+     "dur": 3.755
     }
    },
    "cues": [
     {
      "at": 0,
      "camera": "wreath-close",
-     "kid": "point"
+     "kid": "reach"
     }
    ],
    "words": [
     [
-     0.35,
-     0.621,
-     "Can"
+     0.259,
+     0.485,
+     "Now"
     ],
     [
-     0.645,
-     0.916,
-     "you"
-    ],
-    [
-     0.94,
-     1.294,
+     0.5,
+     0.789,
      "light"
     ],
     [
-     1.325,
-     1.596,
+     0.807,
+     0.97,
      "the"
     ],
     [
-     1.62,
-     1.974,
+     0.981,
+     1.269,
      "first"
     ],
     [
-     2.005,
-     2.401,
+     1.288,
+     1.639,
      "purple"
     ],
     [
-     2.435,
-     2.831,
-     "candle?"
+     1.662,
+     2.076,
+     "candle."
     ],
     [
-     3.365,
-     3.636,
+     2.869,
+     3.18,
      "Tap"
     ],
     [
-     3.66,
-     3.89,
+     3.2,
+     3.425,
      "it!"
     ]
    ],
-   "audio": "audio/light-candle.m4a"
+   "audio": "audio/light-candle.m4a",
+   "dur": 3.713
   },
   {
-   "id": "well-done",
-   "say": "You lit it! One purple candle for the first week of Advent. Three more to go.",
+   "id": "lit",
+   "say": "You lit it! One purple candle for the first week of Advent.",
    "cues": [
     {
      "at": 0,
      "camera": "wreath",
      "dad": "wave",
-     "kid": "idle"
-    },
-    {
-     "at": "Three more",
-     "camera": "end"
+     "kid": "stand"
     }
    ],
    "words": [
     [
-     0.35,
-     0.621,
+     0.22,
+     0.406,
      "You"
     ],
     [
-     0.645,
-     0.916,
+     0.417,
+     0.674,
      "lit"
     ],
     [
-     0.94,
-     1.17,
+     0.69,
+     0.876,
      "it!"
     ],
     [
-     1.69,
-     1.961,
+     1.553,
+     1.773,
      "One"
     ],
     [
-     1.985,
-     2.381,
+     1.787,
+     2.128,
      "purple"
     ],
     [
-     2.415,
-     2.811,
+     2.15,
+     2.552,
      "candle"
     ],
     [
-     2.845,
-     3.116,
+     2.578,
+     2.797,
      "for"
     ],
     [
-     3.14,
-     3.411,
+     2.811,
+     2.969,
      "the"
     ],
     [
-     3.435,
-     3.789,
+     2.979,
+     3.26,
      "first"
     ],
     [
-     3.82,
-     4.133,
+     3.278,
+     3.497,
      "week"
     ],
     [
-     4.16,
-     4.39,
+     3.511,
+     3.669,
      "of"
     ],
     [
-     4.41,
-     4.806,
+     3.679,
+     4.082,
      "Advent."
+    ]
+   ],
+   "audio": "audio/lit.m4a",
+   "dur": 4.331
+  },
+  {
+   "id": "teach",
+   "say": "Now you're the teacher! Your class wants to know what Advent is. Which sentence goes on the board? Four weeks of getting ready for Jesus, the week we open our presents, or the end of the Christmas season?",
+   "ask": {
+    "choose": [
+     {
+      "text": "Advent is four weeks of getting ready for Jesus.",
+      "say": "four weeks"
+     },
+     {
+      "text": "Advent is the week we open our presents.",
+      "say": "the week we open"
+     },
+     {
+      "text": "Advent is the end of the Christmas season.",
+      "say": "the end of the Christmas"
+     }
+    ],
+    "answer": 1,
+    "write": "board",
+    "hold": 4.4,
+    "then": {
+     "kid": "reach",
+     "s1": "wave",
+     "s2": "wave"
+    },
+    "recap": {
+     "say": "What is Advent?",
+     "words": [
+      [
+       0.235,
+       0.498,
+       "What"
+      ],
+      [
+       0.515,
+       0.706,
+       "is"
+      ],
+      [
+       0.718,
+       1.202,
+       "Advent?"
+      ]
+     ],
+     "audio": "audio/teach-recap.m4a",
+     "dur": 1.494
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "class",
+     "show": [
+      "s1",
+      "s2"
+     ],
+     "kid": {
+      "walk": "board-side"
+     },
+     "dad": "stand"
+    },
+    {
+     "at": "Which sentence",
+     "camera": "board"
+    }
+   ],
+   "words": [
+    [
+     0.259,
+     0.486,
+     "Now"
     ],
     [
-     5.34,
-     5.694,
-     "Three"
+     0.501,
+     0.727,
+     "you're"
     ],
     [
-     5.725,
-     6.038,
-     "more"
+     0.742,
+     0.905,
+     "the"
     ],
     [
-     6.065,
-     6.295,
+     0.916,
+     1.269,
+     "teacher!"
+    ],
+    [
+     2.019,
+     2.245,
+     "Your"
+    ],
+    [
+     2.259,
+     2.548,
+     "class"
+    ],
+    [
+     2.567,
+     2.918,
+     "wants"
+    ],
+    [
+     2.941,
+     3.104,
      "to"
     ],
     [
-     6.315,
-     6.545,
-     "go."
+     3.115,
+     3.341,
+     "know"
+    ],
+    [
+     3.355,
+     3.581,
+     "what"
+    ],
+    [
+     3.596,
+     4.01,
+     "Advent"
+    ],
+    [
+     4.037,
+     4.2,
+     "is."
+    ],
+    [
+     4.836,
+     5.1,
+     "Which"
+    ],
+    [
+     5.117,
+     5.554,
+     "sentence"
+    ],
+    [
+     5.582,
+     5.846,
+     "goes"
+    ],
+    [
+     5.863,
+     6.012,
+     "on"
+    ],
+    [
+     6.022,
+     6.171,
+     "the"
+    ],
+    [
+     6.181,
+     6.445,
+     "board?"
+    ],
+    [
+     7.173,
+     7.393,
+     "Four"
+    ],
+    [
+     7.407,
+     7.688,
+     "weeks"
+    ],
+    [
+     7.706,
+     7.864,
+     "of"
+    ],
+    [
+     7.874,
+     8.216,
+     "getting"
+    ],
+    [
+     8.238,
+     8.519,
+     "ready"
+    ],
+    [
+     8.537,
+     8.756,
+     "for"
+    ],
+    [
+     8.77,
+     9.173,
+     "Jesus,"
+    ],
+    [
+     9.638,
+     9.783,
+     "the"
+    ],
+    [
+     9.793,
+     9.994,
+     "week"
+    ],
+    [
+     10.007,
+     10.152,
+     "we"
+    ],
+    [
+     10.161,
+     10.474,
+     "open"
+    ],
+    [
+     10.494,
+     10.695,
+     "our"
+    ],
+    [
+     10.708,
+     11.188,
+     "presents,"
+    ],
+    [
+     11.545,
+     11.711,
+     "or"
+    ],
+    [
+     11.722,
+     11.888,
+     "the"
+    ],
+    [
+     11.899,
+     12.13,
+     "end"
+    ],
+    [
+     12.144,
+     12.311,
+     "of"
+    ],
+    [
+     12.322,
+     12.488,
+     "the"
+    ],
+    [
+     12.499,
+     12.986,
+     "Christmas"
+    ],
+    [
+     13.017,
+     13.376,
+     "season?"
     ]
    ],
-   "audio": "audio/well-done.m4a"
+   "audio": "audio/teach.m4a",
+   "dur": 13.611
+  },
+  {
+   "id": "taught",
+   "say": "Your class learned it! You're a great teacher.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "class"
+    }
+   ],
+   "words": [
+    [
+     0.227,
+     0.459,
+     "Your"
+    ],
+    [
+     0.474,
+     0.772,
+     "class"
+    ],
+    [
+     0.791,
+     1.088,
+     "learned"
+    ],
+    [
+     1.107,
+     1.275,
+     "it!"
+    ],
+    [
+     2.055,
+     2.255,
+     "You're"
+    ],
+    [
+     2.268,
+     2.413,
+     "a"
+    ],
+    [
+     2.422,
+     2.735,
+     "great"
+    ],
+    [
+     2.755,
+     3.067,
+     "teacher."
+    ]
+   ],
+   "audio": "audio/taught.m4a",
+   "dur": 3.393
+  },
+  {
+   "id": "remember",
+   "say": "Let's remember! Four quick questions.",
+   "recap": "all",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "s1": "sit",
+     "s2": "sit",
+     "kid": "stand"
+    }
+   ],
+   "words": [
+    [
+     0.26,
+     0.552,
+     "Let's"
+    ],
+    [
+     0.571,
+     1.054,
+     "remember!"
+    ],
+    [
+     1.831,
+     2.057,
+     "Four"
+    ],
+    [
+     2.072,
+     2.36,
+     "quick"
+    ],
+    [
+     2.378,
+     2.98,
+     "questions."
+    ]
+   ],
+   "audio": "audio/remember.m4a",
+   "dur": 3.329
+  },
+  {
+   "id": "goodbye",
+   "say": "Great remembering! Next week, we light the second purple candle. See you then!",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "end",
+     "dad": "wave"
+    }
+   ],
+   "words": [
+    [
+     0.263,
+     0.576,
+     "Great"
+    ],
+    [
+     0.596,
+     1.187,
+     "remembering!"
+    ],
+    [
+     1.853,
+     2.171,
+     "Next"
+    ],
+    [
+     2.191,
+     2.395,
+     "week,"
+    ],
+    [
+     2.677,
+     2.818,
+     "we"
+    ],
+    [
+     2.827,
+     3.077,
+     "light"
+    ],
+    [
+     3.093,
+     3.234,
+     "the"
+    ],
+    [
+     3.243,
+     3.601,
+     "second"
+    ],
+    [
+     3.624,
+     3.928,
+     "purple"
+    ],
+    [
+     3.947,
+     4.305,
+     "candle."
+    ],
+    [
+     4.964,
+     5.175,
+     "See"
+    ],
+    [
+     5.189,
+     5.4,
+     "you"
+    ],
+    [
+     5.414,
+     5.707,
+     "then!"
+    ]
+   ],
+   "audio": "audio/goodbye.m4a",
+   "dur": 6.017
   }
  ]
 }

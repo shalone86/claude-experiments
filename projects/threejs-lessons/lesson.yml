@@ -1,21 +1,30 @@
-# A three.js lesson: the same lesson.yml the Lesson Studio already uses, plus `stage:` and `cues:`.
-# SAMPLE: the words are placeholders for Shalone's own recording, and both people are stand-ins for his voxel characters.
+# A three.js lesson: the same lesson.yml the Lesson Studio already uses, plus `stage:`, `cues:` and `ask:`.
+# SAMPLE: the wording of the questions is a placeholder (Claude's), the voice is a computer voice until Shalone records
+# his own, the people are grey stand-ins for his <body>-poses.vox files, and the picture is a "your picture" card.
 title: What Is Advent?
 slug: what-is-advent
 sample: true
+voice: { tts: kokoro, speaker: am_michael }   # used for every section without a recording; a recording always wins
+
+images:                       # real pictures (icons, paintings, photos), saved with the lesson
+  nativity: { file: images/nativity.jpg, credit: Your picture }
 
 stage:
-  set: prayer-corner          # a room from the shared kit: its marks (where people stand) and shots (camera spots)
-  cast:                       # people are always his: <character>-<pose>.vox from his Drawings library
-    dad:  { character: host,  mark: lectern-side, standin: true }
-    kid:  { character: child, mark: rug, standin: true }
+  set: prayer-corner          # a room from the shared kit: its marks (where things stand) and shots (camera spots)
+  cast:                       # people are always his: <body>-poses.vox, one frame per pose
+    dad: { body: man-beard, mark: lectern-side, standin: true }
+    kid: { body: child, mark: rug, standin: true }
+    s1:  { body: child-girl, mark: class-a, pose: sit, hidden: true, standin: true }
+    s2:  { body: child, mark: class-b, pose: sit, hidden: true, standin: true }
   props:                      # props may come from the kit (or be his .vox, which wins)
-    wreath: { kit: advent-wreath, mark: table }
+    wreath: { kit: advent-wreath, mark: table, start: empty }
     star:   { kit: night-star, mark: window, hidden: true }
+    icon:   { kit: picture-frame, mark: icon, image: nativity }
+    board:  { kit: chalkboard, mark: board, title: Advent }
 
 sections:
   - id: title
-    hold: 3.2                 # no recording: just the picture for a few seconds
+    hold: 3.2                 # no voice: just the picture for a few seconds
     cues:
       - { at: 0, camera: wide, card: title }
 
@@ -29,7 +38,7 @@ sections:
     say: by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.
     quote: { cite: Catechism 524, highlight: "the Saviour's first coming" }
     cues:
-      - { at: 0, camera: lectern, card: quote, dad: idle }
+      - { at: 0, camera: lectern, card: quote, dad: stand }
       - { at: end, card: none }
 
   - id: explain
@@ -37,24 +46,97 @@ sections:
       Jesus came the first time as a baby in Bethlehem. He promised to come again at the end of time. In Advent we
       remember how long God's people waited for him, and we get our hearts ready for both comings!
     cues:
-      - { at: first time, camera: window, show: star }
-      - { at: come again, light: window.dawn }
+      - { at: first time, camera: icon, card: { image: nativity, caption: The Nativity } }
+      - { at: come again, camera: window, card: none, show: star }
+      - { at: end of time, light: window.dawn }
       - { at: waited, camera: wide, kid: { walk: table-front } }
-      - { at: both comings, camera: wreath, dad: idle }
 
+  # 1. quiz: pick a card. The cards light up as the voice reads them.
+  - id: comings
+    say: So, Advent gets us ready for how many comings of Jesus? One, two, or three?
+    ask:
+      choose: [One, Two, Three]
+      answer: 2
+      recap: { say: "How many comings of Jesus does Advent get us ready for?" }
+    cues:
+      - { at: 0, camera: wide }
+
+  # 2. build: put the pieces in, one at a time. A wrong piece wiggles and says why.
+  - id: build
+    say: >-
+      Two comings! Now let's build our wreath. It gets three purple candles, and one pink candle for the third week,
+      when we rejoice. Put them on, week by week.
+    ask:
+      build:
+        - { slot: wreath.candle1, takes: purple, label: Week 1 }
+        - { slot: wreath.candle2, takes: purple, label: Week 2 }
+        - { slot: wreath.candle3, takes: pink, label: Week 3, wrong: Week 3 gets the pink one! }
+        - { slot: wreath.candle4, takes: purple, label: Week 4 }
+      tray:
+        purple: { text: Purple, icon: candle-violet }
+        pink: { text: Pink, icon: candle-rose, wrong: Pink waits for week 3. }
+      recap:
+        say: Which week gets the pink candle? Week one, week three, or week four?
+        choose: [{ text: Week 1, say: week one }, { text: Week 3, say: week three }, { text: Week 4, say: week four }]
+        answer: 2
+    cues:
+      - { at: 0, camera: wreath }
+      - { at: build our wreath, camera: wreath-close }
+
+  # 3. tap: touch the thing in the room.
   - id: light-candle
-    say: Can you light the first purple candle? Tap it!
+    say: Now light the first purple candle. Tap it!
     ask:
       tap: wreath.candle1     # what the child must tap
+      q: Light the first purple candle.   # the line shown while it waits (default: the question in `say`)
       hint: 4                 # after 4 seconds with no tap, a ring shows where
       auto: 1.6               # watching straight through (and the MP4): it lights itself 1.6 s after the question
-      hold: 4                 # seconds the video spends here
-      then: { light: wreath.candle1, sound: chime }
+      hold: 3.5               # seconds the video spends here
+      then: { light: wreath.candle1 }
+      recap:
+        say: Which candle do we light first? Purple, or pink?
+        choose: [{ text: Purple, icon: candle-violet }, { text: Pink, icon: candle-rose }]
+        answer: 1
     cues:
-      - { at: 0, camera: wreath-close, kid: point }
+      - { at: 0, camera: wreath-close, kid: reach }
 
-  - id: well-done
-    say: You lit it! One purple candle for the first week of Advent. Three more to go.
+  - id: lit
+    say: You lit it! One purple candle for the first week of Advent.
     cues:
-      - { at: 0, camera: wreath, dad: wave, kid: idle }
-      - { at: Three more, camera: end }
+      - { at: 0, camera: wreath, dad: wave, kid: stand }
+
+  # 4. teach: the child is the teacher; the right sentence is chalked on the class board.
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know what Advent is. Which sentence goes on the board? Four weeks of
+      getting ready for Jesus, the week we open our presents, or the end of the Christmas season?
+    ask:
+      choose:
+        - { text: Advent is four weeks of getting ready for Jesus., say: four weeks }
+        - { text: Advent is the week we open our presents., say: the week we open }
+        - { text: Advent is the end of the Christmas season., say: the end of the Christmas }
+      answer: 1
+      write: board            # the right answer is chalked on this prop
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: "What is Advent?" }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  # 5. remember: every question above with a `recap:` comes back, one after another; the answers stay on screen.
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Next week, we light the second purple candle. See you then!
+    cues:
+      - { at: 0, camera: end, dad: wave }
