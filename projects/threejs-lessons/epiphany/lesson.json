@@ -1,0 +1,3147 @@
+{
+ "title": "What Is Epiphany?",
+ "kicker": "A Catechism lesson for Three Kings Day",
+ "slug": "what-is-epiphany",
+ "sample": true,
+ "voice": {
+  "tts": "kokoro",
+  "speaker": "am_michael",
+  "say_as": {
+   "magi": "m\u02c8e\u026ad\u0292a\u026a",
+   "myrrh": "m\u02c8\u025c\u02d0\u0279",
+   "Irenaeus": "\u02cca\u026a\u0279\u0259n\u02c8e\u026a\u0259s",
+   "mansionem": "m\u02cc\u00e6nsi\u02c8o\u028an\u025bm",
+   "benedicat": "b\u02cc\u025bn\u025bd\u02c8i\u02d0k\u0251\u02d0t"
+  }
+ },
+ "images": {
+  "magi": {
+   "file": "images/adoration-of-the-magi.jpg",
+   "credit": "Your picture"
+  }
+ },
+ "stage": {
+  "set": "epiphany-corner",
+  "cast": {
+   "dad": {
+    "body": "man-beard",
+    "mark": "lectern-side",
+    "standin": true
+   },
+   "kid": {
+    "body": "child",
+    "mark": "rug",
+    "standin": true
+   },
+   "s1": {
+    "body": "child-girl",
+    "mark": "class-a",
+    "pose": "sit",
+    "hidden": true,
+    "standin": true
+   },
+   "s2": {
+    "body": "child",
+    "mark": "class-b",
+    "pose": "sit",
+    "hidden": true,
+    "standin": true
+   }
+  },
+  "props": {
+   "creche": {
+    "kit": "creche",
+    "mark": "table",
+    "start": "empty"
+   },
+   "star": {
+    "kit": "night-star",
+    "mark": "window",
+    "hidden": true
+   },
+   "door": {
+    "kit": "house-door",
+    "mark": "door",
+    "year": 2027
+   },
+   "icon": {
+    "kit": "picture-frame",
+    "mark": "icon",
+    "image": "magi"
+   },
+   "board": {
+    "kit": "chalkboard",
+    "mark": "board",
+    "title": "Epiphany"
+   }
+  }
+ },
+ "sections": [
+  {
+   "id": "title",
+   "hold": 3.2,
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "card": "title"
+    }
+   ]
+  },
+  {
+   "id": "lead",
+   "say": "After Christmas comes a great feast, the Epiphany! The Catechism tells us what it means.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "dad",
+     "card": "none"
+    },
+    {
+     "at": "Catechism",
+     "dad": "point"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.704,
+     "After"
+    ],
+    [
+     0.735,
+     1.255,
+     "Christmas"
+    ],
+    [
+     1.3,
+     1.654,
+     "comes"
+    ],
+    [
+     1.685,
+     1.874,
+     "a"
+    ],
+    [
+     1.89,
+     2.244,
+     "great"
+    ],
+    [
+     2.275,
+     2.629,
+     "feast,"
+    ],
+    [
+     2.94,
+     3.211,
+     "the"
+    ],
+    [
+     3.235,
+     3.713,
+     "Epiphany!"
+    ],
+    [
+     4.255,
+     4.526,
+     "The"
+    ],
+    [
+     4.55,
+     5.07,
+     "Catechism"
+    ],
+    [
+     5.115,
+     5.469,
+     "tells"
+    ],
+    [
+     5.5,
+     5.73,
+     "us"
+    ],
+    [
+     5.75,
+     6.063,
+     "what"
+    ],
+    [
+     6.09,
+     6.32,
+     "it"
+    ],
+    [
+     6.34,
+     6.694,
+     "means."
+    ]
+   ]
+  },
+  {
+   "id": "quote",
+   "say": "The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.",
+   "quote": {
+    "cite": "Catechism 528",
+    "highlight": "Saviour of the world"
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "lectern",
+     "card": "quote",
+     "dad": "stand"
+    },
+    {
+     "at": "end",
+     "card": "none"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.652,
+     "The"
+    ],
+    [
+     0.678,
+     1.209,
+     "Epiphany"
+    ],
+    [
+     1.256,
+     1.511,
+     "is"
+    ],
+    [
+     1.533,
+     1.835,
+     "the"
+    ],
+    [
+     1.861,
+     2.623,
+     "manifestation"
+    ],
+    [
+     2.689,
+     2.944,
+     "of"
+    ],
+    [
+     2.967,
+     3.36,
+     "Jesus"
+    ],
+    [
+     3.394,
+     3.65,
+     "as"
+    ],
+    [
+     3.672,
+     4.158,
+     "Messiah"
+    ],
+    [
+     4.2,
+     4.456,
+     "of"
+    ],
+    [
+     4.478,
+     4.917,
+     "Israel,"
+    ],
+    [
+     5.236,
+     5.537,
+     "Son"
+    ],
+    [
+     5.563,
+     5.819,
+     "of"
+    ],
+    [
+     5.841,
+     6.143,
+     "God"
+    ],
+    [
+     6.169,
+     6.47,
+     "and"
+    ],
+    [
+     6.497,
+     6.982,
+     "Saviour"
+    ],
+    [
+     7.024,
+     7.28,
+     "of"
+    ],
+    [
+     7.302,
+     7.604,
+     "the"
+    ],
+    [
+     7.63,
+     8.024,
+     "world."
+    ]
+   ]
+  },
+  {
+   "id": "meaning",
+   "say": "Manifestation means showing. On the Epiphany, God shows the whole world who Jesus is!",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     1.035,
+     "Manifestation"
+    ],
+    [
+     1.095,
+     1.449,
+     "means"
+    ],
+    [
+     1.48,
+     1.917,
+     "showing."
+    ],
+    [
+     2.455,
+     2.685,
+     "On"
+    ],
+    [
+     2.705,
+     2.976,
+     "the"
+    ],
+    [
+     3.0,
+     3.478,
+     "Epiphany,"
+    ],
+    [
+     3.8,
+     4.071,
+     "God"
+    ],
+    [
+     4.095,
+     4.449,
+     "shows"
+    ],
+    [
+     4.48,
+     4.751,
+     "the"
+    ],
+    [
+     4.775,
+     5.129,
+     "whole"
+    ],
+    [
+     5.16,
+     5.514,
+     "world"
+    ],
+    [
+     5.545,
+     5.816,
+     "who"
+    ],
+    [
+     5.84,
+     6.194,
+     "Jesus"
+    ],
+    [
+     6.225,
+     6.455,
+     "is!"
+    ]
+   ]
+  },
+  {
+   "id": "story",
+   "say": "When Jesus was born in Bethlehem, wise men called magi came from the east. They said, we saw his star rise, and we have come to worship him! The star went ahead of them, until it stopped over the place where the child was.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "window",
+     "show": "star"
+    },
+    {
+     "at": "wise men",
+     "camera": "creche",
+     "light": "creche.magi"
+    },
+    {
+     "at": "stopped over",
+     "light": "creche.star"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.663,
+     "When"
+    ],
+    [
+     0.69,
+     1.044,
+     "Jesus"
+    ],
+    [
+     1.075,
+     1.346,
+     "was"
+    ],
+    [
+     1.37,
+     1.683,
+     "born"
+    ],
+    [
+     1.71,
+     1.94,
+     "in"
+    ],
+    [
+     1.96,
+     2.48,
+     "Bethlehem,"
+    ],
+    [
+     2.805,
+     3.118,
+     "wise"
+    ],
+    [
+     3.145,
+     3.416,
+     "men"
+    ],
+    [
+     3.44,
+     3.836,
+     "called"
+    ],
+    [
+     3.87,
+     4.183,
+     "magi"
+    ],
+    [
+     4.21,
+     4.523,
+     "came"
+    ],
+    [
+     4.55,
+     4.863,
+     "from"
+    ],
+    [
+     4.89,
+     5.161,
+     "the"
+    ],
+    [
+     5.185,
+     5.498,
+     "east."
+    ],
+    [
+     6.025,
+     6.338,
+     "They"
+    ],
+    [
+     6.365,
+     6.678,
+     "said,"
+    ],
+    [
+     6.985,
+     7.215,
+     "we"
+    ],
+    [
+     7.235,
+     7.506,
+     "saw"
+    ],
+    [
+     7.53,
+     7.801,
+     "his"
+    ],
+    [
+     7.825,
+     8.138,
+     "star"
+    ],
+    [
+     8.165,
+     8.478,
+     "rise,"
+    ],
+    [
+     8.785,
+     9.056,
+     "and"
+    ],
+    [
+     9.08,
+     9.31,
+     "we"
+    ],
+    [
+     9.33,
+     9.643,
+     "have"
+    ],
+    [
+     9.67,
+     9.983,
+     "come"
+    ],
+    [
+     10.01,
+     10.24,
+     "to"
+    ],
+    [
+     10.26,
+     10.697,
+     "worship"
+    ],
+    [
+     10.735,
+     11.006,
+     "him!"
+    ],
+    [
+     11.53,
+     11.801,
+     "The"
+    ],
+    [
+     11.825,
+     12.138,
+     "star"
+    ],
+    [
+     12.165,
+     12.478,
+     "went"
+    ],
+    [
+     12.505,
+     12.859,
+     "ahead"
+    ],
+    [
+     12.89,
+     13.12,
+     "of"
+    ],
+    [
+     13.14,
+     13.453,
+     "them,"
+    ],
+    [
+     13.76,
+     14.114,
+     "until"
+    ],
+    [
+     14.145,
+     14.375,
+     "it"
+    ],
+    [
+     14.395,
+     14.832,
+     "stopped"
+    ],
+    [
+     14.87,
+     15.183,
+     "over"
+    ],
+    [
+     15.21,
+     15.481,
+     "the"
+    ],
+    [
+     15.505,
+     15.859,
+     "place"
+    ],
+    [
+     15.89,
+     16.244,
+     "where"
+    ],
+    [
+     16.275,
+     16.546,
+     "the"
+    ],
+    [
+     16.57,
+     16.924,
+     "child"
+    ],
+    [
+     16.955,
+     17.226,
+     "was."
+    ]
+   ]
+  },
+  {
+   "id": "homage",
+   "say": "They went inside and saw the child with Mary his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "creche-close",
+     "light": "creche.bow"
+    },
+    {
+     "at": "opened their treasures",
+     "camera": "icon",
+     "card": {
+      "image": "magi",
+      "caption": "The Adoration of the Magi"
+     }
+    },
+    {
+     "at": "end",
+     "card": "none"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.663,
+     "They"
+    ],
+    [
+     0.69,
+     1.003,
+     "went"
+    ],
+    [
+     1.03,
+     1.426,
+     "inside"
+    ],
+    [
+     1.46,
+     1.731,
+     "and"
+    ],
+    [
+     1.755,
+     2.026,
+     "saw"
+    ],
+    [
+     2.05,
+     2.321,
+     "the"
+    ],
+    [
+     2.345,
+     2.699,
+     "child"
+    ],
+    [
+     2.73,
+     3.043,
+     "with"
+    ],
+    [
+     3.07,
+     3.383,
+     "Mary"
+    ],
+    [
+     3.41,
+     3.681,
+     "his"
+    ],
+    [
+     3.705,
+     4.101,
+     "mother."
+    ],
+    [
+     4.635,
+     4.948,
+     "They"
+    ],
+    [
+     4.975,
+     5.329,
+     "bowed"
+    ],
+    [
+     5.36,
+     5.673,
+     "down"
+    ],
+    [
+     5.7,
+     5.971,
+     "low"
+    ],
+    [
+     5.995,
+     6.266,
+     "and"
+    ],
+    [
+     6.29,
+     6.81,
+     "worshiped"
+    ],
+    [
+     6.855,
+     7.126,
+     "him."
+    ],
+    [
+     7.65,
+     7.963,
+     "Then"
+    ],
+    [
+     7.99,
+     8.303,
+     "they"
+    ],
+    [
+     8.33,
+     8.726,
+     "opened"
+    ],
+    [
+     8.76,
+     9.114,
+     "their"
+    ],
+    [
+     9.145,
+     9.665,
+     "treasures"
+    ],
+    [
+     9.71,
+     9.981,
+     "and"
+    ],
+    [
+     10.005,
+     10.318,
+     "gave"
+    ],
+    [
+     10.345,
+     10.616,
+     "him"
+    ],
+    [
+     10.64,
+     10.994,
+     "gifts."
+    ]
+   ]
+  },
+  {
+   "id": "what-led",
+   "say": "So, what led the wise men to Jesus? A star, a map, or an angel?",
+   "ask": {
+    "choose": [
+     "A star",
+     "A map",
+     "An angel"
+    ],
+    "answer": 1,
+    "recap": {
+     "say": "What led the wise men to Jesus?",
+     "words": [
+      [
+       0.35,
+       0.663,
+       "What"
+      ],
+      [
+       0.69,
+       0.961,
+       "led"
+      ],
+      [
+       0.985,
+       1.256,
+       "the"
+      ],
+      [
+       1.28,
+       1.593,
+       "wise"
+      ],
+      [
+       1.62,
+       1.891,
+       "men"
+      ],
+      [
+       1.915,
+       2.145,
+       "to"
+      ],
+      [
+       2.165,
+       2.519,
+       "Jesus?"
+      ]
+     ]
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "card": "none"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.58,
+     "So,"
+    ],
+    [
+     0.88,
+     1.193,
+     "what"
+    ],
+    [
+     1.22,
+     1.491,
+     "led"
+    ],
+    [
+     1.515,
+     1.786,
+     "the"
+    ],
+    [
+     1.81,
+     2.123,
+     "wise"
+    ],
+    [
+     2.15,
+     2.421,
+     "men"
+    ],
+    [
+     2.445,
+     2.675,
+     "to"
+    ],
+    [
+     2.695,
+     3.049,
+     "Jesus?"
+    ],
+    [
+     3.58,
+     3.769,
+     "A"
+    ],
+    [
+     3.785,
+     4.098,
+     "star,"
+    ],
+    [
+     4.405,
+     4.594,
+     "a"
+    ],
+    [
+     4.61,
+     4.881,
+     "map,"
+    ],
+    [
+     5.185,
+     5.415,
+     "or"
+    ],
+    [
+     5.435,
+     5.665,
+     "an"
+    ],
+    [
+     5.685,
+     6.039,
+     "angel?"
+    ]
+   ]
+  },
+  {
+   "id": "kings",
+   "say": "A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three, and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "creche-close"
+    },
+    {
+     "at": "prophet Isaiah",
+     "camera": "dad",
+     "dad": "point"
+    },
+    {
+     "at": "three kings",
+     "camera": "wide",
+     "dad": "stand"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.539,
+     "A"
+    ],
+    [
+     0.555,
+     0.868,
+     "star!"
+    ],
+    [
+     1.395,
+     1.666,
+     "The"
+    ],
+    [
+     1.69,
+     2.044,
+     "Bible"
+    ],
+    [
+     2.075,
+     2.512,
+     "doesn't"
+    ],
+    [
+     2.55,
+     2.821,
+     "say"
+    ],
+    [
+     2.845,
+     3.116,
+     "how"
+    ],
+    [
+     3.14,
+     3.453,
+     "many"
+    ],
+    [
+     3.48,
+     3.793,
+     "wise"
+    ],
+    [
+     3.82,
+     4.091,
+     "men"
+    ],
+    [
+     4.115,
+     4.469,
+     "there"
+    ],
+    [
+     4.5,
+     4.813,
+     "were."
+    ],
+    [
+     5.34,
+     5.653,
+     "They"
+    ],
+    [
+     5.68,
+     6.117,
+     "brought"
+    ],
+    [
+     6.155,
+     6.509,
+     "three"
+    ],
+    [
+     6.54,
+     6.894,
+     "gifts,"
+    ],
+    [
+     7.205,
+     7.435,
+     "so"
+    ],
+    [
+     7.455,
+     7.685,
+     "we"
+    ],
+    [
+     7.705,
+     8.142,
+     "usually"
+    ],
+    [
+     8.18,
+     8.493,
+     "show"
+    ],
+    [
+     8.52,
+     8.874,
+     "three,"
+    ],
+    [
+     9.185,
+     9.456,
+     "and"
+    ],
+    [
+     9.48,
+     9.751,
+     "old"
+    ],
+    [
+     9.775,
+     10.212,
+     "stories"
+    ],
+    [
+     10.25,
+     10.563,
+     "call"
+    ],
+    [
+     10.59,
+     10.903,
+     "them"
+    ],
+    [
+     10.93,
+     11.326,
+     "Caspar,"
+    ],
+    [
+     11.64,
+     12.118,
+     "Melchior,"
+    ],
+    [
+     12.44,
+     12.711,
+     "and"
+    ],
+    [
+     12.735,
+     13.255,
+     "Balthasar."
+    ],
+    [
+     13.8,
+     14.113,
+     "Long"
+    ],
+    [
+     14.14,
+     14.536,
+     "before,"
+    ],
+    [
+     14.85,
+     15.121,
+     "the"
+    ],
+    [
+     15.145,
+     15.582,
+     "prophet"
+    ],
+    [
+     15.62,
+     16.016,
+     "Isaiah"
+    ],
+    [
+     16.05,
+     16.363,
+     "said"
+    ],
+    [
+     16.39,
+     16.703,
+     "that"
+    ],
+    [
+     16.73,
+     17.084,
+     "kings"
+    ],
+    [
+     17.115,
+     17.469,
+     "would"
+    ],
+    [
+     17.5,
+     17.813,
+     "come"
+    ],
+    [
+     17.84,
+     18.07,
+     "to"
+    ],
+    [
+     18.09,
+     18.444,
+     "God's"
+    ],
+    [
+     18.475,
+     18.829,
+     "light,"
+    ],
+    [
+     19.14,
+     19.411,
+     "and"
+    ],
+    [
+     19.435,
+     19.831,
+     "people"
+    ],
+    [
+     19.865,
+     20.219,
+     "would"
+    ],
+    [
+     20.25,
+     20.563,
+     "come"
+    ],
+    [
+     20.59,
+     21.068,
+     "bringing"
+    ],
+    [
+     21.11,
+     21.423,
+     "gold"
+    ],
+    [
+     21.45,
+     21.721,
+     "and"
+    ],
+    [
+     21.745,
+     22.389,
+     "frankincense."
+    ],
+    [
+     22.945,
+     23.341,
+     "That's"
+    ],
+    [
+     23.375,
+     23.646,
+     "why"
+    ],
+    [
+     23.67,
+     23.9,
+     "we"
+    ],
+    [
+     23.92,
+     24.233,
+     "call"
+    ],
+    [
+     24.26,
+     24.573,
+     "them"
+    ],
+    [
+     24.6,
+     24.871,
+     "the"
+    ],
+    [
+     24.895,
+     25.249,
+     "three"
+    ],
+    [
+     25.28,
+     25.634,
+     "kings!"
+    ]
+   ]
+  },
+  {
+   "id": "nations",
+   "say": "The wise men weren't from Israel. They came from the east, from other nations. So the Epiphany shows that Jesus came to save everyone in the whole world!",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "window"
+    },
+    {
+     "at": "whole world",
+     "camera": "wide"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.621,
+     "The"
+    ],
+    [
+     0.645,
+     0.958,
+     "wise"
+    ],
+    [
+     0.985,
+     1.256,
+     "men"
+    ],
+    [
+     1.28,
+     1.717,
+     "weren't"
+    ],
+    [
+     1.755,
+     2.068,
+     "from"
+    ],
+    [
+     2.095,
+     2.491,
+     "Israel."
+    ],
+    [
+     3.025,
+     3.338,
+     "They"
+    ],
+    [
+     3.365,
+     3.678,
+     "came"
+    ],
+    [
+     3.705,
+     4.018,
+     "from"
+    ],
+    [
+     4.045,
+     4.316,
+     "the"
+    ],
+    [
+     4.34,
+     4.653,
+     "east,"
+    ],
+    [
+     4.96,
+     5.273,
+     "from"
+    ],
+    [
+     5.3,
+     5.654,
+     "other"
+    ],
+    [
+     5.685,
+     6.122,
+     "nations."
+    ],
+    [
+     6.66,
+     6.89,
+     "So"
+    ],
+    [
+     6.91,
+     7.181,
+     "the"
+    ],
+    [
+     7.205,
+     7.683,
+     "Epiphany"
+    ],
+    [
+     7.725,
+     8.079,
+     "shows"
+    ],
+    [
+     8.11,
+     8.423,
+     "that"
+    ],
+    [
+     8.45,
+     8.804,
+     "Jesus"
+    ],
+    [
+     8.835,
+     9.148,
+     "came"
+    ],
+    [
+     9.175,
+     9.405,
+     "to"
+    ],
+    [
+     9.425,
+     9.738,
+     "save"
+    ],
+    [
+     9.765,
+     10.243,
+     "everyone"
+    ],
+    [
+     10.285,
+     10.515,
+     "in"
+    ],
+    [
+     10.535,
+     10.806,
+     "the"
+    ],
+    [
+     10.83,
+     11.184,
+     "whole"
+    ],
+    [
+     11.215,
+     11.569,
+     "world!"
+    ]
+   ]
+  },
+  {
+   "id": "gifts",
+   "say": "Now let's bring the gifts! Long ago, Saint Irenaeus saw a meaning in each one. Gold is for a king. Frankincense is for God. And myrrh is for the one who would die and be buried for us. Put each gift in front of baby Jesus.",
+   "ask": {
+    "build": [
+     {
+      "slot": "creche.gift1",
+      "takes": "gold",
+      "label": "For a king",
+      "wrong": "Gold is the gift for a king."
+     },
+     {
+      "slot": "creche.gift2",
+      "takes": "incense",
+      "label": "For God",
+      "wrong": "Frankincense is the gift for God."
+     },
+     {
+      "slot": "creche.gift3",
+      "takes": "myrrh",
+      "label": "He would die for us",
+      "wrong": "Myrrh is for the one who would die for us."
+     }
+    ],
+    "tray": {
+     "gold": {
+      "text": "Gold",
+      "icon": "gift-gold"
+     },
+     "incense": {
+      "text": "Frankincense",
+      "icon": "gift-incense"
+     },
+     "myrrh": {
+      "text": "Myrrh",
+      "icon": "gift-myrrh"
+     }
+    },
+    "recap": {
+     "say": "Which gift is for a king? Gold, frankincense, or myrrh?",
+     "choose": [
+      {
+       "text": "Gold",
+       "icon": "gift-gold"
+      },
+      {
+       "text": "Frankincense",
+       "icon": "gift-incense"
+      },
+      {
+       "text": "Myrrh",
+       "icon": "gift-myrrh"
+      }
+     ],
+     "answer": 1,
+     "words": [
+      [
+       0.35,
+       0.704,
+       "Which"
+      ],
+      [
+       0.735,
+       1.048,
+       "gift"
+      ],
+      [
+       1.075,
+       1.305,
+       "is"
+      ],
+      [
+       1.325,
+       1.596,
+       "for"
+      ],
+      [
+       1.62,
+       1.809,
+       "a"
+      ],
+      [
+       1.825,
+       2.138,
+       "king?"
+      ],
+      [
+       2.665,
+       2.978,
+       "Gold,"
+      ],
+      [
+       3.285,
+       3.929,
+       "frankincense,"
+      ],
+      [
+       4.265,
+       4.495,
+       "or"
+      ],
+      [
+       4.515,
+       4.869,
+       "myrrh?"
+      ]
+     ]
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "creche",
+     "kid": {
+      "walk": "table-front"
+     }
+    },
+    {
+     "at": "Put each gift",
+     "camera": "creche-close"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.621,
+     "Now"
+    ],
+    [
+     0.645,
+     0.999,
+     "let's"
+    ],
+    [
+     1.03,
+     1.384,
+     "bring"
+    ],
+    [
+     1.415,
+     1.686,
+     "the"
+    ],
+    [
+     1.71,
+     2.064,
+     "gifts!"
+    ],
+    [
+     2.595,
+     2.908,
+     "Long"
+    ],
+    [
+     2.935,
+     3.206,
+     "ago,"
+    ],
+    [
+     3.51,
+     3.864,
+     "Saint"
+    ],
+    [
+     3.895,
+     4.373,
+     "Irenaeus"
+    ],
+    [
+     4.415,
+     4.686,
+     "saw"
+    ],
+    [
+     4.71,
+     4.899,
+     "a"
+    ],
+    [
+     4.915,
+     5.352,
+     "meaning"
+    ],
+    [
+     5.39,
+     5.62,
+     "in"
+    ],
+    [
+     5.64,
+     5.953,
+     "each"
+    ],
+    [
+     5.98,
+     6.251,
+     "one."
+    ],
+    [
+     6.775,
+     7.088,
+     "Gold"
+    ],
+    [
+     7.115,
+     7.345,
+     "is"
+    ],
+    [
+     7.365,
+     7.636,
+     "for"
+    ],
+    [
+     7.66,
+     7.849,
+     "a"
+    ],
+    [
+     7.865,
+     8.178,
+     "king."
+    ],
+    [
+     8.705,
+     9.349,
+     "Frankincense"
+    ],
+    [
+     9.405,
+     9.635,
+     "is"
+    ],
+    [
+     9.655,
+     9.926,
+     "for"
+    ],
+    [
+     9.95,
+     10.221,
+     "God."
+    ],
+    [
+     10.745,
+     11.016,
+     "And"
+    ],
+    [
+     11.04,
+     11.394,
+     "myrrh"
+    ],
+    [
+     11.425,
+     11.655,
+     "is"
+    ],
+    [
+     11.675,
+     11.946,
+     "for"
+    ],
+    [
+     11.97,
+     12.241,
+     "the"
+    ],
+    [
+     12.265,
+     12.536,
+     "one"
+    ],
+    [
+     12.56,
+     12.831,
+     "who"
+    ],
+    [
+     12.855,
+     13.209,
+     "would"
+    ],
+    [
+     13.24,
+     13.511,
+     "die"
+    ],
+    [
+     13.535,
+     13.806,
+     "and"
+    ],
+    [
+     13.83,
+     14.06,
+     "be"
+    ],
+    [
+     14.08,
+     14.476,
+     "buried"
+    ],
+    [
+     14.51,
+     14.781,
+     "for"
+    ],
+    [
+     14.805,
+     15.035,
+     "us."
+    ],
+    [
+     15.555,
+     15.826,
+     "Put"
+    ],
+    [
+     15.85,
+     16.163,
+     "each"
+    ],
+    [
+     16.19,
+     16.503,
+     "gift"
+    ],
+    [
+     16.53,
+     16.76,
+     "in"
+    ],
+    [
+     16.78,
+     17.134,
+     "front"
+    ],
+    [
+     17.165,
+     17.395,
+     "of"
+    ],
+    [
+     17.415,
+     17.728,
+     "baby"
+    ],
+    [
+     17.755,
+     18.109,
+     "Jesus."
+    ]
+   ]
+  },
+  {
+   "id": "chalk-intro",
+   "say": "You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "kid": {
+      "walk": "door-kid"
+     },
+     "dad": {
+      "walk": "door-front"
+     }
+    },
+    {
+     "at": "over the door",
+     "camera": "door"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.621,
+     "You"
+    ],
+    [
+     0.645,
+     0.958,
+     "gave"
+    ],
+    [
+     0.985,
+     1.256,
+     "all"
+    ],
+    [
+     1.28,
+     1.634,
+     "three"
+    ],
+    [
+     1.665,
+     2.019,
+     "gifts!"
+    ],
+    [
+     2.55,
+     2.78,
+     "On"
+    ],
+    [
+     2.8,
+     3.071,
+     "the"
+    ],
+    [
+     3.095,
+     3.573,
+     "Epiphany,"
+    ],
+    [
+     3.895,
+     4.208,
+     "many"
+    ],
+    [
+     4.235,
+     4.713,
+     "families"
+    ],
+    [
+     4.755,
+     5.109,
+     "bless"
+    ],
+    [
+     5.14,
+     5.494,
+     "their"
+    ],
+    [
+     5.525,
+     5.838,
+     "home."
+    ],
+    [
+     6.365,
+     6.678,
+     "With"
+    ],
+    [
+     6.705,
+     7.142,
+     "blessed"
+    ],
+    [
+     7.18,
+     7.534,
+     "chalk,"
+    ],
+    [
+     7.845,
+     8.158,
+     "they"
+    ],
+    [
+     8.185,
+     8.539,
+     "write"
+    ],
+    [
+     8.57,
+     8.841,
+     "the"
+    ],
+    [
+     8.865,
+     9.178,
+     "year"
+    ],
+    [
+     9.205,
+     9.476,
+     "and"
+    ],
+    [
+     9.5,
+     9.771,
+     "the"
+    ],
+    [
+     9.795,
+     10.232,
+     "letters"
+    ],
+    [
+     10.27,
+     10.459,
+     "C,"
+    ],
+    [
+     10.755,
+     10.944,
+     "M,"
+    ],
+    [
+     11.24,
+     11.429,
+     "B"
+    ],
+    [
+     11.445,
+     11.758,
+     "over"
+    ],
+    [
+     11.785,
+     12.056,
+     "the"
+    ],
+    [
+     12.08,
+     12.393,
+     "door."
+    ],
+    [
+     12.92,
+     13.274,
+     "Those"
+    ],
+    [
+     13.305,
+     13.576,
+     "are"
+    ],
+    [
+     13.6,
+     13.871,
+     "the"
+    ],
+    [
+     13.895,
+     14.208,
+     "wise"
+    ],
+    [
+     14.235,
+     14.589,
+     "men's"
+    ],
+    [
+     14.62,
+     14.974,
+     "first"
+    ],
+    [
+     15.005,
+     15.442,
+     "letters."
+    ],
+    [
+     15.98,
+     16.293,
+     "They"
+    ],
+    [
+     16.32,
+     16.633,
+     "also"
+    ],
+    [
+     16.66,
+     17.014,
+     "stand"
+    ],
+    [
+     17.045,
+     17.316,
+     "for"
+    ],
+    [
+     17.34,
+     17.818,
+     "Christus"
+    ],
+    [
+     17.86,
+     18.38,
+     "mansionem"
+    ],
+    [
+     18.425,
+     18.945,
+     "benedicat."
+    ],
+    [
+     19.49,
+     19.803,
+     "That"
+    ],
+    [
+     19.83,
+     20.184,
+     "means,"
+    ],
+    [
+     20.495,
+     20.766,
+     "may"
+    ],
+    [
+     20.79,
+     21.186,
+     "Christ"
+    ],
+    [
+     21.22,
+     21.574,
+     "bless"
+    ],
+    [
+     21.605,
+     21.918,
+     "this"
+    ],
+    [
+     21.945,
+     22.299,
+     "house!"
+    ]
+   ]
+  },
+  {
+   "id": "chalk",
+   "say": "Let's write it over our door. Tap the top of the door!",
+   "ask": {
+    "tap": "door.lintel",
+    "q": "Tap above the door to write it.",
+    "hint": 4,
+    "auto": 1.6,
+    "hold": 4.4,
+    "then": {
+     "light": "door.chalk",
+     "dad": "reach"
+    },
+    "recap": {
+     "say": "What do the letters C, M, B ask for? May Christ bless this house, count my blessings, or cookies, milk and bread?",
+     "choose": [
+      {
+       "text": "May Christ bless this house",
+       "say": "may Christ bless"
+      },
+      {
+       "text": "Count my blessings",
+       "say": "count my blessings"
+      },
+      {
+       "text": "Cookies, milk and bread",
+       "say": "cookies"
+      }
+     ],
+     "answer": 1,
+     "words": [
+      [
+       0.35,
+       0.663,
+       "What"
+      ],
+      [
+       0.69,
+       0.92,
+       "do"
+      ],
+      [
+       0.94,
+       1.211,
+       "the"
+      ],
+      [
+       1.235,
+       1.672,
+       "letters"
+      ],
+      [
+       1.71,
+       1.899,
+       "C,"
+      ],
+      [
+       2.195,
+       2.384,
+       "M,"
+      ],
+      [
+       2.68,
+       2.869,
+       "B"
+      ],
+      [
+       2.885,
+       3.156,
+       "ask"
+      ],
+      [
+       3.18,
+       3.451,
+       "for?"
+      ],
+      [
+       3.975,
+       4.246,
+       "May"
+      ],
+      [
+       4.27,
+       4.666,
+       "Christ"
+      ],
+      [
+       4.7,
+       5.054,
+       "bless"
+      ],
+      [
+       5.085,
+       5.398,
+       "this"
+      ],
+      [
+       5.425,
+       5.779,
+       "house,"
+      ],
+      [
+       6.09,
+       6.444,
+       "count"
+      ],
+      [
+       6.475,
+       6.705,
+       "my"
+      ],
+      [
+       6.725,
+       7.245,
+       "blessings,"
+      ],
+      [
+       7.57,
+       7.8,
+       "or"
+      ],
+      [
+       7.82,
+       8.257,
+       "cookies,"
+      ],
+      [
+       8.575,
+       8.888,
+       "milk"
+      ],
+      [
+       8.915,
+       9.186,
+       "and"
+      ],
+      [
+       9.21,
+       9.564,
+       "bread?"
+      ]
+     ]
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "door-close"
+    },
+    {
+     "at": "end",
+     "dad": "stand"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.704,
+     "Let's"
+    ],
+    [
+     0.735,
+     1.089,
+     "write"
+    ],
+    [
+     1.12,
+     1.35,
+     "it"
+    ],
+    [
+     1.37,
+     1.683,
+     "over"
+    ],
+    [
+     1.71,
+     1.981,
+     "our"
+    ],
+    [
+     2.005,
+     2.318,
+     "door."
+    ],
+    [
+     2.845,
+     3.116,
+     "Tap"
+    ],
+    [
+     3.14,
+     3.411,
+     "the"
+    ],
+    [
+     3.435,
+     3.706,
+     "top"
+    ],
+    [
+     3.73,
+     3.96,
+     "of"
+    ],
+    [
+     3.98,
+     4.251,
+     "the"
+    ],
+    [
+     4.275,
+     4.588,
+     "door!"
+    ]
+   ]
+  },
+  {
+   "id": "teach",
+   "say": "Now you're the teacher! Your class wants to know what the Epiphany is. Which sentence goes on the board? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
+   "ask": {
+    "choose": [
+     {
+      "text": "Epiphany is when the wise men came to worship Jesus.",
+      "say": "the wise men came"
+     },
+     {
+      "text": "Epiphany is the night Jesus was born.",
+      "say": "the night Jesus"
+     },
+     {
+      "text": "Epiphany is the day Jesus went back to heaven.",
+      "say": "the day Jesus went"
+     }
+    ],
+    "answer": 1,
+    "write": "board",
+    "hold": 4.4,
+    "then": {
+     "kid": "reach",
+     "s1": "wave",
+     "s2": "wave"
+    },
+    "recap": {
+     "say": "What is the Epiphany?",
+     "words": [
+      [
+       0.35,
+       0.663,
+       "What"
+      ],
+      [
+       0.69,
+       0.92,
+       "is"
+      ],
+      [
+       0.94,
+       1.211,
+       "the"
+      ],
+      [
+       1.235,
+       1.713,
+       "Epiphany?"
+      ]
+     ]
+    }
+   },
+   "cues": [
+    {
+     "at": 0,
+     "camera": "class",
+     "show": [
+      "s1",
+      "s2"
+     ],
+     "kid": {
+      "walk": "table-front"
+     },
+     "dad": {
+      "walk": "lectern-side"
+     }
+    },
+    {
+     "at": "Which sentence",
+     "camera": "board",
+     "kid": {
+      "walk": "board-side"
+     }
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.621,
+     "Now"
+    ],
+    [
+     0.645,
+     1.041,
+     "you're"
+    ],
+    [
+     1.075,
+     1.346,
+     "the"
+    ],
+    [
+     1.37,
+     1.807,
+     "teacher!"
+    ],
+    [
+     2.345,
+     2.658,
+     "Your"
+    ],
+    [
+     2.685,
+     3.039,
+     "class"
+    ],
+    [
+     3.07,
+     3.424,
+     "wants"
+    ],
+    [
+     3.455,
+     3.685,
+     "to"
+    ],
+    [
+     3.705,
+     4.018,
+     "know"
+    ],
+    [
+     4.045,
+     4.358,
+     "what"
+    ],
+    [
+     4.385,
+     4.656,
+     "the"
+    ],
+    [
+     4.68,
+     5.158,
+     "Epiphany"
+    ],
+    [
+     5.2,
+     5.43,
+     "is."
+    ],
+    [
+     5.95,
+     6.304,
+     "Which"
+    ],
+    [
+     6.335,
+     6.813,
+     "sentence"
+    ],
+    [
+     6.855,
+     7.168,
+     "goes"
+    ],
+    [
+     7.195,
+     7.425,
+     "on"
+    ],
+    [
+     7.445,
+     7.716,
+     "the"
+    ],
+    [
+     7.74,
+     8.094,
+     "board?"
+    ],
+    [
+     8.625,
+     8.896,
+     "The"
+    ],
+    [
+     8.92,
+     9.233,
+     "wise"
+    ],
+    [
+     9.26,
+     9.531,
+     "men"
+    ],
+    [
+     9.555,
+     9.868,
+     "came"
+    ],
+    [
+     9.895,
+     10.125,
+     "to"
+    ],
+    [
+     10.145,
+     10.582,
+     "worship"
+    ],
+    [
+     10.62,
+     10.974,
+     "Jesus,"
+    ],
+    [
+     11.285,
+     11.556,
+     "the"
+    ],
+    [
+     11.58,
+     11.934,
+     "night"
+    ],
+    [
+     11.965,
+     12.319,
+     "Jesus"
+    ],
+    [
+     12.35,
+     12.621,
+     "was"
+    ],
+    [
+     12.645,
+     12.958,
+     "born,"
+    ],
+    [
+     13.265,
+     13.495,
+     "or"
+    ],
+    [
+     13.515,
+     13.786,
+     "the"
+    ],
+    [
+     13.81,
+     14.081,
+     "day"
+    ],
+    [
+     14.105,
+     14.459,
+     "Jesus"
+    ],
+    [
+     14.49,
+     14.803,
+     "went"
+    ],
+    [
+     14.83,
+     15.143,
+     "back"
+    ],
+    [
+     15.17,
+     15.4,
+     "to"
+    ],
+    [
+     15.42,
+     15.816,
+     "heaven?"
+    ]
+   ]
+  },
+  {
+   "id": "taught",
+   "say": "Your class learned it! You're a great teacher.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "class"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.663,
+     "Your"
+    ],
+    [
+     0.69,
+     1.044,
+     "class"
+    ],
+    [
+     1.075,
+     1.512,
+     "learned"
+    ],
+    [
+     1.55,
+     1.78,
+     "it!"
+    ],
+    [
+     2.3,
+     2.696,
+     "You're"
+    ],
+    [
+     2.73,
+     2.919,
+     "a"
+    ],
+    [
+     2.935,
+     3.289,
+     "great"
+    ],
+    [
+     3.32,
+     3.757,
+     "teacher."
+    ]
+   ]
+  },
+  {
+   "id": "when",
+   "say": "The Epiphany is on January sixth. In some places, it moves to the Sunday between January second and eighth. In the Eastern Churches, this feast is called Theophany, and it's about Jesus' baptism. That's a lesson of its own!",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "s1": "sit",
+     "s2": "sit",
+     "kid": "stand"
+    },
+    {
+     "at": "Eastern Churches",
+     "camera": "window"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.621,
+     "The"
+    ],
+    [
+     0.645,
+     1.123,
+     "Epiphany"
+    ],
+    [
+     1.165,
+     1.395,
+     "is"
+    ],
+    [
+     1.415,
+     1.645,
+     "on"
+    ],
+    [
+     1.665,
+     2.102,
+     "January"
+    ],
+    [
+     2.14,
+     2.494,
+     "sixth."
+    ],
+    [
+     3.025,
+     3.255,
+     "In"
+    ],
+    [
+     3.275,
+     3.588,
+     "some"
+    ],
+    [
+     3.615,
+     4.011,
+     "places,"
+    ],
+    [
+     4.325,
+     4.555,
+     "it"
+    ],
+    [
+     4.575,
+     4.929,
+     "moves"
+    ],
+    [
+     4.96,
+     5.19,
+     "to"
+    ],
+    [
+     5.21,
+     5.481,
+     "the"
+    ],
+    [
+     5.505,
+     5.901,
+     "Sunday"
+    ],
+    [
+     5.935,
+     6.372,
+     "between"
+    ],
+    [
+     6.41,
+     6.847,
+     "January"
+    ],
+    [
+     6.885,
+     7.281,
+     "second"
+    ],
+    [
+     7.315,
+     7.586,
+     "and"
+    ],
+    [
+     7.61,
+     8.006,
+     "eighth."
+    ],
+    [
+     8.54,
+     8.77,
+     "In"
+    ],
+    [
+     8.79,
+     9.061,
+     "the"
+    ],
+    [
+     9.085,
+     9.522,
+     "Eastern"
+    ],
+    [
+     9.56,
+     10.038,
+     "Churches,"
+    ],
+    [
+     10.36,
+     10.673,
+     "this"
+    ],
+    [
+     10.7,
+     11.054,
+     "feast"
+    ],
+    [
+     11.085,
+     11.315,
+     "is"
+    ],
+    [
+     11.335,
+     11.731,
+     "called"
+    ],
+    [
+     11.765,
+     12.285,
+     "Theophany,"
+    ],
+    [
+     12.61,
+     12.881,
+     "and"
+    ],
+    [
+     12.905,
+     13.218,
+     "it's"
+    ],
+    [
+     13.245,
+     13.599,
+     "about"
+    ],
+    [
+     13.63,
+     14.026,
+     "Jesus'"
+    ],
+    [
+     14.06,
+     14.497,
+     "baptism."
+    ],
+    [
+     15.035,
+     15.431,
+     "That's"
+    ],
+    [
+     15.465,
+     15.654,
+     "a"
+    ],
+    [
+     15.67,
+     16.066,
+     "lesson"
+    ],
+    [
+     16.1,
+     16.33,
+     "of"
+    ],
+    [
+     16.35,
+     16.621,
+     "its"
+    ],
+    [
+     16.645,
+     16.916,
+     "own!"
+    ]
+   ]
+  },
+  {
+   "id": "remember",
+   "say": "Let's remember! Four quick questions.",
+   "recap": "all",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wide"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.704,
+     "Let's"
+    ],
+    [
+     0.735,
+     1.213,
+     "remember!"
+    ],
+    [
+     1.755,
+     2.068,
+     "Four"
+    ],
+    [
+     2.095,
+     2.449,
+     "quick"
+    ],
+    [
+     2.48,
+     3.0,
+     "questions."
+    ]
+   ]
+  },
+  {
+   "id": "goodbye",
+   "say": "Great remembering! Happy Epiphany! See you next time.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "end",
+     "dad": "wave"
+    }
+   ],
+   "words": [
+    [
+     0.35,
+     0.704,
+     "Great"
+    ],
+    [
+     0.735,
+     1.338,
+     "remembering!"
+    ],
+    [
+     1.89,
+     2.244,
+     "Happy"
+    ],
+    [
+     2.275,
+     2.753,
+     "Epiphany!"
+    ],
+    [
+     3.295,
+     3.566,
+     "See"
+    ],
+    [
+     3.59,
+     3.861,
+     "you"
+    ],
+    [
+     3.885,
+     4.198,
+     "next"
+    ],
+    [
+     4.225,
+     4.538,
+     "time."
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ccc",
+   "label": "Catechism of the Catholic Church",
+   "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+  },
+  {
+   "id": "matthew",
+   "label": "The Bible (NABRE)",
+   "url": "https://bible.usccb.org/bible/matthew/2"
+  },
+  {
+   "id": "isaiah",
+   "label": "The Bible (NABRE)",
+   "url": "https://bible.usccb.org/bible/isaiah/60"
+  },
+  {
+   "id": "irenaeus",
+   "label": "St. Irenaeus, Against Heresies, Book III",
+   "url": "https://www.newadvent.org/fathers/0103309.htm"
+  },
+  {
+   "id": "magi",
+   "label": "Catholic Encyclopedia (1910): Magi",
+   "url": "https://www.newadvent.org/cathen/09527a.htm"
+  },
+  {
+   "id": "epiph",
+   "label": "Catholic Encyclopedia (1909): Epiphany",
+   "url": "https://www.newadvent.org/cathen/05504c.htm"
+  },
+  {
+   "id": "dppl",
+   "label": "Directory on Popular Piety and the Liturgy",
+   "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html"
+  },
+  {
+   "id": "norms",
+   "label": "Universal Norms on the Liturgical Year and the Calendar",
+   "url": "https://www.catholicculture.org/culture/library/view.cfm?id=10842"
+  }
+ ],
+ "claims": [
+  {
+   "says": "The Epiphany shows the whole world who Jesus is.",
+   "in": [
+    "lead",
+    "quote",
+    "meaning"
+   ],
+   "quotes": [
+    {
+     "from": "ccc",
+     "cite": "CCC 528",
+     "text": "The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "ccc",
+     "cite": "CCC 535",
+     "text": "This is the manifestation (\"Epiphany\") of Jesus as Messiah of Israel and Son of God.",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "Manifestation means showing. The lesson uses the plain word for children."
+  },
+  {
+   "says": "Wise men from the east followed his star to Jesus, worshiped him and gave him gifts.",
+   "in": [
+    "story",
+    "homage",
+    "what-led",
+    "teach"
+   ],
+   "quotes": [
+    {
+     "from": "matthew",
+     "cite": "Matthew 2:1",
+     "text": "When Jesus was born in Bethlehem of Judea, in the days of King Herod, behold, magi from the east arrived in Jerusalem,",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "matthew",
+     "cite": "Matthew 2:2",
+     "text": "Where is the newborn king of the Jews? We saw his star at its rising and have come to do him homage.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "matthew",
+     "cite": "Matthew 2:9",
+     "text": "the star that they had seen at its rising preceded them, until it came and stopped over the place where the child was.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "matthew",
+     "cite": "Matthew 2:11",
+     "text": "and on entering the house they saw the child with Mary his mother. They prostrated themselves and did him homage. Then they opened their treasures and offered him gifts of gold, frankincense, and myrrh.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "ccc",
+     "cite": "CCC 528",
+     "text": "the great feast of Epiphany celebrates the adoration of Jesus by the wise men (magi) from the East",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "Matthew says magi; the lesson says wise men, as the Catechism does. \"Worshiped\" stands for Matthew's \"did him homage\" and the Catechism's \"adoration\". Matthew says a house; nativity sets put the wise men at the manger."
+  },
+  {
+   "says": "The Bible doesn't say how many wise men there were; we show three because of the three gifts, and their names come from old tradition.",
+   "in": [
+    "kings"
+   ],
+   "quotes": [
+    {
+     "from": "magi",
+     "cite": "Catholic Encyclopedia, Magi",
+     "text": "The Gospel narrative omits to mention the number of the Magi, and there is no certain tradition in this matter. Some Fathers speak of three Magi; they are very likely influenced by the number of gifts.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "magi",
+     "cite": "Catholic Encyclopedia, Magi",
+     "text": "The names of the Magi are as uncertain as is their number.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "magi",
+     "cite": "Catholic Encyclopedia, Magi",
+     "text": "from the seventh century, we find slight variants of the names, Gaspar, Melchior, and Balthasar;",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "Caspar is another spelling of Gaspar; it is the C in C+M+B."
+  },
+  {
+   "says": "We call them kings because the prophets said kings would come to God's light with gifts.",
+   "in": [
+    "kings"
+   ],
+   "quotes": [
+    {
+     "from": "isaiah",
+     "cite": "Isaiah 60:3",
+     "text": "Nations shall walk by your light, kings by the radiance of your dawning.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "isaiah",
+     "cite": "Isaiah 60:6",
+     "text": "All from Sheba shall come bearing gold and frankincense, and heralding the praises of the LORD.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "matthew",
+     "cite": "Matthew 2:11, footnote",
+     "text": "These Old Testament texts led to the interpretation of the magi as kings.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "isaiah",
+     "cite": "Isaiah 60:1-9, footnote",
+     "text": "The passage is famous from its use in the Latin liturgy for the feast of Epiphany.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "dppl",
+     "cite": "DPPL 118",
+     "text": "the gifts offered to Jesus by the three kings",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "says": "The wise men came from other nations, so the Epiphany shows that Jesus came to save the whole world.",
+   "in": [
+    "nations"
+   ],
+   "quotes": [
+    {
+     "from": "ccc",
+     "cite": "CCC 528",
+     "text": "In the magi, representatives of the neighbouring pagan religions, the Gospel sees the first-fruits of the nations, who welcome the good news of salvation through the Incarnation.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "dppl",
+     "cite": "DPPL 106",
+     "text": "the Epiphany to the three wise men who had \"come from the East\" (Mt 2,1), the first of the Gentiles who recognised and adored Christ the Messiah in the child of Bethlehem;",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "says": "Gold is for a king, frankincense for God, and myrrh for the one who would die and be buried for us.",
+   "in": [
+    "gifts"
+   ],
+   "quotes": [
+    {
+     "from": "irenaeus",
+     "cite": "Against Heresies III.9.2",
+     "text": "myrrh, because it was He who should die and be buried for the mortal human race; gold, because He was a King, of whose kingdom is no end; \u2026 and frankincense, because He was God, who also was made known in Judea, and was declared to those who sought Him not.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "magi",
+     "cite": "Catholic Encyclopedia, Magi",
+     "text": "The Fathers have found manifold and multiform symbolic meanings in the three gifts; it is not clear that any of these meanings are inspired",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "The meanings come from the Church Fathers (here St. Irenaeus), not from the Gospel itself, so the lesson says who saw them."
+  },
+  {
+   "says": "Many families bless their home at Epiphany, chalking the year and C+M+B over the door, for \"May Christ bless this house\".",
+   "in": [
+    "chalk-intro",
+    "chalk"
+   ],
+   "quotes": [
+    {
+     "from": "dppl",
+     "cite": "DPPL 118",
+     "text": "the blessing of homes, \u2026 together with the indication of the year and the initials of the three wise men (C+M+B), which can also be interpreted to mean Christus mansionem benedicat, written in blessed chalk",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "A family custom, not a teaching of the Catechism. \"May Christ bless this house\" is our translation of the Latin. The lesson's door says 20 + C + M + B + 27 for 2027; the crosses are the \"Cross of salvation\" in the same sentence of the Directory."
+  },
+  {
+   "says": "The Epiphany is on January 6, or on the Sunday between January 2 and 8 where it moves.",
+   "in": [
+    "when"
+   ],
+   "quotes": [
+    {
+     "from": "norms",
+     "cite": "Norms 37",
+     "text": "The Epiphany of the Lord is celebrated on 6 January, unless, where it is not observed as a Holyday of Obligation, it has been assigned to the Sunday occurring between 2 and 8 January (see no. 7).",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "Check your parish calendar. Where it moves, the Sunday in 2027 is January 3."
+  },
+  {
+   "says": "The feast began in the East, where Jesus' baptism was the main thing it kept; the Eastern Churches call it Theophany.",
+   "in": [
+    "when"
+   ],
+   "quotes": [
+    {
+     "from": "epiph",
+     "cite": "Catholic Encyclopedia, Epiphany",
+     "text": "As its name suggests, the Epiphany had its origin in the Eastern Church.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "epiph",
+     "cite": "Catholic Encyclopedia, Epiphany",
+     "text": "It seems fairly clear that the Baptism was the event predominantly commemorated.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "epiph",
+     "cite": "Catholic Encyclopedia, Epiphany",
+     "text": "the West took up the Oriental January feast, retaining all its chief characteristics, though attaching overwhelming importance, as time went on, to the apparition of the Magi.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "dppl",
+     "cite": "DPPL 106",
+     "text": "the theophany at the river Jordan in which the Father declares that Jesus is His \"well-beloved Son\" (Mt 3, 17) at the outset of his messianic mission;",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "These quotes are about the feast's history. The Eastern name, Theophany, isn't quoted here: the Theophany lesson covers the Eastern feast itself, with the Eastern Churches' own catechism."
+  }
+ ]
+}

@@ -17,7 +17,7 @@ a USB stick or a DVD.
   its source, with exact quotes, on the page for parents. Private sample page:
   https://claude.ai/artifact/XzMJjMqEGRaAw1niSmYNs8 . Format spec (Claude Doc):
   https://claude.ai/artifact/AVcwNSXAZfm8rryjMenKqs
-- **Last worked on:** 2026-12-07. Sources for parents: `claims:` in lesson.yml (7 claims, 17 exact quotes from CCC
+- **Last worked on:** 2026-12-07. A second sample, `epiphany/` (Three Kings Day), with its own README. Sources for parents: `claims:` in lesson.yml (7 claims, 17 exact quotes from CCC
   522, 524, 525, the Universal Norms 39 and 41, GIRM 346, the US bishops' Advent page, Matthew 2:1, John 14:3 and
   Christ Our Pascha 175), `check_sources.py`, and a "Where this comes from" section on the page. 16 quotes were matched
   to the real pages online; CoP 175 isn't checked yet. New part: why the pink candle (Gaudete Sunday), and `say_as`
@@ -55,6 +55,7 @@ voxel marks the hand), 10 point (new, proposed for hosts). Cues name the pose (`
 | `core.js` | Timeline + scene. Everything on screen is a pure function of time t. No DOM: runs in node too |
 | `player.js` | Captions, cards, questions, recap, sound, the clock (stops at a question), Save MP4 (WebCodecs + mp4-muxer 5.2.2) |
 | `page.html` + `build.py` | Assemble one `index.html` (three.js r128 from cdnjs) |
+| `epiphany/` | Second sample: "What Is Epiphany?" for Three Kings Day, with its own set and props in `kit.js` (see its README) |
 | `test/` | Headless checks: `render.cjs` saves frames, `player-test.cjs` plays along (wrong answers too) then watches straight through, `sheet.cjs` tiles frames, `tune.cjs` tries camera spots |
 
 ## Run it
