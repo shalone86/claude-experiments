@@ -9,6 +9,8 @@ one line says the West keeps January 6 as Epiphany.
 - **Status:** Sample only, not merged. About 3 minutes, four questions and a recap, computer voice (Kokoro) standing in
   for his, grey stand-ins for his voxel people, a placeholder icon. 23 of 26 quotes matched to the real pages online;
   the three from Christ Our Pascha 197 are "not checked yet".
+  Private sample page: https://claude.ai/artifact/2MYEMZWM3Uj9TsLVpaY2jz (its audio files are the same sound as
+  `.mp4`, since the page host doesn't serve `.m4a`).
 - **Last worked on:** 2026-12-07. Script, scenes (icon board, dove at the window, water blessing with a hand cross and
   trikirion, sprinkling), voice, sources, headless play-through.
 - **Next steps:**
