@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+event_photos/
+dry_run_prints/
+booth.log
+.DS_Store
+*.log
+# Real event settings (Wi-Fi password, admin PIN) stay on the machine. Copy config.example.json.
+config.json

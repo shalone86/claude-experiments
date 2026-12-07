@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6f9">
+  <title>Photo Booth Print</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="guest-body" data-cooldown="{{ cooldown_seconds }}" data-max-mb="{{ max_upload_mb }}" data-default-size="{{ default_size }}" data-max-copies="{{ max_copies }}">
+  <main class="guest-shell">
+    <header id="guest-header" class="guest-header">
+      <h1>Photo Booth Print</h1>
+      <p>Pick a photo, choose print size, and adjust it inside the frame</p>
+    </header>
+
+    {% if dry_run %}
+    <div class="banner banner-warning">
+      Test Mode (Dry Run): prints are saved locally instead of sent to a physical printer.
+    </div>
+    {% endif %}
+
+    <div id="error-banner" class="banner banner-danger" role="alert" hidden></div>
+
+    <!-- Step 1: Pick Photo -->
+    <section id="pick-section">
+      <label for="photo-input" class="upload-zone" id="upload-label">
+        <span class="upload-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </span>
+        <span class="upload-title">Tap to Choose Photo</span>
+        <span class="upload-subtitle">Select any picture from your camera roll (up to {{ max_upload_mb }} MB)</span>
+      </label>
+      <input id="photo-input" type="file" accept="image/*" hidden>
+      <button type="button" id="pick-last-btn" class="last-photo-btn" hidden>
+        <img id="pick-last-thumb" class="last-photo-thumb" alt="Last printed photo">
+        <span class="last-photo-copy">
+          <span class="last-photo-title">Print Last Photo Again</span>
+          <span id="pick-last-meta" class="last-photo-meta">Keeps your zoom, frame &amp; overlays</span>
+        </span>
+      </button>
+    </section>
+
+    <!-- Step 2: Single-Screen Bento Kiosk Editor -->
+    <section id="preview-section" class="preview-stage" hidden>
+      <div class="editor-topbar">
+        <div class="editor-hint">
+          Tap active size again to flip
+          <span class="ori-icon ori-portrait" aria-hidden="true"></span>/<span class="ori-icon ori-landscape" aria-hidden="true"></span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="reset-btn" class="btn btn-secondary btn-xs">Reset</button>
+          <button type="button" id="change-btn" class="btn btn-secondary btn-xs">Change</button>
+        </div>
+      </div>
+
+      <!-- Print Size Selector (Second tap on active non-square size toggles Portrait/Landscape) -->
+      <div class="size-grid" role="group" aria-label="Print size">
+        {% for s in available_sizes %}
+        <button
+          type="button"
+          class="size-btn{% if s.id == default_size %} active{% endif %}"
+          data-size="{{ s.id }}"
+          data-label="{{ s.label }}"
+          aria-pressed="{{ 'true' if s.id == default_size else 'false' }}"
+        >
+          <span>{{ s.label }}</span>
+          <span class="ori-icon {% if s.id == '6x6' %}ori-square{% else %}ori-portrait{% endif %}" aria-hidden="true"></span>
+        </button>
+        {% endfor %}
+      </div>
+
+      <!-- Unobstructed Photo Stage -->
+      <div class="bento-stage">
+        <div id="canvas-holder" class="canvas-holder">
+          <div class="paper-mat">
+            <canvas id="preview-canvas" width="600" height="900"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Default Main Controls -->
+      <div id="main-controls" class="main-controls">
+        <!-- Zoom Rail -->
+        <div class="zoom-row">
+          <button type="button" id="zoom-out-btn" class="btn btn-secondary btn-icon-sm" aria-label="Zoom out">&minus;</button>
+          <input id="zoom-slider" type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom level">
+          <button type="button" id="zoom-in-btn" class="btn btn-secondary btn-icon-sm" aria-label="Zoom in">+</button>
+          <span id="zoom-readout" class="pill-badge zoom-readout">1.0&times;</span>
+        </div>
+
+        <!-- Rotate, Fill/Border, Overlays & Text/Emojis -->
+        <div class="utility-row">
+          <button type="button" id="rotate-btn" class="btn btn-secondary btn-util">&#8635; Rotate</button>
+          <button type="button" id="mode-toggle-btn" class="btn btn-secondary btn-util" aria-pressed="false">Mode: Fill</button>
+          <button type="button" id="overlay-tray-btn" class="btn btn-secondary btn-util" aria-expanded="false">
+            Overlays<span id="overlay-dot" class="btn-dot" hidden></span>
+          </button>
+          <button type="button" id="text-tray-btn" class="btn btn-secondary btn-util" aria-expanded="false">
+            Aa Text<span id="text-dot" class="btn-dot" hidden></span>
+          </button>
+        </div>
+
+        <div id="progress-box" class="progress-box" hidden>
+          <div class="progress-head">
+            <span id="progress-label">Uploading photo...</span>
+            <span id="progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Print Dock -->
+        <div class="bottom-dock">
+          <div class="copies-dock" role="group" aria-label="Copies">
+            <button type="button" id="copies-dec-btn" class="btn btn-secondary btn-stepper-sm" aria-label="Fewer copies" disabled>&minus;</button>
+            <span id="copies-value" class="copies-count-sm">1</span>
+            <button type="button" id="copies-inc-btn" class="btn btn-secondary btn-stepper-sm" aria-label="More copies">+</button>
+          </div>
+          <button type="button" id="print-btn" class="btn btn-primary btn-print-dock">
+            Print 4&times;6"
+          </button>
+        </div>
+      </div>
+
+      <!-- PNG Overlays Tray -->
+      <div id="overlay-tray" class="tool-tray" hidden>
+        <div class="tray-head">
+          <span class="tray-title">Overlays</span>
+          <div class="tray-actions">
+            <button type="button" id="overlay-none-btn" class="btn btn-secondary btn-xs">None</button>
+            <button type="button" id="overlay-done-btn" class="btn btn-primary btn-xs">Done</button>
+          </div>
+        </div>
+        <div id="overlay-strip" class="overlay-strip" role="listbox" aria-label="Photo overlay frames">
+          <button type="button" class="overlay-card active" data-overlay="" aria-selected="true">
+            <span class="overlay-thumb-wrap overlay-thumb-none">&times;</span>
+            <span class="overlay-name">None</span>
+          </button>
+          {% for ov in overlays %}
+          <button type="button" class="overlay-card" data-overlay="{{ ov.id }}" aria-selected="false">
+            <span class="overlay-thumb-wrap">
+              <img src="{{ ov.thumb_url }}" alt="{{ ov.label }}" loading="lazy">
+            </span>
+            <span class="overlay-name">{{ ov.label }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Custom Text & Emoji Tray -->
+      <div id="text-tray" class="tool-tray" hidden>
+        <div class="tray-head">
+          <span class="tray-title">Text &amp; Emojis</span>
+          <div class="tray-actions">
+            <button type="button" id="caption-clear-btn" class="btn btn-secondary btn-xs">Clear</button>
+            <button type="button" id="text-done-btn" class="btn btn-primary btn-xs">Done</button>
+          </div>
+        </div>
+        <input id="caption-input" class="caption-input" type="text" maxlength="80" placeholder="Add text or emojis..." autocomplete="off" aria-label="Custom caption text">
+        <div class="emoji-strip" role="group" aria-label="Quick emojis">
+          <button type="button" class="emoji-btn" data-emoji="&#127876;">&#127876;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#127877;">&#127877;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#10052;&#65039;">&#10052;&#65039;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#127874;">&#127874;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#127880;">&#127880;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#127881;">&#127881;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#10084;&#65039;">&#10084;&#65039;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#10024;">&#10024;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#129346;">&#129346;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#128248;">&#128248;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#129395;">&#129395;</button>
+          <button type="button" class="emoji-btn" data-emoji="&#127775;">&#127775;</button>
+        </div>
+        <div class="text-row-compact">
+          <div class="seg-group" id="caption-placement-group" role="group" aria-label="Text placement">
+            <button type="button" class="seg-btn active" data-placement="border">White Border</button>
+            <button type="button" class="seg-btn" data-placement="image">Over Image</button>
+          </div>
+          <div class="seg-group" id="caption-pos-group" role="group" aria-label="Vertical position" hidden>
+            <button type="button" class="seg-btn" data-pos-y="0.16">Top</button>
+            <button type="button" class="seg-btn" data-pos-y="0.5">Mid</button>
+            <button type="button" class="seg-btn active" data-pos-y="0.85">Bot</button>
+          </div>
+        </div>
+        <div class="text-style-row">
+          <div class="swatch-group" role="group" aria-label="Text color">
+            <button type="button" class="swatch-btn" data-color="#ffffff" style="background:#ffffff;" aria-label="White"></button>
+            <button type="button" class="swatch-btn active" data-color="#111827" style="background:#111827;" aria-label="Black"></button>
+            <button type="button" class="swatch-btn" data-color="#dc2626" style="background:#dc2626;" aria-label="Red"></button>
+            <button type="button" class="swatch-btn" data-color="#d97706" style="background:#d97706;" aria-label="Gold"></button>
+            <button type="button" class="swatch-btn" data-color="#15803d" style="background:#15803d;" aria-label="Green"></button>
+            <button type="button" class="swatch-btn" data-color="#2563eb" style="background:#2563eb;" aria-label="Blue"></button>
+          </div>
+          <div class="seg-group" id="caption-size-group" role="group" aria-label="Text size">
+            <button type="button" class="seg-btn" data-caption-size="sm">S</button>
+            <button type="button" class="seg-btn active" data-caption-size="md">M</button>
+            <button type="button" class="seg-btn" data-caption-size="lg">L</button>
+          </div>
+          <div class="seg-group" id="caption-font-group" role="group" aria-label="Text font">
+            <button type="button" class="seg-btn active" data-caption-font="sans">Bold</button>
+            <button type="button" class="seg-btn" data-caption-font="serif">Serif</button>
+            <button type="button" class="seg-btn" data-caption-font="script">Script</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Sent Confirmation -->
+    <section id="result-section" class="card result-card" hidden>
+      <div class="result-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2>Sent to printer! Pick up your photo at the booth.</h2>
+      <p id="job-status-text" class="result-status">Queued for printing...</p>
+      <div class="result-actions">
+        <button type="button" id="reprint-last-btn" class="btn btn-primary btn-block">
+          Print Last Photo Again
+        </button>
+        <button type="button" id="another-btn" class="btn btn-secondary btn-block">
+          Print Another Photo
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script id="overlays-data" type="application/json">{{ overlays | tojson }}</script>
+  <script src="/static/js/guest.js"></script>
+</body>
+</html>
