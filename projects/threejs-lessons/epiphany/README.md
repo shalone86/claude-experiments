@@ -3,23 +3,19 @@
 A Three Kings Day lesson in the same format as the Advent sample (`../`): a small 3D room, a voice, four click-along
 questions and a recap, and a Sources view for parents with the exact quotes.
 
-![Rough layout sketch: room, stable, the magi bowing, the gifts, the door, the board](docs/sketch.png)
-
-*Rough layout sketch from a test renderer (no textures or chalk), not the real look.*
+![The magi bowing at the stable, the three gifts placed, Dad chalking 20 + C + M + B + 27 over the door, and the kid's sentence on the board](docs/frames.jpg)
 
 ## Status and next steps
 
-- **Status:** Sample only, unmerged. About 4 minutes, 17 sections. 25 quotes in 9 claims, all matched word for word
-  to the pages online. No voice yet (needs the computer voice installed), grey stand-ins for his people and the
-  creche figures. Private sample page: https://claude.ai/artifact/NxN52zWA6cB6NEpTcs8hST
+- **Status:** Sample only, unmerged. 3:47 with the computer voice (Kokoro, am_michael), 17 sections. 25 quotes in 9
+  claims, all matched word for word to the pages online. Grey stand-ins for his people and the creche figures. Private sample page: https://claude.ai/artifact/NxN52zWA6cB6NEpTcs8hST
 - **Last worked on:** 2026-12-07. First version: the stable, the magi, the star, the three gifts, the chalked door
-  (20 + C + M + B + 27), and the class.
+  (20 + C + M + B + 27), and the class. Then the computer voice, real three.js frames checked headlessly, and the
+  door close-up reframed so Dad stands beside the door.
 - **Next steps:**
-  1. Make the stand-in voice: `python3 ../make_data.py lesson.yml lesson.json --voice <kokoro models>`, then
-     `python3 build.py`.
-  2. Watch it in a real browser: camera shots, the door close-up, the gifts dropping in.
-  3. On the Mac: `python3 ../check_sources.py lesson.yml` to re-check all 25 quotes.
-  4. Shalone: the figures and poses below, a real Adoration of the Magi picture at `images/adoration-of-the-magi.jpg`,
+  1. Watch it in a real browser with sound: the voice, the questions, Save MP4.
+  2. On the Mac: `python3 ../check_sources.py lesson.yml` to re-check all 25 quotes.
+  3. Shalone: the figures and poses below, a real Adoration of the Magi picture at `images/adoration-of-the-magi.jpg`,
      his own wording, intro and outro.
 
 ## The four questions
@@ -50,7 +46,7 @@ The stable, the star, the gifts, the door and the room are props I made in code.
 - The feast: January 6, or where it isn't a holy day of obligation (as in the US) the Sunday between January 2
   and 8 (January 3 in 2027).
 - The story: Matthew 2:1-12. The Bible doesn't say how many wise men; three comes from the three gifts, and the
-  names Gaspar, Melchior and Balthasar are later tradition.
+  names Caspar (Gaspar in the source), Melchior and Balthasar are later tradition, and the C, M, B on the door.
 - The gifts' meanings: St. Irenaeus (gold for a king, frankincense for God, myrrh for the one who would die).
 - Chalking the door is a custom, not a rule: the Directory on Popular Piety, 118, names it.
 - In the East, January 6 is Theophany (Christ's baptism). The Theophany lesson covers that.
@@ -67,9 +63,11 @@ used yet. No Wikipedia.
 
 ```
 cd projects/threejs-lessons/epiphany
-python3 ../make_data.py lesson.yml lesson.json
+python3 ../make_data.py lesson.yml lesson.json --voice ../models/   # computer voice (see ../README.md); leave off for no voice
 python3 build.py
 ```
+
+The page fetches `audio/`, so open it from a local server (`python3 -m http.server`).
 
 `build.py` uses the shared `../core.js` and `../player.js` unchanged, adds `kit.js` (this lesson's set and props), and
 writes `index.html`.
@@ -93,5 +91,6 @@ The shared files stay as they are. These would make the next lesson easier:
 | `lesson.yml` | The lesson: words, cues, questions, sources and claims |
 | `kit.js` | The `epiphany-corner` set (the prayer corner plus a front door) and props: `creche`, `house-door` |
 | `page.html`, `build.py` | Assemble `index.html` |
+| `audio/` | The computer voice, one file per section and recap question, plus `tts-cache.json` |
 | `sources-checked.json` | Which quotes matched, and when |
 | `lesson.json`, `index.html` | Built; don't edit by hand |

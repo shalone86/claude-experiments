@@ -19,7 +19,7 @@
       marks: {
         ...base.marks,
         door: { pos: [-3.14, 0, -1.5], face: Math.PI / 2 },          // on the left wall, facing into the room
-        "door-front": { pos: [-2.75, 0, -1.5], face: -Math.PI / 2 }, // where the dad stands to chalk it
+        "door-front": { pos: [-2.72, 0, -2.15], face: -1.15 },       // where the dad stands to chalk it, beside the door
         "door-kid": { pos: [-2.0, 0, 0.05], face: -2.52 },         // where the child watches from
       },
       shots: {
@@ -27,7 +27,7 @@
         creche: { pos: [-0.6, 1.5, 0.15], look: [0.2, 0.9, -1.45] },
         "creche-close": { pos: [-0.15, 1.3, -0.4], look: [0.2, 0.92, -1.45] },
         door: { pos: [-0.1, 1.7, 1.25], look: [-2.9, 1.3, -1.35] },
-        "door-close": { pos: [-1.6, 1.95, -0.6], look: [-3.1, 2.1, -1.5] },
+        "door-close": { pos: [-1.2, 1.7, -0.35], look: [-3.0, 1.8, -1.8] },
       },
     };
   };
