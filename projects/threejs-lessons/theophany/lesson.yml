@@ -1,0 +1,268 @@
+# A three.js lesson for Theophany (January 6), in the same format as the Advent sample (../lesson.yml).
+# SAMPLE: the wording is a placeholder (Claude's), for Shalone to rewrite; the voice is a computer voice until he records
+# his own; the people are grey stand-ins for his <body>-poses.vox files; the picture is a "your picture" card.
+# The set and the props (icon board, dove, water blessing, sprinkling) come from kit.js in this folder.
+title: What Is Theophany?
+slug: what-is-theophany
+sample: true
+kicker: A Catechism lesson for Theophany   # the line over the title (build.py puts it in; the shared player still says Advent)
+voice:
+  tts: kokoro
+  speaker: am_michael
+  say_as: { Theophany: θiˈɑːfəni }          # thee-AH-fuh-nee
+
+images:
+  theophany: { file: images/theophany.jpg, credit: Your picture }   # a Theophany icon of his choosing
+
+stage:
+  set: prayer-corner-theophany   # the Advent prayer corner with a white and gold runner, a blessing stand and light from heaven
+  cast:
+    dad:    { body: man-beard, mark: lectern-side, standin: true }
+    kid:    { body: child, mark: rug, standin: true }
+    s1:     { body: child-girl, mark: class-a, pose: sit, hidden: true, standin: true }
+    s2:     { body: child, mark: class-b, pose: sit, hidden: true, standin: true }
+    priest: { body: east-priest, mark: priest-door, hidden: true, standin: true }
+  props:
+    icon:     { kit: theophany-icon, mark: table, start: empty }     # built piece by piece in the build question
+    dove:     { kit: dove, mark: window, hidden: true }
+    blessing: { kit: water-blessing, mark: blessing-stand }          # bowl, hand cross, three-branched candle
+    sprinkle: { kit: sprinkle, mark: sprinkle }
+    board:    { kit: chalkboard, mark: board, title: Theophany }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead
+    say: On January sixth, Byzantine Catholics keep the feast of Theophany. The Catechism tells us what happened.
+    cues:
+      - { at: 0, camera: dad, card: none }
+      - { at: Catechism, dad: point }
+
+  - id: quote
+    say: 'the Holy Spirit, in the form of a dove, comes upon Jesus and a voice from heaven proclaims, "This is my beloved Son."'
+    quote: { cite: Catechism 535, highlight: "This is my beloved Son" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain
+    say: >-
+      Jesus came to John at the river Jordan to be baptized. When Jesus came up out of the water, the heavens were
+      opened. The Holy Spirit came down like a dove, and the Father's voice said, This is my beloved Son!
+    cues:
+      - { at: 0, camera: wide, card: { image: theophany, caption: The Theophany } }
+      - { at: heavens, camera: heaven, card: none, show: dove, light: window.dawn, kid: peek }
+      - { at: came down, light: dove.descend }
+      - { at: "Father's voice", light: window.rays }
+
+  - id: name
+    say: Theophany is a Greek word. It means God appears! At the river Jordan, God shows us who he is.
+    cues:
+      - { at: 0, camera: dad, dad: point, kid: stand }
+
+  # 1. quiz
+  - id: persons
+    say: >-
+      Let's count. The Father's voice, the Holy Spirit like a dove, and Jesus, the Son, in the river. How many Persons of
+      the Holy Trinity? One, two, or three?
+    ask:
+      choose: [One, Two, Three]
+      answer: 3
+      recap: { say: "How many Persons of the Holy Trinity showed themselves at the Jordan?" }
+    cues:
+      - { at: 0, camera: wide, dad: stand }
+
+  # 2. build: the icon gets heaven's voice, the dove and the Son, one at a time
+  - id: build
+    say: >-
+      Three! The Father, the Son, and the Holy Spirit. Now let's build a Theophany icon. Put each one in his place.
+    ask:
+      build:
+        - { slot: icon.voice, takes: voice, label: The Father, wrong: "The Father's voice comes from heaven, at the top." }
+        - { slot: icon.dove, takes: dove, label: The Holy Spirit, wrong: The Holy Spirit came down like a dove. }
+        - { slot: icon.son, takes: son, label: The Son, wrong: "Jesus, the Son, is in the river." }
+      tray:
+        voice: { text: Voice from heaven }
+        dove: { text: Dove }
+        son: { text: Jesus in the river }
+      recap:
+        say: Who came down like a dove? The Father, the Son, or the Holy Spirit?
+        choose: [{ text: The Father, say: the Father }, { text: The Son, say: the Son }, { text: The Holy Spirit, say: the Holy Spirit }]
+        answer: 3
+    cues:
+      - { at: 0, camera: wide, kid: { walk: table-front } }
+      - { at: build a Theophany icon, camera: icon-board }
+
+  - id: built
+    say: There's our icon! The whole Holy Trinity is in it.
+    cues:
+      - { at: 0, camera: icon-board }
+      - { at: 1.2, kid: stand }
+
+  # the one line about the West (the Magi are the Three Kings lesson's)
+  - id: west
+    say: In the West, January sixth is the feast of Epiphany, and the Baptism of the Lord comes soon after.
+    cues:
+      - { at: 0, camera: dad, dad: point, unlight: window.rays }
+
+  - id: water
+    say: >-
+      On Theophany, the priest blesses water at church. He sings, At your baptism in the Jordan, O Lord, worship of the
+      Trinity was revealed. Then he dips the cross into the water three times.
+    cues:
+      - { at: 0, camera: blessing-wide, show: priest, priest: { walk: priest-spot }, dad: stand, light: blessing.candles }
+      - { at: sings, priest: hold, kid: { walk: blessing-mid } }
+      - { at: dips the cross, camera: blessing }
+
+  # 3. tap: touch the thing in the room
+  - id: dip
+    say: Now you try! Tap the cross to dip it in the water.
+    ask:
+      tap: blessing.cross
+      q: Tap the cross to dip it in the water.
+      hint: 4
+      auto: 1.6
+      hold: 5.4
+      then: { light: blessing.dip, kid: reach }
+      recap:
+        say: How many times is the cross dipped in the water? One time, three times, or ten times?
+        choose: [{ text: One time, say: one time }, { text: Three times, say: three times }, { text: Ten times, say: ten times }]
+        answer: 2
+    cues:
+      - { at: 0, camera: blessing, priest: stand }
+
+  - id: home
+    say: >-
+      The water is blessed! Families take the holy water home. And after Theophany, the priest comes to bless each home,
+      sprinkling it with holy water.
+    cues:
+      - { at: 0, camera: blessing, kid: stand }
+      - { at: Families, camera: wide, kid: { walk: rug }, priest: { walk: priest-bless } }
+      - { at: sprinkling, camera: home, priest: wave, light: sprinkle.spray, dad: wave }
+
+  # 4. teach: the child is the teacher
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know what Theophany is. Which sentence goes on the board? Jesus is
+      baptized and God shows us the Trinity, Jesus is born in a stable, or Jesus rises from the dead?
+    ask:
+      choose:
+        - { text: "Jesus is baptized, and God shows us the Trinity.", say: is baptized }
+        - { text: Jesus is born in a stable., say: born in a stable }
+        - { text: Jesus rises from the dead., say: rises from the dead }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: "What is Theophany?" }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand, priest: { walk: priest-out } }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, hide: priest }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: >-
+      Great remembering! On Theophany, we greet each other with, Christ is baptized! And we answer, In the Jordan! See
+      you next time!
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+# Where each thing the lesson teaches comes from (the parents' Sources view). Every `text` is the source's exact words;
+# `note:` lines are ours. Quotes from Christ – Our Pascha show "not checked yet" until check_sources.py finds them in the
+# book on the Mac (sources-local/ugcc-catechism.txt): for now they were only seen in a parish bulletin that prints them.
+sources:
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }
+  - { id: matthew, label: The Bible, url: "https://bible.usccb.org/bible/matthew/3" }
+  - { id: norms, label: Universal Norms on the Liturgical Year and the Calendar, url: "https://www.catholicculture.org/culture/library/view.cfm?id=10842" }
+  - { id: mci-liturgy, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Theophany, the Divine Liturgy", url: "https://metropolitancantorinstitute.org/liturgy/Theophany_6.html" }
+  - { id: mci-water, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): the Great Blessing of Water", url: "https://metropolitancantorinstitute.org/liturgy/Theophany_7.html" }
+  - { id: archpitt, label: Byzantine Catholic Archeparchy of Pittsburgh, url: "https://archpitt.org/the-byzantine-rite-celebration-of-the-feast-of-the-epiphany-of-our-lord-with-the-traditional-blessing-of-the-water-and-the-blessing-of-homes/" }
+  - { id: stmichael, label: "St. Michael's Byzantine Catholic Church, Pittston", url: "https://stmichaelsbyzantine.com/our-traditions/theophany/" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt      # made on the Mac: pdftotext -layout <the PDF> sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: On January 6, Byzantine Catholics keep the feast of Theophany.
+    in: [lead]
+    quotes:
+      - { from: mci-water, cite: The Great Blessing of Water, text: "each year on Theophany, January 6" }
+    note: >-
+      Byzantine churches that keep the old (Julian) calendar celebrate the same feast on January 19.
+
+  - says: At Jesus' baptism in the Jordan, the Holy Spirit came down like a dove and the Father's voice said, "This is my beloved Son."
+    in: [quote, explain]
+    quotes:
+      - { from: ccc, cite: CCC 535, text: "Jesus' public life begins with his baptism by John in the Jordan." }
+      - { from: ccc, cite: CCC 535, text: "Then the Holy Spirit, in the form of a dove, comes upon Jesus and a voice from heaven proclaims, \"This is my beloved Son.\"" }
+      - { from: matthew, cite: Matthew 3:13, text: "Then Jesus came from Galilee to John at the Jordan to be baptized by him." }
+      - { from: matthew, cite: Matthew 3:16, text: "After Jesus was baptized, he came up from the water and behold, the heavens were opened" }
+      - { from: matthew, cite: Matthew 3:16, text: "and he saw the Spirit of God descending like a dove" }
+      - { from: matthew, cite: Matthew 3:17, text: "And a voice came from the heavens, saying, \"This is my beloved Son, with whom I am well pleased.\"" }
+      - { from: cop, cite: Christ Our Pascha 197, text: "\"The voice of the Father\" is the voice of the Heavenly Father, and the \"Spirit in the form of a dove\" is the Holy Spirit, who descends upon Christ, revealing him to be the Son of God." }
+
+  - says: Theophany is a Greek word that means God appears.
+    in: [name]
+    quotes:
+      - { from: cop, cite: Christ Our Pascha 197, text: "For this reason, Church tradition refers to the Baptism of Jesus Christ as the Theophany (from the Greek, meaning divine appearance)." }
+    note: From the Greek theos (God) and phainein (to show).
+
+  - says: At the Jordan, God shows himself as the Holy Trinity, Father, Son and Holy Spirit. That is what Theophany is about.
+    in: [name, persons, build, built, teach]
+    quotes:
+      - { from: cop, cite: Christ Our Pascha 197, text: "During the baptism of Jesus, the Most Holy Trinity is made known:" }
+      - { from: mci-liturgy, cite: Troparion of Theophany, text: "At your baptism in the Jordan, O Lord, worship of the Trinity was revealed" }
+      - { from: archpitt, cite: The Feast of the Epiphany of Our Lord, text: "This word, however, more clearly reflects the manifestation of the Blessed Trinity at Christ’s baptism" }
+      - { from: ccc, cite: CCC 535, text: "This is the manifestation (\"Epiphany\") of Jesus as Messiah of Israel and Son of God." }
+    note: >-
+      The icon in the lesson is a placeholder. Theophany icons show heaven opening at the top, the dove coming down in a
+      ray of light, and Christ in the river; the sample marks the Son with a halo and the letters IC XC instead of a figure.
+
+  - says: In the West, January 6 is the feast of Epiphany, and the Baptism of the Lord comes soon after.
+    in: [west]
+    quotes:
+      - { from: norms, cite: Norms 37, text: "The Epiphany of the Lord is celebrated on 6 January" }
+      - { from: norms, cite: Norms 38, text: "The Sunday falling after 6 January is the Feast of the Baptism of the Lord." }
+      - { from: ccc, cite: CCC 528, text: "The great feast of Epiphany celebrates the adoration of Jesus by the wise men (magi) from the East, together with his baptism in the Jordan and the wedding feast at Cana in Galilee." }
+    note: In the United States, Epiphany is moved to a Sunday in early January.
+
+  - says: On Theophany the priest blesses water at church, sings the hymn of the feast, and dips the cross into the water three times.
+    in: [water, dip]
+    quotes:
+      - { from: mci-water, cite: The Great Blessing of Water, text: "in church after the Divine Liturgy" }
+      - { from: mci-water, cite: The Great Blessing of Water, text: "He sings the troparion of Theophany (\"At your baptism in the Jordan, O Lord...\"), which the people repeat twice, while the priest lowers the hand-cross (representing the suffering, death and resurrection of Christ) into the water three times." }
+      - { from: archpitt, cite: The Feast of the Epiphany of Our Lord, text: "the celebrant immerses the holy cross (generally a wooden cross) into the water three times" }
+    note: The lesson shows the blessing at home, on a small stand, so the child can take part; in real life it happens in church.
+
+  - says: Families take the holy water home.
+    in: [home]
+    quotes:
+      - { from: mci-water, cite: The Great Blessing of Water, text: "It is customary for the faithful to drink of the newly blessed water, and to bear it away to their homes for use throughout the year" }
+      - { from: stmichael, cite: Theophany, text: "Faithful are invited to consume the blessed water with faith, and to take water home for reverent use and to bless their homes." }
+
+  - says: After Theophany, the priest comes to bless homes, sprinkling them with holy water.
+    in: [home]
+    quotes:
+      - { from: stmichael, cite: Theophany, text: "Another Carpatho-Rusyn tradition following the Feast of Theophany is for the faithful to request to have their homes blessed by the parish priest." }
+      - { from: archpitt, cite: The Feast of the Epiphany of Our Lord, text: "With this the Church imposes a duty and obligation upon the priests to bless the homes of the faithful" }
+      - { from: archpitt, cite: The Feast of the Epiphany of Our Lord, text: "Theologically speaking, the blessing of homes constitutes an invocative blessing, meaning that by his prayer and by the sprinkling of the Holy Water the priest invokes God's protection upon the home and those living in it." }
+
+  - says: On Theophany we greet each other with "Christ is baptized!" and answer "In the Jordan!"
+    in: [goodbye]
+    quotes:
+      - { from: stmichael, cite: Theophany, text: "CHRIST IS BAPTIZED! IN THE JORDAN!" }
+      - { from: stmichael, cite: Theophany, text: "Those are the words we greet one another with on this Major Feast Day in Eastern Churches." }

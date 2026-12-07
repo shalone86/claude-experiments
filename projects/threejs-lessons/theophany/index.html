@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theophany Lesson Sample</title>
+<meta name="claude:search" content="A short interactive 3D catechism lesson for children about Theophany, the Byzantine feast of Christ's baptism in the Jordan on January 6. It plays like a video in a family prayer corner and stops for the child to count the Persons of the Holy Trinity, build a Theophany icon, tap the cross to bless the water and pick a sentence for a chalkboard. Below the player, a Sources view lists the exact Bible, catechism and Byzantine Catholic quotes behind each line.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a dad's lesson for his kids, shown to him as a working preview
+   IDEA Theophany in the same night room: Jordan blue, heaven's gold (copied from the Advent sample's page)
+   PICTURE the lesson itself playing, 16:9, at the top
+   COLOUR deep water-blue ground, cream ink, candle gold, river blue
+   TYPE Baloo 2 + Nunito
+   LAYOUT title row, player full width, then what is real vs stand-in beside the lesson file, then the video export */
+:root{color-scheme:dark;--bg:#0f1b2d;--band:#15253d;--panel:#1c2f4d;--ink:#fbf1e3;--muted:#bccbe0;--gold:#f2b84b;--rose:#8fcdf0;--violet:#6fa8dc;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,'Segoe UI',sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2{font-family:'Baloo 2','Trebuchet MS',sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:10px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:16px}
+.top p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.chip{display:inline-block;font:800 13px/1 Nunito,sans-serif;background:var(--rose);color:#2a1030;border-radius:99px;padding:6px 10px;vertical-align:middle;margin-left:8px;position:relative;top:-6px}
+#stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#120c1e;box-shadow:0 0 0 1px var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .ov{cursor:pointer}
+#bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:var(--gold);color:#2a1a10;cursor:pointer;box-shadow:0 0 0 8px rgba(242,184,75,.25)}
+#bigplay svg{width:34px;height:34px;margin-left:6px}
+#bigplay:hover{box-shadow:0 0 0 12px rgba(242,184,75,.3)}
+#waitbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);white-space:nowrap;display:flex;gap:10px;align-items:center;background:rgba(20,12,32,.82);border-radius:99px;padding:6px 6px 6px 14px;font-weight:800;font-size:14px}
+#waitbar button{font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.btn{font:800 15px Nunito,sans-serif;border-radius:10px;border:0;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#play{min-width:96px}
+#time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;white-space:nowrap}
+.track{position:relative;flex:1 1 260px;height:44px;display:flex;align-items:center}
+.track input{width:100%;margin:0;accent-color:var(--gold);position:relative;z-index:1;background:transparent}
+#marks{position:absolute;left:8px;right:8px;top:0;bottom:0;pointer-events:none}
+#marks i{position:absolute;top:50%;transform:translate(-50%,-50%)}
+#marks .sec{width:2px;height:16px;background:var(--muted);opacity:.55;top:calc(50% + 14px)}
+#marks .ask{width:12px;height:12px;background:var(--rose);transform:translate(-50%,-50%) rotate(45deg);top:calc(50% + 15px)}
+#marks .ask.recap{background:var(--gold);width:9px;height:9px}
+.seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.seg button,.tog{font:700 14px Nunito,sans-serif;background:transparent;color:var(--muted);border:0;padding:10px 13px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.tog{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.tog[aria-pressed=true]{color:var(--ink);background:var(--panel)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#chips button{font:700 14px/1 ui-monospace,Menlo,Consolas,monospace;background:var(--band);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:9px 11px;cursor:pointer;min-height:36px}
+#chips button b{font:800 12px Nunito,sans-serif;color:#2a1030;background:var(--rose);border-radius:99px;padding:2px 6px;margin-left:4px}
+#chips button[aria-current=true]{color:var(--ink);border-color:var(--gold)}
+.alt{background:var(--band)}
+.cols{display:grid;gap:28px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+ul.real{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+ul.real li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+ul.real .k{font:800 13px/1 Nunito,sans-serif;border-radius:99px;padding:6px 9px;white-space:nowrap;margin-top:2px}
+.k.code{background:#3d5a3f;color:#dff5df}.k.you{background:var(--rose);color:#2a1030}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:14px;font-variant-numeric:tabular-nums}
+td.big{color:var(--gold)}
+.note{color:var(--muted);font-size:15px;margin:10px 0 0}
+pre{margin:0;background:#140d20;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e6dbf5;overflow:auto;max-height:640px;white-space:pre}
+.ex{display:grid;gap:18px}
+@media(min-width:900px){.ex{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ex p{margin:0 0 12px;max-width:62ch}
+progress{width:100%;height:10px;accent-color:var(--gold);margin:12px 0 6px}
+#ex-msg{color:var(--muted);font-weight:700;min-height:1.5em;margin:0}
+#ex-video{width:100%;border-radius:12px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.three{display:grid;gap:28px}
+@media(min-width:900px){.three{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,0.9fr)}}
+ul.kinds{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.kinds li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:baseline}
+ul.kinds b{font:800 13px/1 Nunito,sans-serif;background:var(--rose);color:#2a1030;border-radius:99px;padding:5px 8px;text-align:center}
+ul.kinds b.g{background:var(--gold);color:#2a1a10}
+table.poses td{padding:7px 0}
+table.poses td:first-child{font-weight:800;color:var(--gold);width:3.6em;font-variant-numeric:tabular-nums}
+table.poses td:last-child{text-align:left;font-weight:600;white-space:normal;padding-left:0}
+.pick{display:inline-flex;align-items:center;gap:10px;font:800 15px Nunito,sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.pick:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.note code{font:700 13px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+#pic-msg{color:var(--muted);font-size:15px;margin:10px 0 0;min-height:1.5em}
+a.tog{display:inline-flex;align-items:center;text-decoration:none}
+#sources .lede{color:var(--muted);max-width:68ch;margin:0}
+#src-sum{font-weight:800;margin:8px 0 0}
+#claims{display:grid;gap:16px;margin-top:18px}
+@media(min-width:900px){#claims{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.claim{background:var(--panel);border-radius:14px;padding:16px 18px;box-shadow:0 0 0 1px var(--line)}
+.claim h3{font:800 19px/1.3 'Baloo 2','Trebuchet MS',sans-serif;margin:0 0 4px}
+.claim blockquote{margin:12px 0 0;padding:0 0 0 14px;border-left:3px solid var(--violet)}
+.claim blockquote p{margin:0;font-style:italic}
+.claim .by{margin:4px 0 0;font-size:14px;color:var(--muted);font-style:normal}
+.claim .by a{color:var(--gold);font-weight:800;text-underline-offset:3px}
+.claim .ok{color:#9fe0a8;font-weight:800}
+.claim .todo{color:var(--rose);font-weight:800}
+.claim .note{font-size:14.5px}
+.hear{font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;min-height:32px;cursor:pointer;margin-top:6px}
+@media(max-width:600px){#bigplay{width:64px;height:64px}#bigplay svg{width:26px;height:26px}.seg button,.tog{padding:10px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#bigplay{box-shadow:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>What Is Theophany?<span class="chip">Sample</span></h1>
+      <p>A three.js lesson for January 6, with four questions and a recap at the end. When it asks, pick a card, build the icon, or tap the cross. Every teaching line has its source below.</p>
+    </div>
+  </div>
+  <div id="stage">
+    <button id="bigplay" type="button" aria-label="Play the lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></button>
+    <div id="waitbar" hidden><span id="waittext">Waiting</span><button id="skip" type="button">Skip</button></div>
+  </div>
+  <div class="bar">
+    <button id="play" class="btn" type="button">Play</button>
+    <span id="time">0:00 / 0:00</span>
+    <div class="track"><input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Lesson time"><div id="marks"></div></div>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="How it plays">
+      <button type="button" data-mode="play" aria-pressed="true">Child plays along</button>
+      <button type="button" data-mode="watch" aria-pressed="false">Watch straight through</button>
+    </div>
+    <button id="cc" class="tog" type="button" aria-pressed="true">Captions</button>
+    <button id="tags" class="tog" type="button" aria-pressed="true">Stand-in labels</button>
+    <a class="tog" href="#sources">Sources for parents</a>
+  </div>
+  <div id="chips" aria-label="Sections"></div>
+</div></section>
+
+<section class="band alt" id="sources"><div class="wrap">
+  <h2>Where this comes from</h2>
+  <p class="lede">Every line the lesson teaches, with the Church's own words behind it. Quotes are exact, never reworded, and link to where you can read them. The plain notes are ours.</p>
+  <p id="src-sum"></p>
+  <div id="claims"></div>
+</div></section>
+
+<section class="band"><div class="wrap three">
+  <div>
+    <h2>The kinds of question</h2>
+    <ul class="kinds">
+      <li><b>tap</b><span>Touch the thing in the room: "tap the cross to dip it in the water".</span></li>
+      <li><b>quiz</b><span>Pick a card. The cards light up as the voice reads them.</span></li>
+      <li><b>build</b><span>Put the icon together, one piece at a time: heaven's voice, the dove, the Son. A wrong piece wiggles and says why.</span></li>
+      <li><b>teach</b><span>You're the teacher: the right sentence is chalked on the class board.</span></li>
+      <li><b class="g">recap</b><span>At the end, every question comes back, and the answers stay on screen.</span></li>
+    </ul>
+    <p class="note">Wrong answers just wiggle and wait. Watching straight through (and the video) answers each one by itself.</p>
+  </div>
+  <div>
+    <h2>Pose frames</h2>
+    <table class="poses">
+      <tr><td>1</td><td>stand</td></tr>
+      <tr><td>2, 3</td><td>walk (two steps)</td></tr>
+      <tr><td>4</td><td>kneel</td></tr>
+      <tr><td>5</td><td>sit</td></tr>
+      <tr><td>6</td><td>wave</td></tr>
+      <tr><td>7</td><td>reach</td></tr>
+      <tr><td>8</td><td>peek</td></tr>
+      <tr><td>9</td><td>hold (green #00FF00 hand voxel)</td></tr>
+      <tr><td>10</td><td>point (new, for the host)</td></tr>
+    </table>
+    <p class="note">One &lt;body&gt;-poses.vox per character. A cue like <code>dad: point</code> picks the frame. This lesson uses man-beard, child, child-girl and east-priest.</p>
+  </div>
+  <div>
+    <h2>Real pictures</h2>
+    <p class="note" style="margin-top:0">A Theophany icon goes in the picture card while the story is told. Try one of yours here.</p>
+    <p><label class="pick">Try your own picture<input id="pic" type="file" accept="image/*"></label></p>
+    <p id="pic-msg" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap cols">
+  <div>
+    <h2>What's real here</h2>
+    <ul class="real">
+      <li><span class="k code">code</span><span>The prayer corner, the icon board, the dove, the bowl and hand cross, the three-branched candle, the holy water drops, the class board, the lights and every camera move.</span></li>
+      <li><span class="k you">yours</span><span>The grey people stand in for your host, child, class and the priest: your pose files would replace them.</span></li>
+      <li><span class="k you">yours</span><span>The voice is a computer voice for now. Record any section and only that section changes; the timings follow your take.</span></li>
+      <li><span class="k you">yours</span><span>All the wording is my placeholder, for you to rewrite. The facts behind it are in the sources above.</span></li>
+      <li><span class="k you">yours</span><span>"Your picture" marks where a real picture goes.</span></li>
+    </ul>
+    <h2>How big it is</h2>
+    <table>
+      <tr><td>This lesson's file (staging, cues, word timings)</td><td id="sz-lesson">–</td></tr>
+      <tr><td>The voice for it, as 48 kbps AAC</td><td id="sz-voice" class="big">–</td></tr>
+      <tr><td>The same <span id="sz-dur">0:51</span> as a 720p video</td><td id="sz-video">–</td></tr>
+      <tr><td>Player and three.js</td><td>shared</td></tr>
+    </table>
+    <p class="note">Forty lessons of about five minutes come to roughly 70 MB of voice, against several GB of video.</p>
+  </div>
+  <div>
+    <h2>The lesson file</h2>
+    <pre id="yml"># A three.js lesson for Theophany (January 6), in the same format as the Advent sample (../lesson.yml).
+# SAMPLE: the wording is a placeholder (Claude&#x27;s), for Shalone to rewrite; the voice is a computer voice until he records
+# his own; the people are grey stand-ins for his &lt;body&gt;-poses.vox files; the picture is a &quot;your picture&quot; card.
+# The set and the props (icon board, dove, water blessing, sprinkling) come from kit.js in this folder.
+title: What Is Theophany?
+slug: what-is-theophany
+sample: true
+kicker: A Catechism lesson for Theophany   # the line over the title (build.py puts it in; the shared player still says Advent)
+voice:
+  tts: kokoro
+  speaker: am_michael
+  say_as: { Theophany: θiˈɑːfəni }          # thee-AH-fuh-nee
+
+images:
+  theophany: { file: images/theophany.jpg, credit: Your picture }   # a Theophany icon of his choosing
+
+stage:
+  set: prayer-corner-theophany   # the Advent prayer corner with a white and gold runner, a blessing stand and light from heaven
+  cast:
+    dad:    { body: man-beard, mark: lectern-side, standin: true }
+    kid:    { body: child, mark: rug, standin: true }
+    s1:     { body: child-girl, mark: class-a, pose: sit, hidden: true, standin: true }
+    s2:     { body: child, mark: class-b, pose: sit, hidden: true, standin: true }
+    priest: { body: east-priest, mark: priest-door, hidden: true, standin: true }
+  props:
+    icon:     { kit: theophany-icon, mark: table, start: empty }     # built piece by piece in the build question
+    dove:     { kit: dove, mark: window, hidden: true }
+    blessing: { kit: water-blessing, mark: blessing-stand }          # bowl, hand cross, three-branched candle
+    sprinkle: { kit: sprinkle, mark: sprinkle }
+    board:    { kit: chalkboard, mark: board, title: Theophany }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead
+    say: On January sixth, Byzantine Catholics keep the feast of Theophany. The Catechism tells us what happened.
+    cues:
+      - { at: 0, camera: dad, card: none }
+      - { at: Catechism, dad: point }
+
+  - id: quote
+    say: &#x27;the Holy Spirit, in the form of a dove, comes upon Jesus and a voice from heaven proclaims, &quot;This is my beloved Son.&quot;&#x27;
+    quote: { cite: Catechism 535, highlight: &quot;This is my beloved Son&quot; }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain
+    say: &gt;-
+      Jesus came to John at the river Jordan to be baptized. When Jesus came up out of the water, the heavens were
+      opened. The Holy Spirit came down like a dove, and the Father&#x27;s voice said, This is my beloved Son!
+    cues:
+      - { at: 0, camera: wide, card: { image: theophany, caption: The Theophany } }
+      - { at: heavens, camera: heaven, card: none, show: dove, light: window.dawn, kid: peek }
+      - { at: came down, light: dove.descend }
+      - { at: &quot;Father&#x27;s voice&quot;, light: window.rays }
+
+  - id: name
+    say: Theophany is a Greek word. It means God appears! At the river Jordan, God shows us who he is.
+    cues:
+      - { at: 0, camera: dad, dad: point, kid: stand }
+
+  # 1. quiz
+  - id: persons
+    say: &gt;-
+      Let&#x27;s count. The Father&#x27;s voice, the Holy Spirit like a dove, and Jesus, the Son, in the river. How many Persons of
+      the Holy Trinity? One, two, or three?
+    ask:
+      choose: [One, Two, Three]
+      answer: 3
+      recap: { say: &quot;How many Persons of the Holy Trinity showed themselves at the Jordan?&quot; }
+    cues:
+      - { at: 0, camera: wide, dad: stand }
+
+  # 2. build: the icon gets heaven&#x27;s voice, the dove and the Son, one at a time
+  - id: build
+    say: &gt;-
+      Three! The Father, the Son, and the Holy Spirit. Now let&#x27;s build a Theophany icon. Put each one in his place.
+    ask:
+      build:
+        - { slot: icon.voice, takes: voice, label: The Father, wrong: &quot;The Father&#x27;s voice comes from heaven, at the top.&quot; }
+        - { slot: icon.dove, takes: dove, label: The Holy Spirit, wrong: The Holy Spirit came down like a dove. }
+        - { slot: icon.son, takes: son, label: The Son, wrong: &quot;Jesus, the Son, is in the river.&quot; }
+      tray:
+        voice: { text: Voice from heaven }
+        dove: { text: Dove }
+        son: { text: Jesus in the river }
+      recap:
+        say: Who came down like a dove? The Father, the Son, or the Holy Spirit?
+        choose: [{ text: The Father, say: the Father }, { text: The Son, say: the Son }, { text: The Holy Spirit, say: the Holy Spirit }]
+        answer: 3
+    cues:
+      - { at: 0, camera: wide, kid: { walk: table-front } }
+      - { at: build a Theophany icon, camera: icon-board }
+
+  - id: built
+    say: There&#x27;s our icon! The whole Holy Trinity is in it.
+    cues:
+      - { at: 0, camera: icon-board }
+      - { at: 1.2, kid: stand }
+
+  # the one line about the West (the Magi are the Three Kings lesson&#x27;s)
+  - id: west
+    say: In the West, January sixth is the feast of Epiphany, and the Baptism of the Lord comes soon after.
+    cues:
+      - { at: 0, camera: dad, dad: point, unlight: window.rays }
+
+  - id: water
+    say: &gt;-
+      On Theophany, the priest blesses water at church. He sings, At your baptism in the Jordan, O Lord, worship of the
+      Trinity was revealed. Then he dips the cross into the water three times.
+    cues:
+      - { at: 0, camera: blessing-wide, show: priest, priest: { walk: priest-spot }, dad: stand, light: blessing.candles }
+      - { at: sings, priest: hold, kid: { walk: blessing-mid } }
+      - { at: dips the cross, camera: blessing }
+
+  # 3. tap: touch the thing in the room
+  - id: dip
+    say: Now you try! Tap the cross to dip it in the water.
+    ask:
+      tap: blessing.cross
+      q: Tap the cross to dip it in the water.
+      hint: 4
+      auto: 1.6
+      hold: 5.4
+      then: { light: blessing.dip, kid: reach }
+      recap:
+        say: How many times is the cross dipped in the water? One time, three times, or ten times?
+        choose: [{ text: One time, say: one time }, { text: Three times, say: three times }, { text: Ten times, say: ten times }]
+        answer: 2
+    cues:
+      - { at: 0, camera: blessing, priest: stand }
+
+  - id: home
+    say: &gt;-
+      The water is blessed! Families take the holy water home. And after Theophany, the priest comes to bless each home,
+      sprinkling it with holy water.
+    cues:
+      - { at: 0, camera: blessing, kid: stand }
+      - { at: Families, camera: wide, kid: { walk: rug }, priest: { walk: priest-bless } }
+      - { at: sprinkling, camera: home, priest: wave, light: sprinkle.spray, dad: wave }
+
+  # 4. teach: the child is the teacher
+  - id: teach
+    say: &gt;-
+      Now you&#x27;re the teacher! Your class wants to know what Theophany is. Which sentence goes on the board? Jesus is
+      baptized and God shows us the Trinity, Jesus is born in a stable, or Jesus rises from the dead?
+    ask:
+      choose:
+        - { text: &quot;Jesus is baptized, and God shows us the Trinity.&quot;, say: is baptized }
+        - { text: Jesus is born in a stable., say: born in a stable }
+        - { text: Jesus rises from the dead., say: rises from the dead }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: &quot;What is Theophany?&quot; }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand, priest: { walk: priest-out } }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You&#x27;re a great teacher.
+    cues:
+      - { at: 0, camera: class, hide: priest }
+
+  - id: remember
+    say: Let&#x27;s remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: &gt;-
+      Great remembering! On Theophany, we greet each other with, Christ is baptized! And we answer, In the Jordan! See
+      you next time!
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+# Where each thing the lesson teaches comes from (the parents&#x27; Sources view). Every `text` is the source&#x27;s exact words;
+# `note:` lines are ours. Quotes from Christ – Our Pascha show &quot;not checked yet&quot; until check_sources.py finds them in the
+# book on the Mac (sources-local/ugcc-catechism.txt): for now they were only seen in a parish bulletin that prints them.
+sources:
+  - { id: ccc, label: Catechism of the Catholic Church, url: &quot;https://www.vatican.va/archive/ENG0015/__P1L.HTM&quot; }
+  - { id: matthew, label: The Bible, url: &quot;https://bible.usccb.org/bible/matthew/3&quot; }
+  - { id: norms, label: Universal Norms on the Liturgical Year and the Calendar, url: &quot;https://www.catholicculture.org/culture/library/view.cfm?id=10842&quot; }
+  - { id: mci-liturgy, label: &quot;Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Theophany, the Divine Liturgy&quot;, url: &quot;https://metropolitancantorinstitute.org/liturgy/Theophany_6.html&quot; }
+  - { id: mci-water, label: &quot;Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): the Great Blessing of Water&quot;, url: &quot;https://metropolitancantorinstitute.org/liturgy/Theophany_7.html&quot; }
+  - { id: archpitt, label: Byzantine Catholic Archeparchy of Pittsburgh, url: &quot;https://archpitt.org/the-byzantine-rite-celebration-of-the-feast-of-the-epiphany-of-our-lord-with-the-traditional-blessing-of-the-water-and-the-blessing-of-homes/&quot; }
+  - { id: stmichael, label: &quot;St. Michael&#x27;s Byzantine Catholic Church, Pittston&quot;, url: &quot;https://stmichaelsbyzantine.com/our-traditions/theophany/&quot; }
+  - id: cop
+    label: &quot;Christ – Our Pascha: Catechism of the Ukrainian Catholic Church&quot;
+    file: sources-local/ugcc-catechism.txt      # made on the Mac: pdftotext -layout &lt;the PDF&gt; sources-local/ugcc-catechism.txt
+    url: &quot;https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf&quot;
+
+claims:
+  - says: On January 6, Byzantine Catholics keep the feast of Theophany.
+    in: [lead]
+    quotes:
+      - { from: mci-water, cite: The Great Blessing of Water, text: &quot;each year on Theophany, January 6&quot; }
+    note: &gt;-
+      Byzantine churches that keep the old (Julian) calendar celebrate the same feast on January 19.
+
+  - says: At Jesus&#x27; baptism in the Jordan, the Holy Spirit came down like a dove and the Father&#x27;s voice said, &quot;This is my beloved Son.&quot;
+    in: [quote, explain]
+    quotes:
+      - { from: ccc, cite: CCC 535, text: &quot;Jesus&#x27; public life begins with his baptism by John in the Jordan.&quot; }
+      - { from: ccc, cite: CCC 535, text: &quot;Then the Holy Spirit, in the form of a dove, comes upon Jesus and a voice from heaven proclaims, \&quot;This is my beloved Son.\&quot;&quot; }
+      - { from: matthew, cite: Matthew 3:13, text: &quot;Then Jesus came from Galilee to John at the Jordan to be baptized by him.&quot; }
+      - { from: matthew, cite: Matthew 3:16, text: &quot;After Jesus was baptized, he came up from the water and behold, the heavens were opened&quot; }
+      - { from: matthew, cite: Matthew 3:16, text: &quot;and he saw the Spirit of God descending like a dove&quot; }
+      - { from: matthew, cite: Matthew 3:17, text: &quot;And a voice came from the heavens, saying, \&quot;This is my beloved Son, with whom I am well pleased.\&quot;&quot; }
+      - { from: cop, cite: Christ Our Pascha 197, text: &quot;\&quot;The voice of the Father\&quot; is the voice of the Heavenly Father, and the \&quot;Spirit in the form of a dove\&quot; is the Holy Spirit, who descends upon Christ, revealing him to be the Son of God.&quot; }
+
+  - says: Theophany is a Greek word that means God appears.
+    in: [name]
+    quotes:
+      - { from: cop, cite: Christ Our Pascha 197, text: &quot;For this reason, Church tradition refers to the Baptism of Jesus Christ as the Theophany (from the Greek, meaning divine appearance).&quot; }
+    note: From the Greek theos (God) and phainein (to show).
+
+  - says: At the Jordan, God shows himself as the Holy Trinity, Father, Son and Holy Spirit. That is what Theophany is about.
+    in: [name, persons, build, built, teach]
+    quotes:
+      - { from: cop, cite: Christ Our Pascha 197, text: &quot;During the baptism of Jesus, the Most Holy Trinity is made known:&quot; }
+      - { from: mci-liturgy, cite: Troparion of Theophany, text: &quot;At your baptism in the Jordan, O Lord, worship of the Trinity was revealed&quot; }
+      - { from: archpitt, cite: The Feast of the Epiphany of Our Lord, text: &quot;This word, however, more clearly reflects the manifestation of the Blessed Trinity at Christ’s baptism&quot; }
+      - { from: ccc, cite: CCC 535, text: &quot;This is the manifestation (\&quot;Epiphany\&quot;) of Jesus as Messiah of Israel and Son of God.&quot; }
+    note: &gt;-
+      The icon in the lesson is a placeholder. Theophany icons show heaven opening at the top, the dove coming down in a
+      ray of light, and Christ in the river; the sample marks the Son with a halo and the letters IC XC instead of a figure.
+
+  - says: In the West, January 6 is the feast of Epiphany, and the Baptism of the Lord comes soon after.
+    in: [west]
+    quotes:
+      - { from: norms, cite: Norms 37, text: &quot;The Epiphany of the Lord is celebrated on 6 January&quot; }
+      - { from: norms, cite: Norms 38, text: &quot;The Sunday falling after 6 January is the Feast of the Baptism of the Lord.&quot; }
+      - { from: ccc, cite: CCC 528, text: &quot;The great feast of Epiphany celebrates the adoration of Jesus by the wise men (magi) from the East, together with his baptism in the Jordan and the wedding feast at Cana in Galilee.&quot; }
+    note: In the United States, Epiphany is moved to a Sunday in early January.
+
+  - says: On Theophany the priest blesses water at church, sings the hymn of the feast, and dips the cross into the water three times.
+    in: [water, dip]
+    quotes:
+      - { from: mci-water, cite: The Great Blessing of Water, text: &quot;in church after the Divine Liturgy&quot; }
+      - { from: mci-water, cite: The Great Blessing of Water, text: &quot;He sings the troparion of Theophany (\&quot;At your baptism in the Jordan, O Lord...\&quot;), which the people repeat twice, while the priest lowers the hand-cross (representing the suffering, death and resurrection of Christ) into the water three times.&quot; }
+      - { from: archpitt, cite: The Feast of the Epiphany of Our Lord, text: &quot;the celebrant immerses the holy cross (generally a wooden cross) into the water three times&quot; }
+    note: The lesson shows the blessing at home, on a small stand, so the child can take part; in real life it happens in church.
+
+  - says: Families take the holy water home.
+    in: [home]
+    quotes:
+      - { from: mci-water, cite: The Great Blessing of Water, text: &quot;It is customary for the faithful to drink of the newly blessed water, and to bear it away to their homes for use throughout the year&quot; }
+      - { from: stmichael, cite: Theophany, text: &quot;Faithful are invited to consume the blessed water with faith, and to take water home for reverent use and to bless their homes.&quot; }
+
+  - says: After Theophany, the priest comes to bless homes, sprinkling them with holy water.
+    in: [home]
+    quotes:
+      - { from: stmichael, cite: Theophany, text: &quot;Another Carpatho-Rusyn tradition following the Feast of Theophany is for the faithful to request to have their homes blessed by the parish priest.&quot; }
+      - { from: archpitt, cite: The Feast of the Epiphany of Our Lord, text: &quot;With this the Church imposes a duty and obligation upon the priests to bless the homes of the faithful&quot; }
+      - { from: archpitt, cite: The Feast of the Epiphany of Our Lord, text: &quot;Theologically speaking, the blessing of homes constitutes an invocative blessing, meaning that by his prayer and by the sprinkling of the Holy Water the priest invokes God&#x27;s protection upon the home and those living in it.&quot; }
+
+  - says: On Theophany we greet each other with &quot;Christ is baptized!&quot; and answer &quot;In the Jordan!&quot;
+    in: [goodbye]
+    quotes:
+      - { from: stmichael, cite: Theophany, text: &quot;CHRIST IS BAPTIZED! IN THE JORDAN!&quot; }
+      - { from: stmichael, cite: Theophany, text: &quot;Those are the words we greet one another with on this Major Feast Day in Eastern Churches.&quot; }
+</pre>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap ex">
+  <div>
+    <h2>Save it as a video</h2>
+    <p>For a TV, a USB stick or a DVD. The lesson plays straight through (each question answers itself), and this browser draws it frame by frame into a 1280×720 MP4 with the sound. It takes about a minute in Chrome or Edge on a computer.</p>
+    <div class="row">
+      <button id="export" class="btn" type="button">Make the MP4</button>
+      <button id="ex-cancel" class="btn ghost" type="button" hidden>Stop</button>
+      <button id="ex-save" class="btn" type="button" hidden>Save MP4</button>
+    </div>
+    <progress id="ex-bar" max="1" value="0"></progress>
+    <p id="ex-msg" aria-live="polite"></p>
+  </div>
+  <video id="ex-video" controls playsinline hidden></video>
+</div></section>
+
+<script type="application/json" id="lesson-data">{"title":"What Is Theophany?","slug":"what-is-theophany","sample":true,"kicker":"A Catechism lesson for Theophany","voice":{"tts":"kokoro","speaker":"am_michael","say_as":{"Theophany":"\u03b8i\u02c8\u0251\u02d0f\u0259ni"},"bytes":963563},"images":{"theophany":{"file":"images/theophany.jpg","credit":"Your picture"}},"stage":{"set":"prayer-corner-theophany","cast":{"dad":{"body":"man-beard","mark":"lectern-side","standin":true},"kid":{"body":"child","mark":"rug","standin":true},"s1":{"body":"child-girl","mark":"class-a","pose":"sit","hidden":true,"standin":true},"s2":{"body":"child","mark":"class-b","pose":"sit","hidden":true,"standin":true},"priest":{"body":"east-priest","mark":"priest-door","hidden":true,"standin":true}},"props":{"icon":{"kit":"theophany-icon","mark":"table","start":"empty"},"dove":{"kit":"dove","mark":"window","hidden":true},"blessing":{"kit":"water-blessing","mark":"blessing-stand"},"sprinkle":{"kit":"sprinkle","mark":"sprinkle"},"board":{"kit":"chalkboard","mark":"board","title":"Theophany"}}},"sections":[{"id":"title","hold":3.2,"cues":[{"at":0,"camera":"wide","card":"title"}]},{"id":"lead","say":"On January sixth, Byzantine Catholics keep the feast of Theophany. The Catechism tells us what happened.","cues":[{"at":0,"camera":"dad","card":"none"},{"at":"Catechism","dad":"point"}],"words":[[0.253,0.407,"On"],[0.416,0.983,"January"],[1.019,1.35,"sixth,"],[1.839,2.435,"Byzantine"],[2.473,3.0,"Catholics"],[3.034,3.283,"keep"],[3.299,3.48,"the"],[3.491,3.81,"feast"],[3.83,4.011,"of"],[4.022,4.549,"Theophany."],[5.157,5.314,"The"],[5.324,5.965,"Catechism"],[6.006,6.284,"tells"],[6.302,6.459,"us"],[6.469,6.687,"what"],[6.701,7.1,"happened."]],"audio":"audio/lead.m4a","dur":7.531},{"id":"quote","say":"the Holy Spirit, in the form of a dove, comes upon Jesus and a voice from heaven proclaims, \"This is my beloved Son.\"","quote":{"cite":"Catechism 535","highlight":"This is my beloved Son"},"cues":[{"at":0,"camera":"lectern","card":"quote","dad":"stand"},{"at":"end","card":"none"}],"words":[[0.327,0.69,"the"],[0.713,1.495,"Holy"],[1.545,2.467,"Spirit,"],[3.076,3.502,"in"],[3.53,3.957,"the"],[3.984,4.739,"form"],[4.788,5.215,"of"],[5.242,5.669,"a"],[5.696,6.287,"dove,"],[6.864,6.893,"comes"],[6.895,6.925,"upon"],[6.926,6.969,"Jesus"],[6.971,6.995,"and"],[6.996,7.013,"a"],[7.014,7.043,"voice"],[7.045,7.075,"from"],[7.077,7.113,"heaven"],[7.115,7.177,"proclaims,"],[7.384,7.603,"\"This"],[7.617,7.775,"is"],[7.785,8.004,"my"],[8.018,8.419,"beloved"],[8.444,8.663,"Son.\""]],"audio":"audio/quote.m4a","dur":8.918},{"id":"explain","say":"Jesus came to John at the river Jordan to be baptized. When Jesus came up out of the water, the heavens were opened. The Holy Spirit came down like a dove, and the Father's voice said, This is my beloved Son!","cues":[{"at":0,"camera":"wide","card":{"image":"theophany","caption":"The Theophany"}},{"at":"heavens","camera":"heaven","card":"none","show":"dove","light":"window.dawn","kid":"peek"},{"at":"came down","light":"dove.descend"},{"at":"Father's voice","light":"window.rays"}],"words":[[0.241,0.665,"Jesus"],[0.692,0.988,"came"],[1.007,1.174,"to"],[1.184,1.48,"John"],[1.499,1.666,"at"],[1.677,1.844,"the"],[1.855,2.15,"river"],[2.169,2.658,"Jordan"],[2.689,2.856,"to"],[2.867,3.034,"be"],[3.044,3.597,"baptized."],[4.189,4.391,"When"],[4.404,4.775,"Jesus"],[4.799,5.057,"came"],[5.073,5.219,"up"],[5.229,5.431,"out"],[5.444,5.59,"of"],[5.599,5.745,"the"],[5.755,6.013,"water,"],[6.426,6.573,"the"],[6.582,6.954,"heavens"],[6.978,7.124,"were"],[7.134,7.506,"opened."],[8.149,8.293,"The"],[8.302,8.613,"Holy"],[8.633,8.999,"Spirit"],[9.022,9.277,"came"],[9.294,9.549,"down"],[9.565,9.82,"like"],[9.837,9.981,"a"],[9.99,10.19,"dove,"],[10.77,10.994,"and"],[11.008,11.17,"the"],[11.18,11.528,"Father's"],[11.551,11.836,"voice"],[11.855,12.078,"said,"],[12.548,12.797,"This"],[12.813,12.993,"is"],[13.004,13.253,"my"],[13.269,13.726,"beloved"],[13.755,14.004,"Son!"]],"audio":"audio/explain.m4a","dur":14.273},{"id":"name","say":"Theophany is a Greek word. It means God appears! At the river Jordan, God shows us who he is.","cues":[{"at":0,"camera":"dad","dad":"point","kid":"stand"}],"words":[[0.235,0.727,"Theophany"],[0.759,0.927,"is"],[0.938,1.107,"a"],[1.118,1.416,"Greek"],[1.435,1.668,"word."],[2.386,2.589,"It"],[2.602,2.96,"means"],[2.983,3.263,"God"],[3.281,3.718,"appears!"],[4.36,4.495,"At"],[4.503,4.638,"the"],[4.647,4.886,"river"],[4.901,5.295,"Jordan,"],[5.681,5.961,"God"],[5.979,6.336,"shows"],[6.359,6.561,"us"],[6.574,6.776,"who"],[6.789,6.991,"he"],[7.004,7.206,"is."]],"audio":"audio/name.m4a","dur":7.382},{"id":"persons","say":"Let's count. The Father's voice, the Holy Spirit like a dove, and Jesus, the Son, in the river. How many Persons of the Holy Trinity? One, two, or three?","ask":{"choose":["One","Two","Three"],"answer":3,"recap":{"say":"How many Persons of the Holy Trinity showed themselves at the Jordan?","words":[[0.27,0.493,"How"],[0.507,0.792,"many"],[0.81,1.219,"Persons"],[1.245,1.406,"of"],[1.416,1.577,"the"],[1.587,1.934,"Holy"],[1.956,2.427,"Trinity"],[2.457,2.741,"showed"],[2.759,3.292,"themselves"],[3.326,3.487,"at"],[3.497,3.658,"the"],[3.668,4.139,"Jordan?"]],"audio":"audio/persons-recap.m4a","dur":4.438}},"cues":[{"at":0,"camera":"wide","dad":"stand"}],"words":[[0.237,0.561,"Let's"],[0.582,0.976,"count."],[1.622,1.808,"The"],[1.82,2.221,"Father's"],[2.246,2.576,"voice,"],[2.597,2.783,"the"],[2.795,3.195,"Holy"],[3.221,3.693,"Spirit"],[3.724,4.053,"like"],[4.074,4.26,"a"],[4.272,4.529,"dove,"],[4.546,4.804,"and"],[4.82,5.292,"Jesus,"],[5.323,5.509,"the"],[5.52,5.778,"Son,"],[5.795,5.981,"in"],[5.993,6.179,"the"],[6.191,6.52,"river."],[7.136,7.348,"How"],[7.362,7.633,"many"],[7.65,8.039,"Persons"],[8.064,8.217,"of"],[8.227,8.38,"the"],[8.39,8.72,"Holy"],[8.741,9.189,"Trinity?"],[10.043,10.339,"One,"],[10.358,10.571,"two,"],[10.585,10.798,"or"],[10.812,11.107,"three?"]],"audio":"audio/persons.m4a","dur":11.371},{"id":"build","say":"Three! The Father, the Son, and the Holy Spirit. Now let's build a Theophany icon. Put each one in his place.","ask":{"build":[{"slot":"icon.voice","takes":"voice","label":"The Father","wrong":"The Father's voice comes from heaven, at the top."},{"slot":"icon.dove","takes":"dove","label":"The Holy Spirit","wrong":"The Holy Spirit came down like a dove."},{"slot":"icon.son","takes":"son","label":"The Son","wrong":"Jesus, the Son, is in the river."}],"tray":{"voice":{"text":"Voice from heaven"},"dove":{"text":"Dove"},"son":{"text":"Jesus in the river"}},"recap":{"say":"Who came down like a dove? The Father, the Son, or the Holy Spirit?","choose":[{"text":"The Father","say":"the Father"},{"text":"The Son","say":"the Son"},{"text":"The Holy Spirit","say":"the Holy Spirit"}],"answer":3,"words":[[0.298,0.435,"Who"],[0.444,0.688,"came"],[0.703,0.947,"down"],[0.962,1.206,"like"],[1.221,1.359,"a"],[1.368,1.558,"dove?"],[2.363,2.539,"The"],[2.55,2.863,"Father,"],[2.882,3.059,"the"],[3.07,3.314,"Son,"],[3.33,3.507,"or"],[3.518,3.694,"the"],[3.706,4.086,"Holy"],[4.11,4.558,"Spirit?"]],"audio":"audio/build-recap.m4a","dur":4.886}},"cues":[{"at":0,"camera":"wide","kid":{"walk":"table-front"}},{"at":"build a Theophany icon","camera":"icon-board"}],"words":[[0.222,0.686,"Three!"],[1.317,1.486,"The"],[1.497,1.795,"Father,"],[1.814,1.983,"the"],[1.994,2.227,"Son,"],[2.242,2.476,"and"],[2.491,2.659,"the"],[2.67,3.033,"Holy"],[3.057,3.485,"Spirit."],[4.17,4.402,"Now"],[4.417,4.714,"let's"],[4.733,5.031,"build"],[5.05,5.218,"a"],[5.228,5.719,"Theophany"],[5.751,6.113,"icon."],[6.891,7.101,"Put"],[7.114,7.324,"each"],[7.337,7.547,"one"],[7.561,7.712,"in"],[7.722,7.932,"his"],[7.945,8.271,"place."]],"audio":"audio/build.m4a","dur":8.598},{"id":"built","say":"There's our icon! The whole Holy Trinity is in it.","cues":[{"at":0,"camera":"icon-board"},{"at":1.2,"kid":"stand"}],"words":[[0.227,0.539,"There's"],[0.559,0.803,"our"],[0.819,1.199,"icon!"],[1.945,2.093,"The"],[2.102,2.364,"whole"],[2.381,2.7,"Holy"],[2.721,3.154,"Trinity"],[3.181,3.33,"is"],[3.339,3.487,"in"],[3.497,3.645,"it."]],"audio":"audio/built.m4a","dur":3.862},{"id":"west","say":"In the West, January sixth is the feast of Epiphany, and the Baptism of the Lord comes soon after.","cues":[{"at":0,"camera":"dad","dad":"point","unlight":"window.rays"}],"words":[[0.188,0.338,"In"],[0.348,0.498,"the"],[0.508,0.773,"West,"],[1.13,1.743,"January"],[1.782,2.14,"sixth"],[2.162,2.328,"is"],[2.339,2.505,"the"],[2.516,2.809,"feast"],[2.828,2.994,"of"],[3.004,3.49,"Epiphany,"],[4.075,4.3,"and"],[4.315,4.477,"the"],[4.488,5.026,"Baptism"],[5.061,5.224,"of"],[5.234,5.397,"the"],[5.407,5.695,"Lord"],[5.714,6.002,"comes"],[6.02,6.246,"soon"],[6.26,6.548,"after."]],"audio":"audio/west.m4a","dur":6.721},{"id":"water","say":"On Theophany, the priest blesses water at church. He sings, At your baptism in the Jordan, O Lord, worship of the Trinity was revealed. Then he dips the cross into the water three times.","cues":[{"at":0,"camera":"blessing-wide","show":"priest","priest":{"walk":"priest-spot"},"dad":"stand","light":"blessing.candles"},{"at":"sings","priest":"hold","kid":{"walk":"blessing-mid"}},{"at":"dips the cross","camera":"blessing"}],"words":[[0.28,0.474,"On"],[0.487,1.057,"Theophany,"],[1.345,1.511,"the"],[1.521,1.879,"priest"],[1.902,2.323,"blesses"],[2.35,2.643,"water"],[2.662,2.828,"at"],[2.838,3.196,"church."],[3.783,4.018,"He"],[4.033,4.448,"sings,"],[4.572,4.717,"At"],[4.726,4.926,"your"],[4.938,5.416,"baptism"],[5.446,5.59,"in"],[5.6,5.744,"the"],[5.753,6.175,"Jordan,"],[6.462,6.651,"O"],[6.664,6.998,"Lord,"],[7.636,7.961,"worship"],[7.982,8.132,"of"],[8.142,8.293,"the"],[8.303,8.744,"Trinity"],[8.772,8.981,"was"],[8.994,9.377,"revealed."],[10.077,10.317,"Then"],[10.332,10.505,"he"],[10.516,10.823,"dips"],[10.842,11.015,"the"],[11.026,11.332,"cross"],[11.352,11.658,"into"],[11.678,11.851,"the"],[11.862,12.168,"water"],[12.187,12.427,"three"],[12.442,12.815,"times."]],"audio":"audio/water.m4a","dur":12.929},{"id":"dip","say":"Now you try! Tap the cross to dip it in the water.","ask":{"tap":"blessing.cross","q":"Tap the cross to dip it in the water.","hint":4,"auto":1.6,"hold":5.4,"then":{"light":"blessing.dip","kid":"reach"},"recap":{"say":"How many times is the cross dipped in the water? One time, three times, or ten times?","choose":[{"text":"One time","say":"one time"},{"text":"Three times","say":"three times"},{"text":"Ten times","say":"ten times"}],"answer":2,"words":[[0.258,0.494,"How"],[0.509,0.809,"many"],[0.829,1.195,"times"],[1.218,1.388,"is"],[1.399,1.569,"the"],[1.58,1.881,"cross"],[1.9,2.201,"dipped"],[2.22,2.39,"in"],[2.401,2.571,"the"],[2.582,2.883,"water?"],[3.467,3.738,"One"],[3.756,4.103,"time,"],[4.125,4.396,"three"],[4.414,4.836,"times,"],[4.863,5.059,"or"],[5.072,5.343,"ten"],[5.36,5.783,"times?"]],"audio":"audio/dip-recap.m4a","dur":5.889}},"cues":[{"at":0,"camera":"blessing","priest":"stand"}],"words":[[0.238,0.501,"Now"],[0.518,0.708,"you"],[0.72,1.057,"try!"],[1.864,2.075,"Tap"],[2.088,2.241,"the"],[2.251,2.521,"cross"],[2.538,2.691,"to"],[2.701,2.912,"dip"],[2.926,3.078,"it"],[3.088,3.241,"in"],[3.25,3.403,"the"],[3.413,3.683,"water."]],"audio":"audio/dip.m4a","dur":4.097},{"id":"home","say":"The water is blessed! Families take the holy water home. And after Theophany, the priest comes to bless each home, sprinkling it with holy water.","cues":[{"at":0,"camera":"blessing","kid":"stand"},{"at":"Families","camera":"wide","kid":{"walk":"rug"},"priest":{"walk":"priest-bless"}},{"at":"sprinkling","camera":"home","priest":"wave","light":"sprinkle.spray","dad":"wave"}],"words":[[0.194,0.375,"The"],[0.387,0.707,"water"],[0.728,0.909,"is"],[0.92,1.31,"blessed!"],[1.918,2.366,"Families"],[2.395,2.666,"take"],[2.683,2.837,"the"],[2.847,3.177,"holy"],[3.198,3.469,"water"],[3.487,3.758,"home."],[4.648,4.892,"And"],[4.908,5.22,"after"],[5.24,5.756,"Theophany,"],[6.085,6.234,"the"],[6.244,6.565,"priest"],[6.585,6.849,"comes"],[6.866,7.015,"to"],[7.024,7.288,"bless"],[7.305,7.511,"each"],[7.524,7.788,"home,"],[8.313,8.925,"sprinkling"],[8.964,9.129,"it"],[9.14,9.369,"with"],[9.384,9.74,"holy"],[9.763,10.056,"water."]],"audio":"audio/home.m4a","dur":10.262},{"id":"teach","say":"Now you're the teacher! Your class wants to know what Theophany is. Which sentence goes on the board? Jesus is baptized and God shows us the Trinity, Jesus is born in a stable, or Jesus rises from the dead?","ask":{"choose":[{"text":"Jesus is baptized, and God shows us the Trinity.","say":"is baptized"},{"text":"Jesus is born in a stable.","say":"born in a stable"},{"text":"Jesus rises from the dead.","say":"rises from the dead"}],"answer":1,"write":"board","hold":4.4,"then":{"kid":"reach","s1":"wave","s2":"wave"},"recap":{"say":"What is Theophany?","words":[[0.2,0.458,"What"],[0.475,0.661,"is"],[0.673,1.217,"Theophany?"]],"audio":"audio/teach-recap.m4a","dur":1.558}},"cues":[{"at":0,"camera":"class","show":["s1","s2"],"kid":{"walk":"board-side"},"dad":"stand","priest":{"walk":"priest-out"}},{"at":"Which sentence","camera":"board"}],"words":[[0.258,0.479,"Now"],[0.493,0.715,"you're"],[0.729,0.888,"the"],[0.899,1.243,"teacher!"],[1.995,2.227,"Your"],[2.242,2.539,"class"],[2.558,2.918,"wants"],[2.942,3.109,"to"],[3.12,3.352,"know"],[3.367,3.599,"what"],[3.613,4.103,"Theophany"],[4.134,4.302,"is."],[4.943,5.211,"Which"],[5.228,5.672,"sentence"],[5.7,5.969,"goes"],[5.986,6.138,"on"],[6.147,6.299,"the"],[6.309,6.577,"board?"],[7.262,7.689,"Jesus"],[7.716,7.885,"is"],[7.895,8.452,"baptized"],[8.488,8.721,"and"],[8.736,8.969,"God"],[8.984,9.281,"shows"],[9.3,9.469,"us"],[9.479,9.648,"the"],[9.658,10.15,"Trinity,"],[10.724,11.129,"Jesus"],[11.155,11.314,"is"],[11.324,11.606,"born"],[11.624,11.783,"in"],[11.793,11.952,"a"],[11.963,12.428,"stable,"],[12.932,13.116,"or"],[13.127,13.594,"Jesus"],[13.624,14.09,"rises"],[14.12,14.445,"from"],[14.466,14.65,"the"],[14.662,14.916,"dead?"]],"audio":"audio/teach.m4a","dur":15.147},{"id":"taught","say":"Your class learned it! You're a great teacher.","cues":[{"at":0,"camera":"class","hide":"priest"}],"words":[[0.226,0.459,"Your"],[0.474,0.771,"class"],[0.79,1.087,"learned"],[1.106,1.274,"it!"],[2.054,2.25,"You're"],[2.262,2.404,"a"],[2.413,2.717,"great"],[2.737,3.041,"teacher."]],"audio":"audio/taught.m4a","dur":3.371},{"id":"remember","say":"Let's remember! Four quick questions.","recap":"all","cues":[{"at":0,"camera":"wide","s1":"sit","s2":"sit","kid":"stand"}],"words":[[0.262,0.568,"Let's"],[0.587,1.091,"remember!"],[1.854,2.089,"Four"],[2.104,2.404,"quick"],[2.423,3.049,"questions."]],"audio":"audio/remember.m4a","dur":3.393},{"id":"goodbye","say":"Great remembering! On Theophany, we greet each other with, Christ is baptized! And we answer, In the Jordan! See you next time!","cues":[{"at":0,"camera":"end","dad":"wave"}],"words":[[0.262,0.575,"Great"],[0.595,1.186,"remembering!"],[1.896,2.112,"On"],[2.126,2.758,"Theophany,"],[2.969,3.094,"we"],[3.102,3.323,"greet"],[3.337,3.51,"each"],[3.521,3.693,"other"],[3.704,3.877,"with,"],[4.196,4.649,"Christ"],[4.678,4.857,"is"],[4.868,5.459,"baptized!"],[6.066,6.316,"And"],[6.332,6.512,"we"],[6.524,6.843,"answer,"],[7.02,7.15,"In"],[7.158,7.288,"the"],[7.296,7.674,"Jordan!"],[8.396,8.554,"See"],[8.564,8.721,"you"],[8.732,9.071,"next"],[9.093,9.372,"time!"]],"audio":"audio/goodbye.m4a","dur":9.771}],"sources":[{"id":"ccc","label":"Catechism of the Catholic Church","url":"https://www.vatican.va/archive/ENG0015/__P1L.HTM"},{"id":"matthew","label":"The Bible","url":"https://bible.usccb.org/bible/matthew/3"},{"id":"norms","label":"Universal Norms on the Liturgical Year and the Calendar","url":"https://www.catholicculture.org/culture/library/view.cfm?id=10842"},{"id":"mci-liturgy","label":"Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Theophany, the Divine Liturgy","url":"https://metropolitancantorinstitute.org/liturgy/Theophany_6.html"},{"id":"mci-water","label":"Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): the Great Blessing of Water","url":"https://metropolitancantorinstitute.org/liturgy/Theophany_7.html"},{"id":"archpitt","label":"Byzantine Catholic Archeparchy of Pittsburgh","url":"https://archpitt.org/the-byzantine-rite-celebration-of-the-feast-of-the-epiphany-of-our-lord-with-the-traditional-blessing-of-the-water-and-the-blessing-of-homes/"},{"id":"stmichael","label":"St. Michael's Byzantine Catholic Church, Pittston","url":"https://stmichaelsbyzantine.com/our-traditions/theophany/"},{"id":"cop","label":"Christ \u2013 Our Pascha: Catechism of the Ukrainian Catholic Church","file":"sources-local/ugcc-catechism.txt","url":"https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"}],"claims":[{"says":"On January 6, Byzantine Catholics keep the feast of Theophany.","in":["lead"],"quotes":[{"from":"mci-water","cite":"The Great Blessing of Water","text":"each year on Theophany, January 6","checked":"2026-12-07"}],"note":"Byzantine churches that keep the old (Julian) calendar celebrate the same feast on January 19."},{"says":"At Jesus' baptism in the Jordan, the Holy Spirit came down like a dove and the Father's voice said, \"This is my beloved Son.\"","in":["quote","explain"],"quotes":[{"from":"ccc","cite":"CCC 535","text":"Jesus' public life begins with his baptism by John in the Jordan.","checked":"2026-12-07"},{"from":"ccc","cite":"CCC 535","text":"Then the Holy Spirit, in the form of a dove, comes upon Jesus and a voice from heaven proclaims, \"This is my beloved Son.\"","checked":"2026-12-07"},{"from":"matthew","cite":"Matthew 3:13","text":"Then Jesus came from Galilee to John at the Jordan to be baptized by him.","checked":"2026-12-07"},{"from":"matthew","cite":"Matthew 3:16","text":"After Jesus was baptized, he came up from the water and behold, the heavens were opened","checked":"2026-12-07"},{"from":"matthew","cite":"Matthew 3:16","text":"and he saw the Spirit of God descending like a dove","checked":"2026-12-07"},{"from":"matthew","cite":"Matthew 3:17","text":"And a voice came from the heavens, saying, \"This is my beloved Son, with whom I am well pleased.\"","checked":"2026-12-07"},{"from":"cop","cite":"Christ Our Pascha 197","text":"\"The voice of the Father\" is the voice of the Heavenly Father, and the \"Spirit in the form of a dove\" is the Holy Spirit, who descends upon Christ, revealing him to be the Son of God.","checked":null}]},{"says":"Theophany is a Greek word that means God appears.","in":["name"],"quotes":[{"from":"cop","cite":"Christ Our Pascha 197","text":"For this reason, Church tradition refers to the Baptism of Jesus Christ as the Theophany (from the Greek, meaning divine appearance).","checked":null}],"note":"From the Greek theos (God) and phainein (to show)."},{"says":"At the Jordan, God shows himself as the Holy Trinity, Father, Son and Holy Spirit. That is what Theophany is about.","in":["name","persons","build","built","teach"],"quotes":[{"from":"cop","cite":"Christ Our Pascha 197","text":"During the baptism of Jesus, the Most Holy Trinity is made known:","checked":null},{"from":"mci-liturgy","cite":"Troparion of Theophany","text":"At your baptism in the Jordan, O Lord, worship of the Trinity was revealed","checked":"2026-12-07"},{"from":"archpitt","cite":"The Feast of the Epiphany of Our Lord","text":"This word, however, more clearly reflects the manifestation of the Blessed Trinity at Christ\u2019s baptism","checked":"2026-12-07"},{"from":"ccc","cite":"CCC 535","text":"This is the manifestation (\"Epiphany\") of Jesus as Messiah of Israel and Son of God.","checked":"2026-12-07"}],"note":"The icon in the lesson is a placeholder. Theophany icons show heaven opening at the top, the dove coming down in a ray of light, and Christ in the river; the sample marks the Son with a halo and the letters IC XC instead of a figure."},{"says":"In the West, January 6 is the feast of Epiphany, and the Baptism of the Lord comes soon after.","in":["west"],"quotes":[{"from":"norms","cite":"Norms 37","text":"The Epiphany of the Lord is celebrated on 6 January","checked":"2026-12-07"},{"from":"norms","cite":"Norms 38","text":"The Sunday falling after 6 January is the Feast of the Baptism of the Lord.","checked":"2026-12-07"},{"from":"ccc","cite":"CCC 528","text":"The great feast of Epiphany celebrates the adoration of Jesus by the wise men (magi) from the East, together with his baptism in the Jordan and the wedding feast at Cana in Galilee.","checked":"2026-12-07"}],"note":"In the United States, Epiphany is moved to a Sunday in early January."},{"says":"On Theophany the priest blesses water at church, sings the hymn of the feast, and dips the cross into the water three times.","in":["water","dip"],"quotes":[{"from":"mci-water","cite":"The Great Blessing of Water","text":"in church after the Divine Liturgy","checked":"2026-12-07"},{"from":"mci-water","cite":"The Great Blessing of Water","text":"He sings the troparion of Theophany (\"At your baptism in the Jordan, O Lord...\"), which the people repeat twice, while the priest lowers the hand-cross (representing the suffering, death and resurrection of Christ) into the water three times.","checked":"2026-12-07"},{"from":"archpitt","cite":"The Feast of the Epiphany of Our Lord","text":"the celebrant immerses the holy cross (generally a wooden cross) into the water three times","checked":"2026-12-07"}],"note":"The lesson shows the blessing at home, on a small stand, so the child can take part; in real life it happens in church."},{"says":"Families take the holy water home.","in":["home"],"quotes":[{"from":"mci-water","cite":"The Great Blessing of Water","text":"It is customary for the faithful to drink of the newly blessed water, and to bear it away to their homes for use throughout the year","checked":"2026-12-07"},{"from":"stmichael","cite":"Theophany","text":"Faithful are invited to consume the blessed water with faith, and to take water home for reverent use and to bless their homes.","checked":"2026-12-07"}]},{"says":"After Theophany, the priest comes to bless homes, sprinkling them with holy water.","in":["home"],"quotes":[{"from":"stmichael","cite":"Theophany","text":"Another Carpatho-Rusyn tradition following the Feast of Theophany is for the faithful to request to have their homes blessed by the parish priest.","checked":"2026-12-07"},{"from":"archpitt","cite":"The Feast of the Epiphany of Our Lord","text":"With this the Church imposes a duty and obligation upon the priests to bless the homes of the faithful","checked":"2026-12-07"},{"from":"archpitt","cite":"The Feast of the Epiphany of Our Lord","text":"Theologically speaking, the blessing of homes constitutes an invocative blessing, meaning that by his prayer and by the sprinkling of the Holy Water the priest invokes God's protection upon the home and those living in it.","checked":"2026-12-07"}]},{"says":"On Theophany we greet each other with \"Christ is baptized!\" and answer \"In the Jordan!\"","in":["goodbye"],"quotes":[{"from":"stmichael","cite":"Theophany","text":"CHRIST IS BAPTIZED! IN THE JORDAN!","checked":"2026-12-07"},{"from":"stmichael","cite":"Theophany","text":"Those are the words we greet one another with on this Major Feast Day in Eastern Churches.","checked":"2026-12-07"}]}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Lesson core: turns a lesson file into a timeline, and the timeline into a three.js scene at any moment t.
+// Everything on screen is a pure function of t (plus `idle`, used only for flicker and breathing), so the player can
+// pause for a child's tap, seek anywhere, and the MP4 export can step frame by frame and get the same picture.
+// No DOM here: the same file runs in the browser and in node (headless tests). three.js r128 (Angelio's vendored copy).
+(function (root) {
+  "use strict";
+
+  // ───────── little helpers ─────────
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+
+  // ───────── 1. the timeline ─────────
+  // Sections play one after another. A section lasts as long as its voice (or `hold` seconds). A section with an
+  // `ask` plays its question, then waits for the child at `waitAt`; a right answer jumps the clock to `autoAt`, where
+  // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
+  // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
+  /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10 };
+  // The line shown with a question: its own `q:`, else the first sentence that asks something, else the last sentence.
+  const askLine = (say) => {
+    const ss = String(say || "").match(/[^.!?]+[.!?]+/g) || [String(say || "")];
+    return (ss.find((x) => x.includes("?")) || ss[ss.length - 1]).trim();
+  };
+
+  /** A section with `recap: all` is followed by every earlier question again (each ask's `recap:` block). */
+  function expand(lesson) {
+    const out = [], withRecap = lesson.sections.filter((s) => s.ask && s.ask.recap);
+    for (const s of lesson.sections) {
+      out.push(s);
+      if (s.recap !== "all") continue;
+      withRecap.forEach((q) => {
+        const r = q.ask.recap, own = q.ask.choose ? q.ask : {};
+        out.push({
+          id: `${q.id}-recap`, say: r.say, q: r.q, words: r.words, audio: r.audio, dur: r.dur, recapOf: q.id, cues: r.cues,
+          ask: { choose: r.choose || own.choose, answer: r.answer ?? own.answer, auto: r.auto ?? 1.4, hold: r.hold ?? 1.8 },
+        });
+      });
+    }
+    return out;
+  }
+
+  function compile(lesson) {
+    const sections = [], cues = [], asks = [];
+    const castNames = Object.keys((lesson.stage && lesson.stage.cast) || {});
+    let t = 0, recapAt = null;
+    for (const s of expand(lesson)) {
+      const words = (s.words || []).map(([a, b, w]) => [t + a, t + b, w]);
+      const lastWord = s.words && s.words.length ? s.words[s.words.length - 1][1] : 0;
+      const spoken = s.say ? Math.max(lastWord + 0.35, (s.dur || 0) + 0.1) : 0;
+      const A = s.ask;
+      const kind = !A ? null : A.tap ? "tap" : A.build ? "build" : A.write ? "teach" : "choose";
+      const n = kind === "build" ? A.build.length : 1;
+      const auto = A ? A.auto ?? 1.5 : 0, gap = A ? A.gap ?? 1.2 : 0;
+      const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? 0.5), s.hold ?? 0);
+      const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s, recapOf: s.recapOf };
+      if (s.recap === "all") recapAt = t;
+      if (A) {
+        const steps = [];
+        for (let i = 0; i < n; i++) {
+          const autoAt = Math.min(t + spoken + auto + i * gap, sec.t1 - 0.3);
+          steps.push({ i, id: `${s.id}#${i}`, section: s.id, waitAt: i ? autoAt - gap * 0.45 : t + spoken, autoAt });
+        }
+        const choices = (A.choose || []).map((c, i) => {
+          const o = typeof c === "string" ? { text: c } : { ...c };
+          o.right = i + 1 === A.answer; o.at = findAt(o.say || o.text, sec);
+          return o;
+        });
+        if ((kind === "choose" || kind === "teach") && !choices.some((c) => c.right)) throw new Error(`Question "${s.id}": answer must be a number from 1 to ${choices.length}.`);
+        const tray = kind === "build" ? Object.entries(A.tray).map(([id, p]) => ({ id, ...p })) : [];
+        const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
+          recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
+        sec.ask = a; asks.push(a);
+        if (A.sound !== "none") steps.forEach((st) => cues.push({ chime: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
+        if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
+        if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });
+        if (A.then) cues.push({ ...A.then, t: a.autoAt, from: s.id });
+      }
+      for (const c of s.cues || []) cues.push({ ...c, t: resolveAt(c.at, sec), from: s.id });
+      sections.push(sec);
+      t += dur;
+    }
+    for (const c of cues) for (const name of castNames) {
+      const v = c[name];
+      if (typeof v === "string" && !(v in POSES)) throw new Error(`"${name}: ${v}" in section "${c.from}": the poses are ${Object.keys(POSES).join(", ")}.`);
+    }
+    cues.sort((a, b) => a.t - b.t);
+    return { lesson, sections, cues, asks, duration: t, recapAt };
+  }
+
+  /** `at:` is seconds into the section, "end", or a phrase from the voice (its first word's time). */
+  function resolveAt(at, sec) {
+    if (at == null || at === 0 || at === "start") return sec.t0;
+    if (typeof at === "number") return sec.t0 + at;
+    if (at === "end") return sec.t1 - 0.05;
+    const found = findAt(at, sec);
+    if (found == null) throw new Error(`Section "${sec.id}": I can't find "${at}" in the voice.`);
+    return found;
+  }
+  function findAt(phrase, sec) {
+    const want = norm(phrase).split(" ").filter(Boolean);
+    const got = sec.words.map((w) => norm(w[2]));
+    for (let i = 0; want.length && i + want.length <= got.length; i++) {
+      if (want.every((w, j) => got[i + j] === w)) return sec.words[i][0];
+    }
+    return null;
+  }
+
+  // ───────── 2. the kit: a voxel sculptor ─────────
+  class Vox {
+    constructor() { this.m = new Map(); }
+    set(x, y, z, c) { this.m.set(`${x},${y},${z}`, [x, y, z, typeof c === "function" ? c(x, y, z) : c]); }
+    box(x0, y0, z0, x1, y1, z1, c) { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) this.set(x, y, z, c); }
+    mesh(THREE, size, opts = {}) {
+      const list = [...this.m.values()];
+      const geo = new THREE.BoxGeometry(size, size, size);
+      const mat = new THREE.MeshLambertMaterial({ color: 0xffffff, ...opts.mat });
+      const mesh = new THREE.InstancedMesh(geo, mat, list.length);
+      const m4 = new THREE.Matrix4(), col = new THREE.Color();
+      list.forEach(([x, y, z, c], i) => {
+        m4.makeTranslation((x + 0.5) * size, (y + 0.5) * size, (z + 0.5) * size);
+        mesh.setMatrixAt(i, m4);
+        mesh.setColorAt(i, col.set(c));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.castShadow = opts.shadow !== false; mesh.receiveShadow = true;
+      return mesh;
+    }
+  }
+  const tint = (hex, amt) => (x, y, z) => {
+    const n = parseInt(hex.slice(1), 16), k = 1 + (hash(x, y, z) - 0.5) * 2 * amt;
+    const ch = (v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0");
+    return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255);
+  };
+
+  // ───────── 3. the stage ─────────
+  /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
+   *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
+  function buildStage(THREE, lesson, opts = {}) {
+    const tl = compile(lesson);
+    const makeCanvas = opts.makeCanvas || ((w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; });
+    const images = opts.images || {};
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#120c1e");
+    scene.fog = new THREE.Fog("#120c1e", 7, 14);
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
+    const set = SETS[lesson.stage.set](THREE, scene);
+    const glowMats = [];
+    const glow = (color, size) => {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 1 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: "uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.2)*amt; gl_FragColor = vec4(color*a, a); }",
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      });
+      glowMats.push(mat);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
+      m.userData.billboard = true;
+      return m;
+    };
+
+    // props from the kit
+    const props = {};
+    for (const [name, p] of Object.entries(lesson.stage.props || {})) {
+      const built = PROPS[p.kit](THREE, { glow, Vox, tint, makeCanvas, spec: p });
+      const mark = set.marks[p.mark];
+      built.group.position.set(...mark.pos);
+      built.group.rotation.y = mark.face ?? 0;
+      scene.add(built.group);
+      props[name] = { ...built, spec: p };
+    }
+    // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
+    const cast = {};
+    for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
+      const fig = (opts.figures && opts.figures[name]) || standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const mark = set.marks[c.mark];
+      fig.group.position.set(...mark.pos);
+      fig.group.rotation.y = mark.face ?? 0;
+      scene.add(fig.group);
+      cast[name] = { ...fig, spec: c, home: c.mark };
+    }
+
+    // the parts a cue can turn on: "wreath.candle1", "window.dawn"
+    const parts = {};
+    for (const [name, p] of Object.entries(props)) for (const [k, v] of Object.entries(p.parts || {})) parts[`${name}.${k}`] = v;
+    for (const [k, v] of Object.entries(set.parts || {})) parts[k] = v;
+
+    function shot(name) {
+      if (set.shots[name]) return set.shots[name];
+      throw new Error(`No camera shot "${name}" in this set.`);
+    }
+
+    /** Where each actor is at time t, and its pose: walks are worked out from their cues, in order. */
+    function actorAt(name, t) {
+      const a = cast[name];
+      let pos = set.marks[a.home].pos.slice(), face = set.marks[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
+      for (const c of tl.cues) {
+        if (c.t > t) break;
+        const v = c[name];
+        if (v == null) continue;
+        if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
+        if (v.walk) {
+          const to = set.marks[v.walk], from = pos;
+          const dist = Math.hypot(to.pos[0] - from[0], to.pos[2] - from[2]);
+          const dur = dist / (v.speed ?? 0.85);
+          const k = clamp((t - c.t) / dur);
+          const heading = Math.atan2(to.pos[0] - from[0], to.pos[2] - from[2]);
+          if (k < 1) { walk = { phase: (t - c.t) * 6.5 }; face = heading; pos = [lerp(from[0], to.pos[0], k), 0, lerp(from[2], to.pos[2], k)]; }
+          else { pos = to.pos.slice(); face = to.face ?? heading; }
+        }
+      }
+      return { pos, face, pose, prev, poseAt, walk };
+    }
+
+    /** Everything that depends on t (and only on t). */
+    function state(t) {
+      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, placed: {}, written: {}, pictures: {}, card: null, section: null, ask: null };
+      let camPrev = null, camCur = null;
+      for (const c of tl.cues) {
+        if (c.t > t) break;
+        if (c.camera) { camPrev = camCur; camCur = c; }
+        if (c.show) for (const n of [].concat(c.show)) st.shown[n] = c.t;
+        if (c.hide) for (const n of [].concat(c.hide)) st.shown[n] = -c.t;
+        if (c.light) st.on[c.light] = c.t;
+        if (c.unlight) delete st.on[c.unlight];
+        if (c.place) st.placed[c.place] = c.t;
+        if (c.write) st.written[c.write] = { t: c.t, text: c.text };
+        if (c.picture) st.pictures[c.picture] = { image: c.image, t: c.t };
+        if (c.card) st.card = c.card === "none" ? { off: c.t, was: st.card }
+          : typeof c.card === "object" ? { kind: "image", ...c.card, at: c.t, from: c.from } : { kind: c.card, at: c.t, from: c.from };
+      }
+      st.camTo = camCur ? camCur.camera : "wide";
+      st.camFrom = camPrev ? camPrev.camera : st.camTo;
+      st.camK = camCur ? smooth((t - camCur.t) / (camCur.ease ?? (camPrev ? 1.4 : 0.01))) : 1;
+      st.section = tl.sections.find((s) => t >= s.t0 && t < s.t1) || tl.sections[tl.sections.length - 1];
+      st.ask = st.section.ask || null;
+      return st;
+    }
+
+    const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+    function update(t, idle = t) {
+      const st = state(t);
+      // camera: ease from the last shot to this one
+      const A = shot(st.camFrom), B = shot(st.camTo), k = st.camK;
+      camera.position.copy(tmpA.fromArray(A.pos).lerp(tmpB.fromArray(B.pos), k));
+      const look = tmpA.fromArray(A.look).lerp(tmpB.fromArray(B.look), k);
+      // a slow drift so held shots breathe (a pure function of t)
+      camera.position.x += Math.sin(t * 0.21) * 0.03; camera.position.y += Math.sin(t * 0.17) * 0.015;
+      camera.lookAt(look);
+      // props appearing (a little pop) or hidden, pieces placed, the board written, pictures shown
+      for (const [name, p] of Object.entries(props)) {
+        const at = st.shown[name];
+        if (p.spec.hidden) {
+          const k = at != null && at >= 0 ? clamp((t - at) / 0.6) : 0;
+          p.group.visible = k > 0;
+          p.group.scale.setScalar(0.3 + 0.7 * smooth(k) + Math.sin(k * Math.PI) * 0.15);
+        } else p.group.visible = !(at != null && at < 0);
+        if (p.places) for (const [k, pl] of Object.entries(p.places)) {
+          const when = st.placed[`${name}.${k}`];
+          pl.set(p.spec.start === "empty" ? (when != null ? clamp((t - when) / 0.5) : 0) : 1);
+        }
+        if (p.write) { const w = st.written[name]; p.write(w ? w.text : "", w ? clamp((t - w.t - 0.2) / (w.text.length / 22)) : 0); }
+        if (p.picture) { const pc = st.pictures[name] || (p.spec.image ? { image: p.spec.image, t: -9 } : null); p.picture(pc ? images[pc.image] || null : null, pc ? pc.image : null); }
+        if (p.tick) p.tick(t, idle);
+      }
+      // parts switched on (candles, dawn light…), each with its own fade
+      for (const [key, part] of Object.entries(parts)) part.set(st.on[key] != null ? clamp((t - st.on[key]) / (part.fade ?? 0.5)) : 0, idle);
+      // people: hidden ones pop in when shown
+      for (const [name, a] of Object.entries(cast)) {
+        const at = st.shown[name];
+        let vis = 1;
+        if (a.spec.hidden) vis = at != null && at >= 0 ? clamp((t - at) / 0.45) : 0;
+        else if (at != null && at < 0) vis = 0;
+        a.group.visible = vis > 0;
+        const s = actorAt(name, t);
+        a.group.position.set(s.pos[0], 0, s.pos[2]);
+        a.group.rotation.y = s.face;
+        a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
+        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
+      }
+      // glows always face the camera
+      scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
+      if (set.tick) set.tick(t, idle);
+      return st;
+    }
+
+    /** What a tap can hit: "wreath.candle1" → its (generous) hit box. */
+    function target(key) {
+      const [prop, part] = key.split(".");
+      return props[prop] && props[prop].hits && props[prop].hits[part];
+    }
+    /** A point in the scene for the overlay: where to draw a label or a hint ring. */
+    function anchor(key) {
+      if (cast[key]) return cast[key].head.getWorldPosition(new THREE.Vector3());
+      const [prop, part] = key.split(".");
+      const spot = props[prop] && props[prop].spots && props[prop].spots[part];
+      if (spot) return spot.getWorldPosition(new THREE.Vector3());
+      const hit = target(key);
+      if (hit) return hit.getWorldPosition(new THREE.Vector3());
+      return null;
+    }
+
+    return { THREE, scene, camera, timeline: tl, update, state, target, anchor, cast, props, glowMats, images };
+  }
+
+  // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────
+  // A plain grey mannequin built from voxels, the size of his characters, with his pose frames' names. His file swaps
+  // whole frames (stand = 1, walk = 2 and 3 in turn, … point = 10); the stand-in eases between them instead.
+  function standIn(THREE, scale, name) {
+    const V = 0.062 * scale;
+    const group = new THREE.Group();
+    const body = new Vox(), lArm = new Vox(), rArm = new Vox(), head = new Vox(), lLeg = new Vox(), rLeg = new Vox();
+    const grey = tint("#8c97a3", 0.06), dark = tint("#5d6670", 0.06), light = tint("#c5ccd4", 0.04);
+    // feet at y=0; 28 voxels tall at scale 1 (about 1.74 m)
+    lLeg.box(-3, -12, -1, -1, -1, 1, dark); rLeg.box(1, -12, -1, 3, -1, 1, dark);
+    body.box(-3, 0, -2, 3, 9, 2, grey);
+    body.box(-1, 10, -1, 1, 10, 1, light);
+    head.box(-3, 0, -3, 3, 5, 3, light);
+    head.set(-1, 3, 3, "#2a2f36"); head.set(1, 3, 3, "#2a2f36");
+    lArm.box(-1, -10, -1, 0, 0, 0, grey); rArm.box(0, -10, -1, 1, 0, 0, grey);
+    const hips = new THREE.Group(); group.add(hips);                 // everything above the legs hangs from the hips
+    const part = (vx, parent, x, y) => { const g = new THREE.Group(); g.add(vx.mesh(THREE, V)); g.position.set(x * V, y * V, 0); parent.add(g); return g; };
+    hips.position.y = 12 * V;
+    const torso = new THREE.Group(); hips.add(torso);
+    const bodyG = part(body, torso, 0, 0);
+    const legL = part(lLeg, hips, 0, 0), legR = part(rLeg, hips, 0, 0);
+    const armL = part(lArm, torso, -4, 9), armR = part(rArm, torso, 4, 9);
+    const headG = part(head, torso, 0, 11);
+    const headTop = new THREE.Object3D(); headTop.position.set(0, 7 * V, 0); headG.add(headTop);
+    // each pose: [right arm x, right arm z], [left arm x, left arm z], lean forward, hips down (voxels), legs x
+    const P = (idle) => ({
+      stand: [[0, -0.06], [0, 0.06], 0, 0, 0],
+      point: [[-1.0, 0.8], [0, 0.06], 0, 0, 0],
+      wave: [[-2.6, 0.35 + Math.sin(idle * 7) * 0.35], [0, 0.06], 0, 0, 0],
+      reach: [[-2.0, 0.1], [-0.3, 0.06], 0.12, 0, 0],
+      peek: [[-2.5, 0.95], [0, 0.06], 0.28, 0, 0],
+      hold: [[-1.25, 0.2], [-1.25, -0.2], 0, 0, 0],
+      sit: [[-0.6, -0.1], [-0.6, 0.1], 0, 10.5, -Math.PI / 2],
+      kneel: [[-0.25, -0.06], [-0.25, 0.06], 0, 5.5, 1.15],
+    });
+    function pose(name, k, walk, idle, prev) {
+      const all = P(idle), A = all[prev] || all.stand, B = all[name] || all.stand, e = smooth(k);
+      const L = (i, j) => lerp(j == null ? A[i] : A[i][j], j == null ? B[i] : B[i][j], e);
+      const breathe = Math.sin(idle * 1.9 + scale * 3) * 0.012;
+      bodyG.scale.y = 1 + breathe;
+      armR.rotation.x = L(0, 0); armR.rotation.z = L(0, 1);
+      armL.rotation.x = L(1, 0); armL.rotation.z = L(1, 1);
+      torso.rotation.x = L(2);
+      hips.position.y = (12 - L(3)) * V;
+      legL.rotation.x = legR.rotation.x = L(4);
+      if (name === "kneel") legR.rotation.x = lerp(A[4], 0.25, e);         // one knee up
+      if (walk) {                                                        // frames 2 and 3, in turn
+        const s = Math.sin(walk.phase) * 0.5;
+        legL.rotation.x = s; legR.rotation.x = -s;
+        armL.rotation.x = -s * 0.9; if (name === "stand") armR.rotation.x = s * 0.9;
+      }
+    }
+    return { group, pose, head: headTop, standIn: true, label: name };
+  }
+
+  // ───────── 5. sets ─────────
+  const SETS = {
+    // A family prayer corner at night: plank floor, a window on the back wall, a table for the wreath, a lectern.
+    "prayer-corner"(THREE, scene) {
+      const box = (w, h, d, color, x, y, z, o = {}) => {
+        const { cast, ...mo } = o;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+        m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
+      };
+      // floor planks
+      for (let i = 0; i < 24; i++) {
+        const c = ["#6b4528", "#734b2b", "#5f3d23", "#7a5130"][i % 4];
+        box(0.26, 0.04, 6, c, -3.1 + i * 0.27, -0.02, 0, { cast: false });
+      }
+      // walls: back wall with a window opening, left wall, a darker skirting
+      const wall = "#d9c9b0", wx = 1.55, ww = 1.0, wy = 1.0, wh = 1.25;
+      box(wx - ww / 2 + 3.2, 3.2, 0.12, wall, (-3.2 + wx - ww / 2) / 2, 1.6, -2.56);
+      box(3.2 - (wx + ww / 2), 3.2, 0.12, wall, (wx + ww / 2 + 3.2) / 2, 1.6, -2.56);
+      box(ww, wy, 0.12, wall, wx, wy / 2, -2.56);
+      box(ww, 3.2 - wy - wh, 0.12, wall, wx, wy + wh + (3.2 - wy - wh) / 2, -2.56);
+      box(0.12, 3.2, 5.2, "#cfbea4", -3.2, 1.6, 0);
+      box(0.12, 3.2, 5.2, "#cfbea4", 3.2, 1.6, 0, { cast: false });
+      box(6.4, 0.14, 0.05, "#4a2f1c", 0, 0.07, -2.49);
+      box(0.05, 0.14, 5.2, "#4a2f1c", -3.13, 0.07, 0);
+      // window frame, sill and the sky behind it (night that can turn to dawn)
+      box(ww + 0.12, 0.08, 0.2, "#efe6d4", wx, wy - 0.02, -2.46);
+      box(ww + 0.12, 0.06, 0.16, "#efe6d4", wx, wy + wh, -2.5);
+      box(0.06, wh, 0.16, "#efe6d4", wx - ww / 2, wy + wh / 2, -2.5);
+      box(0.06, wh, 0.16, "#efe6d4", wx + ww / 2, wy + wh / 2, -2.5);
+      box(0.04, wh, 0.08, "#efe6d4", wx, wy + wh / 2, -2.52);
+      box(ww, 0.04, 0.08, "#efe6d4", wx, wy + wh * 0.55, -2.52);
+      const skyMat = new THREE.ShaderMaterial({
+        uniforms: { dawn: { value: 0 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: `uniform float dawn; varying vec2 vUv;
+          void main(){ vec3 nTop = vec3(0.04,0.05,0.16), nLow = vec3(0.13,0.12,0.33);
+            vec3 dTop = vec3(0.30,0.34,0.62), dLow = vec3(1.0,0.62,0.42);
+            vec3 c = mix(mix(nLow,nTop,vUv.y), mix(dLow,dTop,pow(vUv.y,0.8)), dawn); gl_FragColor = vec4(c,1.0); }`,
+      });
+      const sky = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), skyMat);
+      sky.position.set(wx, wy + wh / 2, -3.4); scene.add(sky);
+      // little stars outside
+      const stars = new Vox();
+      for (let i = 0; i < 26; i++) stars.set(Math.floor(hash(i, 1, 2) * 40) - 20, Math.floor(hash(i, 5, 9) * 30), 0, "#fff6d8");
+      const starMesh = stars.mesh(THREE, 0.018, { mat: { emissive: new THREE.Color("#fff6d8") }, shadow: false });
+      starMesh.position.set(wx, wy + 0.25, -3.3); scene.add(starMesh);
+      // table with an Advent-purple runner
+      box(1.3, 0.06, 0.75, "#8a5a32", 0.2, 0.74, -1.45);
+      for (const [x, z] of [[-0.38, -1.75], [0.78, -1.75], [-0.38, -1.15], [0.78, -1.15]]) box(0.06, 0.72, 0.06, "#6e4526", x, 0.36, z);
+      box(0.42, 0.012, 0.8, "#5b2d86", 0.2, 0.776, -1.45, { cast: false });
+      box(0.42, 0.25, 0.012, "#5b2d86", 0.2, 0.66, -1.06, { cast: false });
+      // lectern with an open book
+      box(0.1, 1.0, 0.1, "#6e4526", -1.55, 0.5, -0.85);
+      box(0.5, 0.05, 0.4, "#6e4526", -1.55, 0.03, -0.85);
+      const top = box(0.56, 0.05, 0.42, "#8a5a32", -1.55, 1.05, -0.85); top.rotation.x = 0.35;
+      const page = (x) => { const p = box(0.22, 0.02, 0.3, "#f4ecd8", -1.55 + x, 1.09, -0.84); p.rotation.x = 0.35; p.rotation.z = x > 0 ? -0.05 : 0.05; };
+      page(-0.115); page(0.115);
+      const ribbon = box(0.015, 0.005, 0.22, "#b8262f", -1.53, 1.1, -0.7, { cast: false }); ribbon.rotation.x = 0.6;
+      // a bookshelf on the left wall
+      box(0.32, 1.5, 1.0, "#5c3a21", -2.96, 0.75, 0.9);
+      const bookC = ["#2f5d8a", "#8c2f2f", "#d0a24a", "#3f6b3a", "#6a3d8a", "#c9c2b0"];
+      for (let row = 0; row < 3; row++) {
+        box(0.3, 0.03, 0.96, "#4a2f1c", -2.92, 0.32 + row * 0.42, 0.9);
+        let z = 0.45;
+        for (let i = 0; z < 1.32; i++) {
+          const w = 0.05 + hash(i, row, 3) * 0.04, h = 0.22 + hash(row, i, 7) * 0.1;
+          box(0.2, h, w, bookC[(i * 3 + row) % bookC.length], -2.88, 0.335 + row * 0.42 + h / 2, z, { cast: false });
+          z += w + 0.008;
+        }
+      }
+      // a wooden cross on the back wall, a round rug, a floor lamp
+      box(0.07, 0.55, 0.04, "#7a4b28", -0.55, 2.05, -2.48); box(0.34, 0.07, 0.04, "#7a4b28", -0.55, 2.17, -2.48);
+      const rug = new Vox();
+      for (let x = -14; x <= 14; x++) for (let z = -9; z <= 9; z++) {
+        const r = Math.hypot(x / 14, z / 9);
+        if (r <= 1) rug.set(x, 0, z, r > 0.86 ? "#7d2f3f" : r > 0.7 ? "#e2c27a" : tint("#a8455a", 0.05));
+      }
+      const rugM = rug.mesh(THREE, 0.06, { shadow: false }); rugM.scale.y = 0.15; rugM.position.set(0.9, 0, 0.55); scene.add(rugM);
+      box(0.05, 1.5, 0.05, "#2e2a26", 2.55, 0.75, -1.9); box(0.3, 0.05, 0.3, "#2e2a26", 2.55, 0.03, -1.9);
+      box(0.42, 0.28, 0.42, "#f2d7a1", 2.55, 1.58, -1.9, { emissive: new THREE.Color("#a8742c"), cast: false });
+
+      // light: warm lamp, a little moonlight through the window, soft fill
+      scene.add(new THREE.HemisphereLight("#ffd9b8", "#2a1a2e", 0.42));
+      const lamp = new THREE.PointLight("#ffc07a", 1.0, 6, 1.6); lamp.position.set(2.45, 1.55, -1.7); scene.add(lamp);
+      const key = new THREE.DirectionalLight("#ffd2a0", 0.42);
+      key.position.set(2.5, 3.2, 2.0); key.target.position.set(-0.6, 0.6, -1.2);
+      key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+      Object.assign(key.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 0.5, far: 10 });
+      key.shadow.bias = -0.002; key.shadow.normalBias = 0.02;
+      scene.add(key, key.target);
+      const moon = new THREE.DirectionalLight("#8fa2ff", 0.18); moon.position.set(1.5, 2.5, -4); scene.add(moon);
+
+      return {
+        marks: {
+          "lectern-side": { pos: [-2.1, 0, -0.9], face: 0.6 },
+          rug: { pos: [1.15, 0, 0.75], face: -0.3 },
+          "table-front": { pos: [0.95, 0, -0.95], face: -2.75 },
+          table: { pos: [0.2, 0.78, -1.45] },
+          window: { pos: [wx, wy + 0.82, -2.85] },
+          icon: { pos: [0.22, 1.66, -2.49] },
+          board: { pos: [2.62, 0, 0.35], face: -Math.PI / 2 },
+          "board-side": { pos: [2.2, 0, 1.12], face: -2.2 },
+          "class-a": { pos: [1.15, 0, 0.85], face: 1.9 },
+          "class-b": { pos: [1.1, 0, 0.05], face: 1.38 },
+        },
+        shots: {
+          wide: { pos: [0.7, 1.85, 3.7], look: [-0.3, 0.95, -1.1] },
+          dad: { pos: [-1.0, 1.6, 0.95], look: [-1.85, 1.35, -0.85] },
+          lectern: { pos: [-0.75, 1.8, 0.95], look: [-1.8, 1.25, -0.9] },
+          window: { pos: [0.75, 1.35, 0.55], look: [1.5, 1.65, -2.6] },
+          wreath: { pos: [-0.6, 1.5, 0.15], look: [0.2, 0.84, -1.45] },
+          "wreath-close": { pos: [-0.2, 1.36, -0.3], look: [0.18, 0.93, -1.45] },
+          end: { pos: [0.2, 2.15, 4.2], look: [-0.1, 0.9, -1.2] },
+          icon: { pos: [0.1, 1.55, -0.85], look: [0.22, 1.5, -2.5] },
+          class: { pos: [-0.2, 1.75, 2.4], look: [2.3, 0.75, 0.2] },
+          board: { pos: [1.3, 1.45, -0.6], look: [2.62, 1.0, 0.65] },
+        },
+        parts: {
+          "window.dawn": {
+            fade: 2.5,
+            set(k) { skyMat.uniforms.dawn.value = k * 0.85; moon.color.set("#8fa2ff").lerp(new THREE.Color("#ffb38a"), k); moon.intensity = 0.18 + k * 0.35; },
+          },
+        },
+        tick(t, idle) { lamp.intensity = 1.0 + Math.sin(idle * 2.3) * 0.02; },
+      };
+    },
+  };
+
+  // ───────── 6. props ─────────
+  const PROPS = {
+    // An Advent wreath: fir ring with berries, three purple candles and one rose one. candle1..4 can be lit, and
+    // placed (`start: empty` leaves the four brass holders bare until a build question puts each candle in).
+    "advent-wreath"(THREE, { glow, Vox, tint }) {
+      const V = 0.026, group = new THREE.Group();
+      const ring = new Vox();
+      const R = 8.2, r = 2.6;
+      for (let x = -12; x <= 12; x++) for (let z = -12; z <= 12; z++) for (let y = 0; y <= 5; y++) {
+        if (Math.hypot(Math.hypot(x, z) - R, (y - 1.6) * 1.15) <= r) {
+          const h = hash(x, y, z);
+          ring.set(x, y, z, h < 0.06 ? "#d63a3a" : h < 0.4 ? "#1f6b34" : h < 0.7 ? "#2b8741" : "#175a2a");
+        }
+      }
+      // a purple bow at the front
+      ring.box(-2, 3, 10, 2, 4, 11, "#6a35a0"); ring.set(-3, 4, 11, "#7d45b8"); ring.set(3, 4, 11, "#7d45b8"); ring.box(-1, 1, 11, -1, 2, 11, "#6a35a0"); ring.box(1, 1, 11, 1, 2, 11, "#6a35a0");
+      const angles = [-Math.PI * 0.25, -Math.PI * 0.75, Math.PI * 0.75, Math.PI * 0.25]; // candle1 front left, then round
+      for (const a of angles) {                                          // a brass holder under each candle
+        const cx = Math.round(Math.sin(a) * R), cz = Math.round(Math.cos(a) * R);
+        ring.box(cx - 2, 3, cz - 2, cx + 1, 3, cz + 1, (x, y, z) => (hash(x, y, z) < 0.5 ? "#c9a24a" : "#b08a3a"));
+        for (let x = cx - 2; x <= cx + 1; x++) for (let z = cz - 2; z <= cz + 1; z++) for (let y = 4; y <= 6; y++) ring.m.delete(`${x},${y},${z}`);
+      }
+      const ringM = ring.mesh(THREE, V); ringM.position.set(-0.5 * V, 0, -0.5 * V); group.add(ringM);
+      const parts = {}, hits = {}, places = {}, spots = {};
+      const colors = ["#6a2fa3", "#6a2fa3", "#e58fb5", "#6a2fa3"];
+      angles.forEach((a, i) => {
+        const cg = new THREE.Group();
+        const c = new Vox();
+        c.box(-1, 0, -1, 0, 8, 0, tint(colors[i], 0.05));
+        c.set(-1, 9, -1, "#3a2a20");
+        const cm = c.mesh(THREE, V); cg.add(cm);
+        const baseY = 4 * V;
+        cg.position.set(Math.sin(a) * R * V, baseY, Math.cos(a) * R * V);
+        group.add(cg);
+        places[`candle${i + 1}`] = {
+          set(k) {                                                         // drops in from above with a little bounce
+            cg.visible = k > 0.001;
+            const e = smooth(k);
+            cg.position.y = baseY + (1 - e) * 0.3 + Math.sin(clamp((k - 0.6) / 0.4) * Math.PI) * 0.025;
+          },
+        };
+        // the flame: two voxels and a glow, and its light
+        const flame = new THREE.Group();
+        const outer = new THREE.Mesh(new THREE.BoxGeometry(V * 1.6, V * 3, V * 1.6), new THREE.MeshBasicMaterial({ color: "#ff9a2a" }));
+        const inner = new THREE.Mesh(new THREE.BoxGeometry(V * 0.9, V * 1.8, V * 0.9), new THREE.MeshBasicMaterial({ color: "#fff4c2" }));
+        outer.position.y = V * 11.6; inner.position.y = V * 11.2;
+        const halo = glow("#ffb347", 0.5); halo.position.y = V * 11.8;
+        flame.add(outer, inner, halo); flame.position.set(-0.5 * V, 0, -0.5 * V);
+        cg.add(flame);
+        const light = new THREE.PointLight("#ffa04a", 0, 2.2, 2); light.position.set(0, V * 12, 0); cg.add(light);
+        // a hit box bigger than the candle, for small fingers
+        const spot = new THREE.Object3D(); spot.position.set(cg.position.x, baseY + 0.14, cg.position.z); group.add(spot);
+        spots[`candle${i + 1}`] = spot;                                    // where the candle stands, placed or not
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.16), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.y = 0.14; cg.add(hit);
+        hits[`candle${i + 1}`] = hit;
+        parts[`candle${i + 1}`] = {
+          fade: 0.45,
+          set(k, idle) {
+            flame.visible = k > 0.001;
+            const f = 1 + Math.sin(idle * 13 + i) * 0.08 + Math.sin(idle * 7.3 + i * 2) * 0.06;
+            flame.scale.set(k, k * f, k);
+            halo.material.uniforms.amt.value = k * (0.85 + Math.sin(idle * 9 + i) * 0.1);
+            light.intensity = k * 1.3 * f;
+          },
+        };
+      });
+      return { group, parts, hits, places, spots };
+    },
+
+    // The star of Bethlehem, seen through the window.
+    "night-star"(THREE, { glow, Vox }) {
+      const group = new THREE.Group();
+      const s = new Vox();
+      for (let x = -7; x <= 7; x++) for (let y = -7; y <= 7; y++) {
+        const a = Math.atan2(y, x), r = Math.hypot(x, y);
+        const spike = 3.2 + 3.6 * Math.pow(Math.abs(Math.cos(a * 2.5)), 6);
+        if (r <= spike) s.set(x, y, 0, r < 2 ? "#fffbe6" : "#ffd35c");
+      }
+      const m = s.mesh(THREE, 0.022, { mat: { emissive: new THREE.Color("#ffcf4a") }, shadow: false });
+      group.add(m);
+      const g = glow("#ffd77a", 1.0); g.position.z = 0.02; group.add(g);
+      return { group, tick(t, idle) { m.rotation.z = Math.sin(idle * 0.6) * 0.06; g.material.uniforms.amt.value = 0.8 + Math.sin(idle * 2.1) * 0.15; } };
+    },
+
+    // A chalkboard on an easel, for "now you teach": `title` is chalked at the top; a teach question writes its answer.
+    chalkboard(THREE, { makeCanvas, spec }) {
+      const group = new THREE.Group(), bw = 1.1, bh = 0.72, by = 0.78;
+      const wood = new THREE.MeshLambertMaterial({ color: "#7a4b28" });
+      const add = (w, h, d, mat, x, y, z, rx = 0) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.rotation.x = rx;
+        m.castShadow = true; m.receiveShadow = true; group.add(m); return m;
+      };
+      add(0.05, 1.72, 0.05, wood, -0.46, 0.86, 0.02); add(0.05, 1.72, 0.05, wood, 0.46, 0.86, 0.02);
+      add(0.05, 1.7, 0.05, wood, 0, 0.8, -0.3, 0.33);
+      add(bw + 0.14, 0.04, 0.1, wood, 0, by - 0.05, 0.08);
+      add(bw + 0.08, bh + 0.08, 0.035, wood, 0, by + bh / 2, 0.05);
+      const chalk = new THREE.MeshLambertMaterial({ color: "#f4efe2" });
+      add(0.08, 0.018, 0.018, chalk, 0.3, by - 0.02, 0.1); add(0.06, 0.018, 0.018, chalk, 0.4, by - 0.02, 0.09);
+      const W = 1024, H = Math.round(W * bh / bw), cv = makeCanvas(W, H), c = cv.getContext("2d");
+      const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      const mat = new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#4a4a4a"), emissiveMap: tex });
+      const surf = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mat);
+      surf.position.set(0, by + bh / 2, 0.07); surf.receiveShadow = true; group.add(surf);
+      const FONT = "'Baloo 2', 'Trebuchet MS', sans-serif";
+      let drawn = null;
+      function write(text, k) {
+        const n = Math.round(text.length * clamp(k)), key = text.slice(0, n);
+        if (key === drawn) return;
+        drawn = key;
+        c.fillStyle = "#24392d"; c.fillRect(0, 0, W, H);
+        for (let i = 0; i < 16; i++) {                                    // old chalk smudges
+          c.fillStyle = `rgba(255,255,255,${0.025 + hash(i, 2, 3) * 0.03})`;
+          c.beginPath(); c.ellipse(hash(i, 1, 1) * W, hash(i, 4, 2) * H, 60 + hash(i, 3, 3) * 150, 18 + hash(i, 5, 5) * 40, hash(i, 6, 6) * 3, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "rgba(255,250,235,0.93)"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+        c.font = `800 104px ${FONT}`; c.fillText(spec.title || "", W / 2, 128);
+        c.fillRect(W / 2 - 150, 146, 300, 6);
+        c.textAlign = "left"; c.font = `800 70px ${FONT}`;
+        const lines = [], sp = c.measureText(" ").width; let line = "";
+        for (const word of text.split(" ")) { const tryL = line ? line + " " + word : word; if (line && c.measureText(tryL).width > W - 120) { lines.push(line); line = word; } else line = tryL; }
+        if (line) lines.push(line);
+        let left = n, y = 260, x = 60;
+        for (const l of lines) {
+          if (left <= 0) break;
+          const part = l.slice(0, left); left -= l.length + 1;
+          c.fillText(part, 60, y); x = 60 + c.measureText(part).width; y += 88;
+        }
+        if (n > 0 && n < text.length) { c.fillStyle = "#ffffff"; c.fillRect(x + 6, y - 88 - 34, 12, 34); }   // the chalk tip
+        tex.needsUpdate = true;
+      }
+      write("", 0);
+      return { group, write, hits: { surface: surf } };
+    },
+
+    // A framed picture on the wall: one of the lesson's real images (an icon, a painting, a photo).
+    "picture-frame"(THREE, { makeCanvas, spec }) {
+      const group = new THREE.Group(), w = spec.w ?? 0.44, h = spec.h ?? 0.56, b = 0.045;
+      const gold = new THREE.MeshLambertMaterial({ color: "#c79a3e", emissive: new THREE.Color("#3a2810") });
+      const add = (x, y, sx, sy) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, 0.04), gold); m.position.set(x, y, 0.02); m.castShadow = true; group.add(m); };
+      add(0, h / 2 + b / 2, w + 2 * b, b); add(0, -h / 2 - b / 2, w + 2 * b, b); add(-w / 2 - b / 2, 0, b, h); add(w / 2 + b / 2, 0, b, h);
+      const cv = makeCanvas(400, Math.round(400 * h / w)), tex = new THREE.CanvasTexture(cv);
+      tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      const surf = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#555555"), emissiveMap: tex }));
+      surf.position.z = 0.015; group.add(surf);
+      let last = undefined;
+      function picture(img, name) {
+        if (img === last) return;
+        last = img; drawPicture(cv.getContext("2d"), cv.width, cv.height, img, name); tex.needsUpdate = true;
+      }
+      return { group, picture, hits: { picture: surf } };
+    },
+  };
+
+  /** A real picture, cropped to fill w × h; until there is one, a plain card that says which picture goes here. */
+  function drawPicture(c, w, h, img, name) {
+    c.save();
+    if (img && (img.naturalWidth || img.width)) {
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, s = Math.max(w / iw, h / ih);
+      c.drawImage(img, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s);
+    } else {
+      const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#2b2350"); g.addColorStop(1, "#5a3f78");
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      c.strokeStyle = "rgba(255,240,210,0.55)"; c.lineWidth = Math.max(3, w / 90); c.setLineDash([w / 30, w / 45]);
+      c.strokeRect(w * 0.06, h * 0.06, w * 0.88, h * 0.88); c.setLineDash([]);
+      const cx = w / 2, cy = h * 0.4, r = Math.min(w, h) * 0.16;            // a little star over a stable roof
+      c.fillStyle = "#ffd35c"; c.beginPath();
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.42 : r; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+      c.fill();
+      c.fillStyle = "rgba(255,240,210,0.85)"; c.beginPath(); c.moveTo(w * 0.28, h * 0.68); c.lineTo(cx, h * 0.56); c.lineTo(w * 0.72, h * 0.68); c.closePath(); c.fill();
+      c.fillRect(w * 0.33, h * 0.68, w * 0.34, h * 0.1);
+      c.fillStyle = "#fff4e0"; c.textAlign = "center"; c.font = `800 ${Math.round(w / 9)}px Nunito, sans-serif`;
+      c.fillText("Your picture", cx, h * 0.88);
+    }
+    c.restore();
+  }
+
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+// Theophany kit: the set and props this lesson needs, added to the shared kit after core.js loads (core.js is unchanged).
+//   set   prayer-corner-theophany  the Advent prayer corner with a white and gold runner, a round stand for the water
+//                                  blessing, light from heaven through the window, and the marks and shots below
+//   props theophany-icon           an icon board built in three pieces: heaven's voice, the dove, the Son in the Jordan
+//         dove                     the Holy Spirit as a dove, coming down outside the window
+//         water-blessing           a bowl of water, a hand cross that dips three times, a three-branched candle
+//         sprinkle                 holy water drops, three sprinkles
+// Props, animals and light are made in code (his rule: people are always his). The Son is shown by a halo and the
+// letters IC XC, not a drawn figure.
+(function () {
+  "use strict";
+  const { SETS, PROPS, Vox } = LessonCore;
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+  const GOLD = "#d4a83f";
+
+  // ───────── the set ─────────
+  SETS["prayer-corner-theophany"] = function (THREE, scene) {
+    const base = SETS["prayer-corner"](THREE, scene);
+    const box = (w, h, d, color, x, y, z, o = {}) => {
+      const { cast, ...mo } = o;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+      m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
+    };
+    const cyl = (r1, r2, h, color, x, y, z, o = {}) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 28), new THREE.MeshLambertMaterial({ color, ...o }));
+      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m;
+    };
+    // the runner: white and gold for the feast, not Advent purple
+    scene.traverse((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHexString() === "5b2d86") o.material.color.set("#f3eee2"); });
+    for (const dx of [-0.17, 0.17]) {
+      box(0.025, 0.004, 0.8, GOLD, 0.2 + dx, 0.784, -1.45, { cast: false });
+      box(0.025, 0.25, 0.004, GOLD, 0.2 + dx, 0.66, -1.052, { cast: false });
+    }
+    // a round stand for the water blessing, with a white cloth
+    const sx = -0.75, sz = -1.75;
+    cyl(0.2, 0.22, 0.03, "#6e4526", sx, 0.015, sz);
+    cyl(0.045, 0.055, 0.66, "#7a4b28", sx, 0.36, sz);
+    cyl(0.27, 0.27, 0.035, "#8a5a32", sx, 0.70, sz);
+    cyl(0.285, 0.285, 0.01, "#f6f2e8", sx, 0.721, sz);
+    cyl(0.287, 0.287, 0.004, GOLD, sx, 0.715, sz);
+    // light from heaven: three rays through the window (part "window.rays")
+    const rayMat = new THREE.ShaderMaterial({
+      uniforms: { amt: { value: 0 } },
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      fragmentShader: `uniform float amt; varying vec2 vUv;
+        void main(){ float y = 1.0 - vUv.y, x = vUv.x - 0.5, a = 0.0;
+          for (int i = -1; i <= 1; i++) { float c = float(i) * 0.16 * y, w = 0.02 + 0.05 * y; a += smoothstep(w, 0.0, abs(x - c)); }
+          a = min(a, 1.0) * (1.0 - y * 0.8) * amt;
+          gl_FragColor = vec4(vec3(1.0, 0.88, 0.6) * a, a); }`,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    const rays = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.9), rayMat);
+    rays.position.set(1.55, 1.3, -2.42); rays.visible = false; scene.add(rays);
+    const heaven = new THREE.PointLight("#ffe2a8", 0, 4, 1.8); heaven.position.set(1.55, 2.0, -2.1); scene.add(heaven);
+    // the trikirion's candles light the left of the room a little
+    Object.assign(base.marks, {
+      "priest-door": { pos: [-2.75, 0, -2.05], face: 1.3 },
+      "priest-spot": { pos: [-1.35, 0, -1.65], face: 1.73 },
+      "blessing-stand": { pos: [sx, 0.726, sz] },
+      "blessing-mid": { pos: [-0.3, 0, -0.8], face: -2.2 },
+      "priest-bless": { pos: [-0.35, 0, -0.3], face: 0.96 },
+      sprinkle: { pos: [-0.15, 1.32, -0.16], face: 0.96 },
+      "priest-out": { pos: [-2.4, 0, 1.9], face: 2.4 },
+    });
+    Object.assign(base.shots, {
+      "icon-board": { pos: [0.2, 1.22, -0.4], look: [0.2, 1.1, -1.45] },
+      "blessing-wide": { pos: [0.9, 1.6, 0.3], look: [-1.0, 0.95, -1.75] },
+      heaven: { pos: [1.15, 1.55, -0.75], look: [1.55, 1.85, -2.7] },
+      blessing: { pos: [-0.55, 1.55, -0.75], look: [-0.8, 0.85, -1.75] },
+      home: { pos: [1.3, 1.6, 2.2], look: [-0.1, 1.0, -0.4] },
+    });
+    base.parts["window.rays"] = {
+      fade: 1.6,
+      set(k, idle) {
+        rays.visible = k > 0.001;
+        rayMat.uniforms.amt.value = k * (0.75 + Math.sin(idle * 1.7) * 0.08);
+        heaven.intensity = k * 0.9;
+      },
+    };
+    return base;
+  };
+
+  // ───────── the icon, built in three pieces ─────────
+  // A gold board on a little stand. The Jordan and its banks are painted on; `voice`, `dove` and `son` drop in.
+  PROPS["theophany-icon"] = function (THREE, { makeCanvas }) {
+    const group = new THREE.Group(), W = 0.4, H = 0.54, CW = 400, CH = 540;
+    const wood = new THREE.MeshLambertMaterial({ color: "#5c3a21" });
+    const add = (w, h, d, x, y, z, parent = group, mat = wood) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+    };
+    add(0.3, 0.03, 0.14, 0, 0.015, 0);                                   // the foot
+    const tab = new THREE.Group(); tab.position.set(0, 0.03, 0.03); tab.rotation.x = -0.12; group.add(tab);
+    add(W + 0.04, H + 0.04, 0.025, 0, H / 2 + 0.02, -0.013, tab);        // the board
+    const leg = add(0.03, 0.42, 0.03, 0, 0.2, -0.11); leg.rotation.x = 0.35;
+    const tex = (cv) => { const t = new THREE.CanvasTexture(cv); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
+    const layer = (cv, z, transparent) => {
+      const map = tex(cv);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshLambertMaterial({
+        map, emissive: new THREE.Color("#555555"), emissiveMap: map, transparent, depthWrite: !transparent }));
+      m.position.set(0, H / 2 + 0.02, z); tab.add(m); return m;
+    };
+
+    // the painted ground: gold, the rocky banks and the river
+    const bcv = makeCanvas(CW, CH), b = bcv.getContext("2d");
+    b.fillStyle = "#d9ab45"; b.fillRect(0, 0, CW, CH);
+    for (let i = 0; i < 220; i++) { b.fillStyle = `rgba(255,240,190,${0.05 + hash(i, 1, 2) * 0.08})`; b.fillRect(hash(i, 3, 4) * CW, hash(i, 5, 6) * CH, 3, 3); }
+    const bank = (side) => {
+      b.fillStyle = "#9a6a3a"; b.beginPath();
+      const x0 = side < 0 ? 0 : CW;
+      b.moveTo(x0, CH * 0.36);
+      for (let i = 0; i <= 6; i++) {
+        const y = CH * (0.36 + i * 0.105), x = CW / 2 + side * (CW * 0.11 + i * CW * 0.035 + (i % 2) * 18);
+        b.lineTo(x, y); b.lineTo(x + side * 22, y + CH * 0.05);
+      }
+      b.lineTo(x0, CH); b.closePath(); b.fill();
+      b.strokeStyle = "#e6c27c"; b.lineWidth = 3;
+      for (let i = 0; i < 6; i++) { const y = CH * (0.42 + i * 0.1); b.beginPath(); b.moveTo(x0 + side * -6, y); b.lineTo(CW / 2 + side * (CW * 0.16 + i * 14), y + 14); b.stroke(); }
+    };
+    bank(-1); bank(1);
+    const river = b.createLinearGradient(0, CH * 0.4, 0, CH);
+    river.addColorStop(0, "#2d5f9a"); river.addColorStop(1, "#14305a");
+    b.fillStyle = river; b.beginPath();
+    b.moveTo(CW * 0.42, CH * 0.4); b.lineTo(CW * 0.58, CH * 0.4); b.lineTo(CW * 0.8, CH * 0.97); b.lineTo(CW * 0.2, CH * 0.97); b.closePath(); b.fill();
+    b.strokeStyle = "rgba(210,235,255,0.55)"; b.lineWidth = 3;
+    for (let i = 0; i < 9; i++) {
+      const y = CH * (0.47 + i * 0.055), half = CW * (0.09 + i * 0.03);
+      b.beginPath();
+      for (let x = -half; x <= half; x += 6) b.lineTo(CW / 2 + x, y + Math.sin(x / 9 + i) * 3);
+      b.stroke();
+    }
+    b.strokeStyle = "#8c2b22"; b.lineWidth = 6; b.strokeRect(14, 14, CW - 28, CH - 28);
+    const ground = layer(bcv, 0.001, false);
+
+    // the three pieces, each on its own clear layer over the board
+    const piece = (draw) => { const cv = makeCanvas(CW, CH), c = cv.getContext("2d"); draw(c); return cv; };
+    const voice = piece((c) => {                                         // heaven opening at the top, rays coming down
+      const g = c.createRadialGradient(CW / 2, 14, 10, CW / 2, 14, CW * 0.26);
+      g.addColorStop(0, "#3d5ea8"); g.addColorStop(1, "#16234f");
+      c.fillStyle = g; c.beginPath(); c.arc(CW / 2, 14, CW * 0.26, 0, Math.PI); c.fill();
+      c.strokeStyle = "#f6e6b0"; c.lineWidth = 3; c.beginPath(); c.arc(CW / 2, 14, CW * 0.26, 0, Math.PI); c.stroke();
+      c.fillStyle = "#fff6d8";
+      for (let i = 0; i < 14; i++) { const a = hash(i, 2, 7) * Math.PI, r = CW * (0.06 + hash(i, 9, 1) * 0.17); c.fillRect(CW / 2 + Math.cos(a) * r - 2, 14 + Math.sin(a) * r - 2, 4, 4); }
+      c.fillStyle = "rgba(255,244,205,0.9)";
+      for (const dx of [-1, 0, 1]) {
+        c.beginPath(); c.moveTo(CW / 2 + dx * 10 - 5, CH * 0.12); c.lineTo(CW / 2 + dx * 10 + 5, CH * 0.12);
+        c.lineTo(CW / 2 + dx * 30 + 4, CH * 0.55); c.lineTo(CW / 2 + dx * 30 - 4, CH * 0.55); c.closePath(); c.fill();
+      }
+    });
+    const dove = piece((c) => {                                          // the dove in a circle of light, coming down
+      const x = CW / 2, y = CH * 0.33;
+      const g = c.createRadialGradient(x, y, 4, x, y, CW * 0.12);
+      g.addColorStop(0, "rgba(255,252,235,1)"); g.addColorStop(1, "rgba(255,240,190,0.15)");
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, CW * 0.12, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#ffffff"; c.strokeStyle = "#7d8899"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x, y - 8); c.quadraticCurveTo(x - 30, y - 34, x - 44, y - 16); c.quadraticCurveTo(x - 24, y - 6, x - 6, y + 4); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(x, y - 8); c.quadraticCurveTo(x + 30, y - 34, x + 44, y - 16); c.quadraticCurveTo(x + 24, y - 6, x + 6, y + 4); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(x, y, 9, 18, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(x, y + 20, 7, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = "#e08a2a"; c.beginPath(); c.moveTo(x - 3, y + 26); c.lineTo(x + 3, y + 26); c.lineTo(x, y + 33); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(x - 7, y - 16); c.lineTo(x, y - 30); c.lineTo(x + 7, y - 16); c.closePath(); c.fillStyle = "#ffffff"; c.fill(); c.stroke();
+    });
+    const son = piece((c) => {                                           // light in the river, a cross halo, IC XC
+      const x = CW / 2, y = CH * 0.6;
+      const g = c.createLinearGradient(0, y, 0, CH * 0.95);
+      g.addColorStop(0, "rgba(255,250,232,0.95)"); g.addColorStop(1, "rgba(255,250,232,0)");
+      c.fillStyle = g; c.beginPath(); c.moveTo(x - 20, y + 30); c.lineTo(x + 20, y + 30); c.lineTo(x + 34, CH * 0.95); c.lineTo(x - 34, CH * 0.95); c.closePath(); c.fill();
+      c.fillStyle = "#f0c95a"; c.beginPath(); c.arc(x, y, 40, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#8c2b22"; c.lineWidth = 3; c.stroke();
+      c.lineWidth = 9; c.beginPath(); c.moveTo(x, y - 36); c.lineTo(x, y + 12); c.moveTo(x - 36, y); c.lineTo(x + 36, y); c.stroke();
+      c.fillStyle = "#fff7df"; c.beginPath(); c.arc(x, y + 6, 22, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#8c2b22"; c.font = "900 40px Georgia, serif"; c.textAlign = "center";
+      c.fillText("IC", x - 82, y + 14); c.fillText("XC", x + 82, y + 14);
+      c.fillRect(x - 100, y - 26, 36, 4); c.fillRect(x + 64, y - 26, 36, 4);
+    });
+    const places = {}, spots = {};
+    [["voice", voice, 0.1], ["dove", dove, 0.33], ["son", son, 0.6]].forEach(([name, cv, fy], i) => {
+      const m = layer(cv, 0.003 + i * 0.002, true), y0 = m.position.y;
+      places[name] = {
+        set(k) {                                                         // drops onto the board and fades in
+          m.visible = k > 0.001;
+          const e = smooth(k);
+          m.position.y = y0 + (1 - e) * 0.06; m.material.opacity = e;
+        },
+      };
+      const s = new THREE.Object3D(); s.position.set(0, H / 2 + 0.02 + (0.5 - fy) * H, 0.02); tab.add(s);
+      spots[name] = s;
+    });
+    return { group, places, spots, hits: { icon: ground } };
+  };
+
+  // ───────── the dove outside the window ─────────
+  PROPS.dove = function (THREE, { glow }) {
+    const group = new THREE.Group(), bird = new THREE.Group(), V = 0.026;
+    group.add(bird);
+    const body = new Vox(), wingL = new Vox(), wingR = new Vox();
+    const white = (x, y, z) => (hash(x, y, z) < 0.2 ? "#eef1f6" : "#ffffff");
+    body.box(-1, -1, -3, 1, 1, 2, white);                                // body, pointing at us
+    body.box(-1, 0, 3, 1, 2, 4, white);                                  // head
+    body.set(0, 1, 5, "#e08a2a"); body.set(-1, 2, 4, "#2a2f36"); body.set(1, 2, 4, "#2a2f36");
+    body.box(-1, 0, -6, 1, 0, -4, white); body.box(-2, 0, -6, 2, 0, -6, "#dde3ec");   // tail
+    for (let i = 0; i < 9; i++) for (let z = -2; z <= 1 - Math.floor(i / 3); z++) {
+      const c = i > 6 ? "#c9d1dc" : "#ffffff";
+      wingL.set(-1 - i, 0, z, c); wingR.set(1 + i, 0, z, c);
+    }
+    const bm = body.mesh(THREE, V, { mat: { emissive: new THREE.Color("#8a8a8a") }, shadow: false });
+    bm.position.set(-0.5 * V, -0.5 * V, 0); bird.add(bm);
+    const wing = (vx, side) => {
+      const g = new THREE.Group(); g.position.set(side * 1.0 * V, 0.5 * V, 0); bird.add(g);
+      const m = vx.mesh(THREE, V, { mat: { emissive: new THREE.Color("#8a8a8a") }, shadow: false });
+      m.position.set(-side * 1.0 * V - 0.5 * V, -0.5 * V, 0); g.add(m); return g;
+    };
+    const L = wing(wingL, -1), R = wing(wingR, 1);
+    bird.rotation.x = 1.15;                                              // coming down head first, wings toward us
+    const halo = glow("#fff3c4", 0.9); halo.position.z = -0.08; bird.add(halo);
+    return {
+      group,
+      spots: { dove: bird },
+      parts: {
+        descend: {
+          fade: 2.4,
+          set(k) { bird.position.y = 0.32 * (1 - smooth(k)); halo.material.uniforms.amt.value = 0.35 + 0.65 * k; },
+        },
+      },
+      tick(t, idle) { const f = Math.sin(idle * 8) * 0.55 + 0.15; L.rotation.z = -f; R.rotation.z = f; },
+    };
+  };
+
+  // ───────── the water blessing ─────────
+  // On the stand: a brass bowl of water, a hand cross standing in a holder, a three-branched candle behind.
+  // Parts: `candles` (lit), `dip` (the cross goes over the bowl, dips three times, comes back; the water shines).
+  PROPS["water-blessing"] = function (THREE, { glow, tint }) {
+    const group = new THREE.Group();
+    const brass = new THREE.MeshLambertMaterial({ color: "#c9a44e", side: THREE.DoubleSide });
+    const bx = -0.05;
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.02, 24), brass); foot.position.set(bx, 0.01, 0);
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.09, 0.09, 32, 1, true), brass); bowl.position.set(bx, 0.065, 0);
+    const bottom = new THREE.Mesh(new THREE.CircleGeometry(0.09, 24), brass); bottom.rotation.x = -Math.PI / 2; bottom.position.set(bx, 0.021, 0);
+    for (const m of [foot, bowl, bottom]) { m.castShadow = true; m.receiveShadow = true; group.add(m); }
+    const waterMat = new THREE.MeshLambertMaterial({ color: "#3d7fb8", emissive: new THREE.Color("#0b1d33"), transparent: true, opacity: 0.92 });
+    const water = new THREE.Mesh(new THREE.CircleGeometry(0.137, 32), waterMat); water.rotation.x = -Math.PI / 2; water.position.set(bx, 0.095, 0); group.add(water);
+    const shine = glow("#bfe8ff", 0.42); shine.position.set(bx, 0.13, 0); group.add(shine);
+    const rippleMat = new THREE.MeshBasicMaterial({ color: "#e6f6ff", transparent: true, opacity: 0, depthWrite: false });
+    const ripple = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 32), rippleMat); ripple.rotation.x = -Math.PI / 2; ripple.position.set(bx, 0.097, 0); group.add(ripple);
+    // the hand cross: three bars and a handle; it stands in a little holder at the bowl's right
+    const V = 0.011, cx = new Vox(), gold = tint("#d8b04a", 0.07);
+    cx.box(0, 0, 0, 0, 3, 0, "#7a4b28");                                   // the handle
+    cx.box(0, 4, 0, 0, 21, 0, gold);
+    cx.box(-2, 19, 0, 2, 19, 0, gold);                                     // the small top bar
+    cx.box(-4, 16, 0, 4, 16, 0, gold);                                     // the main bar
+    for (let x = -3; x <= 3; x++) cx.set(x, 9 - Math.round(x / 3), 0, gold); // the slanted foot bar
+    const cross = new THREE.Group(); group.add(cross);
+    const cm = cx.mesh(THREE, V); cm.position.set(-0.5 * V, 0, -0.5 * V); cross.add(cm);
+    const rest = [0.19, 0.03, 0.04];
+    const holder = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.035, 0.04, 16), brass); holder.position.set(rest[0], 0.02, rest[2]); holder.castShadow = true; group.add(holder);
+    const crossSpot = new THREE.Object3D(); crossSpot.position.y = 0.14; cross.add(crossSpot);
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.34, 0.16), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 0.13; cross.add(hit);
+    const bowlSpot = new THREE.Object3D(); bowlSpot.position.set(bx, 0.1, 0); group.add(bowlSpot);
+    // the three-branched candle
+    const tri = new THREE.Group(); tri.position.set(-0.08, 0, -0.19); group.add(tri);
+    const goldM = new THREE.MeshLambertMaterial({ color: "#c9a44e" }), wax = new THREE.MeshLambertMaterial({ color: "#f3e7c4" });
+    const piece = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; tri.add(m); return m; };
+    piece(new THREE.CylinderGeometry(0.035, 0.04, 0.015, 16), goldM, 0, 0.008, 0);
+    piece(new THREE.CylinderGeometry(0.008, 0.008, 0.12, 8), goldM, 0, 0.07, 0);
+    piece(new THREE.BoxGeometry(0.12, 0.012, 0.012), goldM, 0, 0.13, 0);
+    const flames = [];
+    [-0.055, 0, 0.055].forEach((x, i) => {
+      const h = i === 1 ? 0.1 : 0.085;
+      piece(new THREE.CylinderGeometry(0.009, 0.009, h, 10), wax, x, 0.136 + h / 2, 0);
+      const f = new THREE.Group(); f.position.set(x, 0.14 + h + 0.012, 0); tri.add(f);
+      const outer = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.026, 0.012), new THREE.MeshBasicMaterial({ color: "#ff9a2a" }));
+      const inner = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.014, 0.006), new THREE.MeshBasicMaterial({ color: "#fff4c2" }));
+      const halo = glow("#ffb347", 0.16); f.add(outer, inner, halo); flames.push({ f, halo, i });
+    });
+    const candleLight = new THREE.PointLight("#ffa04a", 0, 2.4, 2); candleLight.position.set(-0.08, 0.3, -0.12); group.add(candleLight);
+
+    return {
+      group,
+      hits: { cross: hit },
+      spots: { cross: crossSpot, bowl: bowlSpot },
+      parts: {
+        candles: {
+          fade: 0.6,
+          set(k, idle) {
+            for (const { f, halo, i } of flames) {
+              const fl = 1 + Math.sin(idle * 13 + i * 2) * 0.08;
+              f.visible = k > 0.001; f.scale.set(k, k * fl, k); halo.material.uniforms.amt.value = k * 0.8;
+            }
+            candleLight.intensity = k * 0.9 * (1 + Math.sin(idle * 11) * 0.05);
+          },
+        },
+        dip: {
+          fade: 4.4,
+          set(k, idle) {
+            let x = rest[0], y = rest[1], z = rest[2], u = -1;
+            if (k > 0 && k < 0.14) { const p = smooth(k / 0.14); x = lerp(rest[0], bx, p); z = lerp(rest[2], 0, p); y = 0.03 + 0.17 * Math.sin(p * Math.PI / 2); }
+            else if (k >= 0.14 && k < 0.86) { u = (k - 0.14) / 0.72 * 3; x = bx; z = 0; y = 0.2 - 0.17 * Math.sin((u % 1) * Math.PI); }
+            else if (k >= 0.86 && k < 1) { const q = smooth((k - 0.86) / 0.14); x = lerp(bx, rest[0], q); z = lerp(0, rest[2], q); y = 0.03 + 0.17 * Math.cos(q * Math.PI / 2); }
+            cross.position.set(x, y, z);
+            const f = u % 1;                                              // a ripple after each dip
+            if (u >= 0 && f > 0.35) { const r = 0.02 + (f - 0.35) * 0.18; ripple.scale.setScalar(r); rippleMat.opacity = 0.8 * (1 - (f - 0.35) / 0.65); }
+            else rippleMat.opacity = 0;
+            const blessed = smooth((k - 0.14) / 0.72);
+            waterMat.emissive.set("#0b1d33").lerp(new THREE.Color("#5fb6e6"), blessed * (0.85 + Math.sin(idle * 2.2) * 0.1));
+            shine.material.uniforms.amt.value = blessed * (0.75 + Math.sin(idle * 2.6) * 0.12);
+          },
+        },
+      },
+    };
+  };
+
+  // ───────── holy water drops: three sprinkles ─────────
+  PROPS.sprinkle = function (THREE) {
+    const group = new THREE.Group(), drops = [];
+    const mat = new THREE.MeshBasicMaterial({ color: "#d8f1ff" });
+    for (let j = 0; j < 36; j++) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.022), mat); m.visible = false; group.add(m);
+      drops.push({ m, b: j % 3, a: (hash(j, 4, 1) - 0.5) * 1.1, s: 0.7 + hash(j, 8, 3) * 0.45, lift: 0.2 + hash(j, 2, 9) * 0.2 });
+    }
+    return {
+      group,
+      parts: {
+        spray: {
+          fade: 3.3,
+          set(k) {
+            for (const d of drops) {
+              const u = clamp((k - d.b / 3) * 3 / 0.9);
+              d.m.visible = k > 0 && k < 1 && u > 0 && u < 1;
+              if (!d.m.visible) continue;
+              const r = u * 0.85 * d.s;
+              d.m.position.set(Math.sin(d.a) * r, u * d.lift - u * u * 0.95, Math.cos(d.a) * r);
+            }
+          },
+        },
+      },
+    };
+  };
+
+  // ───────── the "your picture" card for this lesson: a dove over the water, not the Advent star ─────────
+  const drawPicture = LessonCore.drawPicture;
+  LessonCore.drawPicture = function (c, w, h, img, name) {
+    if (img && (img.naturalWidth || img.width)) return drawPicture(c, w, h, img, name);
+    c.save();
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#1f3566"); g.addColorStop(1, "#2f6aa3");
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.strokeStyle = "rgba(255,240,210,0.55)"; c.lineWidth = Math.max(3, w / 90); c.setLineDash([w / 30, w / 45]);
+    c.strokeRect(w * 0.06, h * 0.06, w * 0.88, h * 0.88); c.setLineDash([]);
+    const x = w / 2, y = h * 0.36, s = Math.min(w, h) / 220;            // a white dove
+    c.fillStyle = "#ffffff";
+    c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - 30 * s, y - 30 * s, x - 48 * s, y - 12 * s); c.quadraticCurveTo(x - 24 * s, y - 2 * s, x - 6 * s, y + 8 * s); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 30 * s, y - 30 * s, x + 48 * s, y - 12 * s); c.quadraticCurveTo(x + 24 * s, y - 2 * s, x + 6 * s, y + 8 * s); c.closePath(); c.fill();
+    c.beginPath(); c.ellipse(x, y + 6 * s, 9 * s, 18 * s, 0, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(x, y + 26 * s, 7 * s, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "rgba(220,240,255,0.8)"; c.lineWidth = Math.max(2, w / 120);
+    for (let i = 0; i < 3; i++) { c.beginPath(); for (let xx = w * 0.2; xx <= w * 0.8; xx += 4) c.lineTo(xx, h * (0.62 + i * 0.06) + Math.sin(xx / (w / 30) + i) * h * 0.01); c.stroke(); }
+    c.fillStyle = "#fff4e0"; c.textAlign = "center"; c.font = `800 ${Math.round(w / 9)}px Nunito, sans-serif`;
+    c.fillText("Your picture", x, h * 0.9);
+    c.restore();
+  };
+})();
+
+</script>
+<script>
+// Lesson player (browser): plays a lesson.json from the Lesson Studio. A child answers each ask by tapping the room,
+// picking a card or putting pieces in; watching straight through (and the MP4) answers them by itself.
+// The scene comes from core.js; this file adds the words and cards on screen, the sound, the clock and the export.
+// The same drawOverlay() draws the screen and each MP4 frame.
+{
+  "use strict";
+  const LESSON = JSON.parse(document.getElementById("lesson-data").textContent);
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").trim();
+  const hashStr = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
+  const FONT_D = "'Baloo 2', 'Trebuchet MS', sans-serif", FONT_T = "Nunito, 'Segoe UI', sans-serif";
+  const INK = "#2a1a3a", CREAM = "rgba(255,246,228,0.96)", GOLD = "#f2b84b", VIOLET = "#6a2fa3";
+  const newCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+
+  // the lesson's real pictures, once loaded (a picture picked on this page goes here too); shared with the MP4 stage
+  const IMAGES = {};
+  for (const [name, im] of Object.entries(LESSON.images || {})) {
+    if (!im.file || typeof Image === "undefined") continue;
+    const img = new Image();
+    img.onload = () => { if (!IMAGES[name]) IMAGES[name] = img; };
+    img.src = im.file;
+  }
+
+  // ───────── the scene on screen ─────────
+  const box = $("stage");
+  const gl = newCanvas(1280, 720), ov = newCanvas(1280, 720);
+  gl.className = "gl"; ov.className = "ov";
+  box.prepend(gl, ov);
+  const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const stage = LessonCore.buildStage(THREE, LESSON, { images: IMAGES, makeCanvas: newCanvas });
+  const TL = stage.timeline;
+  const STEPS = TL.asks.flatMap((a) => a.steps.map((s) => ({ ...s, ask: a })));
+  const RECAPS = TL.asks.filter((a) => a.recapOf);
+  const octx = ov.getContext("2d");
+  let VW = 1280, scale = 1;
+  const fit = () => {
+    const w = box.clientWidth, h = Math.round(w * 9 / 16), dpr = Math.min(devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+    ov.width = Math.round(w * dpr); ov.height = Math.round(h * dpr);
+    stage.camera.aspect = w / h; stage.camera.updateProjectionMatrix();
+    VW = clamp(w, 720, 1280); scale = (w * dpr) / VW;   // small screens draw words relatively bigger
+  };
+  const ro = new ResizeObserver(fit); ro.observe(box); fit();
+
+  // ───────── captions: each section's words in short lines ─────────
+  const chunks = [];
+  for (const s of TL.sections) {
+    let cur = [];
+    const push = () => { if (cur.length) chunks.push({ sec: s, words: cur, a: cur[0][0], b: cur[cur.length - 1][1] }); cur = []; };
+    for (const w of s.words) {
+      cur.push(w);
+      const len = cur.map((x) => x[2]).join(" ").length;
+      if (/[.!?]$/.test(w[2]) || len > 40 || (/[,;]$/.test(w[2]) && len > 22)) push();
+    }
+    push();
+  }
+  for (let i = 0; i < chunks.length; i++) chunks[i].until = Math.min(chunks[i].b + 0.9, chunks[i + 1] && chunks[i + 1].sec === chunks[i].sec ? chunks[i + 1].a : Infinity, chunks[i].sec.t1);
+  for (const s of TL.sections) if (s.quote) {                         // the quote card: which words are the highlighted phrase
+    const want = norm(s.quote.highlight || "").split(" ").filter(Boolean), got = s.words.map((w) => norm(w[2]));
+    s.hl = new Set();
+    for (let i = 0; want.length && i + want.length <= got.length; i++) if (want.every((w, j) => got[i + j] === w)) for (let j = 0; j < want.length; j++) s.hl.add(i + j);
+  }
+
+  // ───────── drawing helpers ─────────
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function project(cam, v, W, H) { if (!v) return { ok: false }; const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, ok: p.z < 1 && Math.abs(p.x) < 1.2 && Math.abs(p.y) < 1.2 }; }
+  function wrap(c, words, maxW) {
+    const lines = []; let line = [], w = 0;
+    const sp = c.measureText(" ").width;
+    words.forEach((word, i) => {
+      const ww = c.measureText(word).width;
+      if (line.length && w + sp + ww > maxW) { lines.push(line); line = []; w = 0; }
+      line.push({ word, i, ww }); w += (line.length > 1 ? sp : 0) + ww;
+    });
+    if (line.length) lines.push(line);
+    return { lines, sp };
+  }
+  const wrapText = (c, text, maxW) => wrap(c, String(text).split(" "), maxW).lines.map((l) => l.map((x) => x.word).join(" "));
+  function cardK(st, t, kind) {
+    const c = st.card;
+    if (c && c.kind === kind) return smooth((t - c.at) / 0.5);
+    if (c && c.off != null && c.was && c.was.kind === kind) return 1 - smooth((t - c.off) / 0.5);
+    return 0;
+  }
+  function sparkles(c, x, y, since, seed = "s", spread = 1) {
+    for (let i = 0; i < 12; i++) {
+      const r1 = hashStr(seed + i), r2 = hashStr(seed + "t" + i), k = clamp((since - r2 * 0.4) / 1.3);
+      if (k <= 0 || k >= 1) continue;
+      const ang = r1 * Math.PI * 2, dist = (26 + k * (50 + r2 * 50)) * spread;
+      const px = x + Math.cos(ang) * dist, py = y + Math.sin(ang) * dist * 0.6 - k * 30, s = (1 - k) * (6 + r1 * 6);
+      c.globalAlpha = 1 - k; c.fillStyle = i % 3 ? "#ffd66b" : "#ffffff";
+      c.beginPath(); c.moveTo(px, py - s); c.lineTo(px + s * 0.3, py - s * 0.3); c.lineTo(px + s, py); c.lineTo(px + s * 0.3, py + s * 0.3);
+      c.lineTo(px, py + s); c.lineTo(px - s * 0.3, py + s * 0.3); c.lineTo(px - s, py); c.lineTo(px - s * 0.3, py - s * 0.3); c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+  function ring(c, x, y, R, alpha) {
+    c.globalAlpha = alpha; c.strokeStyle = GOLD; c.lineWidth = 6;
+    c.beginPath(); c.arc(x, y, R, 0, Math.PI * 2); c.stroke();
+    c.lineWidth = 2; c.strokeStyle = "#fff4e0"; c.beginPath(); c.arc(x, y, R + 9, 0, Math.PI * 2); c.stroke();
+    c.globalAlpha = 1;
+  }
+  /** A ring that closes in on where the answer lands: shown when nobody is answering (watching, or the MP4). */
+  function pretend(c, x, y, t, from, to) {
+    if (t < from || t >= to) return;
+    const k = clamp((t - from) / (to - from));
+    ring(c, x, y, 70 - 36 * smooth(k), Math.sin(Math.min(k, 0.999) * Math.PI) ** 0.5);
+  }
+  // small drawn icons for cards: a candle in the wreath's colours
+  const ICONS = {
+    "candle-violet": (c, x, y, s) => candle(c, x, y, s, "#7b4fc9", "#5a3596"),
+    "candle-rose": (c, x, y, s) => candle(c, x, y, s, "#e58fb5", "#c0668f"),
+  };
+  function candle(c, x, y, s, col, shade) {
+    c.fillStyle = col; rr(c, x - 8 * s, y - 10 * s, 16 * s, 34 * s, 3 * s); c.fill();
+    c.fillStyle = shade; c.fillRect(x + 3 * s, y - 10 * s, 5 * s, 34 * s);
+    c.fillStyle = "#3a2a2a"; c.fillRect(x - 1 * s, y - 15 * s, 2 * s, 5 * s);
+    c.fillStyle = "#ff9a2a"; c.beginPath(); c.ellipse(x, y - 21 * s, 5 * s, 8 * s, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#fff4c2"; c.beginPath(); c.ellipse(x, y - 19.5 * s, 2.4 * s, 4.2 * s, 0, 0, Math.PI * 2); c.fill();
+  }
+  // a picture drawn to fit a card, cached until a new picture arrives
+  const picCache = {};
+  function picCanvas(name, w, h) {
+    const img = IMAGES[name] || null, key = `${name}|${w}x${h}`, e = picCache[key];
+    if (e && e.img === img) return e.cv;
+    const cv = newCanvas(w, h);
+    LessonCore.drawPicture(cv.getContext("2d"), w, h, img, name);
+    picCache[key] = { img, cv };
+    return cv;
+  }
+
+  /** One card: a choice, a recap answer or a tray piece. look: idle | read | hover | right | dim. */
+  function drawCard(c, r, o) {
+    const { lines, font, lh, num, icon, look = "idle", alpha = 1, dx = 0, count } = o;
+    const lift = look === "read" || look === "hover" ? 1.04 : 1;
+    c.save();
+    c.globalAlpha = alpha * (look === "dim" ? 0.38 : 1);
+    c.translate(r.x + r.w / 2 + dx, r.y + r.h / 2); c.scale(lift * (o.pop ?? 1), lift * (o.pop ?? 1)); c.translate(-r.w / 2, -r.h / 2);
+    c.fillStyle = "rgba(10,5,20,0.28)"; rr(c, 2, 5, r.w, r.h, 18); c.fill();
+    c.fillStyle = look === "right" ? GOLD : CREAM; rr(c, 0, 0, r.w, r.h, 18); c.fill();
+    if (look === "read" || look === "hover") { c.strokeStyle = look === "read" ? GOLD : "#9a6be0"; c.lineWidth = 5; rr(c, 0, 0, r.w, r.h, 18); c.stroke(); }
+    let x = 16;
+    if (num != null || look === "right") {                             // the number to press, or a tick once it's right
+      c.fillStyle = look === "right" ? "#2a1a10" : VIOLET;
+      c.beginPath(); c.arc(x + 15, r.h / 2, 15, 0, Math.PI * 2); c.fill();
+      if (look === "right") {
+        c.strokeStyle = GOLD; c.lineWidth = 4; c.lineCap = "round"; c.beginPath();
+        c.moveTo(x + 8, r.h / 2 + 1); c.lineTo(x + 13, r.h / 2 + 6); c.lineTo(x + 22, r.h / 2 - 6); c.stroke(); c.lineCap = "butt";
+      } else { c.fillStyle = "#fff"; c.font = `900 17px ${FONT_T}`; c.textAlign = "center"; c.fillText(String(num), x + 15, r.h / 2 + 6); c.textAlign = "left"; }
+      x += 42;
+    }
+    if (icon && ICONS[icon]) { ICONS[icon](c, x + 12, r.h / 2 + 2, Math.min(1.25, r.h / 70)); x += 36; }
+    c.fillStyle = look === "right" ? "#2a1a10" : INK; c.font = font;
+    const top = r.h / 2 - (lines.length * lh) / 2 + lh * 0.74;
+    lines.forEach((l, i) => c.fillText(l, x, top + i * lh));
+    if (count != null) {                                                // how many of this piece are left
+      c.font = `900 18px ${FONT_T}`;
+      const s = `×${count}`, w = c.measureText(s).width + 14;
+      c.fillStyle = count ? VIOLET : "rgba(42,26,58,0.3)"; rr(c, r.w - w - 10, 10, w, 26, 13); c.fill();
+      c.fillStyle = "#fff"; c.fillText(s, r.w - w - 3, 29);
+    }
+    c.restore();
+  }
+
+  /** Where a question's cards go: a row for short answers, a column (left, or right during the recap) for sentences. */
+  function layoutCards(c, items, W, H, where) {
+    const short = items.length <= 4 && items.every((it) => it.text.length <= 16);
+    if (where === "row" || (where === "auto" && short)) {
+      let fs = 30;
+      const measure = () => items.map((it) => { c.font = `800 ${fs}px ${FONT_T}`; return c.measureText(it.text).width + 16 + 42 + (it.icon ? 36 : 0) + (it.count != null ? 50 : 0) + 18; });
+      let ws = measure(); const gap = 18;
+      while (ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1) > W - 80 && fs > 18) { fs -= 2; ws = measure(); }
+      ws = ws.map((w) => Math.max(w, 150));
+      const total = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), h = 84;
+      let x = (W - total) / 2;
+      return items.map((it, i) => { const r = { x, y: H - 214, w: ws[i], h, lines: [it.text], font: `800 ${fs}px ${FONT_T}`, lh: fs * 1.2 }; x += ws[i] + gap; return r; });
+    }
+    const w = where === "tray" ? 270 : where === "right" ? Math.min(W * 0.4, 460) : Math.min(W * 0.44, 520), gap = 14;
+    let fs = 25, rows, total;
+    const build = () => {
+      c.font = `800 ${fs}px ${FONT_T}`;
+      rows = items.map((it) => { const lines = wrapText(c, it.text, w - 58 - 16 - (it.icon ? 36 : 0) - (it.count != null ? 50 : 0)); return { lines, h: Math.max(lines.length * fs * 1.22 + 26, it.icon ? 78 : 0) }; });
+      total = rows.reduce((a, b) => a + b.h, 0) + gap * (rows.length - 1);
+    };
+    build();
+    while (total > H - 300 && fs > 16) { fs -= 1.5; build(); }
+    const x = where === "right" ? W - w - 28 : 32;
+    let y = where === "right" ? Math.max(96, (H - 170 - total) / 2) : where === "low" ? Math.max(70, H - 175 - total) : Math.max(70, (H - 230 - total) / 2);
+    return rows.map((row) => { const r = { x, y, w, h: row.h, lines: row.lines, font: `800 ${fs}px ${FONT_T}`, lh: fs * 1.22 }; y += row.h + gap; return r; });
+  }
+
+  /** Everything 2D, drawn in a VW-wide space: the same call for the screen and for each MP4 frame. */
+  function drawOverlay(c, st, t, o) {
+    const W = o.VW, H = W * 9 / 16, cam = o.camera, hits = o.hits || [];
+    const live = o.live;                                               // a child is playing along (not watching, not the MP4)
+    c.save(); c.setTransform(o.scale, 0, 0, o.scale, 0, 0); c.clearRect(0, 0, W, H);
+    c.textBaseline = "alphabetic";
+    const recapOn = TL.recapAt != null && t >= TL.recapAt;
+    if (recapOn) {                                                     // a soft dim behind the recap
+      c.fillStyle = `rgba(18,10,30,${0.32 * smooth((t - TL.recapAt) / 0.6) * (1 - smooth((t - TL.duration + 1.2) / 0.8))})`; c.fillRect(0, 0, W, H);
+    }
+    // title card
+    const kt = cardK(st, t, "title");
+    if (kt > 0) {
+      c.globalAlpha = kt;
+      const g = c.createLinearGradient(0, H * 0.45, 0, H);
+      g.addColorStop(0, "rgba(18,10,30,0)"); g.addColorStop(1, "rgba(18,10,30,0.85)");
+      c.fillStyle = g; c.fillRect(0, H * 0.45, W, H * 0.55);
+      const lift = (1 - kt) * 14;
+      c.fillStyle = GOLD; c.font = `800 24px ${FONT_T}`; c.fillText(LESSON.kicker || "A Catechism lesson for Advent", 56, H - 128 + lift);
+      c.fillStyle = "#fff4e0"; c.font = `800 72px ${FONT_D}`; c.fillText(LESSON.title, 52, H - 62 + lift);
+      c.globalAlpha = 1;
+    }
+    // picture card: one of the lesson's real pictures, with a caption
+    const ki = cardK(st, t, "image");
+    if (ki > 0) {
+      const cd = st.card.kind === "image" ? st.card : st.card.was;
+      const pw = Math.round(Math.min(W * 0.28, 330)), ph = Math.round(pw * 1.22), px = W - pw - 44, py = 58 + (1 - ki) * 14;
+      c.globalAlpha = ki;
+      c.fillStyle = "rgba(10,5,20,0.35)"; rr(c, px + 3, py + 7, pw + 24, ph + 70, 16); c.fill();
+      c.fillStyle = "#fbf1e3"; rr(c, px, py, pw + 24, ph + 70, 16); c.fill();
+      c.drawImage(picCanvas(cd.image, pw, ph), px + 12, py + 12, pw, ph);
+      c.fillStyle = INK; c.font = `800 26px ${FONT_D}`; c.textAlign = "center";
+      c.fillText(cd.caption || "", px + 12 + pw / 2, py + ph + 52); c.textAlign = "left";
+      c.globalAlpha = 1;
+    }
+    // quote card: the words light up as they are read
+    const kq = cardK(st, t, "quote");
+    const qs = TL.sections.find((s) => s.quote);
+    if (kq > 0 && qs) {
+      c.globalAlpha = kq;
+      c.font = `700 30px ${FONT_T}`;
+      const words = qs.words.map((w) => w[2]);
+      words[0] = "“…" + words[0]; words[words.length - 1] += "”";
+      const pw = Math.min(W * 0.46, 560), px = W - pw - 36, py = 34 + (1 - kq) * 12;
+      const { lines, sp } = wrap(c, words, pw - 64), lh = 40, ph = 62 + lines.length * lh + 46;
+      c.fillStyle = "rgba(255,246,228,0.95)"; rr(c, px, py, pw, ph, 20); c.fill();
+      c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, ph - 44);
+      lines.forEach((line, li) => {
+        let x = px + 32; const y = py + 64 + li * lh;
+        for (const { word, i, ww } of line) {
+          const said = t >= qs.words[i][0] - 0.05, hl = qs.hl && qs.hl.has(i);
+          c.globalAlpha = kq * (said ? 1 : 0.32);
+          c.fillStyle = hl ? VIOLET : INK;
+          c.font = `${hl ? 900 : 700} 30px ${FONT_T}`;
+          c.fillText(word, x, y);
+          if (hl && said) c.fillRect(x, y + 6, ww + (line[line.length - 1].i === i ? 0 : sp), 3);
+          x += ww + sp;
+        }
+      });
+      c.globalAlpha = kq; c.fillStyle = VIOLET; c.font = `800 22px ${FONT_T}`; c.textAlign = "right";
+      c.fillText(qs.quote.cite, px + pw - 30, py + ph - 24); c.textAlign = "left";
+      c.globalAlpha = 1;
+    }
+    // stand-in tags above the stand-ins' heads (on screen only)
+    if (o.tags && !recapOn) for (const [name, a] of Object.entries(stage.cast)) {
+      if (!a.standIn || !o.stageRef.cast[name].group.visible) continue;
+      const p = project(cam, o.stageRef.anchor(name), W, H);
+      if (!p.ok) continue;
+      const label = `Stand-in for ${LESSON.stage.cast[name].body}-poses.vox`;
+      c.font = `800 15px ${FONT_T}`;
+      const tw = c.measureText(label).width + 22, x = clamp(p.x - tw / 2, 8, W - tw - 8), y = clamp(p.y - 42, 8, H - 40);
+      c.fillStyle = "rgba(30,20,48,0.78)"; rr(c, x, y, tw, 28, 14); c.fill();
+      c.fillStyle = "#e9dcff"; c.fillText(label, x + 11, y + 19);
+    }
+
+    const a = st.ask;
+    // ── tap: a ring where to tap, the tap itself, sparkles after
+    if (a && a.kind === "tap") {
+      const s = a.steps[0], p = project(cam, o.stageRef.anchor(a.tap), W, H);
+      if (p.ok) {
+        if (live && o.waiting && o.waiting.id === s.id && o.waitedFor > (a.hint ?? 4)) ring(c, p.x, p.y, 38 + Math.sin(o.waitedFor * 5) * 5, smooth((o.waitedFor - (a.hint ?? 4)) / 0.6));
+        if (!live) pretend(c, p.x, p.y, t, s.waitAt - 0.2, s.autoAt);
+        const since = t - s.autoAt;
+        if (since >= 0 && since < 0.7) { const k = since / 0.7; c.globalAlpha = 1 - k; c.strokeStyle = "#fff4e0"; c.lineWidth = 5; c.beginPath(); c.arc(p.x, p.y, 20 + k * 60, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1; }
+        if (since >= 0 && since < 1.8) sparkles(c, p.x, p.y - 50, since);
+      }
+    }
+    // ── choose / teach (and each recap question): cards that light up as they are read; the right one turns gold
+    if (a && (a.kind === "choose" || a.kind === "teach")) {
+      const s = a.steps[0], done = t >= s.autoAt, since = t - s.autoAt;
+      const rects = layoutCards(c, a.choices, W, H, a.recapOf ? "right" : a.write ? "low" : "auto");
+      const base = a.recapOf ? a.t0 + 0.35 : s.waitAt - 0.6;
+      const end = a.kind === "teach" ? s.autoAt + 0.5 : a.t1 - 0.45;
+      const out = 1 - smooth((t - end) / 0.45);
+      const wrongs = (o.wrongs && o.wrongs.get(s.id)) || new Map();
+      if (a.recapOf) {                                                  // the question, over its cards
+        const r0 = rects[0];
+        c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 28px ${FONT_D}`;
+        wrapText(c, a.q, r0.w).forEach((l, i, arr) => c.fillText(l, r0.x, r0.y - 18 - (arr.length - 1 - i) * 32));
+        c.globalAlpha = 1;
+      }
+      a.choices.forEach((ch, i) => {
+        const r = rects[i], appear = (ch.at != null ? ch.at - 0.1 : base + i * 0.12), k = smooth((t - appear) / 0.25);
+        if (k <= 0 || out <= 0) return;
+        const next = a.choices[i + 1], readUntil = next && next.at != null ? next.at - 0.1 : (ch.at ?? 0) + 0.8;
+        const hov = live && !done && o.hover && o.hover.x >= r.x && o.hover.x <= r.x + r.w && o.hover.y >= r.y && o.hover.y <= r.y + r.h;
+        let look = done ? (ch.right ? "right" : "dim") : wrongs.has(i) ? "dim" : ch.at != null && t >= ch.at - 0.1 && t < readUntil ? "read" : hov ? "hover" : "idle";
+        const wt = wrongs.get(i), shake = wt != null ? (o.now - wt < 0.5 ? Math.sin((o.now - wt) * 40) * 9 * (1 - (o.now - wt) / 0.5) : 0) : 0;
+        let rect = r, alpha = k * out;
+        if (a.kind === "teach" && done && ch.right) {                   // the chosen sentence flies to the board
+          const b = project(cam, o.stageRef.anchor(`${a.write}.surface`), W, H), f = smooth(since / 0.55);
+          if (b.ok) rect = { x: r.x + (b.x - r.w / 2 - r.x) * f, y: r.y + (b.y - r.h / 2 - r.y) * f, w: r.w, h: r.h };
+          alpha = 1 - smooth((since - 0.3) / 0.3);
+        }
+        drawCard(c, rect, { lines: r.lines, font: r.font, lh: r.lh, num: i + 1, icon: ch.icon, look, alpha, dx: shake, pop: 0.85 + 0.15 * k });
+        if (live && !done && k > 0.6) hits.push({ kind: "choice", step: s, ask: a, i, num: i + 1, right: ch.right, x: r.x, y: r.y, w: r.w, h: r.h });
+      });
+      const ri = a.choices.findIndex((ch) => ch.right), rc = rects[ri];
+      if (!live) pretend(c, rc.x + rc.w / 2, rc.y + rc.h / 2, t, Math.max(s.waitAt - 0.2, s.autoAt - 1.1), s.autoAt);
+      if (since >= 0 && since < 1.8 && a.kind !== "teach") sparkles(c, rc.x + rc.w / 2, rc.y + rc.h / 2, since, "c" + a.section, 1.3);
+    }
+    // ── build: the next slot is ringed and named; the tray holds the pieces, with how many of each are left
+    if (a && a.kind === "build") {
+      const cur = a.steps.find((s) => t < s.autoAt) || null, spec = cur && a.build[cur.i];
+      const kin = smooth((t - (a.steps[0].waitAt - 0.8)) / 0.3) * (1 - smooth((t - a.autoAt - 0.6) / 0.4));
+      if (cur && t >= cur.waitAt - 0.3) {
+        const p = project(cam, o.stageRef.anchor(spec.slot), W, H);
+        if (p.ok) {
+          const pulse = 34 + Math.sin(o.now * 4) * 3;
+          c.globalAlpha = 0.9; c.setLineDash([8, 7]); c.strokeStyle = "#fff4e0"; c.lineWidth = 3;
+          c.beginPath(); c.arc(p.x, p.y, pulse, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+          c.font = `900 20px ${FONT_T}`; const lw = c.measureText(spec.label || "").width + 20;
+          c.fillStyle = VIOLET; rr(c, p.x - lw / 2, p.y - pulse - 40, lw, 30, 15); c.fill();
+          c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(spec.label || "", p.x, p.y - pulse - 18); c.textAlign = "left"; c.globalAlpha = 1;
+        }
+      }
+      for (const s of a.steps) {                                       // sparkles where each piece lands
+        const since = t - s.autoAt;
+        if (since >= 0 && since < 1.2) { const p = project(cam, o.stageRef.anchor(a.build[s.i].slot), W, H); if (p.ok) sparkles(c, p.x, p.y - 30, since, "b" + s.i, 0.7); }
+      }
+      if (kin > 0) {
+        const left = (id) => a.steps.filter((s) => t < s.autoAt && a.build[s.i].takes === id).length;
+        const items = a.tray.map((tr) => ({ text: tr.text, icon: tr.icon, count: left(tr.id) }));
+        const rects = layoutCards(c, items, W, H, "tray");
+        const wrongs = (o.wrongs && cur && o.wrongs.get(cur.id)) || new Map();
+        a.tray.forEach((tr, i) => {
+          const r = rects[i], wt = wrongs.get(tr.id);
+          const shake = wt != null && o.now - wt < 0.5 ? Math.sin((o.now - wt) * 40) * 9 * (1 - (o.now - wt) / 0.5) : 0;
+          const hov = live && o.hover && o.hover.x >= r.x && o.hover.x <= r.x + r.w && o.hover.y >= r.y && o.hover.y <= r.y + r.h;
+          const hint = live && cur && o.waiting && o.waiting.id === cur.id && o.waitedFor > (a.hint ?? 6) && spec.takes === tr.id;
+          drawCard(c, r, { lines: r.lines, font: r.font, lh: r.lh, num: i + 1, icon: tr.icon, count: items[i].count, look: hint ? "read" : hov && cur ? "hover" : "idle", alpha: kin, dx: shake });
+          if (live && cur && kin > 0.6) hits.push({ kind: "tray", step: cur, ask: a, id: tr.id, num: i + 1, x: r.x, y: r.y, w: r.w, h: r.h });
+        });
+        if (!live && cur) { const r = rects[a.tray.findIndex((tr) => tr.id === spec.takes)]; pretend(c, r.x + r.w / 2, r.y + r.h / 2, t, Math.max(cur.waitAt - 0.2, cur.autoAt - 0.9), cur.autoAt); }
+      }
+    }
+    // a gentle word after a wrong piece
+    if (o.note && o.now - o.note.at < 2.6) {
+      const k = Math.min(smooth((o.now - o.note.at) / 0.2), 1 - smooth((o.now - o.note.at - 2.2) / 0.4));
+      c.globalAlpha = k; c.font = `800 26px ${FONT_T}`;
+      const w = c.measureText(o.note.text).width + 40, x = (W - w) / 2, y = H - 290;
+      c.fillStyle = "#fbf1e3"; rr(c, x, y, w, 50, 25); c.fill();
+      c.fillStyle = VIOLET; c.fillText(o.note.text, x + 20, y + 34); c.globalAlpha = 1;
+    }
+    // ── the recap: every question again, its answer filled in as it's answered
+    if (recapOn && RECAPS.length) {
+      const k = smooth((t - TL.recapAt) / 0.5) * (1 - smooth((t - TL.duration + 1.0) / 0.8));
+      const last = RECAPS[RECAPS.length - 1], learned = t >= last.t1;
+      const pw = Math.min(W * (learned ? 0.5 : 0.44), learned ? 600 : 500), px = learned ? (W - pw) / 2 : 28, py = 28;
+      let fs = 22, lines, total;
+      const measure = () => {
+        lines = RECAPS.map((r) => {
+          c.font = `800 ${fs}px ${FONT_T}`; const q = wrapText(c, r.q, pw - 124);
+          c.font = `900 ${fs}px ${FONT_T}`; const ans = wrapText(c, r.choices.find((x) => x.right).text, pw - 124);
+          return { r, q, ans, h: (q.length + ans.length) * fs * 1.25 + 16 };
+        });
+        total = 76 + lines.reduce((s, l) => s + l.h, 0) + 18;
+      };
+      measure();
+      while (total > H - 150 && fs > 14) { fs -= 1; measure(); }
+      c.globalAlpha = k;
+      c.fillStyle = "rgba(10,5,20,0.3)"; rr(c, px + 3, py + 6, pw, total, 20); c.fill();
+      c.fillStyle = CREAM; rr(c, px, py, pw, total, 20); c.fill();
+      c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, total - 44);
+      c.fillStyle = VIOLET; c.font = `800 34px ${FONT_D}`; c.fillText(learned ? "What we learned" : "Let's remember", px + 30, py + 50);
+      let y = py + 76;
+      lines.forEach((l, i) => {
+        const r = l.r, s = r.steps[0], shown = t >= s.autoAt, now = st.section.id === r.section, ahead = t < r.t0;
+        c.globalAlpha = k * (ahead ? 0.45 : 1);
+        if (now && !shown) { c.fillStyle = "rgba(154,107,224,0.18)"; rr(c, px + 14, y - 6, pw - 28, l.h, 10); c.fill(); }
+        c.fillStyle = shown ? "#3d8a4f" : VIOLET; c.beginPath(); c.arc(px + 44, y + fs * 0.55, 13, 0, Math.PI * 2); c.fill();
+        const cy = y + fs * 0.55;
+        if (shown) { c.strokeStyle = "#fff"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(px + 38, cy); c.lineTo(px + 42, cy + 4); c.lineTo(px + 50, cy - 5); c.stroke(); c.lineCap = "butt"; }
+        else { c.fillStyle = "#fff"; c.font = `900 15px ${FONT_T}`; c.textAlign = "center"; c.fillText(String(i + 1), px + 44, cy + 5); c.textAlign = "left"; }
+        c.fillStyle = INK; c.font = `800 ${fs}px ${FONT_T}`;
+        l.q.forEach((q, j) => c.fillText(q, px + 68, y + fs * 0.9 + j * fs * 1.25));
+        if (shown) {
+          c.globalAlpha = k * smooth((t - s.autoAt) / 0.4);
+          c.fillStyle = "#8a5a00"; c.font = `900 ${fs}px ${FONT_T}`;
+          l.ans.forEach((q, j) => c.fillText(q, px + 68, y + fs * 0.9 + (l.q.length + j) * fs * 1.25));
+          if (o.firstTry && o.firstTry.get(s.id)) {                    // a star for a first-try answer (playing along only)
+            const sx = px + pw - 34, sy = y + fs * 0.6;
+            c.fillStyle = GOLD; c.beginPath();
+            for (let j = 0; j < 10; j++) { const an = -Math.PI / 2 + j * Math.PI / 5, rr2 = j % 2 ? 6 : 14; c.lineTo(sx + Math.cos(an) * rr2, sy + Math.sin(an) * rr2); }
+            c.fill();
+          }
+        }
+        y += l.h;
+      });
+      c.globalAlpha = 1;
+    }
+    for (const m of o.misses || []) {                                   // gentle ring where a tap missed
+      const k = (o.now - m.at) / 0.5; if (k > 1) continue;
+      c.globalAlpha = 1 - k; c.strokeStyle = "#c7b8d9"; c.lineWidth = 3;
+      c.beginPath(); c.arc(m.x, m.y, 12 + k * 26, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
+    }
+    // captions, word by word (not during the quote card: it is the text)
+    if (o.cc && kq < 0.3) {
+      const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until);
+      if (ch) {
+        c.font = `800 30px ${FONT_T}`;
+        const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 40;
+        const widths = lines.map((l) => l.reduce((s, x) => s + x.ww, 0) + sp * (l.length - 1));
+        const bw = Math.max(...widths) + 44, bh = lines.length * lh + 22, bx = (W - bw) / 2, by = H - bh - 26;
+        c.fillStyle = "rgba(20,12,32,0.74)"; rr(c, bx, by, bw, bh, 16); c.fill();
+        lines.forEach((l, li) => {
+          let x = (W - widths[li]) / 2; const y = by + 41 + li * lh;
+          for (const { word, i, ww } of l) {
+            const [wa, wb] = ch.words[i];
+            c.fillStyle = t >= wa && t < wb + 0.08 ? GOLD : t >= wa ? "#fff4e0" : "rgba(255,244,224,0.6)";
+            c.fillText(word, x, y); x += ww + sp;
+          }
+        });
+      }
+    }
+    // a small mark so a saved sample can't pass for the real thing
+    c.font = `800 15px ${FONT_T}`;
+    const badge = "Sample · computer voice · stand-in people";
+    const bw = c.measureText(badge).width + 22;
+    c.fillStyle = "rgba(20,12,32,0.6)"; rr(c, W - bw - 14, 14, bw, 26, 13); c.fill();
+    c.fillStyle = "#e9dcff"; c.fillText(badge, W - bw - 3, 32);
+    c.restore();
+    return hits;
+  }
+
+  // ───────── sound: the voice files at their sections (beeps where a file is missing), chimes, chalk ─────────
+  const SR = 48000;
+  let voiceBuf = null, voiceKind = "none";
+  async function makeVoice() {
+    const off = new OfflineAudioContext(1, Math.ceil((TL.duration + 0.5) * SR), SR);
+    const out = off.createGain(); out.gain.value = 0.95; out.connect(off.destination);
+    const lp = off.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(out);
+    const files = await Promise.all(TL.sections.map(async (s) => {
+      if (!s.audio || !s.words.length) return null;
+      try { const r = await fetch(s.audio); if (!r.ok) return null; return await off.decodeAudioData(await r.arrayBuffer()); } catch (e) { return null; }
+    }));
+    let got = 0, missing = 0;
+    TL.sections.forEach((s, si) => {
+      if (!s.words.length) return;
+      if (files[si]) { const b = off.createBufferSource(); b.buffer = files[si]; b.connect(out); b.start(s.t0); got++; return; }
+      missing++;
+      for (const [a, b, w] of s.words) {                                // one soft blip per syllable-ish, where the voice goes
+        const n = Math.max(1, Math.round(w.replace(/[^a-z]/gi, "").length / 3.2)), step = (b - a) / n;
+        for (let k = 0; k < n; k++) {
+          const t0 = a + k * step, t1 = t0 + step * 0.85, f = (s.quote ? 150 : 185) * (1 + hashStr(w + k) * 0.35);
+          const o = off.createOscillator(), g = off.createGain();
+          o.type = "triangle"; o.frequency.setValueAtTime(f, t0); o.frequency.linearRampToValueAtTime(f * 0.92, t1);
+          g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.025); g.gain.linearRampToValueAtTime(0, t1);
+          o.connect(g); g.connect(lp); o.start(t0); o.stop(t1 + 0.02);
+        }
+      }
+    });
+    voiceKind = got && !missing ? "voice" : got ? "some" : "beeps";
+    for (const cue of TL.cues) {
+      if (cue.chime) [[1046.5, 0], [1568, 0.06], [2093, 0.12]].forEach(([f, d]) => {   // a little bell when an answer lands
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + d;
+        o.type = "sine"; o.frequency.value = f * cue.chime;
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t0 + 1.6);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 1.7);
+      });
+      if (cue.write) {                                                  // chalk on the board, a scratch per few letters
+        const dur = cue.text.length / 22, noise = off.createBuffer(1, SR * 0.08, SR), d = noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (hashStr("n" + i) * 2 - 1);
+        const bp = off.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 3200; bp.Q.value = 0.8; bp.connect(out);
+        for (let x = 0; x < dur; x += 0.11 + hashStr("w" + x) * 0.07) {
+          const b = off.createBufferSource(), g = off.createGain(), t0 = cue.t + 0.2 + x;
+          b.buffer = noise; b.playbackRate.value = 0.8 + hashStr("r" + x) * 0.5;
+          g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.05, t0 + 0.01); g.gain.linearRampToValueAtTime(0, t0 + 0.07);
+          b.connect(g); g.connect(bp); b.start(t0); b.stop(t0 + 0.08);
+        }
+      }
+    }
+    voiceBuf = await off.startRendering();
+  }
+  const voiceReady = makeVoice().catch(() => null);
+
+  // ───────── the clock ─────────
+  let t = 0, playing = false, waiting = null, waitStart = 0, mode = "play", cc = true, tags = true;
+  let answered = new Set(), wrongs = new Map(), firstTry = new Map(), note = null, hover = null, lastHits = [];
+  let actx = null, src = null, at0 = 0, t0 = 0, perf0 = 0;
+  const misses = [];
+  function startAudio(from) {
+    stopAudio();
+    t0 = from; perf0 = performance.now() / 1000;
+    if (actx && voiceBuf) {
+      src = actx.createBufferSource(); src.buffer = voiceBuf; src.connect(actx.destination);
+      src.start(0, Math.min(from, voiceBuf.duration - 0.01)); at0 = actx.currentTime;
+    }
+  }
+  function stopAudio() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } }
+  const clockNow = () => src ? t0 + (actx.currentTime - at0) : t0 + (performance.now() / 1000 - perf0);
+  async function play() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (actx && actx.state === "suspended") actx.resume().catch(() => {});
+    await voiceReady;
+    if (t >= TL.duration - 0.05) { t = 0; answered.clear(); wrongs.clear(); firstTry.clear(); }
+    playing = true; if (!waiting) startAudio(t);
+    ui();
+  }
+  function pause() { playing = false; stopAudio(); ui(); }
+  function seek(nt) {
+    t = clamp(nt, 0, TL.duration); waiting = null;
+    for (const s of STEPS) if (s.autoAt > t) { answered.delete(s.id); wrongs.delete(s.id); firstTry.delete(s.id); }
+    if (playing) startAudio(t); ui();
+  }
+  function answer(step, byChild) {
+    if (byChild) firstTry.set(step.id, !wrongs.has(step.id));
+    answered.add(step.id); waiting = null; note = null; t = step.autoAt; playing = true; startAudio(t); ui();
+  }
+  function boop() {                                                     // a soft "not that one"
+    if (!actx) return;
+    [[392, 0], [311, 0.12]].forEach(([f, d]) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t1 = actx.currentTime + d;
+      o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t1); g.gain.linearRampToValueAtTime(0.12, t1 + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t1 + 0.22);
+      o.connect(g); g.connect(actx.destination); o.start(t1); o.stop(t1 + 0.25);
+    });
+  }
+  function wrong(step, key, text) {
+    const m = wrongs.get(step.id) || new Map(); m.set(key, performance.now() / 1000); wrongs.set(step.id, m);
+    if (text) note = { text, at: performance.now() / 1000 };
+    boop();
+  }
+  function pick(h) {
+    if (h.kind === "choice") return h.right ? answer(h.step, true) : wrong(h.step, h.i);
+    if (h.kind === "tray") {
+      const spec = h.ask.build[h.step.i];
+      if (h.id === spec.takes) return answer(h.step, true);
+      const tr = h.ask.tray.find((x) => x.id === h.id);
+      wrong(h.step, h.id, spec.wrong || (tr && tr.wrong) || "Not that one. Try another!");
+    }
+  }
+
+  // a tap on the picture: a card or a piece, the thing in the room the ask wants, or play/pause
+  const ray = new THREE.Raycaster();
+  const toV = (e) => { const r = ov.getBoundingClientRect(); return { x: (e.clientX - r.left) * VW / r.width, y: (e.clientY - r.top) * VW / r.width, r, px: e.clientX - r.left, py: e.clientY - r.top }; };
+  const hitAt = (v) => lastHits.find((h) => v.x >= h.x && v.x <= h.x + h.w && v.y >= h.y && v.y <= h.y + h.h);
+  ov.addEventListener("pointermove", (e) => { hover = toV(e); ov.style.cursor = hitAt(hover) ? "pointer" : ""; });
+  ov.addEventListener("pointerleave", () => { hover = null; });
+  ov.addEventListener("pointerdown", (e) => {
+    const v = toV(e);
+    if (mode === "play") {
+      const h = hitAt(v);
+      if (h) return pick(h);
+      const a = stage.state(t).ask;
+      if (a && t < a.autoAt && (waiting || playing)) {
+        if (a.kind === "tap") {
+          ray.setFromCamera({ x: v.px / v.r.width * 2 - 1, y: -(v.py / v.r.height) * 2 + 1 }, stage.camera);
+          const hitBox = stage.target(a.tap), p = project(stage.camera, stage.anchor(a.tap), v.r.width, v.r.height);
+          const near = p.ok && Math.hypot(p.x - v.px, p.y - v.py) < Math.max(34, v.r.width * 0.045);   // generous for small fingers
+          if ((hitBox && ray.intersectObject(hitBox).length) || near) return answer(a.steps[0], true);
+        }
+        if (waiting) { misses.push({ x: v.x, y: v.y, at: performance.now() / 1000 }); return; }
+      }
+    }
+    playing ? pause() : play();
+  });
+
+  // ───────── controls ─────────
+  const scrub = $("scrub"), timeEl = $("time"), playBtn = $("play"), bigPlay = $("bigplay"), waitBar = $("waitbar"), waitText = $("waittext");
+  const KIND = { tap: "tap", choose: "quiz", build: "build", teach: "teach" };
+  const WAIT = { tap: "Waiting for a tap", choose: "Waiting for a pick", teach: "Waiting for a pick", build: "Waiting for the next piece" };
+  scrub.max = TL.duration.toFixed(2);
+  $("marks").innerHTML = TL.sections.filter((s) => !s.recapOf).map((s) => `<i class="sec" style="left:${(s.t0 / TL.duration * 100).toFixed(2)}%"></i>`).join("")
+    + TL.asks.map((a) => `<i class="ask${a.recapOf ? " recap" : ""}" title="${a.recapOf ? "recap" : KIND[a.kind]}" style="left:${(a.waitAt / TL.duration * 100).toFixed(2)}%"></i>`).join("");
+  const chips = $("chips");
+  chips.innerHTML = TL.sections.filter((s) => !s.recapOf).map((s) => {
+    const tag = s.ask ? KIND[s.ask.kind] : s.src.recap === "all" ? "recap" : "";
+    return `<button type="button" data-t="${s.t0}" data-id="${s.id}">${s.id}${tag ? ` <b>${tag}</b>` : ""}</button>`;
+  }).join("");
+  chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) seek(+b.dataset.t); });
+
+  // Sources for parents: each thing the lesson teaches, with the exact words behind it and whether each quote has been
+  // matched word for word to its source (check_sources.py). Lesson text only goes in through esc().
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const SRC = Object.fromEntries((LESSON.sources || []).map((x) => [x.id, x]));
+  const day = (d) => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  const quotes = (LESSON.claims || []).flatMap((c) => c.quotes);
+  const nOk = quotes.filter((q) => q.checked).length;
+  $("src-sum").textContent = !quotes.length ? "" : nOk === quotes.length ? `All ${quotes.length} quotes are matched word for word to their sources.`
+    : `${nOk} of ${quotes.length} quotes are matched word for word to their sources; ${quotes.length - nOk} ${quotes.length - nOk === 1 ? "is" : "are"} not checked yet.`;
+  $("claims").innerHTML = (LESSON.claims || []).map((c) => {
+    const first = TL.sections.find((x) => (c.in || []).includes(x.id) && !x.recapOf);
+    return `<article class="claim"><h3>${esc(c.says)}</h3>`
+      + (first ? `<button class="hear" type="button" data-t="${first.t0}">Hear it in the lesson</button>` : "")
+      + c.quotes.map((q) => {
+        const src = SRC[q.from] || {}, link = /^https:\/\//.test(src.url || "") ? src.url : null;
+        const cite = link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(q.cite)}</a>` : esc(q.cite);
+        const mark = q.checked ? `<span class="ok">✓ matched word for word, ${esc(day(q.checked))}</span>`
+          : `<span class="todo">Not checked yet against the book</span>`;
+        return `<blockquote><p>“${esc(q.text)}”</p><p class="by">${cite}, ${esc(src.label || "")}. ${mark}</p></blockquote>`;
+      }).join("")
+      + (c.note ? `<p class="note">${esc(c.note)}</p>` : "") + "</article>";
+  }).join("");
+  $("claims").addEventListener("click", (e) => {
+    const b = e.target.closest(".hear"); if (!b) return;
+    seek(+b.dataset.t); $("stage").scrollIntoView({ behavior: "smooth", block: "center" }); if (!playing) play();
+  });
+  scrub.addEventListener("input", () => seek(+scrub.value));
+  playBtn.addEventListener("click", () => (playing ? pause() : play()));
+  bigPlay.addEventListener("click", play);
+  $("skip").addEventListener("click", () => waiting && answer(waiting, false));
+  $("cc").addEventListener("click", (e) => { cc = !cc; e.currentTarget.setAttribute("aria-pressed", cc); });
+  $("tags").addEventListener("click", (e) => { tags = !tags; e.currentTarget.setAttribute("aria-pressed", tags); });
+  for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    for (const x of document.querySelectorAll("[data-mode]")) x.setAttribute("aria-pressed", x === b);
+    if (mode === "watch" && waiting) { waiting = null; if (playing) startAudio(t); }
+    ui();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest && e.target.closest("button, input, textarea, select, a")) return;
+    if (e.key === " ") { e.preventDefault(); waiting ? answer(waiting, false) : playing ? pause() : play(); return; }
+    const n = +e.key, h = n && lastHits.find((x) => x.num === n);   // number keys pick a card
+    if (h && mode === "play") pick(h);
+  });
+  const pic = $("pic");                                                // try a real picture in place of the "your picture" card
+  if (pic) pic.addEventListener("change", () => {
+    const f = pic.files && pic.files[0], name = Object.keys(LESSON.images || {})[0];
+    if (!f || !name) return;
+    const img = new Image();
+    img.onload = () => { IMAGES[name] = img; $("pic-msg").textContent = "Shown on the wall and in the picture card. Nothing is uploaded."; };
+    img.onerror = () => { $("pic-msg").textContent = "That file isn't a picture this browser can show."; };
+    img.src = URL.createObjectURL(f);
+  });
+  let lastSec = null;
+  function ui() {
+    playBtn.textContent = playing ? "Pause" : t >= TL.duration - 0.05 ? "Play again" : "Play";
+    playBtn.setAttribute("aria-label", playBtn.textContent);
+    bigPlay.hidden = playing || !!waiting;
+    waitBar.hidden = !waiting;
+    if (waiting) waitText.textContent = WAIT[waiting.ask.kind] || "Waiting";
+  }
+
+  // ───────── the loop ─────────
+  function frame(nowMs) {
+    requestAnimationFrame(frame);
+    const now = nowMs / 1000;
+    if (playing && !waiting) {
+      let nt = clockNow();
+      if (mode === "play") for (const s of STEPS) {
+        if (!answered.has(s.id) && t < s.waitAt && nt >= s.waitAt) { nt = s.waitAt; waiting = s; waitStart = now; stopAudio(); ui(); break; }
+      }
+      if (nt >= TL.duration) { nt = TL.duration; playing = false; stopAudio(); ui(); }
+      t = nt;
+    }
+    const st = stage.update(t, now);
+    renderer.render(stage.scene, stage.camera);
+    lastHits = drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, live: mode === "play",
+      waiting, waitedFor: waiting ? now - waitStart : -1, misses, now: performance.now() / 1000, wrongs, firstTry, note, hover, hits: [] });
+    if (document.activeElement !== scrub) scrub.value = t.toFixed(2);
+    timeEl.textContent = `${fmt(t)} / ${fmt(TL.duration)}`;
+    if (st.section.id !== lastSec) {
+      lastSec = st.section.id;
+      const id = st.section.recapOf ? TL.sections.find((s) => s.src.recap === "all").id : lastSec;
+      for (const b of chips.children) b.setAttribute("aria-current", b.dataset.id === id);
+    }
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
+  ui();
+  window.LessonPlayer = { get t() { return t; }, get waiting() { return waiting; }, get hits() { return lastHits; }, stage, steps: STEPS, sections: TL.sections };
+
+  // ───────── sizes ─────────
+  const spoken = TL.sections.reduce((s, x) => s + x.spoken, 0);
+  const kb = (n) => n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`;
+  $("sz-lesson").textContent = kb(new Blob([JSON.stringify(LESSON)]).size);
+  $("sz-voice").textContent = kb((LESSON.voice && LESSON.voice.bytes) || spoken * 6000);
+  $("sz-video").textContent = kb(TL.duration * 2.5e6 / 8);               // the same minutes as a 720p video
+  $("sz-dur").textContent = fmt(TL.duration);
+
+  // ───────── save as MP4 (WebCodecs + mp4-muxer, all in this browser) ─────────
+  const exBtn = $("export"), exMsg = $("ex-msg"), exBar = $("ex-bar"), exSave = $("ex-save"), exCancel = $("ex-cancel"), exVideo = $("ex-video");
+  let downloads = null, cancel = false, lastBlob = null;
+  (async () => { try { downloads = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { downloads = null; } })();
+  const loadScript = (url) => new Promise((ok, no) => { if (window.Mp4Muxer) return ok(); const s = document.createElement("script"); s.src = url; s.onload = ok; s.onerror = () => no(new Error("The video library didn't load.")); document.head.append(s); });
+  const say = (m) => { exMsg.textContent = m; };
+
+  exBtn.addEventListener("click", async () => {
+    if (!("VideoEncoder" in window) || !("VideoFrame" in window)) return say("This browser can't make video files. Chrome or Edge on a computer can, and so can the Mac route in the plan.");
+    exBtn.disabled = true; exCancel.hidden = false; exSave.hidden = true; exVideo.hidden = true; cancel = false;
+    const W = 1280, H = 720, FPS = 30, N = Math.ceil(TL.duration * FPS);
+    let xr = null;
+    try {
+      say("Getting ready…");
+      await loadScript("https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js");
+      await voiceReady;
+      let vcfg = null;
+      for (const codec of ["avc1.42001f", "avc1.4d401f", "avc1.640028"]) {
+        const cfg = { codec, width: W, height: H, bitrate: 3_000_000, framerate: FPS, avc: { format: "avc" } };
+        if ((await VideoEncoder.isConfigSupported(cfg).catch(() => ({}))).supported) { vcfg = cfg; break; }
+      }
+      if (!vcfg) throw new Error("This browser can't make H.264 video.");
+      let acfg = null;
+      if ("AudioEncoder" in window && voiceBuf) for (const cfg of [{ codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 1, bitrate: 96000 }, { codec: "opus", sampleRate: SR, numberOfChannels: 1, bitrate: 64000 }]) {
+        if ((await AudioEncoder.isConfigSupported(cfg).catch(() => ({}))).supported) { acfg = cfg; break; }
+      }
+      const muxer = new Mp4Muxer.Muxer({
+        target: new Mp4Muxer.ArrayBufferTarget(), fastStart: "in-memory", firstTimestampBehavior: "offset",
+        video: { codec: "avc", width: W, height: H, frameRate: FPS },
+        audio: acfg ? { codec: acfg.codec === "opus" ? "opus" : "aac", numberOfChannels: 1, sampleRate: SR } : undefined,
+      });
+      let fail = null;
+      const venc = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: (e) => { fail = e; } });
+      venc.configure(vcfg);
+      // a second, hidden stage at 1280×720: the clock runs straight through, frame by frame, every ask answering itself
+      const xc = newCanvas(W, H);
+      xr = new THREE.WebGLRenderer({ canvas: xc, antialias: true, preserveDrawingBuffer: true });
+      xr.setPixelRatio(1); xr.setSize(W, H, false); xr.shadowMap.enabled = true; xr.shadowMap.type = THREE.PCFSoftShadowMap;
+      const xs = LessonCore.buildStage(THREE, LESSON, { images: IMAGES, makeCanvas: newCanvas });
+      xs.camera.aspect = W / H; xs.camera.updateProjectionMatrix();
+      const comp = newCanvas(W, H), cc2 = comp.getContext("2d");
+      for (let i = 0; i < N; i++) {
+        if (cancel) throw new Error("cancelled");
+        if (fail) throw fail;
+        const ft = i / FPS, st = xs.update(ft, ft);
+        xr.render(xs.scene, xs.camera);
+        cc2.drawImage(xc, 0, 0);
+        drawOverlay(cc2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft });
+        const vf = new VideoFrame(comp, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+        venc.encode(vf, { keyFrame: i % (FPS * 2) === 0 }); vf.close();
+        while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 4));
+        if (i % 6 === 0) { exBar.value = i / N * 0.95; say(`Drawing frame ${i} of ${N}`); await new Promise((r) => setTimeout(r, 0)); }
+      }
+      await venc.flush(); venc.close();
+      if (acfg) {
+        say("Adding the sound…");
+        const aenc = new AudioEncoder({ output: (ch, meta) => muxer.addAudioChunk(ch, meta), error: (e) => { fail = e; } });
+        aenc.configure(acfg);
+        const data = voiceBuf.getChannelData(0), step = 4800, end = Math.min(data.length, Math.ceil(TL.duration * SR));
+        for (let i = 0; i < end; i += step) {
+          const n = Math.min(step, end - i);
+          const ad = new AudioData({ format: "f32-planar", sampleRate: SR, numberOfFrames: n, numberOfChannels: 1, timestamp: Math.round(i / SR * 1e6), data: data.slice(i, i + n) });
+          aenc.encode(ad); ad.close();
+        }
+        await aenc.flush(); aenc.close();
+        if (fail) throw fail;
+      }
+      muxer.finalize();
+      lastBlob = new Blob([muxer.target.buffer], { type: "video/mp4" });
+      exBar.value = 1;
+      say(`Done: ${fmt(TL.duration)} of 720p video, ${kb(lastBlob.size)}${acfg ? (acfg.codec === "opus" ? ", sound in Opus (this browser had no AAC; some TVs won't play it)" : "") : ", no sound (this browser can't encode audio)"}.`);
+      try { exVideo.src = URL.createObjectURL(lastBlob); exVideo.hidden = false; exVideo.onerror = () => { exVideo.hidden = true; }; } catch (e) {}
+      exSave.hidden = !downloads;
+      if (!downloads) say(exMsg.textContent + " Saving files isn't available in this view.");
+    } catch (e) {
+      exBar.value = 0;
+      say(e.message === "cancelled" ? "Stopped." : `That didn't work: ${e.message || e}`);
+    } finally {
+      if (xr) { xr.dispose(); xr.forceContextLoss(); }
+      exBtn.disabled = false; exCancel.hidden = true;
+    }
+  });
+  exCancel.addEventListener("click", () => { cancel = true; });
+  exSave.addEventListener("click", async () => {
+    if (!downloads || !lastBlob) return;
+    try { await downloads.save({ filename: `${LESSON.slug}-sample.mp4`, data: lastBlob }); say("Saved."); }
+    catch (e) {
+      const code = e && e.code;
+      if (code === "declined") say("Not saved.");
+      else if (code === "rate_limited") say("A save is already waiting for you. Try again in a moment.");
+      else if (code === "host_unavailable") { exSave.hidden = true; say("This app can't save files. Open the page in a browser on a computer to save it."); }
+      else { exSave.hidden = true; say("Saving files isn't available in this view."); }
+    }
+  });
+}
+
+</script>
