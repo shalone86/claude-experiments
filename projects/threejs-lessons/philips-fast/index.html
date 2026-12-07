@@ -1,0 +1,1964 @@
+<title>Philip's Fast Lesson Sample</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a dad's lesson for his kids, shown to him as a working preview
+   IDEA a Nativity Fast evening: the same night room, beeswax gold, a red ribbon (copied from the Advent sample's page)
+   PICTURE the lesson itself playing, 16:9, at the top
+   COLOUR violet night ground, cream ink, candle gold, Gaudete rose
+   TYPE Baloo 2 + Nunito
+   LAYOUT title row, player full width, then what is real vs stand-in beside the lesson file, then the video export */
+:root{color-scheme:dark;--bg:#1b1229;--band:#231838;--panel:#2c2045;--ink:#fbf1e3;--muted:#cbbbe0;--gold:#f2b84b;--rose:#e58fb5;--violet:#9a6be0;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,'Segoe UI',sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2{font-family:'Baloo 2','Trebuchet MS',sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:10px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:16px}
+.top p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.chip{display:inline-block;font:800 13px/1 Nunito,sans-serif;background:var(--rose);color:#2a1030;border-radius:99px;padding:6px 10px;vertical-align:middle;margin-left:8px;position:relative;top:-6px}
+#stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#120c1e;box-shadow:0 0 0 1px var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .ov{cursor:pointer}
+#bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:var(--gold);color:#2a1a10;cursor:pointer;box-shadow:0 0 0 8px rgba(242,184,75,.25)}
+#bigplay svg{width:34px;height:34px;margin-left:6px}
+#bigplay:hover{box-shadow:0 0 0 12px rgba(242,184,75,.3)}
+#waitbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);white-space:nowrap;display:flex;gap:10px;align-items:center;background:rgba(20,12,32,.82);border-radius:99px;padding:6px 6px 6px 14px;font-weight:800;font-size:14px}
+#waitbar button{font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.btn{font:800 15px Nunito,sans-serif;border-radius:10px;border:0;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#play{min-width:96px}
+#time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;white-space:nowrap}
+.track{position:relative;flex:1 1 260px;height:44px;display:flex;align-items:center}
+.track input{width:100%;margin:0;accent-color:var(--gold);position:relative;z-index:1;background:transparent}
+#marks{position:absolute;left:8px;right:8px;top:0;bottom:0;pointer-events:none}
+#marks i{position:absolute;top:50%;transform:translate(-50%,-50%)}
+#marks .sec{width:2px;height:16px;background:var(--muted);opacity:.55;top:calc(50% + 14px)}
+#marks .ask{width:12px;height:12px;background:var(--rose);transform:translate(-50%,-50%) rotate(45deg);top:calc(50% + 15px)}
+#marks .ask.recap{background:var(--gold);width:9px;height:9px}
+.seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.seg button,.tog{font:700 14px Nunito,sans-serif;background:transparent;color:var(--muted);border:0;padding:10px 13px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.tog{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.tog[aria-pressed=true]{color:var(--ink);background:var(--panel)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#chips button{font:700 14px/1 ui-monospace,Menlo,Consolas,monospace;background:var(--band);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:9px 11px;cursor:pointer;min-height:36px}
+#chips button b{font:800 12px Nunito,sans-serif;color:#2a1030;background:var(--rose);border-radius:99px;padding:2px 6px;margin-left:4px}
+#chips button[aria-current=true]{color:var(--ink);border-color:var(--gold)}
+.alt{background:var(--band)}
+.cols{display:grid;gap:28px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+ul.real{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+ul.real li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+ul.real .k{font:800 13px/1 Nunito,sans-serif;border-radius:99px;padding:6px 9px;white-space:nowrap;margin-top:2px}
+.k.code{background:#3d5a3f;color:#dff5df}.k.you{background:var(--rose);color:#2a1030}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:14px;font-variant-numeric:tabular-nums}
+td.big{color:var(--gold)}
+.note{color:var(--muted);font-size:15px;margin:10px 0 0}
+pre{margin:0;background:#140d20;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e6dbf5;overflow:auto;max-height:640px;white-space:pre}
+.ex{display:grid;gap:18px}
+@media(min-width:900px){.ex{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ex p{margin:0 0 12px;max-width:62ch}
+progress{width:100%;height:10px;accent-color:var(--gold);margin:12px 0 6px}
+#ex-msg{color:var(--muted);font-weight:700;min-height:1.5em;margin:0}
+#ex-video{width:100%;border-radius:12px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.three{display:grid;gap:28px}
+@media(min-width:900px){.three{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,0.9fr)}}
+ul.kinds{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.kinds li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:baseline}
+ul.kinds b{font:800 13px/1 Nunito,sans-serif;background:var(--rose);color:#2a1030;border-radius:99px;padding:5px 8px;text-align:center}
+ul.kinds b.g{background:var(--gold);color:#2a1a10}
+table.poses td{padding:7px 0}
+table.poses td:first-child{font-weight:800;color:var(--gold);width:3.6em;font-variant-numeric:tabular-nums}
+table.poses td:last-child{text-align:left;font-weight:600;white-space:normal;padding-left:0}
+.pick{display:inline-flex;align-items:center;gap:10px;font:800 15px Nunito,sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.pick:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.note code{font:700 13px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+#pic-msg{color:var(--muted);font-size:15px;margin:10px 0 0;min-height:1.5em}
+.src h2{margin-bottom:6px}
+.src .lede{color:var(--muted);max-width:70ch;margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px;color:var(--muted);font-size:14px;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+ol.lines{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ol.lines>li{background:var(--panel);border-radius:14px;padding:14px 16px;box-shadow:0 0 0 1px var(--line)}
+.said{font-weight:800;margin:0 0 8px}
+.said small{display:block;font:700 12px/1.2 Nunito,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+ul.cites{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.cites li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px}
+ul.cites q{font-style:italic}
+ul.cites .who{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+ul.cites a{color:var(--muted)}
+.mk{font:800 12px/1 Nunito,sans-serif;border-radius:99px;padding:5px 8px;white-space:nowrap;margin-top:2px}
+.mk.ok{background:#3d5a3f;color:#dff5df}.mk.no{background:var(--gold);color:#2a1a10}.mk.cu{background:#4a3a66;color:#e9ddff}
+ul.notes{margin:18px 0 0;padding-left:20px;color:var(--muted);max-width:80ch}
+@media(max-width:600px){#bigplay{width:64px;height:64px}#bigplay svg{width:26px;height:26px}.seg button,.tog{padding:10px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#bigplay{box-shadow:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>What Is Philip's Fast?<span class="chip">Sample</span></h1>
+      <p>The Nativity Fast lesson, in the same format as the Advent one: four questions and a recap. When it asks, pick a card, put the candles on, tap the room, or teach the class. Every line's source is under the lesson.</p>
+    </div>
+  </div>
+  <div id="stage">
+    <button id="bigplay" type="button" aria-label="Play the lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></button>
+    <div id="waitbar" hidden><span id="waittext">Waiting</span><button id="skip" type="button">Skip</button></div>
+  </div>
+  <div class="bar">
+    <button id="play" class="btn" type="button">Play</button>
+    <span id="time">0:00 / 0:00</span>
+    <div class="track"><input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Lesson time"><div id="marks"></div></div>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="How it plays">
+      <button type="button" data-mode="play" aria-pressed="true">Child plays along</button>
+      <button type="button" data-mode="watch" aria-pressed="false">Watch straight through</button>
+    </div>
+    <button id="cc" class="tog" type="button" aria-pressed="true">Captions</button>
+    <button id="tags" class="tog" type="button" aria-pressed="true">Stand-in labels</button>
+  </div>
+  <div id="chips" aria-label="Sections"></div>
+</div></section>
+
+<section class="band src" id="sources"><div class="wrap">
+  <h2>Sources, line by line</h2>
+  <p class="lede">For parents: what each line of the lesson rests on, in the exact words of the source. The Catechism of the
+  Catholic Church and Christ – Our Pascha (the Ukrainian Catholic catechism) come first; Church pages give the dates; the
+  wreath is a home custom, so it's marked as one.</p>
+  <p class="legend"><span><span class="mk ok">Matched</span> found word for word on the source page (18)</span>
+  <span><span class="mk no">Not checked yet</span> Christ – Our Pascha, to check against the book (3)</span>
+  <span><span class="mk cu">Family custom</span> not Church teaching</span></p>
+  <ol class="lines"><li><p class="said"><small>Said</small>Christmas is coming! In the East, Byzantine Catholics get ready with a fast. Their catechism says why.</p><ul class="cites"><li><span class="mk no">Not checked yet</span><span><q>During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ</q><span class="who">Christ – Our Pascha 175 · <a href="https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" rel="noopener" target="_blank">Christ – Our Pascha: Catechism of the Ukrainian Catholic Church</a></span></span></li><li><span class="mk ok">Matched</span><span><q>and the Byzantine, Alexandrian or Coptic, Syriac, Armenian, Maronite and Chaldean rites</q><span class="who">CCC 1203 · <a href="https://www.vatican.va/archive/ENG0015/__P3C.HTM" rel="noopener" target="_blank">Catechism of the Catholic Church, 1203</a></span></span></li></ul></li><li><p class="said"><small>Quotation</small>During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ.</p><ul class="cites"><li><span class="mk no">Not checked yet</span><span><q>During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ</q><span class="who">Christ – Our Pascha 175 · <a href="https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" rel="noopener" target="_blank">Christ – Our Pascha: Catechism of the Ukrainian Catholic Church</a></span></span></li></ul></li><li><p class="said"><small>Said</small>It&#x27;s called Philip&#x27;s Fast. The feast of Saint Philip the Apostle is on November fourteenth, and the fast starts the very next day.</p><ul class="cites"><li><span class="mk ok">Matched</span><span><q>the feast of St. Philip on the Byzantine calendar, Nov. 14</q><span class="who">Our Sunday Visitor · <a href="https://www.oursundayvisitor.com/how-byzantine-catholics-prepare-for-the-nativity-and-theophany/" rel="noopener" target="_blank">Our Sunday Visitor: How Byzantine Catholics prepare for the Nativity (Dec 17, 2018)</a></span></span></li><li><span class="mk ok">Matched</span><span><q>The Nativity Fast is a period that begins on November 15 and lasts until December 24.</q><span class="who">UGCC · <a href="https://ugcc.ua/en/data/nativity-fast-has-begun-what-are-the-rules-and-teachings-of-the-church-1286/" rel="noopener" target="_blank">Ukrainian Greek Catholic Church: Nativity Fast has begun (Nov 16, 2024)</a></span></span></li></ul></li><li><p class="said"><small>Question</small>So, why is it called Philip&#x27;s Fast? Saint Philip made the first wreath. It starts right after Saint Philip&#x27;s feast. Or, Saint Philip was born at Christmas?</p><ul class="cites"><li><span class="mk ok">Matched</span><span><q>the feast of St. Philip on the Byzantine calendar, Nov. 14</q><span class="who">Our Sunday Visitor · <a href="https://www.oursundayvisitor.com/how-byzantine-catholics-prepare-for-the-nativity-and-theophany/" rel="noopener" target="_blank">Our Sunday Visitor: How Byzantine Catholics prepare for the Nativity (Dec 17, 2018)</a></span></span></li><li><span class="mk ok">Matched</span><span><q>as it traditionally begins on the day following the Feast of</q><span class="who">Wikipedia · <a href="https://en.wikipedia.org/wiki/Nativity_Fast" rel="noopener" target="_blank">Wikipedia: Nativity Fast</a></span></span></li></ul></li><li><p class="said"><small>Said</small>Philip&#x27;s Fast lasts forty days, from November fifteenth all the way to Christmas Eve. That&#x27;s longer than Advent in the West, which has four Sundays. Some families keep a wreath at home, with six candles, one for each week.</p><ul class="cites"><li><span class="mk ok">Matched</span><span><q>The Nativity Fast is a period that begins on November 15 and lasts until December 24.</q><span class="who">UGCC · <a href="https://ugcc.ua/en/data/nativity-fast-has-begun-what-are-the-rules-and-teachings-of-the-church-1286/" rel="noopener" target="_blank">Ukrainian Greek Catholic Church: Nativity Fast has begun (Nov 16, 2024)</a></span></span></li><li><span class="mk ok">Matched</span><span><q>the season encompassing the four Sundays (and weekdays) leading up to the celebration of Christmas.</q><span class="who">USCCB · <a href="https://www.usccb.org/prayer-worship/liturgical-year/advent" rel="noopener" target="_blank">USCCB: What is Advent?</a></span></span></li><li><span class="mk ok">Matched</span><span><q>In another crossover of traditions, he and his family keep an Advent wreath in their home, but with six candles.</q> <span class="mk cu">Family custom</span><span class="who">Our Sunday Visitor · <a href="https://www.oursundayvisitor.com/how-byzantine-catholics-prepare-for-the-nativity-and-theophany/" rel="noopener" target="_blank">Our Sunday Visitor: How Byzantine Catholics prepare for the Nativity (Dec 17, 2018)</a></span></span></li><li><span class="mk ok">Matched</span><span><q>red for the Nativity Fast, and one blue candle for the Entry of the Theotokos</q> <span class="mk cu">Family custom</span><span class="who">Legacy Icons · <a href="https://legacyicons.com/blog/the-orthodox-advent-wreath" rel="noopener" target="_blank">Legacy Icons: The Orthodox Advent wreath (Oct 2024)</a></span></span></li><li><span class="mk ok">Matched</span><span><q>There should be space enough for seven candles (one for each week of Advent).</q> <span class="mk cu">Family custom</span><span class="who">Fr Ernesto Obregon · <a href="https://silouanthompson.net/2010/11/248/" rel="noopener" target="_blank">Fr Ernesto Obregon (Orthodox), via silouanthompson.net (2010)</a></span></span></li></ul></li><li><p class="said"><small>Question</small>Let&#x27;s build our wreath! Put on one candle for each week of the fast.</p><ul class="cites"><li><span class="mk ok">Matched</span><span><q>a six-week period of fasting similar to Lent</q><span class="who">Our Sunday Visitor · <a href="https://www.oursundayvisitor.com/how-byzantine-catholics-prepare-for-the-nativity-and-theophany/" rel="noopener" target="_blank">Our Sunday Visitor: How Byzantine Catholics prepare for the Nativity (Dec 17, 2018)</a></span></span></li></ul></li><li><p class="said"><small>Question</small>Now light the first candle, for the first week. Tap it!</p><ul class="cites"><li><span class="mk ok">Matched</span><span><q>One candle is lit each week on Sunday.</q> <span class="mk cu">Family custom</span><span class="who">Fr Ernesto Obregon · <a href="https://silouanthompson.net/2010/11/248/" rel="noopener" target="_blank">Fr Ernesto Obregon (Orthodox), via silouanthompson.net (2010)</a></span></span></li><li><span class="mk ok">Matched</span><span><q>The Nativity Fast is a period that begins on November 15 and lasts until December 24.</q><span class="who">UGCC · <a href="https://ugcc.ua/en/data/nativity-fast-has-begun-what-are-the-rules-and-teachings-of-the-church-1286/" rel="noopener" target="_blank">Ukrainian Greek Catholic Church: Nativity Fast has begun (Nov 16, 2024)</a></span></span></li></ul></li><li><p class="said"><small>Said</small>What do we do in a fast? We pray more. Our family eats simpler food. And we give to people in need. The Catechism names all three: fasting, prayer, and almsgiving. Almsgiving means giving to the poor.</p><ul class="cites"><li><span class="mk ok">Matched</span><span><q>Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving,</q><span class="who">CCC 1434 · <a href="https://www.vatican.va/archive/ENG0015/__P4B.HTM" rel="noopener" target="_blank">Catechism of the Catholic Church, 1434</a></span></span></li><li><span class="mk ok">Matched</span><span><q>ensures the times of ascesis and penance which prepare us for the liturgical feasts</q><span class="who">CCC 2043 · <a href="https://www.vatican.va/archive/ENG0015/__P75.HTM" rel="noopener" target="_blank">Catechism of the Catholic Church, 2043</a></span></span></li><li><span class="mk no">Not checked yet</span><span><q>Fasting takes hold of the entire being: the body through restraint in food and drink, and the soul through restraint of the passions.</q><span class="who">Christ – Our Pascha 786 · <a href="https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" rel="noopener" target="_blank">Christ – Our Pascha: Catechism of the Ukrainian Catholic Church</a></span></span></li><li><span class="mk ok">Matched</span><span><q>the faithful are required to abstain from meat on all Wednesdays and Fridays.</q><span class="who">UGCC · <a href="https://ugcc.ua/en/data/nativity-fast-has-begun-what-are-the-rules-and-teachings-of-the-church-1286/" rel="noopener" target="_blank">Ukrainian Greek Catholic Church: Nativity Fast has begun (Nov 16, 2024)</a></span></span></li><li><span class="mk ok">Matched</span><span><q>Children under 14 and adults over 60</q> are among those excused from the fasting rules<span class="who">UGCC · <a href="https://ugcc.ua/en/data/nativity-fast-has-begun-what-are-the-rules-and-teachings-of-the-church-1286/" rel="noopener" target="_blank">Ukrainian Greek Catholic Church: Nativity Fast has begun (Nov 16, 2024)</a></span></span></li></ul></li><li><p class="said"><small>Question</small>Now you&#x27;re the teacher! Your class wants to know what we do in Philip&#x27;s Fast. Which sentence goes on the board? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.</p><ul class="cites"><li><span class="mk ok">Matched</span><span><q>Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving,</q><span class="who">CCC 1434 · <a href="https://www.vatican.va/archive/ENG0015/__P4B.HTM" rel="noopener" target="_blank">Catechism of the Catholic Church, 1434</a></span></span></li></ul></li></ol>
+  <ul class="notes"><li>The wreath is a family custom, not part of the Church&#x27;s services. Families use six candles (Our Sunday Visitor, Legacy Icons) or seven (Fr Obregon), in different colors.</li><li>On the old (Julian) calendar the fast runs from November 28 to January 6 (Wikipedia, Nativity Fast).</li><li>Children under 14 are excused from the UGCC&#x27;s fasting rules (UGCC page); &quot;simpler food&quot; here is a family choice.</li></ul>
+</div></section>
+
+<section class="band alt"><div class="wrap three">
+  <div>
+    <h2>The kinds of question</h2>
+    <ul class="kinds">
+      <li><b>tap</b><span>Touch the thing in the room: "light the first candle".</span></li>
+      <li><b>quiz</b><span>Pick a card. The cards light up as the voice reads them.</span></li>
+      <li><b>build</b><span>Put the pieces in, one at a time. A wrong piece wiggles and says why.</span></li>
+      <li><b>teach</b><span>You're the teacher: the right sentence is chalked on the class board.</span></li>
+      <li><b class="g">recap</b><span>At the end, every question comes back, and the answers stay on screen.</span></li>
+    </ul>
+    <p class="note">Wrong answers just wiggle and wait. Watching straight through (and the video) answers each one by itself.</p>
+  </div>
+  <div>
+    <h2>Pose frames</h2>
+    <table class="poses">
+      <tr><td>1</td><td>stand</td></tr>
+      <tr><td>2, 3</td><td>walk (two steps)</td></tr>
+      <tr><td>4</td><td>kneel</td></tr>
+      <tr><td>5</td><td>sit</td></tr>
+      <tr><td>6</td><td>wave</td></tr>
+      <tr><td>7</td><td>reach</td></tr>
+      <tr><td>8</td><td>peek</td></tr>
+      <tr><td>9</td><td>hold (green #00FF00 hand voxel)</td></tr>
+      <tr><td>10</td><td>point (new, for the host)</td></tr>
+    </table>
+    <p class="note">One &lt;body&gt;-poses.vox per character. A cue like <code>dad: point</code> picks the frame.</p>
+  </div>
+  <div>
+    <h2>Real pictures</h2>
+    <p class="note" style="margin-top:0">Icons, paintings and photos go on the wall, on the screen as a card, or on the board. Try one of yours here.</p>
+    <p><label class="pick">Try your own picture<input id="pic" type="file" accept="image/*"></label></p>
+    <p id="pic-msg" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>What's real here</h2>
+    <ul class="real">
+      <li><span class="k code">code</span><span>The prayer corner, the class board, the picture frame, the lights and every camera move are shared with the Advent lesson. The six-candle wreath is new (<code>candles: 7</code> gives seven).</span></li>
+      <li><span class="k you">yours</span><span>The grey people stand in for your host, child and class: your pose files would replace them.</span></li>
+      <li><span class="k you">yours</span><span>No voice yet: beeps and captions stand in until the computer voice is made. Record any section and only that section changes.</span></li>
+      <li><span class="k you">yours</span><span>All the wording is my placeholder, for you to rewrite. Only the quotation is fixed.</span></li>
+      <li><span class="k you">yours</span><span>"Your picture" marks where a real picture goes.</span></li>
+    </ul>
+    <h2>How big it is</h2>
+    <table>
+      <tr><td>This lesson's file (staging, cues, word timings)</td><td id="sz-lesson">–</td></tr>
+      <tr><td>The voice for it, as 48 kbps AAC</td><td id="sz-voice" class="big">–</td></tr>
+      <tr><td>The same <span id="sz-dur">0:51</span> as a 720p video</td><td id="sz-video">–</td></tr>
+      <tr><td>Player and three.js</td><td>shared</td></tr>
+    </table>
+    <p class="note">Forty lessons of about five minutes come to roughly 70 MB of voice, against several GB of video.</p>
+  </div>
+  <div>
+    <h2>The lesson file</h2>
+    <pre id="yml"># A three.js lesson in the Advent sample&#x27;s format (../lesson.yml), plus `sources:` and per-section `cites:` for the
+# parents&#x27; Sources view. SAMPLE: the script and question wording are placeholders (Claude&#x27;s), the voice is beeps until
+# the computer voice is made, the people are grey stand-ins for his &lt;body&gt;-poses.vox files, and the pictures are
+# &quot;your picture&quot; cards.
+title: What Is Philip&#x27;s Fast?
+slug: what-is-philips-fast
+kicker: A Catechism lesson for the Nativity Fast
+sample: true
+voice: { tts: kokoro, speaker: am_michael }
+
+images:
+  nativity: { file: images/nativity.jpg, credit: Your picture }
+  philip: { file: images/philip.jpg, credit: Your picture }
+
+# Where every quotation comes from. kind: catechism, church (an official Church page), article (a Catholic or Orthodox
+# writer, for customs only). file: a copy kept on his Mac (Christ – Our Pascha, made with pdftotext).
+sources:
+  - id: cop
+    kind: catechism
+    label: &quot;Christ – Our Pascha: Catechism of the Ukrainian Catholic Church&quot;
+    file: sources-local/ugcc-catechism.txt
+    url: https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf
+  - { id: ccc-1203, kind: catechism, label: &quot;Catechism of the Catholic Church, 1203&quot;, url: &quot;https://www.vatican.va/archive/ENG0015/__P3C.HTM&quot; }
+  - { id: ccc-1434, kind: catechism, label: &quot;Catechism of the Catholic Church, 1434&quot;, url: &quot;https://www.vatican.va/archive/ENG0015/__P4B.HTM&quot; }
+  - { id: ccc-2043, kind: catechism, label: &quot;Catechism of the Catholic Church, 2043&quot;, url: &quot;https://www.vatican.va/archive/ENG0015/__P75.HTM&quot; }
+  - id: ugcc-fast
+    kind: church
+    label: &quot;Ukrainian Greek Catholic Church: Nativity Fast has begun (Nov 16, 2024)&quot;
+    url: https://ugcc.ua/en/data/nativity-fast-has-begun-what-are-the-rules-and-teachings-of-the-church-1286/
+  - { id: usccb-advent, kind: church, label: &quot;USCCB: What is Advent?&quot;, url: &quot;https://www.usccb.org/prayer-worship/liturgical-year/advent&quot; }
+  - id: osv
+    kind: article
+    label: &quot;Our Sunday Visitor: How Byzantine Catholics prepare for the Nativity (Dec 17, 2018)&quot;
+    url: https://www.oursundayvisitor.com/how-byzantine-catholics-prepare-for-the-nativity-and-theophany/
+  - { id: legacy, kind: article, label: &quot;Legacy Icons: The Orthodox Advent wreath (Oct 2024)&quot;, url: &quot;https://legacyicons.com/blog/the-orthodox-advent-wreath&quot; }
+  - { id: obregon, kind: article, label: &quot;Fr Ernesto Obregon (Orthodox), via silouanthompson.net (2010)&quot;, url: &quot;https://silouanthompson.net/2010/11/248/&quot; }
+  - { id: wiki, kind: article, label: &quot;Wikipedia: Nativity Fast&quot;, url: &quot;https://en.wikipedia.org/wiki/Nativity_Fast&quot; }
+
+stage:
+  set: prayer-corner
+  cast:
+    dad: { body: man-beard, mark: lectern-side, standin: true }
+    kid: { body: child, mark: rug, standin: true }
+    s1:  { body: child-girl, mark: class-a, pose: sit, hidden: true, standin: true }
+    s2:  { body: child, mark: class-b, pose: sit, hidden: true, standin: true }
+  props:
+    wreath: { kit: fast-wreath, mark: table, start: empty, candles: 6 }   # candles: 7 if the family uses seven
+    star:   { kit: night-star, mark: window, hidden: true }
+    icon:   { kit: picture-frame, mark: icon, image: nativity }
+    board:  { kit: chalkboard, mark: board, title: &quot;Philip&#x27;s Fast&quot; }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead
+    say: Christmas is coming! In the East, Byzantine Catholics get ready with a fast. Their catechism says why.
+    cites:
+      - { source: cop, cite: &quot;Christ – Our Pascha 175&quot;, text: &quot;During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ&quot;, checked: &quot;no: needs the Mac check&quot; }
+      - { source: ccc-1203, cite: &quot;CCC 1203&quot;, text: &quot;and the Byzantine, Alexandrian or Coptic, Syriac, Armenian, Maronite and Chaldean rites&quot;, checked: &quot;vatican.va, Dec 7&quot; }
+    cues:
+      - { at: 0, camera: dad, card: none }
+      - { at: catechism, dad: point }
+
+  - id: quote
+    say: During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ.
+    quote: { cite: &quot;Christ – Our Pascha 175&quot;, highlight: prepares us }
+    cites:
+      - { source: cop, cite: &quot;Christ – Our Pascha 175&quot;, text: &quot;During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ&quot;, checked: &quot;no: needs the Mac check&quot; }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: name
+    say: &gt;-
+      It&#x27;s called Philip&#x27;s Fast. The feast of Saint Philip the Apostle is on November fourteenth, and the fast
+      starts the very next day.
+    cites:
+      - { source: osv, cite: &quot;Our Sunday Visitor&quot;, text: &quot;the feast of St. Philip on the Byzantine calendar, Nov. 14&quot;, checked: &quot;web reader, Dec 7&quot; }
+      - { source: ugcc-fast, cite: &quot;UGCC&quot;, text: &quot;The Nativity Fast is a period that begins on November 15 and lasts until December 24.&quot;, checked: &quot;web reader, Dec 7&quot; }
+    cues:
+      - { at: 0, camera: wide }
+      - { at: Saint Philip, card: { image: philip, caption: Saint Philip the Apostle } }
+      - { at: very next day, card: none }
+
+  # 1. quiz
+  - id: why-name
+    say: &gt;-
+      So, why is it called Philip&#x27;s Fast? Saint Philip made the first wreath. It starts right after Saint Philip&#x27;s
+      feast. Or, Saint Philip was born at Christmas?
+    ask:
+      choose:
+        - { text: Saint Philip made the first wreath., say: made the first wreath }
+        - { text: &quot;It starts right after Saint Philip&#x27;s feast.&quot;, say: starts right after }
+        - { text: Saint Philip was born at Christmas., say: was born at Christmas }
+      answer: 2
+      recap: { say: &quot;Why is it called Philip&#x27;s Fast?&quot; }
+    cites:
+      - { source: osv, cite: &quot;Our Sunday Visitor&quot;, text: &quot;the feast of St. Philip on the Byzantine calendar, Nov. 14&quot;, checked: &quot;web reader, Dec 7&quot; }
+      - { source: wiki, cite: &quot;Wikipedia&quot;, text: &quot;as it traditionally begins on the day following the Feast of&quot;, checked: &quot;web reader, Dec 7&quot; }
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+
+  - id: long
+    say: &gt;-
+      Philip&#x27;s Fast lasts forty days, from November fifteenth all the way to Christmas Eve. That&#x27;s longer than Advent
+      in the West, which has four Sundays. Some families keep a wreath at home, with six candles, one for each week.
+    cites:
+      - { source: ugcc-fast, cite: &quot;UGCC&quot;, text: &quot;The Nativity Fast is a period that begins on November 15 and lasts until December 24.&quot;, checked: &quot;web reader, Dec 7&quot; }
+      - { source: usccb-advent, cite: &quot;USCCB&quot;, text: &quot;the season encompassing the four Sundays (and weekdays) leading up to the celebration of Christmas.&quot;, checked: &quot;web reader, Dec 7&quot; }
+      - { source: osv, cite: &quot;Our Sunday Visitor&quot;, text: &quot;In another crossover of traditions, he and his family keep an Advent wreath in their home, but with six candles.&quot;, checked: &quot;web reader, Dec 7&quot;, custom: true }
+      - { source: legacy, cite: &quot;Legacy Icons&quot;, text: &quot;red for the Nativity Fast, and one blue candle for the Entry of the Theotokos&quot;, checked: &quot;web reader, Dec 7&quot;, custom: true }
+      - { source: obregon, cite: &quot;Fr Ernesto Obregon&quot;, text: &quot;There should be space enough for seven candles (one for each week of Advent).&quot;, checked: &quot;web reader, Dec 7&quot;, custom: true }
+    cues:
+      - { at: 0, camera: wreath }
+      - { at: Christmas Eve, show: star }
+      - { at: four Sundays, camera: wide }
+      - { at: Some families, camera: wreath, kid: { walk: table-front } }
+
+  # 2. build: one candle for each week
+  - id: build
+    say: Let&#x27;s build our wreath! Put on one candle for each week of the fast.
+    ask:
+      build:
+        - { slot: wreath.candle1, takes: candle, label: Week 1 }
+        - { slot: wreath.candle2, takes: candle, label: Week 2 }
+        - { slot: wreath.candle3, takes: candle, label: Week 3 }
+        - { slot: wreath.candle4, takes: candle, label: Week 4 }
+        - { slot: wreath.candle5, takes: candle, label: Week 5 }
+        - { slot: wreath.candle6, takes: candle, label: Week 6 }
+      tray:
+        candle: { text: Candle }
+      gap: 1.0
+      recap:
+        say: About how many weeks does Philip&#x27;s Fast last? Four, six, or ten?
+        choose: [{ text: About 4 weeks, say: four }, { text: About 6 weeks, say: six }, { text: About 10 weeks, say: ten }]
+        answer: 2
+    cites:
+      - { source: osv, cite: &quot;Our Sunday Visitor&quot;, text: &quot;a six-week period of fasting similar to Lent&quot;, checked: &quot;web reader, Dec 7&quot; }
+    cues:
+      - { at: 0, camera: wreath }
+      - { at: one candle, camera: wreath-close }
+
+  # 3. tap: light the first candle
+  - id: light-candle
+    say: Now light the first candle, for the first week. Tap it!
+    ask:
+      tap: wreath.candle1
+      q: Light the first candle.
+      hint: 4
+      auto: 1.6
+      hold: 3.5
+      then: { light: wreath.candle1 }
+      recap:
+        say: How many days is Philip&#x27;s Fast? Four, forty, or a hundred?
+        choose: [{ text: 4 days, say: four }, { text: 40 days, say: forty }, { text: 100 days, say: a hundred }]
+        answer: 2
+    cites:
+      - { source: obregon, cite: &quot;Fr Ernesto Obregon&quot;, text: &quot;One candle is lit each week on Sunday.&quot;, checked: &quot;web reader, Dec 7&quot;, custom: true }
+      - { source: ugcc-fast, cite: &quot;UGCC&quot;, text: &quot;The Nativity Fast is a period that begins on November 15 and lasts until December 24.&quot;, checked: &quot;web reader, Dec 7&quot; }
+    cues:
+      - { at: 0, camera: wreath-close, kid: reach }
+
+  - id: lit
+    say: You lit it! One candle for the first week. Each week, families light one more.
+    cues:
+      - { at: 0, camera: wreath, dad: wave, kid: stand }
+
+  - id: what
+    say: &gt;-
+      What do we do in a fast? We pray more. Our family eats simpler food. And we give to people in need. The
+      Catechism names all three: fasting, prayer, and almsgiving. Almsgiving means giving to the poor.
+    cites:
+      - { source: ccc-1434, cite: &quot;CCC 1434&quot;, text: &quot;Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving,&quot;, checked: &quot;vatican.va, Dec 7&quot; }
+      - { source: ccc-2043, cite: &quot;CCC 2043&quot;, text: &quot;ensures the times of ascesis and penance which prepare us for the liturgical feasts&quot;, checked: &quot;vatican.va, Dec 7&quot; }
+      - { source: cop, cite: &quot;Christ – Our Pascha 786&quot;, text: &quot;Fasting takes hold of the entire being: the body through restraint in food and drink, and the soul through restraint of the passions.&quot;, checked: &quot;no: needs the Mac check&quot; }
+      - { source: ugcc-fast, cite: &quot;UGCC&quot;, text: &quot;the faithful are required to abstain from meat on all Wednesdays and Fridays.&quot;, checked: &quot;web reader, Dec 7&quot; }
+      - { source: ugcc-fast, cite: &quot;UGCC&quot;, text: &quot;Children under 14 and adults over 60&quot;, checked: &quot;web reader, Dec 7&quot;, note: &quot;are among those excused from the fasting rules&quot; }
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+      - { at: pray more, kid: kneel }
+      - { at: simpler food, kid: stand }
+      - { at: give to people, kid: reach }
+      - { at: The Catechism, dad: point, kid: stand }
+
+  # 4. teach: the child is the teacher
+  - id: teach
+    say: &gt;-
+      Now you&#x27;re the teacher! Your class wants to know what we do in Philip&#x27;s Fast. Which sentence goes on the board?
+      We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.
+    ask:
+      choose:
+        - { text: &quot;We pray, fast and give, to get ready for Jesus.&quot;, say: we pray fast and give }
+        - { text: We eat lots of sweets., say: we eat lots of sweets }
+        - { text: We wait for Saint Philip to visit., say: we wait for Saint Philip }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: &quot;What do we do in Philip&#x27;s Fast?&quot; }
+    cites:
+      - { source: ccc-1434, cite: &quot;CCC 1434&quot;, text: &quot;Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving,&quot;, checked: &quot;vatican.va, Dec 7&quot; }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You&#x27;re a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let&#x27;s remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Keep praying, fasting and giving, and get ready for Christmas. See you next week!
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+# For parents, beside the quotes: what isn&#x27;t in either catechism, and where families differ.
+notes:
+  - The wreath is a family custom, not part of the Church&#x27;s services. Families use six candles (Our Sunday Visitor, Legacy Icons) or seven (Fr Obregon), in different colors.
+  - On the old (Julian) calendar the fast runs from November 28 to January 6 (Wikipedia, Nativity Fast).
+  - Children under 14 are excused from the UGCC&#x27;s fasting rules (UGCC page); &quot;simpler food&quot; here is a family choice.
+</pre>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap ex">
+  <div>
+    <h2>Save it as a video</h2>
+    <p>For a TV, a USB stick or a DVD. The lesson plays straight through (each question answers itself), and this browser draws it frame by frame into a 1280×720 MP4 with the sound. It takes about a minute in Chrome or Edge on a computer.</p>
+    <div class="row">
+      <button id="export" class="btn" type="button">Make the MP4</button>
+      <button id="ex-cancel" class="btn ghost" type="button" hidden>Stop</button>
+      <button id="ex-save" class="btn" type="button" hidden>Save MP4</button>
+    </div>
+    <progress id="ex-bar" max="1" value="0"></progress>
+    <p id="ex-msg" aria-live="polite"></p>
+  </div>
+  <video id="ex-video" controls playsinline hidden></video>
+</div></section>
+
+<script type="application/json" id="lesson-data">{"title":"What Is Philip's Fast?","slug":"what-is-philips-fast","kicker":"A Catechism lesson for the Nativity Fast","sample":true,"voice":{"tts":"kokoro","speaker":"am_michael"},"images":{"nativity":{"file":"images/nativity.jpg","credit":"Your picture"},"philip":{"file":"images/philip.jpg","credit":"Your picture"}},"sources":[{"id":"cop","kind":"catechism","label":"Christ \u2013 Our Pascha: Catechism of the Ukrainian Catholic Church","file":"sources-local/ugcc-catechism.txt","url":"https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"},{"id":"ccc-1203","kind":"catechism","label":"Catechism of the Catholic Church, 1203","url":"https://www.vatican.va/archive/ENG0015/__P3C.HTM"},{"id":"ccc-1434","kind":"catechism","label":"Catechism of the Catholic Church, 1434","url":"https://www.vatican.va/archive/ENG0015/__P4B.HTM"},{"id":"ccc-2043","kind":"catechism","label":"Catechism of the Catholic Church, 2043","url":"https://www.vatican.va/archive/ENG0015/__P75.HTM"},{"id":"ugcc-fast","kind":"church","label":"Ukrainian Greek Catholic Church: Nativity Fast has begun (Nov 16, 2024)","url":"https://ugcc.ua/en/data/nativity-fast-has-begun-what-are-the-rules-and-teachings-of-the-church-1286/"},{"id":"usccb-advent","kind":"church","label":"USCCB: What is Advent?","url":"https://www.usccb.org/prayer-worship/liturgical-year/advent"},{"id":"osv","kind":"article","label":"Our Sunday Visitor: How Byzantine Catholics prepare for the Nativity (Dec 17, 2018)","url":"https://www.oursundayvisitor.com/how-byzantine-catholics-prepare-for-the-nativity-and-theophany/"},{"id":"legacy","kind":"article","label":"Legacy Icons: The Orthodox Advent wreath (Oct 2024)","url":"https://legacyicons.com/blog/the-orthodox-advent-wreath"},{"id":"obregon","kind":"article","label":"Fr Ernesto Obregon (Orthodox), via silouanthompson.net (2010)","url":"https://silouanthompson.net/2010/11/248/"},{"id":"wiki","kind":"article","label":"Wikipedia: Nativity Fast","url":"https://en.wikipedia.org/wiki/Nativity_Fast"}],"stage":{"set":"prayer-corner","cast":{"dad":{"body":"man-beard","mark":"lectern-side","standin":true},"kid":{"body":"child","mark":"rug","standin":true},"s1":{"body":"child-girl","mark":"class-a","pose":"sit","hidden":true,"standin":true},"s2":{"body":"child","mark":"class-b","pose":"sit","hidden":true,"standin":true}},"props":{"wreath":{"kit":"fast-wreath","mark":"table","start":"empty","candles":6},"star":{"kit":"night-star","mark":"window","hidden":true},"icon":{"kit":"picture-frame","mark":"icon","image":"nativity"},"board":{"kit":"chalkboard","mark":"board","title":"Philip's Fast"}}},"sections":[{"id":"title","hold":3.2,"cues":[{"at":0,"camera":"wide","card":"title"}]},{"id":"lead","say":"Christmas is coming! In the East, Byzantine Catholics get ready with a fast. Their catechism says why.","cites":[{"source":"cop","cite":"Christ \u2013 Our Pascha 175","text":"During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ","checked":"no: needs the Mac check"},{"source":"ccc-1203","cite":"CCC 1203","text":"and the Byzantine, Alexandrian or Coptic, Syriac, Armenian, Maronite and Chaldean rites","checked":"vatican.va, Dec 7"}],"cues":[{"at":0,"camera":"dad","card":"none"},{"at":"catechism","dad":"point"}],"words":[[0.35,0.87,"Christmas"],[0.915,1.145,"is"],[1.165,1.561,"coming!"],[2.095,2.325,"In"],[2.345,2.616,"the"],[2.64,2.953,"East,"],[3.26,3.78,"Byzantine"],[3.825,4.345,"Catholics"],[4.39,4.661,"get"],[4.685,5.039,"ready"],[5.07,5.383,"with"],[5.41,5.599,"a"],[5.615,5.928,"fast."],[6.455,6.809,"Their"],[6.84,7.36,"catechism"],[7.405,7.718,"says"],[7.745,8.016,"why."]]},{"id":"quote","say":"During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ.","quote":{"cite":"Christ \u2013 Our Pascha 175","highlight":"prepares us"},"cites":[{"source":"cop","cite":"Christ \u2013 Our Pascha 175","text":"During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ","checked":"no: needs the Mac check"}],"cues":[{"at":0,"camera":"lectern","card":"quote","dad":"stand"},{"at":"end","card":"none"}],"words":[[0.35,0.79,"During"],[0.828,1.129,"the"],[1.156,1.595,"course"],[1.633,1.889,"of"],[1.911,2.259,"this"],[2.289,2.636,"Fast,"],[2.947,3.248,"the"],[3.274,3.714,"Church"],[3.752,4.284,"prepares"],[4.33,4.586,"us"],[4.608,4.909,"for"],[4.936,5.237,"the"],[5.263,5.795,"luminous"],[5.841,6.235,"feast"],[6.269,6.524,"of"],[6.547,6.848,"the"],[6.874,7.406,"Nativity"],[7.452,7.708,"of"],[7.73,8.17,"Christ."]]},{"id":"name","say":"It's called Philip's Fast. The feast of Saint Philip the Apostle is on November fourteenth, and the fast starts the very next day.","cites":[{"source":"osv","cite":"Our Sunday Visitor","text":"the feast of St. Philip on the Byzantine calendar, Nov. 14","checked":"web reader, Dec 7"},{"source":"ugcc-fast","cite":"UGCC","text":"The Nativity Fast is a period that begins on November 15 and lasts until December 24.","checked":"web reader, Dec 7"}],"cues":[{"at":0,"camera":"wide"},{"at":"Saint Philip","card":{"image":"philip","caption":"Saint Philip the Apostle"}},{"at":"very next day","card":"none"}],"words":[[0.35,0.663,"It's"],[0.69,1.086,"called"],[1.12,1.598,"Philip's"],[1.64,1.953,"Fast."],[2.48,2.751,"The"],[2.775,3.129,"feast"],[3.16,3.39,"of"],[3.41,3.764,"Saint"],[3.795,4.191,"Philip"],[4.225,4.496,"the"],[4.52,4.957,"Apostle"],[4.995,5.225,"is"],[5.245,5.475,"on"],[5.495,5.973,"November"],[6.015,6.576,"fourteenth,"],[6.905,7.176,"and"],[7.2,7.471,"the"],[7.495,7.808,"fast"],[7.835,8.231,"starts"],[8.265,8.536,"the"],[8.56,8.873,"very"],[8.9,9.213,"next"],[9.24,9.511,"day."]]},{"id":"why-name","say":"So, why is it called Philip's Fast? Saint Philip made the first wreath. It starts right after Saint Philip's feast. Or, Saint Philip was born at Christmas?","ask":{"choose":[{"text":"Saint Philip made the first wreath.","say":"made the first wreath"},{"text":"It starts right after Saint Philip's feast.","say":"starts right after"},{"text":"Saint Philip was born at Christmas.","say":"was born at Christmas"}],"answer":2,"recap":{"say":"Why is it called Philip's Fast?","words":[[0.35,0.621,"Why"],[0.645,0.875,"is"],[0.895,1.125,"it"],[1.145,1.541,"called"],[1.575,2.053,"Philip's"],[2.095,2.408,"Fast?"]]}},"cites":[{"source":"osv","cite":"Our Sunday Visitor","text":"the feast of St. Philip on the Byzantine calendar, Nov. 14","checked":"web reader, Dec 7"},{"source":"wiki","cite":"Wikipedia","text":"as it traditionally begins on the day following the Feast of","checked":"web reader, Dec 7"}],"cues":[{"at":0,"camera":"wide","kid":"stand"}],"words":[[0.35,0.58,"So,"],[0.88,1.151,"why"],[1.175,1.405,"is"],[1.425,1.655,"it"],[1.675,2.071,"called"],[2.105,2.583,"Philip's"],[2.625,2.938,"Fast?"],[3.465,3.819,"Saint"],[3.85,4.246,"Philip"],[4.28,4.593,"made"],[4.62,4.891,"the"],[4.915,5.269,"first"],[5.3,5.696,"wreath."],[6.23,6.46,"It"],[6.48,6.876,"starts"],[6.91,7.264,"right"],[7.295,7.649,"after"],[7.68,8.034,"Saint"],[8.065,8.543,"Philip's"],[8.585,8.939,"feast."],[9.47,9.7,"Or,"],[10.0,10.354,"Saint"],[10.385,10.781,"Philip"],[10.815,11.086,"was"],[11.11,11.423,"born"],[11.45,11.68,"at"],[11.7,12.22,"Christmas?"]]},{"id":"long","say":"Philip's Fast lasts forty days, from November fifteenth all the way to Christmas Eve. That's longer than Advent in the West, which has four Sundays. Some families keep a wreath at home, with six candles, one for each week.","cites":[{"source":"ugcc-fast","cite":"UGCC","text":"The Nativity Fast is a period that begins on November 15 and lasts until December 24.","checked":"web reader, Dec 7"},{"source":"usccb-advent","cite":"USCCB","text":"the season encompassing the four Sundays (and weekdays) leading up to the celebration of Christmas.","checked":"web reader, Dec 7"},{"source":"osv","cite":"Our Sunday Visitor","text":"In another crossover of traditions, he and his family keep an Advent wreath in their home, but with six candles.","checked":"web reader, Dec 7","custom":true},{"source":"legacy","cite":"Legacy Icons","text":"red for the Nativity Fast, and one blue candle for the Entry of the Theotokos","checked":"web reader, Dec 7","custom":true},{"source":"obregon","cite":"Fr Ernesto Obregon","text":"There should be space enough for seven candles (one for each week of Advent).","checked":"web reader, Dec 7","custom":true}],"cues":[{"at":0,"camera":"wreath"},{"at":"Christmas Eve","show":"star"},{"at":"four Sundays","camera":"wide"},{"at":"Some families","camera":"wreath","kid":{"walk":"table-front"}}],"words":[[0.35,0.828,"Philip's"],[0.87,1.183,"Fast"],[1.21,1.564,"lasts"],[1.595,1.949,"forty"],[1.98,2.293,"days,"],[2.6,2.913,"from"],[2.94,3.418,"November"],[3.46,3.98,"fifteenth"],[4.025,4.296,"all"],[4.32,4.591,"the"],[4.615,4.886,"way"],[4.91,5.14,"to"],[5.16,5.68,"Christmas"],[5.725,5.996,"Eve."],[6.52,6.916,"That's"],[6.95,7.346,"longer"],[7.38,7.693,"than"],[7.72,8.116,"Advent"],[8.15,8.38,"in"],[8.4,8.671,"the"],[8.695,9.008,"West,"],[9.315,9.669,"which"],[9.7,9.971,"has"],[9.995,10.308,"four"],[10.335,10.772,"Sundays."],[11.31,11.623,"Some"],[11.65,12.128,"families"],[12.17,12.483,"keep"],[12.51,12.699,"a"],[12.715,13.111,"wreath"],[13.145,13.375,"at"],[13.395,13.708,"home,"],[14.015,14.328,"with"],[14.355,14.626,"six"],[14.65,15.087,"candles,"],[15.405,15.676,"one"],[15.7,15.971,"for"],[15.995,16.308,"each"],[16.335,16.648,"week."]]},{"id":"build","say":"Let's build our wreath! Put on one candle for each week of the fast.","ask":{"build":[{"slot":"wreath.candle1","takes":"candle","label":"Week 1"},{"slot":"wreath.candle2","takes":"candle","label":"Week 2"},{"slot":"wreath.candle3","takes":"candle","label":"Week 3"},{"slot":"wreath.candle4","takes":"candle","label":"Week 4"},{"slot":"wreath.candle5","takes":"candle","label":"Week 5"},{"slot":"wreath.candle6","takes":"candle","label":"Week 6"}],"tray":{"candle":{"text":"Candle"}},"gap":1.0,"recap":{"say":"About how many weeks does Philip's Fast last? Four, six, or ten?","choose":[{"text":"About 4 weeks","say":"four"},{"text":"About 6 weeks","say":"six"},{"text":"About 10 weeks","say":"ten"}],"answer":2,"words":[[0.35,0.704,"About"],[0.735,1.006,"how"],[1.03,1.343,"many"],[1.37,1.724,"weeks"],[1.755,2.068,"does"],[2.095,2.573,"Philip's"],[2.615,2.928,"Fast"],[2.955,3.268,"last?"],[3.795,4.108,"Four,"],[4.415,4.686,"six,"],[4.99,5.22,"or"],[5.24,5.511,"ten?"]]}},"cites":[{"source":"osv","cite":"Our Sunday Visitor","text":"a six-week period of fasting similar to Lent","checked":"web reader, Dec 7"}],"cues":[{"at":0,"camera":"wreath"},{"at":"one candle","camera":"wreath-close"}],"words":[[0.35,0.704,"Let's"],[0.735,1.089,"build"],[1.12,1.391,"our"],[1.415,1.811,"wreath!"],[2.345,2.616,"Put"],[2.64,2.87,"on"],[2.89,3.161,"one"],[3.185,3.581,"candle"],[3.615,3.886,"for"],[3.91,4.223,"each"],[4.25,4.563,"week"],[4.59,4.82,"of"],[4.84,5.111,"the"],[5.135,5.448,"fast."]]},{"id":"light-candle","say":"Now light the first candle, for the first week. Tap it!","ask":{"tap":"wreath.candle1","q":"Light the first candle.","hint":4,"auto":1.6,"hold":3.5,"then":{"light":"wreath.candle1"},"recap":{"say":"How many days is Philip's Fast? Four, forty, or a hundred?","choose":[{"text":"4 days","say":"four"},{"text":"40 days","say":"forty"},{"text":"100 days","say":"a hundred"}],"answer":2,"words":[[0.35,0.621,"How"],[0.645,0.958,"many"],[0.985,1.298,"days"],[1.325,1.555,"is"],[1.575,2.053,"Philip's"],[2.095,2.408,"Fast?"],[2.935,3.248,"Four,"],[3.555,3.909,"forty,"],[4.22,4.45,"or"],[4.47,4.659,"a"],[4.675,5.112,"hundred?"]]}},"cites":[{"source":"obregon","cite":"Fr Ernesto Obregon","text":"One candle is lit each week on Sunday.","checked":"web reader, Dec 7","custom":true},{"source":"ugcc-fast","cite":"UGCC","text":"The Nativity Fast is a period that begins on November 15 and lasts until December 24.","checked":"web reader, Dec 7"}],"cues":[{"at":0,"camera":"wreath-close","kid":"reach"}],"words":[[0.35,0.621,"Now"],[0.645,0.999,"light"],[1.03,1.301,"the"],[1.325,1.679,"first"],[1.71,2.106,"candle,"],[2.42,2.691,"for"],[2.715,2.986,"the"],[3.01,3.364,"first"],[3.395,3.708,"week."],[4.235,4.506,"Tap"],[4.53,4.76,"it!"]]},{"id":"lit","say":"You lit it! One candle for the first week. Each week, families light one more.","cues":[{"at":0,"camera":"wreath","dad":"wave","kid":"stand"}],"words":[[0.35,0.621,"You"],[0.645,0.916,"lit"],[0.94,1.17,"it!"],[1.69,1.961,"One"],[1.985,2.381,"candle"],[2.415,2.686,"for"],[2.71,2.981,"the"],[3.005,3.359,"first"],[3.39,3.703,"week."],[4.23,4.543,"Each"],[4.57,4.883,"week,"],[5.19,5.668,"families"],[5.71,6.064,"light"],[6.095,6.366,"one"],[6.39,6.703,"more."]]},{"id":"what","say":"What do we do in a fast? We pray more. Our family eats simpler food. And we give to people in need. The Catechism names all three: fasting, prayer, and almsgiving. Almsgiving means giving to the poor.","cites":[{"source":"ccc-1434","cite":"CCC 1434","text":"Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving,","checked":"vatican.va, Dec 7"},{"source":"ccc-2043","cite":"CCC 2043","text":"ensures the times of ascesis and penance which prepare us for the liturgical feasts","checked":"vatican.va, Dec 7"},{"source":"cop","cite":"Christ \u2013 Our Pascha 786","text":"Fasting takes hold of the entire being: the body through restraint in food and drink, and the soul through restraint of the passions.","checked":"no: needs the Mac check"},{"source":"ugcc-fast","cite":"UGCC","text":"the faithful are required to abstain from meat on all Wednesdays and Fridays.","checked":"web reader, Dec 7"},{"source":"ugcc-fast","cite":"UGCC","text":"Children under 14 and adults over 60","checked":"web reader, Dec 7","note":"are among those excused from the fasting rules"}],"cues":[{"at":0,"camera":"wide","kid":"stand"},{"at":"pray more","kid":"kneel"},{"at":"simpler food","kid":"stand"},{"at":"give to people","kid":"reach"},{"at":"The Catechism","dad":"point","kid":"stand"}],"words":[[0.35,0.663,"What"],[0.69,0.92,"do"],[0.94,1.17,"we"],[1.19,1.42,"do"],[1.44,1.67,"in"],[1.69,1.879,"a"],[1.895,2.208,"fast?"],[2.735,2.965,"We"],[2.985,3.298,"pray"],[3.325,3.638,"more."],[4.165,4.436,"Our"],[4.46,4.856,"family"],[4.89,5.203,"eats"],[5.23,5.667,"simpler"],[5.705,6.018,"food."],[6.545,6.816,"And"],[6.84,7.07,"we"],[7.09,7.403,"give"],[7.43,7.66,"to"],[7.68,8.076,"people"],[8.11,8.34,"in"],[8.36,8.673,"need."],[9.2,9.471,"The"],[9.495,10.015,"Catechism"],[10.06,10.414,"names"],[10.445,10.716,"all"],[10.74,11.094,"three:"],[11.125,11.562,"fasting,"],[11.88,12.276,"prayer,"],[12.59,12.861,"and"],[12.885,13.446,"almsgiving."],[13.995,14.556,"Almsgiving"],[14.605,14.959,"means"],[14.99,15.386,"giving"],[15.42,15.65,"to"],[15.67,15.941,"the"],[15.965,16.278,"poor."]]},{"id":"teach","say":"Now you're the teacher! Your class wants to know what we do in Philip's Fast. Which sentence goes on the board? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.","ask":{"choose":[{"text":"We pray, fast and give, to get ready for Jesus.","say":"we pray fast and give"},{"text":"We eat lots of sweets.","say":"we eat lots of sweets"},{"text":"We wait for Saint Philip to visit.","say":"we wait for Saint Philip"}],"answer":1,"write":"board","hold":4.4,"then":{"kid":"reach","s1":"wave","s2":"wave"},"recap":{"say":"What do we do in Philip's Fast?","words":[[0.35,0.663,"What"],[0.69,0.92,"do"],[0.94,1.17,"we"],[1.19,1.42,"do"],[1.44,1.67,"in"],[1.69,2.168,"Philip's"],[2.21,2.523,"Fast?"]]}},"cites":[{"source":"ccc-1434","cite":"CCC 1434","text":"Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving,","checked":"vatican.va, Dec 7"}],"cues":[{"at":0,"camera":"class","show":["s1","s2"],"kid":{"walk":"board-side"},"dad":"stand"},{"at":"Which sentence","camera":"board"}],"words":[[0.35,0.621,"Now"],[0.645,1.041,"you're"],[1.075,1.346,"the"],[1.37,1.807,"teacher!"],[2.345,2.658,"Your"],[2.685,3.039,"class"],[3.07,3.424,"wants"],[3.455,3.685,"to"],[3.705,4.018,"know"],[4.045,4.358,"what"],[4.385,4.615,"we"],[4.635,4.865,"do"],[4.885,5.115,"in"],[5.135,5.613,"Philip's"],[5.655,5.968,"Fast."],[6.495,6.849,"Which"],[6.88,7.358,"sentence"],[7.4,7.713,"goes"],[7.74,7.97,"on"],[7.99,8.261,"the"],[8.285,8.639,"board?"],[9.17,9.4,"We"],[9.42,9.733,"pray,"],[10.04,10.353,"fast"],[10.38,10.651,"and"],[10.675,10.988,"give."],[11.515,11.745,"We"],[11.765,12.036,"eat"],[12.06,12.373,"lots"],[12.4,12.63,"of"],[12.65,13.046,"sweets."],[13.58,13.81,"Or,"],[14.11,14.34,"we"],[14.36,14.673,"wait"],[14.7,14.971,"for"],[14.995,15.349,"Saint"],[15.38,15.776,"Philip"],[15.81,16.04,"to"],[16.06,16.414,"visit."]]},{"id":"taught","say":"Your class learned it! You're a great teacher.","cues":[{"at":0,"camera":"class"}],"words":[[0.35,0.663,"Your"],[0.69,1.044,"class"],[1.075,1.512,"learned"],[1.55,1.78,"it!"],[2.3,2.696,"You're"],[2.73,2.919,"a"],[2.935,3.289,"great"],[3.32,3.757,"teacher."]]},{"id":"remember","say":"Let's remember! Four quick questions.","recap":"all","cues":[{"at":0,"camera":"wide","s1":"sit","s2":"sit","kid":"stand"}],"words":[[0.35,0.704,"Let's"],[0.735,1.213,"remember!"],[1.755,2.068,"Four"],[2.095,2.449,"quick"],[2.48,3.0,"questions."]]},{"id":"goodbye","say":"Great remembering! Keep praying, fasting and giving, and get ready for Christmas. See you next week!","cues":[{"at":0,"camera":"end","dad":"wave"}],"words":[[0.35,0.704,"Great"],[0.735,1.338,"remembering!"],[1.89,2.203,"Keep"],[2.23,2.667,"praying,"],[2.985,3.422,"fasting"],[3.46,3.731,"and"],[3.755,4.151,"giving,"],[4.465,4.736,"and"],[4.76,5.031,"get"],[5.055,5.409,"ready"],[5.44,5.711,"for"],[5.735,6.255,"Christmas."],[6.8,7.071,"See"],[7.095,7.366,"you"],[7.39,7.703,"next"],[7.73,8.043,"week!"]]}],"notes":["The wreath is a family custom, not part of the Church's services. Families use six candles (Our Sunday Visitor, Legacy Icons) or seven (Fr Obregon), in different colors.","On the old (Julian) calendar the fast runs from November 28 to January 6 (Wikipedia, Nativity Fast).","Children under 14 are excused from the UGCC's fasting rules (UGCC page); \"simpler food\" here is a family choice."]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Lesson core: turns a lesson file into a timeline, and the timeline into a three.js scene at any moment t.
+// Everything on screen is a pure function of t (plus `idle`, used only for flicker and breathing), so the player can
+// pause for a child's tap, seek anywhere, and the MP4 export can step frame by frame and get the same picture.
+// No DOM here: the same file runs in the browser and in node (headless tests). three.js r128 (Angelio's vendored copy).
+(function (root) {
+  "use strict";
+
+  // ───────── little helpers ─────────
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+
+  // ───────── 1. the timeline ─────────
+  // Sections play one after another. A section lasts as long as its voice (or `hold` seconds). A section with an
+  // `ask` plays its question, then waits for the child at `waitAt`; a right answer jumps the clock to `autoAt`, where
+  // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
+  // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
+  /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10 };
+  // The line shown with a question: its own `q:`, else the first sentence that asks something, else the last sentence.
+  const askLine = (say) => {
+    const ss = String(say || "").match(/[^.!?]+[.!?]+/g) || [String(say || "")];
+    return (ss.find((x) => x.includes("?")) || ss[ss.length - 1]).trim();
+  };
+
+  /** A section with `recap: all` is followed by every earlier question again (each ask's `recap:` block). */
+  function expand(lesson) {
+    const out = [], withRecap = lesson.sections.filter((s) => s.ask && s.ask.recap);
+    for (const s of lesson.sections) {
+      out.push(s);
+      if (s.recap !== "all") continue;
+      withRecap.forEach((q) => {
+        const r = q.ask.recap, own = q.ask.choose ? q.ask : {};
+        out.push({
+          id: `${q.id}-recap`, say: r.say, q: r.q, words: r.words, audio: r.audio, dur: r.dur, recapOf: q.id, cues: r.cues,
+          ask: { choose: r.choose || own.choose, answer: r.answer ?? own.answer, auto: r.auto ?? 1.4, hold: r.hold ?? 1.8 },
+        });
+      });
+    }
+    return out;
+  }
+
+  function compile(lesson) {
+    const sections = [], cues = [], asks = [];
+    const castNames = Object.keys((lesson.stage && lesson.stage.cast) || {});
+    let t = 0, recapAt = null;
+    for (const s of expand(lesson)) {
+      const words = (s.words || []).map(([a, b, w]) => [t + a, t + b, w]);
+      const lastWord = s.words && s.words.length ? s.words[s.words.length - 1][1] : 0;
+      const spoken = s.say ? Math.max(lastWord + 0.35, (s.dur || 0) + 0.1) : 0;
+      const A = s.ask;
+      const kind = !A ? null : A.tap ? "tap" : A.build ? "build" : A.write ? "teach" : "choose";
+      const n = kind === "build" ? A.build.length : 1;
+      const auto = A ? A.auto ?? 1.5 : 0, gap = A ? A.gap ?? 1.2 : 0;
+      const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? 0.5), s.hold ?? 0);
+      const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s, recapOf: s.recapOf };
+      if (s.recap === "all") recapAt = t;
+      if (A) {
+        const steps = [];
+        for (let i = 0; i < n; i++) {
+          const autoAt = Math.min(t + spoken + auto + i * gap, sec.t1 - 0.3);
+          steps.push({ i, id: `${s.id}#${i}`, section: s.id, waitAt: i ? autoAt - gap * 0.45 : t + spoken, autoAt });
+        }
+        const choices = (A.choose || []).map((c, i) => {
+          const o = typeof c === "string" ? { text: c } : { ...c };
+          o.right = i + 1 === A.answer; o.at = findAt(o.say || o.text, sec);
+          return o;
+        });
+        if ((kind === "choose" || kind === "teach") && !choices.some((c) => c.right)) throw new Error(`Question "${s.id}": answer must be a number from 1 to ${choices.length}.`);
+        const tray = kind === "build" ? Object.entries(A.tray).map(([id, p]) => ({ id, ...p })) : [];
+        const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
+          recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
+        sec.ask = a; asks.push(a);
+        if (A.sound !== "none") steps.forEach((st) => cues.push({ chime: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
+        if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
+        if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });
+        if (A.then) cues.push({ ...A.then, t: a.autoAt, from: s.id });
+      }
+      for (const c of s.cues || []) cues.push({ ...c, t: resolveAt(c.at, sec), from: s.id });
+      sections.push(sec);
+      t += dur;
+    }
+    for (const c of cues) for (const name of castNames) {
+      const v = c[name];
+      if (typeof v === "string" && !(v in POSES)) throw new Error(`"${name}: ${v}" in section "${c.from}": the poses are ${Object.keys(POSES).join(", ")}.`);
+    }
+    cues.sort((a, b) => a.t - b.t);
+    return { lesson, sections, cues, asks, duration: t, recapAt };
+  }
+
+  /** `at:` is seconds into the section, "end", or a phrase from the voice (its first word's time). */
+  function resolveAt(at, sec) {
+    if (at == null || at === 0 || at === "start") return sec.t0;
+    if (typeof at === "number") return sec.t0 + at;
+    if (at === "end") return sec.t1 - 0.05;
+    const found = findAt(at, sec);
+    if (found == null) throw new Error(`Section "${sec.id}": I can't find "${at}" in the voice.`);
+    return found;
+  }
+  function findAt(phrase, sec) {
+    const want = norm(phrase).split(" ").filter(Boolean);
+    const got = sec.words.map((w) => norm(w[2]));
+    for (let i = 0; want.length && i + want.length <= got.length; i++) {
+      if (want.every((w, j) => got[i + j] === w)) return sec.words[i][0];
+    }
+    return null;
+  }
+
+  // ───────── 2. the kit: a voxel sculptor ─────────
+  class Vox {
+    constructor() { this.m = new Map(); }
+    set(x, y, z, c) { this.m.set(`${x},${y},${z}`, [x, y, z, typeof c === "function" ? c(x, y, z) : c]); }
+    box(x0, y0, z0, x1, y1, z1, c) { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) this.set(x, y, z, c); }
+    mesh(THREE, size, opts = {}) {
+      const list = [...this.m.values()];
+      const geo = new THREE.BoxGeometry(size, size, size);
+      const mat = new THREE.MeshLambertMaterial({ color: 0xffffff, ...opts.mat });
+      const mesh = new THREE.InstancedMesh(geo, mat, list.length);
+      const m4 = new THREE.Matrix4(), col = new THREE.Color();
+      list.forEach(([x, y, z, c], i) => {
+        m4.makeTranslation((x + 0.5) * size, (y + 0.5) * size, (z + 0.5) * size);
+        mesh.setMatrixAt(i, m4);
+        mesh.setColorAt(i, col.set(c));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.castShadow = opts.shadow !== false; mesh.receiveShadow = true;
+      return mesh;
+    }
+  }
+  const tint = (hex, amt) => (x, y, z) => {
+    const n = parseInt(hex.slice(1), 16), k = 1 + (hash(x, y, z) - 0.5) * 2 * amt;
+    const ch = (v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0");
+    return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255);
+  };
+
+  // ───────── 3. the stage ─────────
+  /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
+   *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
+  function buildStage(THREE, lesson, opts = {}) {
+    const tl = compile(lesson);
+    const makeCanvas = opts.makeCanvas || ((w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; });
+    const images = opts.images || {};
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#120c1e");
+    scene.fog = new THREE.Fog("#120c1e", 7, 14);
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
+    const set = SETS[lesson.stage.set](THREE, scene);
+    const glowMats = [];
+    const glow = (color, size) => {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 1 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: "uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.2)*amt; gl_FragColor = vec4(color*a, a); }",
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      });
+      glowMats.push(mat);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
+      m.userData.billboard = true;
+      return m;
+    };
+
+    // props from the kit
+    const props = {};
+    for (const [name, p] of Object.entries(lesson.stage.props || {})) {
+      const built = PROPS[p.kit](THREE, { glow, Vox, tint, makeCanvas, spec: p });
+      const mark = set.marks[p.mark];
+      built.group.position.set(...mark.pos);
+      built.group.rotation.y = mark.face ?? 0;
+      scene.add(built.group);
+      props[name] = { ...built, spec: p };
+    }
+    // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
+    const cast = {};
+    for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
+      const fig = (opts.figures && opts.figures[name]) || standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const mark = set.marks[c.mark];
+      fig.group.position.set(...mark.pos);
+      fig.group.rotation.y = mark.face ?? 0;
+      scene.add(fig.group);
+      cast[name] = { ...fig, spec: c, home: c.mark };
+    }
+
+    // the parts a cue can turn on: "wreath.candle1", "window.dawn"
+    const parts = {};
+    for (const [name, p] of Object.entries(props)) for (const [k, v] of Object.entries(p.parts || {})) parts[`${name}.${k}`] = v;
+    for (const [k, v] of Object.entries(set.parts || {})) parts[k] = v;
+
+    function shot(name) {
+      if (set.shots[name]) return set.shots[name];
+      throw new Error(`No camera shot "${name}" in this set.`);
+    }
+
+    /** Where each actor is at time t, and its pose: walks are worked out from their cues, in order. */
+    function actorAt(name, t) {
+      const a = cast[name];
+      let pos = set.marks[a.home].pos.slice(), face = set.marks[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
+      for (const c of tl.cues) {
+        if (c.t > t) break;
+        const v = c[name];
+        if (v == null) continue;
+        if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
+        if (v.walk) {
+          const to = set.marks[v.walk], from = pos;
+          const dist = Math.hypot(to.pos[0] - from[0], to.pos[2] - from[2]);
+          const dur = dist / (v.speed ?? 0.85);
+          const k = clamp((t - c.t) / dur);
+          const heading = Math.atan2(to.pos[0] - from[0], to.pos[2] - from[2]);
+          if (k < 1) { walk = { phase: (t - c.t) * 6.5 }; face = heading; pos = [lerp(from[0], to.pos[0], k), 0, lerp(from[2], to.pos[2], k)]; }
+          else { pos = to.pos.slice(); face = to.face ?? heading; }
+        }
+      }
+      return { pos, face, pose, prev, poseAt, walk };
+    }
+
+    /** Everything that depends on t (and only on t). */
+    function state(t) {
+      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, placed: {}, written: {}, pictures: {}, card: null, section: null, ask: null };
+      let camPrev = null, camCur = null;
+      for (const c of tl.cues) {
+        if (c.t > t) break;
+        if (c.camera) { camPrev = camCur; camCur = c; }
+        if (c.show) for (const n of [].concat(c.show)) st.shown[n] = c.t;
+        if (c.hide) for (const n of [].concat(c.hide)) st.shown[n] = -c.t;
+        if (c.light) st.on[c.light] = c.t;
+        if (c.unlight) delete st.on[c.unlight];
+        if (c.place) st.placed[c.place] = c.t;
+        if (c.write) st.written[c.write] = { t: c.t, text: c.text };
+        if (c.picture) st.pictures[c.picture] = { image: c.image, t: c.t };
+        if (c.card) st.card = c.card === "none" ? { off: c.t, was: st.card }
+          : typeof c.card === "object" ? { kind: "image", ...c.card, at: c.t, from: c.from } : { kind: c.card, at: c.t, from: c.from };
+      }
+      st.camTo = camCur ? camCur.camera : "wide";
+      st.camFrom = camPrev ? camPrev.camera : st.camTo;
+      st.camK = camCur ? smooth((t - camCur.t) / (camCur.ease ?? (camPrev ? 1.4 : 0.01))) : 1;
+      st.section = tl.sections.find((s) => t >= s.t0 && t < s.t1) || tl.sections[tl.sections.length - 1];
+      st.ask = st.section.ask || null;
+      return st;
+    }
+
+    const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+    function update(t, idle = t) {
+      const st = state(t);
+      // camera: ease from the last shot to this one
+      const A = shot(st.camFrom), B = shot(st.camTo), k = st.camK;
+      camera.position.copy(tmpA.fromArray(A.pos).lerp(tmpB.fromArray(B.pos), k));
+      const look = tmpA.fromArray(A.look).lerp(tmpB.fromArray(B.look), k);
+      // a slow drift so held shots breathe (a pure function of t)
+      camera.position.x += Math.sin(t * 0.21) * 0.03; camera.position.y += Math.sin(t * 0.17) * 0.015;
+      camera.lookAt(look);
+      // props appearing (a little pop) or hidden, pieces placed, the board written, pictures shown
+      for (const [name, p] of Object.entries(props)) {
+        const at = st.shown[name];
+        if (p.spec.hidden) {
+          const k = at != null && at >= 0 ? clamp((t - at) / 0.6) : 0;
+          p.group.visible = k > 0;
+          p.group.scale.setScalar(0.3 + 0.7 * smooth(k) + Math.sin(k * Math.PI) * 0.15);
+        } else p.group.visible = !(at != null && at < 0);
+        if (p.places) for (const [k, pl] of Object.entries(p.places)) {
+          const when = st.placed[`${name}.${k}`];
+          pl.set(p.spec.start === "empty" ? (when != null ? clamp((t - when) / 0.5) : 0) : 1);
+        }
+        if (p.write) { const w = st.written[name]; p.write(w ? w.text : "", w ? clamp((t - w.t - 0.2) / (w.text.length / 22)) : 0); }
+        if (p.picture) { const pc = st.pictures[name] || (p.spec.image ? { image: p.spec.image, t: -9 } : null); p.picture(pc ? images[pc.image] || null : null, pc ? pc.image : null); }
+        if (p.tick) p.tick(t, idle);
+      }
+      // parts switched on (candles, dawn light…), each with its own fade
+      for (const [key, part] of Object.entries(parts)) part.set(st.on[key] != null ? clamp((t - st.on[key]) / (part.fade ?? 0.5)) : 0, idle);
+      // people: hidden ones pop in when shown
+      for (const [name, a] of Object.entries(cast)) {
+        const at = st.shown[name];
+        let vis = 1;
+        if (a.spec.hidden) vis = at != null && at >= 0 ? clamp((t - at) / 0.45) : 0;
+        else if (at != null && at < 0) vis = 0;
+        a.group.visible = vis > 0;
+        const s = actorAt(name, t);
+        a.group.position.set(s.pos[0], 0, s.pos[2]);
+        a.group.rotation.y = s.face;
+        a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
+        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
+      }
+      // glows always face the camera
+      scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
+      if (set.tick) set.tick(t, idle);
+      return st;
+    }
+
+    /** What a tap can hit: "wreath.candle1" → its (generous) hit box. */
+    function target(key) {
+      const [prop, part] = key.split(".");
+      return props[prop] && props[prop].hits && props[prop].hits[part];
+    }
+    /** A point in the scene for the overlay: where to draw a label or a hint ring. */
+    function anchor(key) {
+      if (cast[key]) return cast[key].head.getWorldPosition(new THREE.Vector3());
+      const [prop, part] = key.split(".");
+      const spot = props[prop] && props[prop].spots && props[prop].spots[part];
+      if (spot) return spot.getWorldPosition(new THREE.Vector3());
+      const hit = target(key);
+      if (hit) return hit.getWorldPosition(new THREE.Vector3());
+      return null;
+    }
+
+    return { THREE, scene, camera, timeline: tl, update, state, target, anchor, cast, props, glowMats, images };
+  }
+
+  // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────
+  // A plain grey mannequin built from voxels, the size of his characters, with his pose frames' names. His file swaps
+  // whole frames (stand = 1, walk = 2 and 3 in turn, … point = 10); the stand-in eases between them instead.
+  function standIn(THREE, scale, name) {
+    const V = 0.062 * scale;
+    const group = new THREE.Group();
+    const body = new Vox(), lArm = new Vox(), rArm = new Vox(), head = new Vox(), lLeg = new Vox(), rLeg = new Vox();
+    const grey = tint("#8c97a3", 0.06), dark = tint("#5d6670", 0.06), light = tint("#c5ccd4", 0.04);
+    // feet at y=0; 28 voxels tall at scale 1 (about 1.74 m)
+    lLeg.box(-3, -12, -1, -1, -1, 1, dark); rLeg.box(1, -12, -1, 3, -1, 1, dark);
+    body.box(-3, 0, -2, 3, 9, 2, grey);
+    body.box(-1, 10, -1, 1, 10, 1, light);
+    head.box(-3, 0, -3, 3, 5, 3, light);
+    head.set(-1, 3, 3, "#2a2f36"); head.set(1, 3, 3, "#2a2f36");
+    lArm.box(-1, -10, -1, 0, 0, 0, grey); rArm.box(0, -10, -1, 1, 0, 0, grey);
+    const hips = new THREE.Group(); group.add(hips);                 // everything above the legs hangs from the hips
+    const part = (vx, parent, x, y) => { const g = new THREE.Group(); g.add(vx.mesh(THREE, V)); g.position.set(x * V, y * V, 0); parent.add(g); return g; };
+    hips.position.y = 12 * V;
+    const torso = new THREE.Group(); hips.add(torso);
+    const bodyG = part(body, torso, 0, 0);
+    const legL = part(lLeg, hips, 0, 0), legR = part(rLeg, hips, 0, 0);
+    const armL = part(lArm, torso, -4, 9), armR = part(rArm, torso, 4, 9);
+    const headG = part(head, torso, 0, 11);
+    const headTop = new THREE.Object3D(); headTop.position.set(0, 7 * V, 0); headG.add(headTop);
+    // each pose: [right arm x, right arm z], [left arm x, left arm z], lean forward, hips down (voxels), legs x
+    const P = (idle) => ({
+      stand: [[0, -0.06], [0, 0.06], 0, 0, 0],
+      point: [[-1.0, 0.8], [0, 0.06], 0, 0, 0],
+      wave: [[-2.6, 0.35 + Math.sin(idle * 7) * 0.35], [0, 0.06], 0, 0, 0],
+      reach: [[-2.0, 0.1], [-0.3, 0.06], 0.12, 0, 0],
+      peek: [[-2.5, 0.95], [0, 0.06], 0.28, 0, 0],
+      hold: [[-1.25, 0.2], [-1.25, -0.2], 0, 0, 0],
+      sit: [[-0.6, -0.1], [-0.6, 0.1], 0, 10.5, -Math.PI / 2],
+      kneel: [[-0.25, -0.06], [-0.25, 0.06], 0, 5.5, 1.15],
+    });
+    function pose(name, k, walk, idle, prev) {
+      const all = P(idle), A = all[prev] || all.stand, B = all[name] || all.stand, e = smooth(k);
+      const L = (i, j) => lerp(j == null ? A[i] : A[i][j], j == null ? B[i] : B[i][j], e);
+      const breathe = Math.sin(idle * 1.9 + scale * 3) * 0.012;
+      bodyG.scale.y = 1 + breathe;
+      armR.rotation.x = L(0, 0); armR.rotation.z = L(0, 1);
+      armL.rotation.x = L(1, 0); armL.rotation.z = L(1, 1);
+      torso.rotation.x = L(2);
+      hips.position.y = (12 - L(3)) * V;
+      legL.rotation.x = legR.rotation.x = L(4);
+      if (name === "kneel") legR.rotation.x = lerp(A[4], 0.25, e);         // one knee up
+      if (walk) {                                                        // frames 2 and 3, in turn
+        const s = Math.sin(walk.phase) * 0.5;
+        legL.rotation.x = s; legR.rotation.x = -s;
+        armL.rotation.x = -s * 0.9; if (name === "stand") armR.rotation.x = s * 0.9;
+      }
+    }
+    return { group, pose, head: headTop, standIn: true, label: name };
+  }
+
+  // ───────── 5. sets ─────────
+  const SETS = {
+    // A family prayer corner at night: plank floor, a window on the back wall, a table for the wreath, a lectern.
+    "prayer-corner"(THREE, scene) {
+      const box = (w, h, d, color, x, y, z, o = {}) => {
+        const { cast, ...mo } = o;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+        m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
+      };
+      // floor planks
+      for (let i = 0; i < 24; i++) {
+        const c = ["#6b4528", "#734b2b", "#5f3d23", "#7a5130"][i % 4];
+        box(0.26, 0.04, 6, c, -3.1 + i * 0.27, -0.02, 0, { cast: false });
+      }
+      // walls: back wall with a window opening, left wall, a darker skirting
+      const wall = "#d9c9b0", wx = 1.55, ww = 1.0, wy = 1.0, wh = 1.25;
+      box(wx - ww / 2 + 3.2, 3.2, 0.12, wall, (-3.2 + wx - ww / 2) / 2, 1.6, -2.56);
+      box(3.2 - (wx + ww / 2), 3.2, 0.12, wall, (wx + ww / 2 + 3.2) / 2, 1.6, -2.56);
+      box(ww, wy, 0.12, wall, wx, wy / 2, -2.56);
+      box(ww, 3.2 - wy - wh, 0.12, wall, wx, wy + wh + (3.2 - wy - wh) / 2, -2.56);
+      box(0.12, 3.2, 5.2, "#cfbea4", -3.2, 1.6, 0);
+      box(0.12, 3.2, 5.2, "#cfbea4", 3.2, 1.6, 0, { cast: false });
+      box(6.4, 0.14, 0.05, "#4a2f1c", 0, 0.07, -2.49);
+      box(0.05, 0.14, 5.2, "#4a2f1c", -3.13, 0.07, 0);
+      // window frame, sill and the sky behind it (night that can turn to dawn)
+      box(ww + 0.12, 0.08, 0.2, "#efe6d4", wx, wy - 0.02, -2.46);
+      box(ww + 0.12, 0.06, 0.16, "#efe6d4", wx, wy + wh, -2.5);
+      box(0.06, wh, 0.16, "#efe6d4", wx - ww / 2, wy + wh / 2, -2.5);
+      box(0.06, wh, 0.16, "#efe6d4", wx + ww / 2, wy + wh / 2, -2.5);
+      box(0.04, wh, 0.08, "#efe6d4", wx, wy + wh / 2, -2.52);
+      box(ww, 0.04, 0.08, "#efe6d4", wx, wy + wh * 0.55, -2.52);
+      const skyMat = new THREE.ShaderMaterial({
+        uniforms: { dawn: { value: 0 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: `uniform float dawn; varying vec2 vUv;
+          void main(){ vec3 nTop = vec3(0.04,0.05,0.16), nLow = vec3(0.13,0.12,0.33);
+            vec3 dTop = vec3(0.30,0.34,0.62), dLow = vec3(1.0,0.62,0.42);
+            vec3 c = mix(mix(nLow,nTop,vUv.y), mix(dLow,dTop,pow(vUv.y,0.8)), dawn); gl_FragColor = vec4(c,1.0); }`,
+      });
+      const sky = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), skyMat);
+      sky.position.set(wx, wy + wh / 2, -3.4); scene.add(sky);
+      // little stars outside
+      const stars = new Vox();
+      for (let i = 0; i < 26; i++) stars.set(Math.floor(hash(i, 1, 2) * 40) - 20, Math.floor(hash(i, 5, 9) * 30), 0, "#fff6d8");
+      const starMesh = stars.mesh(THREE, 0.018, { mat: { emissive: new THREE.Color("#fff6d8") }, shadow: false });
+      starMesh.position.set(wx, wy + 0.25, -3.3); scene.add(starMesh);
+      // table with an Advent-purple runner
+      box(1.3, 0.06, 0.75, "#8a5a32", 0.2, 0.74, -1.45);
+      for (const [x, z] of [[-0.38, -1.75], [0.78, -1.75], [-0.38, -1.15], [0.78, -1.15]]) box(0.06, 0.72, 0.06, "#6e4526", x, 0.36, z);
+      box(0.42, 0.012, 0.8, "#5b2d86", 0.2, 0.776, -1.45, { cast: false });
+      box(0.42, 0.25, 0.012, "#5b2d86", 0.2, 0.66, -1.06, { cast: false });
+      // lectern with an open book
+      box(0.1, 1.0, 0.1, "#6e4526", -1.55, 0.5, -0.85);
+      box(0.5, 0.05, 0.4, "#6e4526", -1.55, 0.03, -0.85);
+      const top = box(0.56, 0.05, 0.42, "#8a5a32", -1.55, 1.05, -0.85); top.rotation.x = 0.35;
+      const page = (x) => { const p = box(0.22, 0.02, 0.3, "#f4ecd8", -1.55 + x, 1.09, -0.84); p.rotation.x = 0.35; p.rotation.z = x > 0 ? -0.05 : 0.05; };
+      page(-0.115); page(0.115);
+      const ribbon = box(0.015, 0.005, 0.22, "#b8262f", -1.53, 1.1, -0.7, { cast: false }); ribbon.rotation.x = 0.6;
+      // a bookshelf on the left wall
+      box(0.32, 1.5, 1.0, "#5c3a21", -2.96, 0.75, 0.9);
+      const bookC = ["#2f5d8a", "#8c2f2f", "#d0a24a", "#3f6b3a", "#6a3d8a", "#c9c2b0"];
+      for (let row = 0; row < 3; row++) {
+        box(0.3, 0.03, 0.96, "#4a2f1c", -2.92, 0.32 + row * 0.42, 0.9);
+        let z = 0.45;
+        for (let i = 0; z < 1.32; i++) {
+          const w = 0.05 + hash(i, row, 3) * 0.04, h = 0.22 + hash(row, i, 7) * 0.1;
+          box(0.2, h, w, bookC[(i * 3 + row) % bookC.length], -2.88, 0.335 + row * 0.42 + h / 2, z, { cast: false });
+          z += w + 0.008;
+        }
+      }
+      // a wooden cross on the back wall, a round rug, a floor lamp
+      box(0.07, 0.55, 0.04, "#7a4b28", -0.55, 2.05, -2.48); box(0.34, 0.07, 0.04, "#7a4b28", -0.55, 2.17, -2.48);
+      const rug = new Vox();
+      for (let x = -14; x <= 14; x++) for (let z = -9; z <= 9; z++) {
+        const r = Math.hypot(x / 14, z / 9);
+        if (r <= 1) rug.set(x, 0, z, r > 0.86 ? "#7d2f3f" : r > 0.7 ? "#e2c27a" : tint("#a8455a", 0.05));
+      }
+      const rugM = rug.mesh(THREE, 0.06, { shadow: false }); rugM.scale.y = 0.15; rugM.position.set(0.9, 0, 0.55); scene.add(rugM);
+      box(0.05, 1.5, 0.05, "#2e2a26", 2.55, 0.75, -1.9); box(0.3, 0.05, 0.3, "#2e2a26", 2.55, 0.03, -1.9);
+      box(0.42, 0.28, 0.42, "#f2d7a1", 2.55, 1.58, -1.9, { emissive: new THREE.Color("#a8742c"), cast: false });
+
+      // light: warm lamp, a little moonlight through the window, soft fill
+      scene.add(new THREE.HemisphereLight("#ffd9b8", "#2a1a2e", 0.42));
+      const lamp = new THREE.PointLight("#ffc07a", 1.0, 6, 1.6); lamp.position.set(2.45, 1.55, -1.7); scene.add(lamp);
+      const key = new THREE.DirectionalLight("#ffd2a0", 0.42);
+      key.position.set(2.5, 3.2, 2.0); key.target.position.set(-0.6, 0.6, -1.2);
+      key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+      Object.assign(key.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 0.5, far: 10 });
+      key.shadow.bias = -0.002; key.shadow.normalBias = 0.02;
+      scene.add(key, key.target);
+      const moon = new THREE.DirectionalLight("#8fa2ff", 0.18); moon.position.set(1.5, 2.5, -4); scene.add(moon);
+
+      return {
+        marks: {
+          "lectern-side": { pos: [-2.1, 0, -0.9], face: 0.6 },
+          rug: { pos: [1.15, 0, 0.75], face: -0.3 },
+          "table-front": { pos: [0.95, 0, -0.95], face: -2.75 },
+          table: { pos: [0.2, 0.78, -1.45] },
+          window: { pos: [wx, wy + 0.82, -2.85] },
+          icon: { pos: [0.22, 1.66, -2.49] },
+          board: { pos: [2.62, 0, 0.35], face: -Math.PI / 2 },
+          "board-side": { pos: [2.2, 0, 1.12], face: -2.2 },
+          "class-a": { pos: [1.15, 0, 0.85], face: 1.9 },
+          "class-b": { pos: [1.1, 0, 0.05], face: 1.38 },
+        },
+        shots: {
+          wide: { pos: [0.7, 1.85, 3.7], look: [-0.3, 0.95, -1.1] },
+          dad: { pos: [-1.0, 1.6, 0.95], look: [-1.85, 1.35, -0.85] },
+          lectern: { pos: [-0.75, 1.8, 0.95], look: [-1.8, 1.25, -0.9] },
+          window: { pos: [0.75, 1.35, 0.55], look: [1.5, 1.65, -2.6] },
+          wreath: { pos: [-0.6, 1.5, 0.15], look: [0.2, 0.84, -1.45] },
+          "wreath-close": { pos: [-0.2, 1.36, -0.3], look: [0.18, 0.93, -1.45] },
+          end: { pos: [0.2, 2.15, 4.2], look: [-0.1, 0.9, -1.2] },
+          icon: { pos: [0.1, 1.55, -0.85], look: [0.22, 1.5, -2.5] },
+          class: { pos: [-0.2, 1.75, 2.4], look: [2.3, 0.75, 0.2] },
+          board: { pos: [1.3, 1.45, -0.6], look: [2.62, 1.0, 0.65] },
+        },
+        parts: {
+          "window.dawn": {
+            fade: 2.5,
+            set(k) { skyMat.uniforms.dawn.value = k * 0.85; moon.color.set("#8fa2ff").lerp(new THREE.Color("#ffb38a"), k); moon.intensity = 0.18 + k * 0.35; },
+          },
+        },
+        tick(t, idle) { lamp.intensity = 1.0 + Math.sin(idle * 2.3) * 0.02; },
+      };
+    },
+  };
+
+  // ───────── 6. props ─────────
+  const PROPS = {
+    // An Advent wreath: fir ring with berries, three purple candles and one rose one. candle1..4 can be lit, and
+    // placed (`start: empty` leaves the four brass holders bare until a build question puts each candle in).
+    "advent-wreath"(THREE, { glow, Vox, tint }) {
+      const V = 0.026, group = new THREE.Group();
+      const ring = new Vox();
+      const R = 8.2, r = 2.6;
+      for (let x = -12; x <= 12; x++) for (let z = -12; z <= 12; z++) for (let y = 0; y <= 5; y++) {
+        if (Math.hypot(Math.hypot(x, z) - R, (y - 1.6) * 1.15) <= r) {
+          const h = hash(x, y, z);
+          ring.set(x, y, z, h < 0.06 ? "#d63a3a" : h < 0.4 ? "#1f6b34" : h < 0.7 ? "#2b8741" : "#175a2a");
+        }
+      }
+      // a purple bow at the front
+      ring.box(-2, 3, 10, 2, 4, 11, "#6a35a0"); ring.set(-3, 4, 11, "#7d45b8"); ring.set(3, 4, 11, "#7d45b8"); ring.box(-1, 1, 11, -1, 2, 11, "#6a35a0"); ring.box(1, 1, 11, 1, 2, 11, "#6a35a0");
+      const angles = [-Math.PI * 0.25, -Math.PI * 0.75, Math.PI * 0.75, Math.PI * 0.25]; // candle1 front left, then round
+      for (const a of angles) {                                          // a brass holder under each candle
+        const cx = Math.round(Math.sin(a) * R), cz = Math.round(Math.cos(a) * R);
+        ring.box(cx - 2, 3, cz - 2, cx + 1, 3, cz + 1, (x, y, z) => (hash(x, y, z) < 0.5 ? "#c9a24a" : "#b08a3a"));
+        for (let x = cx - 2; x <= cx + 1; x++) for (let z = cz - 2; z <= cz + 1; z++) for (let y = 4; y <= 6; y++) ring.m.delete(`${x},${y},${z}`);
+      }
+      const ringM = ring.mesh(THREE, V); ringM.position.set(-0.5 * V, 0, -0.5 * V); group.add(ringM);
+      const parts = {}, hits = {}, places = {}, spots = {};
+      const colors = ["#6a2fa3", "#6a2fa3", "#e58fb5", "#6a2fa3"];
+      angles.forEach((a, i) => {
+        const cg = new THREE.Group();
+        const c = new Vox();
+        c.box(-1, 0, -1, 0, 8, 0, tint(colors[i], 0.05));
+        c.set(-1, 9, -1, "#3a2a20");
+        const cm = c.mesh(THREE, V); cg.add(cm);
+        const baseY = 4 * V;
+        cg.position.set(Math.sin(a) * R * V, baseY, Math.cos(a) * R * V);
+        group.add(cg);
+        places[`candle${i + 1}`] = {
+          set(k) {                                                         // drops in from above with a little bounce
+            cg.visible = k > 0.001;
+            const e = smooth(k);
+            cg.position.y = baseY + (1 - e) * 0.3 + Math.sin(clamp((k - 0.6) / 0.4) * Math.PI) * 0.025;
+          },
+        };
+        // the flame: two voxels and a glow, and its light
+        const flame = new THREE.Group();
+        const outer = new THREE.Mesh(new THREE.BoxGeometry(V * 1.6, V * 3, V * 1.6), new THREE.MeshBasicMaterial({ color: "#ff9a2a" }));
+        const inner = new THREE.Mesh(new THREE.BoxGeometry(V * 0.9, V * 1.8, V * 0.9), new THREE.MeshBasicMaterial({ color: "#fff4c2" }));
+        outer.position.y = V * 11.6; inner.position.y = V * 11.2;
+        const halo = glow("#ffb347", 0.5); halo.position.y = V * 11.8;
+        flame.add(outer, inner, halo); flame.position.set(-0.5 * V, 0, -0.5 * V);
+        cg.add(flame);
+        const light = new THREE.PointLight("#ffa04a", 0, 2.2, 2); light.position.set(0, V * 12, 0); cg.add(light);
+        // a hit box bigger than the candle, for small fingers
+        const spot = new THREE.Object3D(); spot.position.set(cg.position.x, baseY + 0.14, cg.position.z); group.add(spot);
+        spots[`candle${i + 1}`] = spot;                                    // where the candle stands, placed or not
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.16), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.y = 0.14; cg.add(hit);
+        hits[`candle${i + 1}`] = hit;
+        parts[`candle${i + 1}`] = {
+          fade: 0.45,
+          set(k, idle) {
+            flame.visible = k > 0.001;
+            const f = 1 + Math.sin(idle * 13 + i) * 0.08 + Math.sin(idle * 7.3 + i * 2) * 0.06;
+            flame.scale.set(k, k * f, k);
+            halo.material.uniforms.amt.value = k * (0.85 + Math.sin(idle * 9 + i) * 0.1);
+            light.intensity = k * 1.3 * f;
+          },
+        };
+      });
+      return { group, parts, hits, places, spots };
+    },
+
+    // The star of Bethlehem, seen through the window.
+    "night-star"(THREE, { glow, Vox }) {
+      const group = new THREE.Group();
+      const s = new Vox();
+      for (let x = -7; x <= 7; x++) for (let y = -7; y <= 7; y++) {
+        const a = Math.atan2(y, x), r = Math.hypot(x, y);
+        const spike = 3.2 + 3.6 * Math.pow(Math.abs(Math.cos(a * 2.5)), 6);
+        if (r <= spike) s.set(x, y, 0, r < 2 ? "#fffbe6" : "#ffd35c");
+      }
+      const m = s.mesh(THREE, 0.022, { mat: { emissive: new THREE.Color("#ffcf4a") }, shadow: false });
+      group.add(m);
+      const g = glow("#ffd77a", 1.0); g.position.z = 0.02; group.add(g);
+      return { group, tick(t, idle) { m.rotation.z = Math.sin(idle * 0.6) * 0.06; g.material.uniforms.amt.value = 0.8 + Math.sin(idle * 2.1) * 0.15; } };
+    },
+
+    // A chalkboard on an easel, for "now you teach": `title` is chalked at the top; a teach question writes its answer.
+    chalkboard(THREE, { makeCanvas, spec }) {
+      const group = new THREE.Group(), bw = 1.1, bh = 0.72, by = 0.78;
+      const wood = new THREE.MeshLambertMaterial({ color: "#7a4b28" });
+      const add = (w, h, d, mat, x, y, z, rx = 0) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.rotation.x = rx;
+        m.castShadow = true; m.receiveShadow = true; group.add(m); return m;
+      };
+      add(0.05, 1.72, 0.05, wood, -0.46, 0.86, 0.02); add(0.05, 1.72, 0.05, wood, 0.46, 0.86, 0.02);
+      add(0.05, 1.7, 0.05, wood, 0, 0.8, -0.3, 0.33);
+      add(bw + 0.14, 0.04, 0.1, wood, 0, by - 0.05, 0.08);
+      add(bw + 0.08, bh + 0.08, 0.035, wood, 0, by + bh / 2, 0.05);
+      const chalk = new THREE.MeshLambertMaterial({ color: "#f4efe2" });
+      add(0.08, 0.018, 0.018, chalk, 0.3, by - 0.02, 0.1); add(0.06, 0.018, 0.018, chalk, 0.4, by - 0.02, 0.09);
+      const W = 1024, H = Math.round(W * bh / bw), cv = makeCanvas(W, H), c = cv.getContext("2d");
+      const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      const mat = new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#4a4a4a"), emissiveMap: tex });
+      const surf = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mat);
+      surf.position.set(0, by + bh / 2, 0.07); surf.receiveShadow = true; group.add(surf);
+      const FONT = "'Baloo 2', 'Trebuchet MS', sans-serif";
+      let drawn = null;
+      function write(text, k) {
+        const n = Math.round(text.length * clamp(k)), key = text.slice(0, n);
+        if (key === drawn) return;
+        drawn = key;
+        c.fillStyle = "#24392d"; c.fillRect(0, 0, W, H);
+        for (let i = 0; i < 16; i++) {                                    // old chalk smudges
+          c.fillStyle = `rgba(255,255,255,${0.025 + hash(i, 2, 3) * 0.03})`;
+          c.beginPath(); c.ellipse(hash(i, 1, 1) * W, hash(i, 4, 2) * H, 60 + hash(i, 3, 3) * 150, 18 + hash(i, 5, 5) * 40, hash(i, 6, 6) * 3, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "rgba(255,250,235,0.93)"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+        c.font = `800 104px ${FONT}`; c.fillText(spec.title || "", W / 2, 128);
+        c.fillRect(W / 2 - 150, 146, 300, 6);
+        c.textAlign = "left"; c.font = `800 70px ${FONT}`;
+        const lines = [], sp = c.measureText(" ").width; let line = "";
+        for (const word of text.split(" ")) { const tryL = line ? line + " " + word : word; if (line && c.measureText(tryL).width > W - 120) { lines.push(line); line = word; } else line = tryL; }
+        if (line) lines.push(line);
+        let left = n, y = 260, x = 60;
+        for (const l of lines) {
+          if (left <= 0) break;
+          const part = l.slice(0, left); left -= l.length + 1;
+          c.fillText(part, 60, y); x = 60 + c.measureText(part).width; y += 88;
+        }
+        if (n > 0 && n < text.length) { c.fillStyle = "#ffffff"; c.fillRect(x + 6, y - 88 - 34, 12, 34); }   // the chalk tip
+        tex.needsUpdate = true;
+      }
+      write("", 0);
+      return { group, write, hits: { surface: surf } };
+    },
+
+    // A framed picture on the wall: one of the lesson's real images (an icon, a painting, a photo).
+    "picture-frame"(THREE, { makeCanvas, spec }) {
+      const group = new THREE.Group(), w = spec.w ?? 0.44, h = spec.h ?? 0.56, b = 0.045;
+      const gold = new THREE.MeshLambertMaterial({ color: "#c79a3e", emissive: new THREE.Color("#3a2810") });
+      const add = (x, y, sx, sy) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, 0.04), gold); m.position.set(x, y, 0.02); m.castShadow = true; group.add(m); };
+      add(0, h / 2 + b / 2, w + 2 * b, b); add(0, -h / 2 - b / 2, w + 2 * b, b); add(-w / 2 - b / 2, 0, b, h); add(w / 2 + b / 2, 0, b, h);
+      const cv = makeCanvas(400, Math.round(400 * h / w)), tex = new THREE.CanvasTexture(cv);
+      tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      const surf = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#555555"), emissiveMap: tex }));
+      surf.position.z = 0.015; group.add(surf);
+      let last = undefined;
+      function picture(img, name) {
+        if (img === last) return;
+        last = img; drawPicture(cv.getContext("2d"), cv.width, cv.height, img, name); tex.needsUpdate = true;
+      }
+      return { group, picture, hits: { picture: surf } };
+    },
+  };
+
+  /** A real picture, cropped to fill w × h; until there is one, a plain card that says which picture goes here. */
+  function drawPicture(c, w, h, img, name) {
+    c.save();
+    if (img && (img.naturalWidth || img.width)) {
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, s = Math.max(w / iw, h / ih);
+      c.drawImage(img, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s);
+    } else {
+      const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#2b2350"); g.addColorStop(1, "#5a3f78");
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      c.strokeStyle = "rgba(255,240,210,0.55)"; c.lineWidth = Math.max(3, w / 90); c.setLineDash([w / 30, w / 45]);
+      c.strokeRect(w * 0.06, h * 0.06, w * 0.88, h * 0.88); c.setLineDash([]);
+      const cx = w / 2, cy = h * 0.4, r = Math.min(w, h) * 0.16;            // a little star over a stable roof
+      c.fillStyle = "#ffd35c"; c.beginPath();
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.42 : r; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+      c.fill();
+      c.fillStyle = "rgba(255,240,210,0.85)"; c.beginPath(); c.moveTo(w * 0.28, h * 0.68); c.lineTo(cx, h * 0.56); c.lineTo(w * 0.72, h * 0.68); c.closePath(); c.fill();
+      c.fillRect(w * 0.33, h * 0.68, w * 0.34, h * 0.1);
+      c.fillStyle = "#fff4e0"; c.textAlign = "center"; c.font = `800 ${Math.round(w / 9)}px Nunito, sans-serif`;
+      c.fillText("Your picture", cx, h * 0.88);
+    }
+    c.restore();
+  }
+
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+// Extra kit pieces for the Philip's Fast lesson, added to the shared kit (core.js) without changing it.
+// Load after core.js. If this prop proves useful, it can move into core.js's PROPS as it is.
+(function (root) {
+  "use strict";
+  const { PROPS } = root.LessonCore;
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+
+  // A Nativity Fast wreath: a fir ring with `candles` candles (6 by default, one for each week of the fast; families
+  // differ, so `candles: 7` and `colors:` follow the family's own custom). candle1..N can be lit, and placed
+  // (`start: empty` leaves the brass holders bare until a build question puts each candle in).
+  PROPS["fast-wreath"] = function (THREE, { glow, Vox, tint, spec }) {
+    const N = clamp(Math.round(spec.candles ?? 6), 3, 8);
+    const colors = [].concat(spec.colors || "#e8c36a");                // beeswax by default
+    const V = 0.026, group = new THREE.Group();
+    const ring = new Vox();
+    const R = 8.6, r = 2.6, lim = 13;
+    for (let x = -lim; x <= lim; x++) for (let z = -lim; z <= lim; z++) for (let y = 0; y <= 5; y++) {
+      if (Math.hypot(Math.hypot(x, z) - R, (y - 1.6) * 1.15) <= r) {
+        const h = hash(x, y, z);
+        ring.set(x, y, z, h < 0.05 ? "#c43b3b" : h < 0.4 ? "#1f6b34" : h < 0.7 ? "#2b8741" : "#175a2a");
+      }
+    }
+    // a red bow at the front
+    ring.box(-2, 3, 11, 2, 4, 12, "#a32a2a"); ring.set(-3, 4, 12, "#bd3a3a"); ring.set(3, 4, 12, "#bd3a3a");
+    ring.box(-1, 1, 12, -1, 2, 12, "#a32a2a"); ring.box(1, 1, 12, 1, 2, 12, "#a32a2a");
+    // candle1 at the front left (where the wreath shots see it best), then round the ring
+    const angles = Array.from({ length: N }, (_, i) => -Math.PI * 0.25 - i * (2 * Math.PI / N));
+    for (const a of angles) {                                          // a brass holder under each candle
+      const cx = Math.round(Math.sin(a) * R), cz = Math.round(Math.cos(a) * R);
+      ring.box(cx - 2, 3, cz - 2, cx + 1, 3, cz + 1, (x, y, z) => (hash(x, y, z) < 0.5 ? "#c9a24a" : "#b08a3a"));
+      for (let x = cx - 2; x <= cx + 1; x++) for (let z = cz - 2; z <= cz + 1; z++) for (let y = 4; y <= 6; y++) ring.m.delete(`${x},${y},${z}`);
+    }
+    const ringM = ring.mesh(THREE, V); ringM.position.set(-0.5 * V, 0, -0.5 * V); group.add(ringM);
+    const parts = {}, hits = {}, places = {}, spots = {};
+    angles.forEach((a, i) => {
+      const cg = new THREE.Group();
+      const c = new Vox();
+      c.box(-1, 0, -1, 0, 8, 0, tint(colors[i % colors.length], 0.05));
+      c.set(-1, 9, -1, "#3a2a20");
+      cg.add(c.mesh(THREE, V));
+      const baseY = 4 * V;
+      cg.position.set(Math.sin(a) * R * V, baseY, Math.cos(a) * R * V);
+      group.add(cg);
+      const key = `candle${i + 1}`;
+      places[key] = {
+        set(k) {                                                         // drops in from above with a little bounce
+          cg.visible = k > 0.001;
+          const e = smooth(k);
+          cg.position.y = baseY + (1 - e) * 0.3 + Math.sin(clamp((k - 0.6) / 0.4) * Math.PI) * 0.025;
+        },
+      };
+      const flame = new THREE.Group();
+      const outer = new THREE.Mesh(new THREE.BoxGeometry(V * 1.6, V * 3, V * 1.6), new THREE.MeshBasicMaterial({ color: "#ff9a2a" }));
+      const inner = new THREE.Mesh(new THREE.BoxGeometry(V * 0.9, V * 1.8, V * 0.9), new THREE.MeshBasicMaterial({ color: "#fff4c2" }));
+      outer.position.y = V * 11.6; inner.position.y = V * 11.2;
+      const halo = glow("#ffb347", 0.5); halo.position.y = V * 11.8;
+      flame.add(outer, inner, halo); flame.position.set(-0.5 * V, 0, -0.5 * V);
+      cg.add(flame);
+      const light = new THREE.PointLight("#ffa04a", 0, 2.2, 2); light.position.set(0, V * 12, 0); cg.add(light);
+      const spot = new THREE.Object3D(); spot.position.set(cg.position.x, baseY + 0.14, cg.position.z); group.add(spot);
+      spots[key] = spot;
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.42, 0.14), new THREE.MeshBasicMaterial({ visible: false }));
+      hit.position.y = 0.14; cg.add(hit);
+      hits[key] = hit;
+      parts[key] = {
+        fade: 0.45,
+        set(k, idle) {
+          flame.visible = k > 0.001;
+          const f = 1 + Math.sin(idle * 13 + i) * 0.08 + Math.sin(idle * 7.3 + i * 2) * 0.06;
+          flame.scale.set(k, k * f, k);
+          halo.material.uniforms.amt.value = k * (0.85 + Math.sin(idle * 9 + i) * 0.1);
+          light.intensity = k * 1.1 * f;
+        },
+      };
+    });
+    return { group, parts, hits, places, spots };
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+// Lesson player (browser): plays a lesson.json from the Lesson Studio. A child answers each ask by tapping the room,
+// picking a card or putting pieces in; watching straight through (and the MP4) answers them by itself.
+// The scene comes from core.js; this file adds the words and cards on screen, the sound, the clock and the export.
+// The same drawOverlay() draws the screen and each MP4 frame.
+{
+  "use strict";
+  const LESSON = JSON.parse(document.getElementById("lesson-data").textContent);
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").trim();
+  const hashStr = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
+  const FONT_D = "'Baloo 2', 'Trebuchet MS', sans-serif", FONT_T = "Nunito, 'Segoe UI', sans-serif";
+  const INK = "#2a1a3a", CREAM = "rgba(255,246,228,0.96)", GOLD = "#f2b84b", VIOLET = "#6a2fa3";
+  const newCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+
+  // the lesson's real pictures, once loaded (a picture picked on this page goes here too); shared with the MP4 stage
+  const IMAGES = {};
+  for (const [name, im] of Object.entries(LESSON.images || {})) {
+    if (!im.file || typeof Image === "undefined") continue;
+    const img = new Image();
+    img.onload = () => { if (!IMAGES[name]) IMAGES[name] = img; };
+    img.src = im.file;
+  }
+
+  // ───────── the scene on screen ─────────
+  const box = $("stage");
+  const gl = newCanvas(1280, 720), ov = newCanvas(1280, 720);
+  gl.className = "gl"; ov.className = "ov";
+  box.prepend(gl, ov);
+  const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const stage = LessonCore.buildStage(THREE, LESSON, { images: IMAGES, makeCanvas: newCanvas });
+  const TL = stage.timeline;
+  const STEPS = TL.asks.flatMap((a) => a.steps.map((s) => ({ ...s, ask: a })));
+  const RECAPS = TL.asks.filter((a) => a.recapOf);
+  const octx = ov.getContext("2d");
+  let VW = 1280, scale = 1;
+  const fit = () => {
+    const w = box.clientWidth, h = Math.round(w * 9 / 16), dpr = Math.min(devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+    ov.width = Math.round(w * dpr); ov.height = Math.round(h * dpr);
+    stage.camera.aspect = w / h; stage.camera.updateProjectionMatrix();
+    VW = clamp(w, 720, 1280); scale = (w * dpr) / VW;   // small screens draw words relatively bigger
+  };
+  const ro = new ResizeObserver(fit); ro.observe(box); fit();
+
+  // ───────── captions: each section's words in short lines ─────────
+  const chunks = [];
+  for (const s of TL.sections) {
+    let cur = [];
+    const push = () => { if (cur.length) chunks.push({ sec: s, words: cur, a: cur[0][0], b: cur[cur.length - 1][1] }); cur = []; };
+    for (const w of s.words) {
+      cur.push(w);
+      const len = cur.map((x) => x[2]).join(" ").length;
+      if (/[.!?]$/.test(w[2]) || len > 40 || (/[,;]$/.test(w[2]) && len > 22)) push();
+    }
+    push();
+  }
+  for (let i = 0; i < chunks.length; i++) chunks[i].until = Math.min(chunks[i].b + 0.9, chunks[i + 1] && chunks[i + 1].sec === chunks[i].sec ? chunks[i + 1].a : Infinity, chunks[i].sec.t1);
+  for (const s of TL.sections) if (s.quote) {                         // the quote card: which words are the highlighted phrase
+    const want = norm(s.quote.highlight || "").split(" ").filter(Boolean), got = s.words.map((w) => norm(w[2]));
+    s.hl = new Set();
+    for (let i = 0; want.length && i + want.length <= got.length; i++) if (want.every((w, j) => got[i + j] === w)) for (let j = 0; j < want.length; j++) s.hl.add(i + j);
+  }
+
+  // ───────── drawing helpers ─────────
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function project(cam, v, W, H) { if (!v) return { ok: false }; const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, ok: p.z < 1 && Math.abs(p.x) < 1.2 && Math.abs(p.y) < 1.2 }; }
+  function wrap(c, words, maxW) {
+    const lines = []; let line = [], w = 0;
+    const sp = c.measureText(" ").width;
+    words.forEach((word, i) => {
+      const ww = c.measureText(word).width;
+      if (line.length && w + sp + ww > maxW) { lines.push(line); line = []; w = 0; }
+      line.push({ word, i, ww }); w += (line.length > 1 ? sp : 0) + ww;
+    });
+    if (line.length) lines.push(line);
+    return { lines, sp };
+  }
+  const wrapText = (c, text, maxW) => wrap(c, String(text).split(" "), maxW).lines.map((l) => l.map((x) => x.word).join(" "));
+  function cardK(st, t, kind) {
+    const c = st.card;
+    if (c && c.kind === kind) return smooth((t - c.at) / 0.5);
+    if (c && c.off != null && c.was && c.was.kind === kind) return 1 - smooth((t - c.off) / 0.5);
+    return 0;
+  }
+  function sparkles(c, x, y, since, seed = "s", spread = 1) {
+    for (let i = 0; i < 12; i++) {
+      const r1 = hashStr(seed + i), r2 = hashStr(seed + "t" + i), k = clamp((since - r2 * 0.4) / 1.3);
+      if (k <= 0 || k >= 1) continue;
+      const ang = r1 * Math.PI * 2, dist = (26 + k * (50 + r2 * 50)) * spread;
+      const px = x + Math.cos(ang) * dist, py = y + Math.sin(ang) * dist * 0.6 - k * 30, s = (1 - k) * (6 + r1 * 6);
+      c.globalAlpha = 1 - k; c.fillStyle = i % 3 ? "#ffd66b" : "#ffffff";
+      c.beginPath(); c.moveTo(px, py - s); c.lineTo(px + s * 0.3, py - s * 0.3); c.lineTo(px + s, py); c.lineTo(px + s * 0.3, py + s * 0.3);
+      c.lineTo(px, py + s); c.lineTo(px - s * 0.3, py + s * 0.3); c.lineTo(px - s, py); c.lineTo(px - s * 0.3, py - s * 0.3); c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+  function ring(c, x, y, R, alpha) {
+    c.globalAlpha = alpha; c.strokeStyle = GOLD; c.lineWidth = 6;
+    c.beginPath(); c.arc(x, y, R, 0, Math.PI * 2); c.stroke();
+    c.lineWidth = 2; c.strokeStyle = "#fff4e0"; c.beginPath(); c.arc(x, y, R + 9, 0, Math.PI * 2); c.stroke();
+    c.globalAlpha = 1;
+  }
+  /** A ring that closes in on where the answer lands: shown when nobody is answering (watching, or the MP4). */
+  function pretend(c, x, y, t, from, to) {
+    if (t < from || t >= to) return;
+    const k = clamp((t - from) / (to - from));
+    ring(c, x, y, 70 - 36 * smooth(k), Math.sin(Math.min(k, 0.999) * Math.PI) ** 0.5);
+  }
+  // small drawn icons for cards: a candle in the wreath's colours
+  const ICONS = {
+    "candle-violet": (c, x, y, s) => candle(c, x, y, s, "#7b4fc9", "#5a3596"),
+    "candle-rose": (c, x, y, s) => candle(c, x, y, s, "#e58fb5", "#c0668f"),
+  };
+  function candle(c, x, y, s, col, shade) {
+    c.fillStyle = col; rr(c, x - 8 * s, y - 10 * s, 16 * s, 34 * s, 3 * s); c.fill();
+    c.fillStyle = shade; c.fillRect(x + 3 * s, y - 10 * s, 5 * s, 34 * s);
+    c.fillStyle = "#3a2a2a"; c.fillRect(x - 1 * s, y - 15 * s, 2 * s, 5 * s);
+    c.fillStyle = "#ff9a2a"; c.beginPath(); c.ellipse(x, y - 21 * s, 5 * s, 8 * s, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#fff4c2"; c.beginPath(); c.ellipse(x, y - 19.5 * s, 2.4 * s, 4.2 * s, 0, 0, Math.PI * 2); c.fill();
+  }
+  // a picture drawn to fit a card, cached until a new picture arrives
+  const picCache = {};
+  function picCanvas(name, w, h) {
+    const img = IMAGES[name] || null, key = `${name}|${w}x${h}`, e = picCache[key];
+    if (e && e.img === img) return e.cv;
+    const cv = newCanvas(w, h);
+    LessonCore.drawPicture(cv.getContext("2d"), w, h, img, name);
+    picCache[key] = { img, cv };
+    return cv;
+  }
+
+  /** One card: a choice, a recap answer or a tray piece. look: idle | read | hover | right | dim. */
+  function drawCard(c, r, o) {
+    const { lines, font, lh, num, icon, look = "idle", alpha = 1, dx = 0, count } = o;
+    const lift = look === "read" || look === "hover" ? 1.04 : 1;
+    c.save();
+    c.globalAlpha = alpha * (look === "dim" ? 0.38 : 1);
+    c.translate(r.x + r.w / 2 + dx, r.y + r.h / 2); c.scale(lift * (o.pop ?? 1), lift * (o.pop ?? 1)); c.translate(-r.w / 2, -r.h / 2);
+    c.fillStyle = "rgba(10,5,20,0.28)"; rr(c, 2, 5, r.w, r.h, 18); c.fill();
+    c.fillStyle = look === "right" ? GOLD : CREAM; rr(c, 0, 0, r.w, r.h, 18); c.fill();
+    if (look === "read" || look === "hover") { c.strokeStyle = look === "read" ? GOLD : "#9a6be0"; c.lineWidth = 5; rr(c, 0, 0, r.w, r.h, 18); c.stroke(); }
+    let x = 16;
+    if (num != null || look === "right") {                             // the number to press, or a tick once it's right
+      c.fillStyle = look === "right" ? "#2a1a10" : VIOLET;
+      c.beginPath(); c.arc(x + 15, r.h / 2, 15, 0, Math.PI * 2); c.fill();
+      if (look === "right") {
+        c.strokeStyle = GOLD; c.lineWidth = 4; c.lineCap = "round"; c.beginPath();
+        c.moveTo(x + 8, r.h / 2 + 1); c.lineTo(x + 13, r.h / 2 + 6); c.lineTo(x + 22, r.h / 2 - 6); c.stroke(); c.lineCap = "butt";
+      } else { c.fillStyle = "#fff"; c.font = `900 17px ${FONT_T}`; c.textAlign = "center"; c.fillText(String(num), x + 15, r.h / 2 + 6); c.textAlign = "left"; }
+      x += 42;
+    }
+    if (icon && ICONS[icon]) { ICONS[icon](c, x + 12, r.h / 2 + 2, Math.min(1.25, r.h / 70)); x += 36; }
+    c.fillStyle = look === "right" ? "#2a1a10" : INK; c.font = font;
+    const top = r.h / 2 - (lines.length * lh) / 2 + lh * 0.74;
+    lines.forEach((l, i) => c.fillText(l, x, top + i * lh));
+    if (count != null) {                                                // how many of this piece are left
+      c.font = `900 18px ${FONT_T}`;
+      const s = `×${count}`, w = c.measureText(s).width + 14;
+      c.fillStyle = count ? VIOLET : "rgba(42,26,58,0.3)"; rr(c, r.w - w - 10, 10, w, 26, 13); c.fill();
+      c.fillStyle = "#fff"; c.fillText(s, r.w - w - 3, 29);
+    }
+    c.restore();
+  }
+
+  /** Where a question's cards go: a row for short answers, a column (left, or right during the recap) for sentences. */
+  function layoutCards(c, items, W, H, where) {
+    const short = items.length <= 4 && items.every((it) => it.text.length <= 16);
+    if (where === "row" || (where === "auto" && short)) {
+      let fs = 30;
+      const measure = () => items.map((it) => { c.font = `800 ${fs}px ${FONT_T}`; return c.measureText(it.text).width + 16 + 42 + (it.icon ? 36 : 0) + (it.count != null ? 50 : 0) + 18; });
+      let ws = measure(); const gap = 18;
+      while (ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1) > W - 80 && fs > 18) { fs -= 2; ws = measure(); }
+      ws = ws.map((w) => Math.max(w, 150));
+      const total = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), h = 84;
+      let x = (W - total) / 2;
+      return items.map((it, i) => { const r = { x, y: H - 214, w: ws[i], h, lines: [it.text], font: `800 ${fs}px ${FONT_T}`, lh: fs * 1.2 }; x += ws[i] + gap; return r; });
+    }
+    const w = where === "tray" ? 270 : where === "right" ? Math.min(W * 0.4, 460) : Math.min(W * 0.44, 520), gap = 14;
+    let fs = 25, rows, total;
+    const build = () => {
+      c.font = `800 ${fs}px ${FONT_T}`;
+      rows = items.map((it) => { const lines = wrapText(c, it.text, w - 58 - 16 - (it.icon ? 36 : 0) - (it.count != null ? 50 : 0)); return { lines, h: Math.max(lines.length * fs * 1.22 + 26, it.icon ? 78 : 0) }; });
+      total = rows.reduce((a, b) => a + b.h, 0) + gap * (rows.length - 1);
+    };
+    build();
+    while (total > H - 300 && fs > 16) { fs -= 1.5; build(); }
+    const x = where === "right" ? W - w - 28 : 32;
+    let y = where === "right" ? Math.max(96, (H - 170 - total) / 2) : where === "low" ? Math.max(70, H - 175 - total) : Math.max(70, (H - 230 - total) / 2);
+    return rows.map((row) => { const r = { x, y, w, h: row.h, lines: row.lines, font: `800 ${fs}px ${FONT_T}`, lh: fs * 1.22 }; y += row.h + gap; return r; });
+  }
+
+  /** Everything 2D, drawn in a VW-wide space: the same call for the screen and for each MP4 frame. */
+  function drawOverlay(c, st, t, o) {
+    const W = o.VW, H = W * 9 / 16, cam = o.camera, hits = o.hits || [];
+    const live = o.live;                                               // a child is playing along (not watching, not the MP4)
+    c.save(); c.setTransform(o.scale, 0, 0, o.scale, 0, 0); c.clearRect(0, 0, W, H);
+    c.textBaseline = "alphabetic";
+    const recapOn = TL.recapAt != null && t >= TL.recapAt;
+    if (recapOn) {                                                     // a soft dim behind the recap
+      c.fillStyle = `rgba(18,10,30,${0.32 * smooth((t - TL.recapAt) / 0.6) * (1 - smooth((t - TL.duration + 1.2) / 0.8))})`; c.fillRect(0, 0, W, H);
+    }
+    // title card
+    const kt = cardK(st, t, "title");
+    if (kt > 0) {
+      c.globalAlpha = kt;
+      const g = c.createLinearGradient(0, H * 0.45, 0, H);
+      g.addColorStop(0, "rgba(18,10,30,0)"); g.addColorStop(1, "rgba(18,10,30,0.85)");
+      c.fillStyle = g; c.fillRect(0, H * 0.45, W, H * 0.55);
+      const lift = (1 - kt) * 14;
+      c.fillStyle = GOLD; c.font = `800 24px ${FONT_T}`; c.fillText(LESSON.kicker || "A Catechism lesson for Advent", 56, H - 128 + lift);
+      c.fillStyle = "#fff4e0"; c.font = `800 72px ${FONT_D}`; c.fillText(LESSON.title, 52, H - 62 + lift);
+      c.globalAlpha = 1;
+    }
+    // picture card: one of the lesson's real pictures, with a caption
+    const ki = cardK(st, t, "image");
+    if (ki > 0) {
+      const cd = st.card.kind === "image" ? st.card : st.card.was;
+      const pw = Math.round(Math.min(W * 0.28, 330)), ph = Math.round(pw * 1.22), px = W - pw - 44, py = 58 + (1 - ki) * 14;
+      c.globalAlpha = ki;
+      c.fillStyle = "rgba(10,5,20,0.35)"; rr(c, px + 3, py + 7, pw + 24, ph + 70, 16); c.fill();
+      c.fillStyle = "#fbf1e3"; rr(c, px, py, pw + 24, ph + 70, 16); c.fill();
+      c.drawImage(picCanvas(cd.image, pw, ph), px + 12, py + 12, pw, ph);
+      c.fillStyle = INK; c.font = `800 26px ${FONT_D}`; c.textAlign = "center";
+      c.fillText(cd.caption || "", px + 12 + pw / 2, py + ph + 52); c.textAlign = "left";
+      c.globalAlpha = 1;
+    }
+    // quote card: the words light up as they are read
+    const kq = cardK(st, t, "quote");
+    const qs = TL.sections.find((s) => s.quote);
+    if (kq > 0 && qs) {
+      c.globalAlpha = kq;
+      c.font = `700 30px ${FONT_T}`;
+      const words = qs.words.map((w) => w[2]);
+      words[0] = "“…" + words[0]; words[words.length - 1] += "”";
+      const pw = Math.min(W * 0.46, 560), px = W - pw - 36, py = 34 + (1 - kq) * 12;
+      const { lines, sp } = wrap(c, words, pw - 64), lh = 40, ph = 62 + lines.length * lh + 46;
+      c.fillStyle = "rgba(255,246,228,0.95)"; rr(c, px, py, pw, ph, 20); c.fill();
+      c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, ph - 44);
+      lines.forEach((line, li) => {
+        let x = px + 32; const y = py + 64 + li * lh;
+        for (const { word, i, ww } of line) {
+          const said = t >= qs.words[i][0] - 0.05, hl = qs.hl && qs.hl.has(i);
+          c.globalAlpha = kq * (said ? 1 : 0.32);
+          c.fillStyle = hl ? VIOLET : INK;
+          c.font = `${hl ? 900 : 700} 30px ${FONT_T}`;
+          c.fillText(word, x, y);
+          if (hl && said) c.fillRect(x, y + 6, ww + (line[line.length - 1].i === i ? 0 : sp), 3);
+          x += ww + sp;
+        }
+      });
+      c.globalAlpha = kq; c.fillStyle = VIOLET; c.font = `800 22px ${FONT_T}`; c.textAlign = "right";
+      c.fillText(qs.quote.cite, px + pw - 30, py + ph - 24); c.textAlign = "left";
+      c.globalAlpha = 1;
+    }
+    // stand-in tags above the stand-ins' heads (on screen only)
+    if (o.tags && !recapOn) for (const [name, a] of Object.entries(stage.cast)) {
+      if (!a.standIn || !o.stageRef.cast[name].group.visible) continue;
+      const p = project(cam, o.stageRef.anchor(name), W, H);
+      if (!p.ok) continue;
+      const label = `Stand-in for ${LESSON.stage.cast[name].body}-poses.vox`;
+      c.font = `800 15px ${FONT_T}`;
+      const tw = c.measureText(label).width + 22, x = clamp(p.x - tw / 2, 8, W - tw - 8), y = clamp(p.y - 42, 8, H - 40);
+      c.fillStyle = "rgba(30,20,48,0.78)"; rr(c, x, y, tw, 28, 14); c.fill();
+      c.fillStyle = "#e9dcff"; c.fillText(label, x + 11, y + 19);
+    }
+
+    const a = st.ask;
+    // ── tap: a ring where to tap, the tap itself, sparkles after
+    if (a && a.kind === "tap") {
+      const s = a.steps[0], p = project(cam, o.stageRef.anchor(a.tap), W, H);
+      if (p.ok) {
+        if (live && o.waiting && o.waiting.id === s.id && o.waitedFor > (a.hint ?? 4)) ring(c, p.x, p.y, 38 + Math.sin(o.waitedFor * 5) * 5, smooth((o.waitedFor - (a.hint ?? 4)) / 0.6));
+        if (!live) pretend(c, p.x, p.y, t, s.waitAt - 0.2, s.autoAt);
+        const since = t - s.autoAt;
+        if (since >= 0 && since < 0.7) { const k = since / 0.7; c.globalAlpha = 1 - k; c.strokeStyle = "#fff4e0"; c.lineWidth = 5; c.beginPath(); c.arc(p.x, p.y, 20 + k * 60, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1; }
+        if (since >= 0 && since < 1.8) sparkles(c, p.x, p.y - 50, since);
+      }
+    }
+    // ── choose / teach (and each recap question): cards that light up as they are read; the right one turns gold
+    if (a && (a.kind === "choose" || a.kind === "teach")) {
+      const s = a.steps[0], done = t >= s.autoAt, since = t - s.autoAt;
+      const rects = layoutCards(c, a.choices, W, H, a.recapOf ? "right" : a.write ? "low" : "auto");
+      const base = a.recapOf ? a.t0 + 0.35 : s.waitAt - 0.6;
+      const end = a.kind === "teach" ? s.autoAt + 0.5 : a.t1 - 0.45;
+      const out = 1 - smooth((t - end) / 0.45);
+      const wrongs = (o.wrongs && o.wrongs.get(s.id)) || new Map();
+      if (a.recapOf) {                                                  // the question, over its cards
+        const r0 = rects[0];
+        c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 28px ${FONT_D}`;
+        wrapText(c, a.q, r0.w).forEach((l, i, arr) => c.fillText(l, r0.x, r0.y - 18 - (arr.length - 1 - i) * 32));
+        c.globalAlpha = 1;
+      }
+      a.choices.forEach((ch, i) => {
+        const r = rects[i], appear = (ch.at != null ? ch.at - 0.1 : base + i * 0.12), k = smooth((t - appear) / 0.25);
+        if (k <= 0 || out <= 0) return;
+        const next = a.choices[i + 1], readUntil = next && next.at != null ? next.at - 0.1 : (ch.at ?? 0) + 0.8;
+        const hov = live && !done && o.hover && o.hover.x >= r.x && o.hover.x <= r.x + r.w && o.hover.y >= r.y && o.hover.y <= r.y + r.h;
+        let look = done ? (ch.right ? "right" : "dim") : wrongs.has(i) ? "dim" : ch.at != null && t >= ch.at - 0.1 && t < readUntil ? "read" : hov ? "hover" : "idle";
+        const wt = wrongs.get(i), shake = wt != null ? (o.now - wt < 0.5 ? Math.sin((o.now - wt) * 40) * 9 * (1 - (o.now - wt) / 0.5) : 0) : 0;
+        let rect = r, alpha = k * out;
+        if (a.kind === "teach" && done && ch.right) {                   // the chosen sentence flies to the board
+          const b = project(cam, o.stageRef.anchor(`${a.write}.surface`), W, H), f = smooth(since / 0.55);
+          if (b.ok) rect = { x: r.x + (b.x - r.w / 2 - r.x) * f, y: r.y + (b.y - r.h / 2 - r.y) * f, w: r.w, h: r.h };
+          alpha = 1 - smooth((since - 0.3) / 0.3);
+        }
+        drawCard(c, rect, { lines: r.lines, font: r.font, lh: r.lh, num: i + 1, icon: ch.icon, look, alpha, dx: shake, pop: 0.85 + 0.15 * k });
+        if (live && !done && k > 0.6) hits.push({ kind: "choice", step: s, ask: a, i, num: i + 1, right: ch.right, x: r.x, y: r.y, w: r.w, h: r.h });
+      });
+      const ri = a.choices.findIndex((ch) => ch.right), rc = rects[ri];
+      if (!live) pretend(c, rc.x + rc.w / 2, rc.y + rc.h / 2, t, Math.max(s.waitAt - 0.2, s.autoAt - 1.1), s.autoAt);
+      if (since >= 0 && since < 1.8 && a.kind !== "teach") sparkles(c, rc.x + rc.w / 2, rc.y + rc.h / 2, since, "c" + a.section, 1.3);
+    }
+    // ── build: the next slot is ringed and named; the tray holds the pieces, with how many of each are left
+    if (a && a.kind === "build") {
+      const cur = a.steps.find((s) => t < s.autoAt) || null, spec = cur && a.build[cur.i];
+      const kin = smooth((t - (a.steps[0].waitAt - 0.8)) / 0.3) * (1 - smooth((t - a.autoAt - 0.6) / 0.4));
+      if (cur && t >= cur.waitAt - 0.3) {
+        const p = project(cam, o.stageRef.anchor(spec.slot), W, H);
+        if (p.ok) {
+          const pulse = 34 + Math.sin(o.now * 4) * 3;
+          c.globalAlpha = 0.9; c.setLineDash([8, 7]); c.strokeStyle = "#fff4e0"; c.lineWidth = 3;
+          c.beginPath(); c.arc(p.x, p.y, pulse, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+          c.font = `900 20px ${FONT_T}`; const lw = c.measureText(spec.label || "").width + 20;
+          c.fillStyle = VIOLET; rr(c, p.x - lw / 2, p.y - pulse - 40, lw, 30, 15); c.fill();
+          c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(spec.label || "", p.x, p.y - pulse - 18); c.textAlign = "left"; c.globalAlpha = 1;
+        }
+      }
+      for (const s of a.steps) {                                       // sparkles where each piece lands
+        const since = t - s.autoAt;
+        if (since >= 0 && since < 1.2) { const p = project(cam, o.stageRef.anchor(a.build[s.i].slot), W, H); if (p.ok) sparkles(c, p.x, p.y - 30, since, "b" + s.i, 0.7); }
+      }
+      if (kin > 0) {
+        const left = (id) => a.steps.filter((s) => t < s.autoAt && a.build[s.i].takes === id).length;
+        const items = a.tray.map((tr) => ({ text: tr.text, icon: tr.icon, count: left(tr.id) }));
+        const rects = layoutCards(c, items, W, H, "tray");
+        const wrongs = (o.wrongs && cur && o.wrongs.get(cur.id)) || new Map();
+        a.tray.forEach((tr, i) => {
+          const r = rects[i], wt = wrongs.get(tr.id);
+          const shake = wt != null && o.now - wt < 0.5 ? Math.sin((o.now - wt) * 40) * 9 * (1 - (o.now - wt) / 0.5) : 0;
+          const hov = live && o.hover && o.hover.x >= r.x && o.hover.x <= r.x + r.w && o.hover.y >= r.y && o.hover.y <= r.y + r.h;
+          const hint = live && cur && o.waiting && o.waiting.id === cur.id && o.waitedFor > (a.hint ?? 6) && spec.takes === tr.id;
+          drawCard(c, r, { lines: r.lines, font: r.font, lh: r.lh, num: i + 1, icon: tr.icon, count: items[i].count, look: hint ? "read" : hov && cur ? "hover" : "idle", alpha: kin, dx: shake });
+          if (live && cur && kin > 0.6) hits.push({ kind: "tray", step: cur, ask: a, id: tr.id, num: i + 1, x: r.x, y: r.y, w: r.w, h: r.h });
+        });
+        if (!live && cur) { const r = rects[a.tray.findIndex((tr) => tr.id === spec.takes)]; pretend(c, r.x + r.w / 2, r.y + r.h / 2, t, Math.max(cur.waitAt - 0.2, cur.autoAt - 0.9), cur.autoAt); }
+      }
+    }
+    // a gentle word after a wrong piece
+    if (o.note && o.now - o.note.at < 2.6) {
+      const k = Math.min(smooth((o.now - o.note.at) / 0.2), 1 - smooth((o.now - o.note.at - 2.2) / 0.4));
+      c.globalAlpha = k; c.font = `800 26px ${FONT_T}`;
+      const w = c.measureText(o.note.text).width + 40, x = (W - w) / 2, y = H - 290;
+      c.fillStyle = "#fbf1e3"; rr(c, x, y, w, 50, 25); c.fill();
+      c.fillStyle = VIOLET; c.fillText(o.note.text, x + 20, y + 34); c.globalAlpha = 1;
+    }
+    // ── the recap: every question again, its answer filled in as it's answered
+    if (recapOn && RECAPS.length) {
+      const k = smooth((t - TL.recapAt) / 0.5) * (1 - smooth((t - TL.duration + 1.0) / 0.8));
+      const last = RECAPS[RECAPS.length - 1], learned = t >= last.t1;
+      const pw = Math.min(W * (learned ? 0.5 : 0.44), learned ? 600 : 500), px = learned ? (W - pw) / 2 : 28, py = 28;
+      let fs = 22, lines, total;
+      const measure = () => {
+        lines = RECAPS.map((r) => {
+          c.font = `800 ${fs}px ${FONT_T}`; const q = wrapText(c, r.q, pw - 124);
+          c.font = `900 ${fs}px ${FONT_T}`; const ans = wrapText(c, r.choices.find((x) => x.right).text, pw - 124);
+          return { r, q, ans, h: (q.length + ans.length) * fs * 1.25 + 16 };
+        });
+        total = 76 + lines.reduce((s, l) => s + l.h, 0) + 18;
+      };
+      measure();
+      while (total > H - 150 && fs > 14) { fs -= 1; measure(); }
+      c.globalAlpha = k;
+      c.fillStyle = "rgba(10,5,20,0.3)"; rr(c, px + 3, py + 6, pw, total, 20); c.fill();
+      c.fillStyle = CREAM; rr(c, px, py, pw, total, 20); c.fill();
+      c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, total - 44);
+      c.fillStyle = VIOLET; c.font = `800 34px ${FONT_D}`; c.fillText(learned ? "What we learned" : "Let's remember", px + 30, py + 50);
+      let y = py + 76;
+      lines.forEach((l, i) => {
+        const r = l.r, s = r.steps[0], shown = t >= s.autoAt, now = st.section.id === r.section, ahead = t < r.t0;
+        c.globalAlpha = k * (ahead ? 0.45 : 1);
+        if (now && !shown) { c.fillStyle = "rgba(154,107,224,0.18)"; rr(c, px + 14, y - 6, pw - 28, l.h, 10); c.fill(); }
+        c.fillStyle = shown ? "#3d8a4f" : VIOLET; c.beginPath(); c.arc(px + 44, y + fs * 0.55, 13, 0, Math.PI * 2); c.fill();
+        const cy = y + fs * 0.55;
+        if (shown) { c.strokeStyle = "#fff"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(px + 38, cy); c.lineTo(px + 42, cy + 4); c.lineTo(px + 50, cy - 5); c.stroke(); c.lineCap = "butt"; }
+        else { c.fillStyle = "#fff"; c.font = `900 15px ${FONT_T}`; c.textAlign = "center"; c.fillText(String(i + 1), px + 44, cy + 5); c.textAlign = "left"; }
+        c.fillStyle = INK; c.font = `800 ${fs}px ${FONT_T}`;
+        l.q.forEach((q, j) => c.fillText(q, px + 68, y + fs * 0.9 + j * fs * 1.25));
+        if (shown) {
+          c.globalAlpha = k * smooth((t - s.autoAt) / 0.4);
+          c.fillStyle = "#8a5a00"; c.font = `900 ${fs}px ${FONT_T}`;
+          l.ans.forEach((q, j) => c.fillText(q, px + 68, y + fs * 0.9 + (l.q.length + j) * fs * 1.25));
+          if (o.firstTry && o.firstTry.get(s.id)) {                    // a star for a first-try answer (playing along only)
+            const sx = px + pw - 34, sy = y + fs * 0.6;
+            c.fillStyle = GOLD; c.beginPath();
+            for (let j = 0; j < 10; j++) { const an = -Math.PI / 2 + j * Math.PI / 5, rr2 = j % 2 ? 6 : 14; c.lineTo(sx + Math.cos(an) * rr2, sy + Math.sin(an) * rr2); }
+            c.fill();
+          }
+        }
+        y += l.h;
+      });
+      c.globalAlpha = 1;
+    }
+    for (const m of o.misses || []) {                                   // gentle ring where a tap missed
+      const k = (o.now - m.at) / 0.5; if (k > 1) continue;
+      c.globalAlpha = 1 - k; c.strokeStyle = "#c7b8d9"; c.lineWidth = 3;
+      c.beginPath(); c.arc(m.x, m.y, 12 + k * 26, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
+    }
+    // captions, word by word (not during the quote card: it is the text)
+    if (o.cc && kq < 0.3) {
+      const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until);
+      if (ch) {
+        c.font = `800 30px ${FONT_T}`;
+        const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 40;
+        const widths = lines.map((l) => l.reduce((s, x) => s + x.ww, 0) + sp * (l.length - 1));
+        const bw = Math.max(...widths) + 44, bh = lines.length * lh + 22, bx = (W - bw) / 2, by = H - bh - 26;
+        c.fillStyle = "rgba(20,12,32,0.74)"; rr(c, bx, by, bw, bh, 16); c.fill();
+        lines.forEach((l, li) => {
+          let x = (W - widths[li]) / 2; const y = by + 41 + li * lh;
+          for (const { word, i, ww } of l) {
+            const [wa, wb] = ch.words[i];
+            c.fillStyle = t >= wa && t < wb + 0.08 ? GOLD : t >= wa ? "#fff4e0" : "rgba(255,244,224,0.6)";
+            c.fillText(word, x, y); x += ww + sp;
+          }
+        });
+      }
+    }
+    // a small mark so a saved sample can't pass for the real thing
+    c.font = `800 15px ${FONT_T}`;
+    const badge = "Sample · computer voice · stand-in people";
+    const bw = c.measureText(badge).width + 22;
+    c.fillStyle = "rgba(20,12,32,0.6)"; rr(c, W - bw - 14, 14, bw, 26, 13); c.fill();
+    c.fillStyle = "#e9dcff"; c.fillText(badge, W - bw - 3, 32);
+    c.restore();
+    return hits;
+  }
+
+  // ───────── sound: the voice files at their sections (beeps where a file is missing), chimes, chalk ─────────
+  const SR = 48000;
+  let voiceBuf = null, voiceKind = "none";
+  async function makeVoice() {
+    const off = new OfflineAudioContext(1, Math.ceil((TL.duration + 0.5) * SR), SR);
+    const out = off.createGain(); out.gain.value = 0.95; out.connect(off.destination);
+    const lp = off.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(out);
+    const files = await Promise.all(TL.sections.map(async (s) => {
+      if (!s.audio || !s.words.length) return null;
+      try { const r = await fetch(s.audio); if (!r.ok) return null; return await off.decodeAudioData(await r.arrayBuffer()); } catch (e) { return null; }
+    }));
+    let got = 0, missing = 0;
+    TL.sections.forEach((s, si) => {
+      if (!s.words.length) return;
+      if (files[si]) { const b = off.createBufferSource(); b.buffer = files[si]; b.connect(out); b.start(s.t0); got++; return; }
+      missing++;
+      for (const [a, b, w] of s.words) {                                // one soft blip per syllable-ish, where the voice goes
+        const n = Math.max(1, Math.round(w.replace(/[^a-z]/gi, "").length / 3.2)), step = (b - a) / n;
+        for (let k = 0; k < n; k++) {
+          const t0 = a + k * step, t1 = t0 + step * 0.85, f = (s.quote ? 150 : 185) * (1 + hashStr(w + k) * 0.35);
+          const o = off.createOscillator(), g = off.createGain();
+          o.type = "triangle"; o.frequency.setValueAtTime(f, t0); o.frequency.linearRampToValueAtTime(f * 0.92, t1);
+          g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.025); g.gain.linearRampToValueAtTime(0, t1);
+          o.connect(g); g.connect(lp); o.start(t0); o.stop(t1 + 0.02);
+        }
+      }
+    });
+    voiceKind = got && !missing ? "voice" : got ? "some" : "beeps";
+    for (const cue of TL.cues) {
+      if (cue.chime) [[1046.5, 0], [1568, 0.06], [2093, 0.12]].forEach(([f, d]) => {   // a little bell when an answer lands
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + d;
+        o.type = "sine"; o.frequency.value = f * cue.chime;
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t0 + 1.6);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 1.7);
+      });
+      if (cue.write) {                                                  // chalk on the board, a scratch per few letters
+        const dur = cue.text.length / 22, noise = off.createBuffer(1, SR * 0.08, SR), d = noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (hashStr("n" + i) * 2 - 1);
+        const bp = off.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 3200; bp.Q.value = 0.8; bp.connect(out);
+        for (let x = 0; x < dur; x += 0.11 + hashStr("w" + x) * 0.07) {
+          const b = off.createBufferSource(), g = off.createGain(), t0 = cue.t + 0.2 + x;
+          b.buffer = noise; b.playbackRate.value = 0.8 + hashStr("r" + x) * 0.5;
+          g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.05, t0 + 0.01); g.gain.linearRampToValueAtTime(0, t0 + 0.07);
+          b.connect(g); g.connect(bp); b.start(t0); b.stop(t0 + 0.08);
+        }
+      }
+    }
+    voiceBuf = await off.startRendering();
+  }
+  const voiceReady = makeVoice().catch(() => null);
+
+  // ───────── the clock ─────────
+  let t = 0, playing = false, waiting = null, waitStart = 0, mode = "play", cc = true, tags = true;
+  let answered = new Set(), wrongs = new Map(), firstTry = new Map(), note = null, hover = null, lastHits = [];
+  let actx = null, src = null, at0 = 0, t0 = 0, perf0 = 0;
+  const misses = [];
+  function startAudio(from) {
+    stopAudio();
+    t0 = from; perf0 = performance.now() / 1000;
+    if (actx && voiceBuf) {
+      src = actx.createBufferSource(); src.buffer = voiceBuf; src.connect(actx.destination);
+      src.start(0, Math.min(from, voiceBuf.duration - 0.01)); at0 = actx.currentTime;
+    }
+  }
+  function stopAudio() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } }
+  const clockNow = () => src ? t0 + (actx.currentTime - at0) : t0 + (performance.now() / 1000 - perf0);
+  async function play() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (actx && actx.state === "suspended") actx.resume().catch(() => {});
+    await voiceReady;
+    if (t >= TL.duration - 0.05) { t = 0; answered.clear(); wrongs.clear(); firstTry.clear(); }
+    playing = true; if (!waiting) startAudio(t);
+    ui();
+  }
+  function pause() { playing = false; stopAudio(); ui(); }
+  function seek(nt) {
+    t = clamp(nt, 0, TL.duration); waiting = null;
+    for (const s of STEPS) if (s.autoAt > t) { answered.delete(s.id); wrongs.delete(s.id); firstTry.delete(s.id); }
+    if (playing) startAudio(t); ui();
+  }
+  function answer(step, byChild) {
+    if (byChild) firstTry.set(step.id, !wrongs.has(step.id));
+    answered.add(step.id); waiting = null; note = null; t = step.autoAt; playing = true; startAudio(t); ui();
+  }
+  function boop() {                                                     // a soft "not that one"
+    if (!actx) return;
+    [[392, 0], [311, 0.12]].forEach(([f, d]) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t1 = actx.currentTime + d;
+      o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t1); g.gain.linearRampToValueAtTime(0.12, t1 + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t1 + 0.22);
+      o.connect(g); g.connect(actx.destination); o.start(t1); o.stop(t1 + 0.25);
+    });
+  }
+  function wrong(step, key, text) {
+    const m = wrongs.get(step.id) || new Map(); m.set(key, performance.now() / 1000); wrongs.set(step.id, m);
+    if (text) note = { text, at: performance.now() / 1000 };
+    boop();
+  }
+  function pick(h) {
+    if (h.kind === "choice") return h.right ? answer(h.step, true) : wrong(h.step, h.i);
+    if (h.kind === "tray") {
+      const spec = h.ask.build[h.step.i];
+      if (h.id === spec.takes) return answer(h.step, true);
+      const tr = h.ask.tray.find((x) => x.id === h.id);
+      wrong(h.step, h.id, spec.wrong || (tr && tr.wrong) || "Not that one. Try another!");
+    }
+  }
+
+  // a tap on the picture: a card or a piece, the thing in the room the ask wants, or play/pause
+  const ray = new THREE.Raycaster();
+  const toV = (e) => { const r = ov.getBoundingClientRect(); return { x: (e.clientX - r.left) * VW / r.width, y: (e.clientY - r.top) * VW / r.width, r, px: e.clientX - r.left, py: e.clientY - r.top }; };
+  const hitAt = (v) => lastHits.find((h) => v.x >= h.x && v.x <= h.x + h.w && v.y >= h.y && v.y <= h.y + h.h);
+  ov.addEventListener("pointermove", (e) => { hover = toV(e); ov.style.cursor = hitAt(hover) ? "pointer" : ""; });
+  ov.addEventListener("pointerleave", () => { hover = null; });
+  ov.addEventListener("pointerdown", (e) => {
+    const v = toV(e);
+    if (mode === "play") {
+      const h = hitAt(v);
+      if (h) return pick(h);
+      const a = stage.state(t).ask;
+      if (a && t < a.autoAt && (waiting || playing)) {
+        if (a.kind === "tap") {
+          ray.setFromCamera({ x: v.px / v.r.width * 2 - 1, y: -(v.py / v.r.height) * 2 + 1 }, stage.camera);
+          const hitBox = stage.target(a.tap), p = project(stage.camera, stage.anchor(a.tap), v.r.width, v.r.height);
+          const near = p.ok && Math.hypot(p.x - v.px, p.y - v.py) < Math.max(34, v.r.width * 0.045);   // generous for small fingers
+          if ((hitBox && ray.intersectObject(hitBox).length) || near) return answer(a.steps[0], true);
+        }
+        if (waiting) { misses.push({ x: v.x, y: v.y, at: performance.now() / 1000 }); return; }
+      }
+    }
+    playing ? pause() : play();
+  });
+
+  // ───────── controls ─────────
+  const scrub = $("scrub"), timeEl = $("time"), playBtn = $("play"), bigPlay = $("bigplay"), waitBar = $("waitbar"), waitText = $("waittext");
+  const KIND = { tap: "tap", choose: "quiz", build: "build", teach: "teach" };
+  const WAIT = { tap: "Waiting for a tap", choose: "Waiting for a pick", teach: "Waiting for a pick", build: "Waiting for the next piece" };
+  scrub.max = TL.duration.toFixed(2);
+  $("marks").innerHTML = TL.sections.filter((s) => !s.recapOf).map((s) => `<i class="sec" style="left:${(s.t0 / TL.duration * 100).toFixed(2)}%"></i>`).join("")
+    + TL.asks.map((a) => `<i class="ask${a.recapOf ? " recap" : ""}" title="${a.recapOf ? "recap" : KIND[a.kind]}" style="left:${(a.waitAt / TL.duration * 100).toFixed(2)}%"></i>`).join("");
+  const chips = $("chips");
+  chips.innerHTML = TL.sections.filter((s) => !s.recapOf).map((s) => {
+    const tag = s.ask ? KIND[s.ask.kind] : s.src.recap === "all" ? "recap" : "";
+    return `<button type="button" data-t="${s.t0}" data-id="${s.id}">${s.id}${tag ? ` <b>${tag}</b>` : ""}</button>`;
+  }).join("");
+  chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) seek(+b.dataset.t); });
+  scrub.addEventListener("input", () => seek(+scrub.value));
+  playBtn.addEventListener("click", () => (playing ? pause() : play()));
+  bigPlay.addEventListener("click", play);
+  $("skip").addEventListener("click", () => waiting && answer(waiting, false));
+  $("cc").addEventListener("click", (e) => { cc = !cc; e.currentTarget.setAttribute("aria-pressed", cc); });
+  $("tags").addEventListener("click", (e) => { tags = !tags; e.currentTarget.setAttribute("aria-pressed", tags); });
+  for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    for (const x of document.querySelectorAll("[data-mode]")) x.setAttribute("aria-pressed", x === b);
+    if (mode === "watch" && waiting) { waiting = null; if (playing) startAudio(t); }
+    ui();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest && e.target.closest("button, input, textarea, select, a")) return;
+    if (e.key === " ") { e.preventDefault(); waiting ? answer(waiting, false) : playing ? pause() : play(); return; }
+    const n = +e.key, h = n && lastHits.find((x) => x.num === n);   // number keys pick a card
+    if (h && mode === "play") pick(h);
+  });
+  const pic = $("pic");                                                // try a real picture in place of the "your picture" card
+  if (pic) pic.addEventListener("change", () => {
+    const f = pic.files && pic.files[0], name = Object.keys(LESSON.images || {})[0];
+    if (!f || !name) return;
+    const img = new Image();
+    img.onload = () => { IMAGES[name] = img; $("pic-msg").textContent = "Shown on the wall and in the picture card. Nothing is uploaded."; };
+    img.onerror = () => { $("pic-msg").textContent = "That file isn't a picture this browser can show."; };
+    img.src = URL.createObjectURL(f);
+  });
+  let lastSec = null;
+  function ui() {
+    playBtn.textContent = playing ? "Pause" : t >= TL.duration - 0.05 ? "Play again" : "Play";
+    playBtn.setAttribute("aria-label", playBtn.textContent);
+    bigPlay.hidden = playing || !!waiting;
+    waitBar.hidden = !waiting;
+    if (waiting) waitText.textContent = WAIT[waiting.ask.kind] || "Waiting";
+  }
+
+  // ───────── the loop ─────────
+  function frame(nowMs) {
+    requestAnimationFrame(frame);
+    const now = nowMs / 1000;
+    if (playing && !waiting) {
+      let nt = clockNow();
+      if (mode === "play") for (const s of STEPS) {
+        if (!answered.has(s.id) && t < s.waitAt && nt >= s.waitAt) { nt = s.waitAt; waiting = s; waitStart = now; stopAudio(); ui(); break; }
+      }
+      if (nt >= TL.duration) { nt = TL.duration; playing = false; stopAudio(); ui(); }
+      t = nt;
+    }
+    const st = stage.update(t, now);
+    renderer.render(stage.scene, stage.camera);
+    lastHits = drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, live: mode === "play",
+      waiting, waitedFor: waiting ? now - waitStart : -1, misses, now: performance.now() / 1000, wrongs, firstTry, note, hover, hits: [] });
+    if (document.activeElement !== scrub) scrub.value = t.toFixed(2);
+    timeEl.textContent = `${fmt(t)} / ${fmt(TL.duration)}`;
+    if (st.section.id !== lastSec) {
+      lastSec = st.section.id;
+      const id = st.section.recapOf ? TL.sections.find((s) => s.src.recap === "all").id : lastSec;
+      for (const b of chips.children) b.setAttribute("aria-current", b.dataset.id === id);
+    }
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
+  ui();
+  window.LessonPlayer = { get t() { return t; }, get waiting() { return waiting; }, get hits() { return lastHits; }, stage, steps: STEPS };
+
+  // ───────── sizes ─────────
+  const spoken = TL.sections.reduce((s, x) => s + x.spoken, 0);
+  const kb = (n) => n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`;
+  $("sz-lesson").textContent = kb(new Blob([JSON.stringify(LESSON)]).size);
+  $("sz-voice").textContent = kb((LESSON.voice && LESSON.voice.bytes) || spoken * 6000);
+  $("sz-video").textContent = kb(TL.duration * 2.5e6 / 8);               // the same minutes as a 720p video
+  $("sz-dur").textContent = fmt(TL.duration);
+
+  // ───────── save as MP4 (WebCodecs + mp4-muxer, all in this browser) ─────────
+  const exBtn = $("export"), exMsg = $("ex-msg"), exBar = $("ex-bar"), exSave = $("ex-save"), exCancel = $("ex-cancel"), exVideo = $("ex-video");
+  let downloads = null, cancel = false, lastBlob = null;
+  (async () => { try { downloads = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { downloads = null; } })();
+  const loadScript = (url) => new Promise((ok, no) => { if (window.Mp4Muxer) return ok(); const s = document.createElement("script"); s.src = url; s.onload = ok; s.onerror = () => no(new Error("The video library didn't load.")); document.head.append(s); });
+  const say = (m) => { exMsg.textContent = m; };
+
+  exBtn.addEventListener("click", async () => {
+    if (!("VideoEncoder" in window) || !("VideoFrame" in window)) return say("This browser can't make video files. Chrome or Edge on a computer can, and so can the Mac route in the plan.");
+    exBtn.disabled = true; exCancel.hidden = false; exSave.hidden = true; exVideo.hidden = true; cancel = false;
+    const W = 1280, H = 720, FPS = 30, N = Math.ceil(TL.duration * FPS);
+    let xr = null;
+    try {
+      say("Getting ready…");
+      await loadScript("https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js");
+      await voiceReady;
+      let vcfg = null;
+      for (const codec of ["avc1.42001f", "avc1.4d401f", "avc1.640028"]) {
+        const cfg = { codec, width: W, height: H, bitrate: 3_000_000, framerate: FPS, avc: { format: "avc" } };
+        if ((await VideoEncoder.isConfigSupported(cfg).catch(() => ({}))).supported) { vcfg = cfg; break; }
+      }
+      if (!vcfg) throw new Error("This browser can't make H.264 video.");
+      let acfg = null;
+      if ("AudioEncoder" in window && voiceBuf) for (const cfg of [{ codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 1, bitrate: 96000 }, { codec: "opus", sampleRate: SR, numberOfChannels: 1, bitrate: 64000 }]) {
+        if ((await AudioEncoder.isConfigSupported(cfg).catch(() => ({}))).supported) { acfg = cfg; break; }
+      }
+      const muxer = new Mp4Muxer.Muxer({
+        target: new Mp4Muxer.ArrayBufferTarget(), fastStart: "in-memory", firstTimestampBehavior: "offset",
+        video: { codec: "avc", width: W, height: H, frameRate: FPS },
+        audio: acfg ? { codec: acfg.codec === "opus" ? "opus" : "aac", numberOfChannels: 1, sampleRate: SR } : undefined,
+      });
+      let fail = null;
+      const venc = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: (e) => { fail = e; } });
+      venc.configure(vcfg);
+      // a second, hidden stage at 1280×720: the clock runs straight through, frame by frame, every ask answering itself
+      const xc = newCanvas(W, H);
+      xr = new THREE.WebGLRenderer({ canvas: xc, antialias: true, preserveDrawingBuffer: true });
+      xr.setPixelRatio(1); xr.setSize(W, H, false); xr.shadowMap.enabled = true; xr.shadowMap.type = THREE.PCFSoftShadowMap;
+      const xs = LessonCore.buildStage(THREE, LESSON, { images: IMAGES, makeCanvas: newCanvas });
+      xs.camera.aspect = W / H; xs.camera.updateProjectionMatrix();
+      const comp = newCanvas(W, H), cc2 = comp.getContext("2d");
+      for (let i = 0; i < N; i++) {
+        if (cancel) throw new Error("cancelled");
+        if (fail) throw fail;
+        const ft = i / FPS, st = xs.update(ft, ft);
+        xr.render(xs.scene, xs.camera);
+        cc2.drawImage(xc, 0, 0);
+        drawOverlay(cc2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft });
+        const vf = new VideoFrame(comp, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+        venc.encode(vf, { keyFrame: i % (FPS * 2) === 0 }); vf.close();
+        while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 4));
+        if (i % 6 === 0) { exBar.value = i / N * 0.95; say(`Drawing frame ${i} of ${N}`); await new Promise((r) => setTimeout(r, 0)); }
+      }
+      await venc.flush(); venc.close();
+      if (acfg) {
+        say("Adding the sound…");
+        const aenc = new AudioEncoder({ output: (ch, meta) => muxer.addAudioChunk(ch, meta), error: (e) => { fail = e; } });
+        aenc.configure(acfg);
+        const data = voiceBuf.getChannelData(0), step = 4800, end = Math.min(data.length, Math.ceil(TL.duration * SR));
+        for (let i = 0; i < end; i += step) {
+          const n = Math.min(step, end - i);
+          const ad = new AudioData({ format: "f32-planar", sampleRate: SR, numberOfFrames: n, numberOfChannels: 1, timestamp: Math.round(i / SR * 1e6), data: data.slice(i, i + n) });
+          aenc.encode(ad); ad.close();
+        }
+        await aenc.flush(); aenc.close();
+        if (fail) throw fail;
+      }
+      muxer.finalize();
+      lastBlob = new Blob([muxer.target.buffer], { type: "video/mp4" });
+      exBar.value = 1;
+      say(`Done: ${fmt(TL.duration)} of 720p video, ${kb(lastBlob.size)}${acfg ? (acfg.codec === "opus" ? ", sound in Opus (this browser had no AAC; some TVs won't play it)" : "") : ", no sound (this browser can't encode audio)"}.`);
+      try { exVideo.src = URL.createObjectURL(lastBlob); exVideo.hidden = false; exVideo.onerror = () => { exVideo.hidden = true; }; } catch (e) {}
+      exSave.hidden = !downloads;
+      if (!downloads) say(exMsg.textContent + " Saving files isn't available in this view.");
+    } catch (e) {
+      exBar.value = 0;
+      say(e.message === "cancelled" ? "Stopped." : `That didn't work: ${e.message || e}`);
+    } finally {
+      if (xr) { xr.dispose(); xr.forceContextLoss(); }
+      exBtn.disabled = false; exCancel.hidden = true;
+    }
+  });
+  exCancel.addEventListener("click", () => { cancel = true; });
+  exSave.addEventListener("click", async () => {
+    if (!downloads || !lastBlob) return;
+    try { await downloads.save({ filename: `${LESSON.slug}-sample.mp4`, data: lastBlob }); say("Saved."); }
+    catch (e) {
+      const code = e && e.code;
+      if (code === "declined") say("Not saved.");
+      else if (code === "rate_limited") say("A save is already waiting for you. Try again in a moment.");
+      else if (code === "host_unavailable") { exSave.hidden = true; say("This app can't save files. Open the page in a browser on a computer to save it."); }
+      else { exSave.hidden = true; say("Saving files isn't available in this view."); }
+    }
+  });
+}
+
+</script>

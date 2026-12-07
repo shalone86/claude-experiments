@@ -1,0 +1,222 @@
+<title>Philip's Fast Lesson Sample</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a dad's lesson for his kids, shown to him as a working preview
+   IDEA a Nativity Fast evening: the same night room, beeswax gold, a red ribbon (copied from the Advent sample's page)
+   PICTURE the lesson itself playing, 16:9, at the top
+   COLOUR violet night ground, cream ink, candle gold, Gaudete rose
+   TYPE Baloo 2 + Nunito
+   LAYOUT title row, player full width, then what is real vs stand-in beside the lesson file, then the video export */
+:root{color-scheme:dark;--bg:#1b1229;--band:#231838;--panel:#2c2045;--ink:#fbf1e3;--muted:#cbbbe0;--gold:#f2b84b;--rose:#e58fb5;--violet:#9a6be0;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,'Segoe UI',sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2{font-family:'Baloo 2','Trebuchet MS',sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:10px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:16px}
+.top p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.chip{display:inline-block;font:800 13px/1 Nunito,sans-serif;background:var(--rose);color:#2a1030;border-radius:99px;padding:6px 10px;vertical-align:middle;margin-left:8px;position:relative;top:-6px}
+#stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#120c1e;box-shadow:0 0 0 1px var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .ov{cursor:pointer}
+#bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:var(--gold);color:#2a1a10;cursor:pointer;box-shadow:0 0 0 8px rgba(242,184,75,.25)}
+#bigplay svg{width:34px;height:34px;margin-left:6px}
+#bigplay:hover{box-shadow:0 0 0 12px rgba(242,184,75,.3)}
+#waitbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);white-space:nowrap;display:flex;gap:10px;align-items:center;background:rgba(20,12,32,.82);border-radius:99px;padding:6px 6px 6px 14px;font-weight:800;font-size:14px}
+#waitbar button{font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.btn{font:800 15px Nunito,sans-serif;border-radius:10px;border:0;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#play{min-width:96px}
+#time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;white-space:nowrap}
+.track{position:relative;flex:1 1 260px;height:44px;display:flex;align-items:center}
+.track input{width:100%;margin:0;accent-color:var(--gold);position:relative;z-index:1;background:transparent}
+#marks{position:absolute;left:8px;right:8px;top:0;bottom:0;pointer-events:none}
+#marks i{position:absolute;top:50%;transform:translate(-50%,-50%)}
+#marks .sec{width:2px;height:16px;background:var(--muted);opacity:.55;top:calc(50% + 14px)}
+#marks .ask{width:12px;height:12px;background:var(--rose);transform:translate(-50%,-50%) rotate(45deg);top:calc(50% + 15px)}
+#marks .ask.recap{background:var(--gold);width:9px;height:9px}
+.seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.seg button,.tog{font:700 14px Nunito,sans-serif;background:transparent;color:var(--muted);border:0;padding:10px 13px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.tog{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.tog[aria-pressed=true]{color:var(--ink);background:var(--panel)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#chips button{font:700 14px/1 ui-monospace,Menlo,Consolas,monospace;background:var(--band);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:9px 11px;cursor:pointer;min-height:36px}
+#chips button b{font:800 12px Nunito,sans-serif;color:#2a1030;background:var(--rose);border-radius:99px;padding:2px 6px;margin-left:4px}
+#chips button[aria-current=true]{color:var(--ink);border-color:var(--gold)}
+.alt{background:var(--band)}
+.cols{display:grid;gap:28px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+ul.real{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+ul.real li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+ul.real .k{font:800 13px/1 Nunito,sans-serif;border-radius:99px;padding:6px 9px;white-space:nowrap;margin-top:2px}
+.k.code{background:#3d5a3f;color:#dff5df}.k.you{background:var(--rose);color:#2a1030}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:14px;font-variant-numeric:tabular-nums}
+td.big{color:var(--gold)}
+.note{color:var(--muted);font-size:15px;margin:10px 0 0}
+pre{margin:0;background:#140d20;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e6dbf5;overflow:auto;max-height:640px;white-space:pre}
+.ex{display:grid;gap:18px}
+@media(min-width:900px){.ex{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ex p{margin:0 0 12px;max-width:62ch}
+progress{width:100%;height:10px;accent-color:var(--gold);margin:12px 0 6px}
+#ex-msg{color:var(--muted);font-weight:700;min-height:1.5em;margin:0}
+#ex-video{width:100%;border-radius:12px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.three{display:grid;gap:28px}
+@media(min-width:900px){.three{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,0.9fr)}}
+ul.kinds{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.kinds li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:baseline}
+ul.kinds b{font:800 13px/1 Nunito,sans-serif;background:var(--rose);color:#2a1030;border-radius:99px;padding:5px 8px;text-align:center}
+ul.kinds b.g{background:var(--gold);color:#2a1a10}
+table.poses td{padding:7px 0}
+table.poses td:first-child{font-weight:800;color:var(--gold);width:3.6em;font-variant-numeric:tabular-nums}
+table.poses td:last-child{text-align:left;font-weight:600;white-space:normal;padding-left:0}
+.pick{display:inline-flex;align-items:center;gap:10px;font:800 15px Nunito,sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.pick:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.note code{font:700 13px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+#pic-msg{color:var(--muted);font-size:15px;margin:10px 0 0;min-height:1.5em}
+.src h2{margin-bottom:6px}
+.src .lede{color:var(--muted);max-width:70ch;margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px;color:var(--muted);font-size:14px;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+ol.lines{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ol.lines>li{background:var(--panel);border-radius:14px;padding:14px 16px;box-shadow:0 0 0 1px var(--line)}
+.said{font-weight:800;margin:0 0 8px}
+.said small{display:block;font:700 12px/1.2 Nunito,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+ul.cites{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.cites li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px}
+ul.cites q{font-style:italic}
+ul.cites .who{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+ul.cites a{color:var(--muted)}
+.mk{font:800 12px/1 Nunito,sans-serif;border-radius:99px;padding:5px 8px;white-space:nowrap;margin-top:2px}
+.mk.ok{background:#3d5a3f;color:#dff5df}.mk.no{background:var(--gold);color:#2a1a10}.mk.cu{background:#4a3a66;color:#e9ddff}
+ul.notes{margin:18px 0 0;padding-left:20px;color:var(--muted);max-width:80ch}
+@media(max-width:600px){#bigplay{width:64px;height:64px}#bigplay svg{width:26px;height:26px}.seg button,.tog{padding:10px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#bigplay{box-shadow:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>What Is Philip's Fast?<span class="chip">Sample</span></h1>
+      <p>The Nativity Fast lesson, in the same format as the Advent one: four questions and a recap. When it asks, pick a card, put the candles on, tap the room, or teach the class. Every line's source is under the lesson.</p>
+    </div>
+  </div>
+  <div id="stage">
+    <button id="bigplay" type="button" aria-label="Play the lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></button>
+    <div id="waitbar" hidden><span id="waittext">Waiting</span><button id="skip" type="button">Skip</button></div>
+  </div>
+  <div class="bar">
+    <button id="play" class="btn" type="button">Play</button>
+    <span id="time">0:00 / 0:00</span>
+    <div class="track"><input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Lesson time"><div id="marks"></div></div>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="How it plays">
+      <button type="button" data-mode="play" aria-pressed="true">Child plays along</button>
+      <button type="button" data-mode="watch" aria-pressed="false">Watch straight through</button>
+    </div>
+    <button id="cc" class="tog" type="button" aria-pressed="true">Captions</button>
+    <button id="tags" class="tog" type="button" aria-pressed="true">Stand-in labels</button>
+  </div>
+  <div id="chips" aria-label="Sections"></div>
+</div></section>
+
+{{SOURCES}}
+
+<section class="band alt"><div class="wrap three">
+  <div>
+    <h2>The kinds of question</h2>
+    <ul class="kinds">
+      <li><b>tap</b><span>Touch the thing in the room: "light the first candle".</span></li>
+      <li><b>quiz</b><span>Pick a card. The cards light up as the voice reads them.</span></li>
+      <li><b>build</b><span>Put the pieces in, one at a time. A wrong piece wiggles and says why.</span></li>
+      <li><b>teach</b><span>You're the teacher: the right sentence is chalked on the class board.</span></li>
+      <li><b class="g">recap</b><span>At the end, every question comes back, and the answers stay on screen.</span></li>
+    </ul>
+    <p class="note">Wrong answers just wiggle and wait. Watching straight through (and the video) answers each one by itself.</p>
+  </div>
+  <div>
+    <h2>Pose frames</h2>
+    <table class="poses">
+      <tr><td>1</td><td>stand</td></tr>
+      <tr><td>2, 3</td><td>walk (two steps)</td></tr>
+      <tr><td>4</td><td>kneel</td></tr>
+      <tr><td>5</td><td>sit</td></tr>
+      <tr><td>6</td><td>wave</td></tr>
+      <tr><td>7</td><td>reach</td></tr>
+      <tr><td>8</td><td>peek</td></tr>
+      <tr><td>9</td><td>hold (green #00FF00 hand voxel)</td></tr>
+      <tr><td>10</td><td>point (new, for the host)</td></tr>
+    </table>
+    <p class="note">One &lt;body&gt;-poses.vox per character. A cue like <code>dad: point</code> picks the frame.</p>
+  </div>
+  <div>
+    <h2>Real pictures</h2>
+    <p class="note" style="margin-top:0">Icons, paintings and photos go on the wall, on the screen as a card, or on the board. Try one of yours here.</p>
+    <p><label class="pick">Try your own picture<input id="pic" type="file" accept="image/*"></label></p>
+    <p id="pic-msg" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>What's real here</h2>
+    <ul class="real">
+      <li><span class="k code">code</span><span>The prayer corner, the class board, the picture frame, the lights and every camera move are shared with the Advent lesson. The six-candle wreath is new (<code>candles: 7</code> gives seven).</span></li>
+      <li><span class="k you">yours</span><span>The grey people stand in for your host, child and class: your pose files would replace them.</span></li>
+      <li><span class="k you">yours</span><span>No voice yet: beeps and captions stand in until the computer voice is made. Record any section and only that section changes.</span></li>
+      <li><span class="k you">yours</span><span>All the wording is my placeholder, for you to rewrite. Only the quotation is fixed.</span></li>
+      <li><span class="k you">yours</span><span>"Your picture" marks where a real picture goes.</span></li>
+    </ul>
+    <h2>How big it is</h2>
+    <table>
+      <tr><td>This lesson's file (staging, cues, word timings)</td><td id="sz-lesson">–</td></tr>
+      <tr><td>The voice for it, as 48 kbps AAC</td><td id="sz-voice" class="big">–</td></tr>
+      <tr><td>The same <span id="sz-dur">0:51</span> as a 720p video</td><td id="sz-video">–</td></tr>
+      <tr><td>Player and three.js</td><td>shared</td></tr>
+    </table>
+    <p class="note">Forty lessons of about five minutes come to roughly 70 MB of voice, against several GB of video.</p>
+  </div>
+  <div>
+    <h2>The lesson file</h2>
+    <pre id="yml">{{YML}}</pre>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap ex">
+  <div>
+    <h2>Save it as a video</h2>
+    <p>For a TV, a USB stick or a DVD. The lesson plays straight through (each question answers itself), and this browser draws it frame by frame into a 1280×720 MP4 with the sound. It takes about a minute in Chrome or Edge on a computer.</p>
+    <div class="row">
+      <button id="export" class="btn" type="button">Make the MP4</button>
+      <button id="ex-cancel" class="btn ghost" type="button" hidden>Stop</button>
+      <button id="ex-save" class="btn" type="button" hidden>Save MP4</button>
+    </div>
+    <progress id="ex-bar" max="1" value="0"></progress>
+    <p id="ex-msg" aria-live="polite"></p>
+  </div>
+  <video id="ex-video" controls playsinline hidden></video>
+</div></section>
+
+<script type="application/json" id="lesson-data">{{LESSON_JSON}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{{CORE}}
+</script>
+<script>
+{{KIT}}
+</script>
+<script>
+{{PLAYER}}
+</script>

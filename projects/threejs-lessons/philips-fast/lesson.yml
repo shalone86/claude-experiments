@@ -1,0 +1,229 @@
+# A three.js lesson in the Advent sample's format (../lesson.yml), plus `sources:` and per-section `cites:` for the
+# parents' Sources view. SAMPLE: the script and question wording are placeholders (Claude's), the voice is beeps until
+# the computer voice is made, the people are grey stand-ins for his <body>-poses.vox files, and the pictures are
+# "your picture" cards.
+title: What Is Philip's Fast?
+slug: what-is-philips-fast
+kicker: A Catechism lesson for the Nativity Fast
+sample: true
+voice: { tts: kokoro, speaker: am_michael }
+
+images:
+  nativity: { file: images/nativity.jpg, credit: Your picture }
+  philip: { file: images/philip.jpg, credit: Your picture }
+
+# Where every quotation comes from. kind: catechism, church (an official Church page), article (a Catholic or Orthodox
+# writer, for customs only). file: a copy kept on his Mac (Christ – Our Pascha, made with pdftotext).
+sources:
+  - id: cop
+    kind: catechism
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf
+  - { id: ccc-1203, kind: catechism, label: "Catechism of the Catholic Church, 1203", url: "https://www.vatican.va/archive/ENG0015/__P3C.HTM" }
+  - { id: ccc-1434, kind: catechism, label: "Catechism of the Catholic Church, 1434", url: "https://www.vatican.va/archive/ENG0015/__P4B.HTM" }
+  - { id: ccc-2043, kind: catechism, label: "Catechism of the Catholic Church, 2043", url: "https://www.vatican.va/archive/ENG0015/__P75.HTM" }
+  - id: ugcc-fast
+    kind: church
+    label: "Ukrainian Greek Catholic Church: Nativity Fast has begun (Nov 16, 2024)"
+    url: https://ugcc.ua/en/data/nativity-fast-has-begun-what-are-the-rules-and-teachings-of-the-church-1286/
+  - { id: usccb-advent, kind: church, label: "USCCB: What is Advent?", url: "https://www.usccb.org/prayer-worship/liturgical-year/advent" }
+  - id: osv
+    kind: article
+    label: "Our Sunday Visitor: How Byzantine Catholics prepare for the Nativity (Dec 17, 2018)"
+    url: https://www.oursundayvisitor.com/how-byzantine-catholics-prepare-for-the-nativity-and-theophany/
+  - { id: legacy, kind: article, label: "Legacy Icons: The Orthodox Advent wreath (Oct 2024)", url: "https://legacyicons.com/blog/the-orthodox-advent-wreath" }
+  - { id: obregon, kind: article, label: "Fr Ernesto Obregon (Orthodox), via silouanthompson.net (2010)", url: "https://silouanthompson.net/2010/11/248/" }
+  - { id: wiki, kind: article, label: "Wikipedia: Nativity Fast", url: "https://en.wikipedia.org/wiki/Nativity_Fast" }
+
+stage:
+  set: prayer-corner
+  cast:
+    dad: { body: man-beard, mark: lectern-side, standin: true }
+    kid: { body: child, mark: rug, standin: true }
+    s1:  { body: child-girl, mark: class-a, pose: sit, hidden: true, standin: true }
+    s2:  { body: child, mark: class-b, pose: sit, hidden: true, standin: true }
+  props:
+    wreath: { kit: fast-wreath, mark: table, start: empty, candles: 6 }   # candles: 7 if the family uses seven
+    star:   { kit: night-star, mark: window, hidden: true }
+    icon:   { kit: picture-frame, mark: icon, image: nativity }
+    board:  { kit: chalkboard, mark: board, title: "Philip's Fast" }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead
+    say: Christmas is coming! In the East, Byzantine Catholics get ready with a fast. Their catechism says why.
+    cites:
+      - { source: cop, cite: "Christ – Our Pascha 175", text: "During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ", checked: "no: needs the Mac check" }
+      - { source: ccc-1203, cite: "CCC 1203", text: "and the Byzantine, Alexandrian or Coptic, Syriac, Armenian, Maronite and Chaldean rites", checked: "vatican.va, Dec 7" }
+    cues:
+      - { at: 0, camera: dad, card: none }
+      - { at: catechism, dad: point }
+
+  - id: quote
+    say: During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ.
+    quote: { cite: "Christ – Our Pascha 175", highlight: prepares us }
+    cites:
+      - { source: cop, cite: "Christ – Our Pascha 175", text: "During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ", checked: "no: needs the Mac check" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: name
+    say: >-
+      It's called Philip's Fast. The feast of Saint Philip the Apostle is on November fourteenth, and the fast
+      starts the very next day.
+    cites:
+      - { source: osv, cite: "Our Sunday Visitor", text: "the feast of St. Philip on the Byzantine calendar, Nov. 14", checked: "web reader, Dec 7" }
+      - { source: ugcc-fast, cite: "UGCC", text: "The Nativity Fast is a period that begins on November 15 and lasts until December 24.", checked: "web reader, Dec 7" }
+    cues:
+      - { at: 0, camera: wide }
+      - { at: Saint Philip, card: { image: philip, caption: Saint Philip the Apostle } }
+      - { at: very next day, card: none }
+
+  # 1. quiz
+  - id: why-name
+    say: >-
+      So, why is it called Philip's Fast? Saint Philip made the first wreath. It starts right after Saint Philip's
+      feast. Or, Saint Philip was born at Christmas?
+    ask:
+      choose:
+        - { text: Saint Philip made the first wreath., say: made the first wreath }
+        - { text: "It starts right after Saint Philip's feast.", say: starts right after }
+        - { text: Saint Philip was born at Christmas., say: was born at Christmas }
+      answer: 2
+      recap: { say: "Why is it called Philip's Fast?" }
+    cites:
+      - { source: osv, cite: "Our Sunday Visitor", text: "the feast of St. Philip on the Byzantine calendar, Nov. 14", checked: "web reader, Dec 7" }
+      - { source: wiki, cite: "Wikipedia", text: "as it traditionally begins on the day following the Feast of", checked: "web reader, Dec 7" }
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+
+  - id: long
+    say: >-
+      Philip's Fast lasts forty days, from November fifteenth all the way to Christmas Eve. That's longer than Advent
+      in the West, which has four Sundays. Some families keep a wreath at home, with six candles, one for each week.
+    cites:
+      - { source: ugcc-fast, cite: "UGCC", text: "The Nativity Fast is a period that begins on November 15 and lasts until December 24.", checked: "web reader, Dec 7" }
+      - { source: usccb-advent, cite: "USCCB", text: "the season encompassing the four Sundays (and weekdays) leading up to the celebration of Christmas.", checked: "web reader, Dec 7" }
+      - { source: osv, cite: "Our Sunday Visitor", text: "In another crossover of traditions, he and his family keep an Advent wreath in their home, but with six candles.", checked: "web reader, Dec 7", custom: true }
+      - { source: legacy, cite: "Legacy Icons", text: "red for the Nativity Fast, and one blue candle for the Entry of the Theotokos", checked: "web reader, Dec 7", custom: true }
+      - { source: obregon, cite: "Fr Ernesto Obregon", text: "There should be space enough for seven candles (one for each week of Advent).", checked: "web reader, Dec 7", custom: true }
+    cues:
+      - { at: 0, camera: wreath }
+      - { at: Christmas Eve, show: star }
+      - { at: four Sundays, camera: wide }
+      - { at: Some families, camera: wreath, kid: { walk: table-front } }
+
+  # 2. build: one candle for each week
+  - id: build
+    say: Let's build our wreath! Put on one candle for each week of the fast.
+    ask:
+      build:
+        - { slot: wreath.candle1, takes: candle, label: Week 1 }
+        - { slot: wreath.candle2, takes: candle, label: Week 2 }
+        - { slot: wreath.candle3, takes: candle, label: Week 3 }
+        - { slot: wreath.candle4, takes: candle, label: Week 4 }
+        - { slot: wreath.candle5, takes: candle, label: Week 5 }
+        - { slot: wreath.candle6, takes: candle, label: Week 6 }
+      tray:
+        candle: { text: Candle }
+      gap: 1.0
+      recap:
+        say: About how many weeks does Philip's Fast last? Four, six, or ten?
+        choose: [{ text: About 4 weeks, say: four }, { text: About 6 weeks, say: six }, { text: About 10 weeks, say: ten }]
+        answer: 2
+    cites:
+      - { source: osv, cite: "Our Sunday Visitor", text: "a six-week period of fasting similar to Lent", checked: "web reader, Dec 7" }
+    cues:
+      - { at: 0, camera: wreath }
+      - { at: one candle, camera: wreath-close }
+
+  # 3. tap: light the first candle
+  - id: light-candle
+    say: Now light the first candle, for the first week. Tap it!
+    ask:
+      tap: wreath.candle1
+      q: Light the first candle.
+      hint: 4
+      auto: 1.6
+      hold: 3.5
+      then: { light: wreath.candle1 }
+      recap:
+        say: How many days is Philip's Fast? Four, forty, or a hundred?
+        choose: [{ text: 4 days, say: four }, { text: 40 days, say: forty }, { text: 100 days, say: a hundred }]
+        answer: 2
+    cites:
+      - { source: obregon, cite: "Fr Ernesto Obregon", text: "One candle is lit each week on Sunday.", checked: "web reader, Dec 7", custom: true }
+      - { source: ugcc-fast, cite: "UGCC", text: "The Nativity Fast is a period that begins on November 15 and lasts until December 24.", checked: "web reader, Dec 7" }
+    cues:
+      - { at: 0, camera: wreath-close, kid: reach }
+
+  - id: lit
+    say: You lit it! One candle for the first week. Each week, families light one more.
+    cues:
+      - { at: 0, camera: wreath, dad: wave, kid: stand }
+
+  - id: what
+    say: >-
+      What do we do in a fast? We pray more. Our family eats simpler food. And we give to people in need. The
+      Catechism names all three: fasting, prayer, and almsgiving. Almsgiving means giving to the poor.
+    cites:
+      - { source: ccc-1434, cite: "CCC 1434", text: "Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving,", checked: "vatican.va, Dec 7" }
+      - { source: ccc-2043, cite: "CCC 2043", text: "ensures the times of ascesis and penance which prepare us for the liturgical feasts", checked: "vatican.va, Dec 7" }
+      - { source: cop, cite: "Christ – Our Pascha 786", text: "Fasting takes hold of the entire being: the body through restraint in food and drink, and the soul through restraint of the passions.", checked: "no: needs the Mac check" }
+      - { source: ugcc-fast, cite: "UGCC", text: "the faithful are required to abstain from meat on all Wednesdays and Fridays.", checked: "web reader, Dec 7" }
+      - { source: ugcc-fast, cite: "UGCC", text: "Children under 14 and adults over 60", checked: "web reader, Dec 7", note: "are among those excused from the fasting rules" }
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+      - { at: pray more, kid: kneel }
+      - { at: simpler food, kid: stand }
+      - { at: give to people, kid: reach }
+      - { at: The Catechism, dad: point, kid: stand }
+
+  # 4. teach: the child is the teacher
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know what we do in Philip's Fast. Which sentence goes on the board?
+      We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.
+    ask:
+      choose:
+        - { text: "We pray, fast and give, to get ready for Jesus.", say: we pray fast and give }
+        - { text: We eat lots of sweets., say: we eat lots of sweets }
+        - { text: We wait for Saint Philip to visit., say: we wait for Saint Philip }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: "What do we do in Philip's Fast?" }
+    cites:
+      - { source: ccc-1434, cite: "CCC 1434", text: "Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving,", checked: "vatican.va, Dec 7" }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Keep praying, fasting and giving, and get ready for Christmas. See you next week!
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+# For parents, beside the quotes: what isn't in either catechism, and where families differ.
+notes:
+  - The wreath is a family custom, not part of the Church's services. Families use six candles (Our Sunday Visitor, Legacy Icons) or seven (Fr Obregon), in different colors.
+  - On the old (Julian) calendar the fast runs from November 28 to January 6 (Wikipedia, Nativity Fast).
+  - Children under 14 are excused from the UGCC's fasting rules (UGCC page); "simpler food" here is a family choice.
