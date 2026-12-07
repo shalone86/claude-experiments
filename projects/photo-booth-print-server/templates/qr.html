@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Booth QR Codes</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="qr-shell">
+    <div class="top-bar no-print">
+      <a href="/admin" class="btn btn-secondary btn-sm">&larr; Admin Dashboard</a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-secondary btn-sm">Guest View</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Print QR Sign</button>
+      </div>
+    </div>
+
+    <header class="qr-sheet-header">
+      <h1>Print Your Photos Here</h1>
+      <p>Scan both codes in order with your phone camera</p>
+    </header>
+
+    <section class="qr-grid">
+      <article class="qr-card">
+        <span class="qr-step">Step 1</span>
+        <h2>Join Photo Booth Wi-Fi</h2>
+        <div class="qr-svg-box">
+          {{ wifi_svg | safe }}
+        </div>
+        <div class="qr-details">
+          <div>Network: <code>{{ ssid }}</code></div>
+          <div>Password: <code>{{ wifi_password if wifi_password else 'None (Open)' }}</code></div>
+        </div>
+      </article>
+
+      <article class="qr-card">
+        <span class="qr-step">Step 2</span>
+        <h2>Open Photo Booth</h2>
+        <div class="qr-svg-box">
+          {{ url_svg | safe }}
+        </div>
+        <div class="qr-details">
+          <div>Or visit: <code>{{ host_url }}</code></div>
+          {% if '192.168.137.1' not in host_url %}
+          <div style="font-size: 0.85em; opacity: 0.8;">Fallback IP: <code>http://192.168.137.1</code></div>
+          {% endif %}
+          <div>Pick a photo and tap Print!</div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

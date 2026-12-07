@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Booth Admin</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="admin-shell">
+    {% if not authenticated %}
+    <section class="card login-wrap">
+      <h1 style="margin: 0 0 6px; font-size: 1.4rem;">Booth Admin</h1>
+      <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem;">
+        Enter the admin PIN to manage the print queue.
+      </p>
+
+      {% if error %}
+      <div class="banner banner-danger" style="margin-top: 12px;">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" action="/admin/login">
+        <input
+          type="password"
+          name="pin"
+          class="pin-input"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          autocomplete="one-time-code"
+          placeholder="PIN"
+          autofocus
+          required
+        >
+        <button type="submit" class="btn btn-primary btn-block">Unlock Admin</button>
+      </form>
+      <div style="margin-top: 14px; text-align: center;">
+        <a href="/" style="color: var(--text-muted); font-size: 0.9rem;">Back to Guest Print Page</a>
+      </div>
+    </section>
+    {% else %}
+    <header class="top-bar">
+      <div>
+        <h1>Photo Booth Admin</h1>
+      </div>
+      <nav class="nav-actions">
+        <a href="/qr" class="btn btn-secondary btn-sm">Printable QR Codes</a>
+        <a href="/" class="btn btn-secondary btn-sm">Guest View</a>
+        <form method="post" action="/admin/logout" style="margin: 0;">
+          <button type="submit" class="btn btn-secondary btn-sm">Lock</button>
+        </form>
+      </nav>
+    </header>
+
+    {% if dry_run %}
+    <div class="banner banner-warning" style="margin-bottom: 12px;">
+      Dry-Run Mode Active ({{ dry_run_reason }}): prints are saved to <code>dry_run_prints/</code> instead of sending to Windows printer.
+    </div>
+    {% endif %}
+
+    <div id="paused-banner" class="banner banner-warning" style="margin-bottom: 12px;" hidden>
+      Printing is currently PAUSED. Incoming guest photos remain queued until you resume.
+    </div>
+
+    <div id="admin-alert" class="banner banner-danger" style="margin-bottom: 12px;" hidden></div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Print Queue</div>
+        <div class="stat-value" id="stat-queue">0</div>
+        <div class="stat-sub" id="stat-printed">0 completed</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Detected Printer</div>
+        <div class="stat-value" id="stat-printer">Checking...</div>
+        <div class="stat-sub" id="stat-printer-status">-</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Booth URL &amp; Local IP</div>
+        <div class="stat-value" style="font-size: 1.05rem;">{{ host_url }}</div>
+        <div class="stat-sub" id="stat-ips">
+          {% if detected_ips %}
+          IP: {{ detected_ips | join(', ') }} (port {{ port }})
+          {% else %}
+          Port {{ port }}
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="card controls-bar">
+      <div>
+        <strong id="queue-state-title">Printing Active</strong>
+        <div style="font-size: 0.88rem; color: var(--text-muted);" id="queue-state-desc">
+          Single-worker queue processes one 4&times;6 photo at a time.
+        </div>
+      </div>
+      <button type="button" id="pause-btn" class="btn btn-warning">Pause Printing</button>
+    </section>
+
+    <section>
+      <h2 style="margin: 0 0 12px; font-size: 1.15rem;">Recent Photos</h2>
+      <div id="jobs-grid" class="jobs-grid"></div>
+      <div id="jobs-empty" class="empty-state" hidden>
+        No photos uploaded yet. Photos printed by guests will appear here with one-click Reprint.
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  {% if authenticated %}
+  <script src="/static/js/admin.js"></script>
+  {% endif %}
+</body>
+</html>

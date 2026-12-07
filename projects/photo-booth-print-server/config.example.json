@@ -1,0 +1,13 @@
+{
+  "ssid": "PhotoBooth",
+  "wifi_password": "change-me-8+chars",
+  "host_url": "http://print.local",
+  "port": 80,
+  "printer_name": "CP-D80",
+  "admin_pin": "change-me",
+  "cooldown_seconds": 10,
+  "dry_run": false,
+  "available_sizes": ["2x6", "4x6", "6x6", "6x8"],
+  "default_size": "4x6",
+  "max_copies": 5
+}
