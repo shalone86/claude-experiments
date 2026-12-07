@@ -5,7 +5,10 @@
  "voice": {
   "tts": "kokoro",
   "speaker": "am_michael",
-  "bytes": 613156
+  "say_as": {
+   "Gaudete": "\u0261a\u028ad\u02c8e\u026ate\u026a"
+  },
+  "bytes": 712579
  },
  "images": {
   "nativity": {
@@ -960,6 +963,210 @@
    "dur": 11.243
   },
   {
+   "id": "why-pink",
+   "say": "Why is one candle pink? The third Sunday of Advent is called Gaudete Sunday, and gaudete means rejoice! We're halfway through Advent, so we light a happy pink candle. The priest can wear pink that day too.",
+   "cues": [
+    {
+     "at": 0,
+     "camera": "wreath-close"
+    },
+    {
+     "at": "priest",
+     "camera": "dad",
+     "dad": "point"
+    }
+   ],
+   "words": [
+    [
+     0.264,
+     0.481,
+     "Why"
+    ],
+    [
+     0.495,
+     0.651,
+     "is"
+    ],
+    [
+     0.661,
+     0.877,
+     "one"
+    ],
+    [
+     0.891,
+     1.287,
+     "candle"
+    ],
+    [
+     1.313,
+     1.589,
+     "pink?"
+    ],
+    [
+     2.245,
+     2.417,
+     "The"
+    ],
+    [
+     2.427,
+     2.665,
+     "third"
+    ],
+    [
+     2.68,
+     3.116,
+     "Sunday"
+    ],
+    [
+     3.144,
+     3.316,
+     "of"
+    ],
+    [
+     3.327,
+     3.763,
+     "Advent"
+    ],
+    [
+     3.791,
+     3.962,
+     "is"
+    ],
+    [
+     3.973,
+     4.277,
+     "called"
+    ],
+    [
+     4.297,
+     4.931,
+     "Gaudete"
+    ],
+    [
+     4.971,
+     5.407,
+     "Sunday,"
+    ],
+    [
+     5.994,
+     6.248,
+     "and"
+    ],
+    [
+     6.264,
+     6.94,
+     "gaudete"
+    ],
+    [
+     6.983,
+     7.307,
+     "means"
+    ],
+    [
+     7.327,
+     7.862,
+     "rejoice!"
+    ],
+    [
+     8.422,
+     8.635,
+     "We're"
+    ],
+    [
+     8.649,
+     9.04,
+     "halfway"
+    ],
+    [
+     9.065,
+     9.278,
+     "through"
+    ],
+    [
+     9.292,
+     9.682,
+     "Advent,"
+    ],
+    [
+     10.159,
+     10.381,
+     "so"
+    ],
+    [
+     10.395,
+     10.556,
+     "we"
+    ],
+    [
+     10.566,
+     10.85,
+     "light"
+    ],
+    [
+     10.868,
+     11.029,
+     "a"
+    ],
+    [
+     11.039,
+     11.323,
+     "happy"
+    ],
+    [
+     11.341,
+     11.625,
+     "pink"
+    ],
+    [
+     11.643,
+     12.051,
+     "candle."
+    ],
+    [
+     12.718,
+     12.868,
+     "The"
+    ],
+    [
+     12.878,
+     13.203,
+     "priest"
+    ],
+    [
+     13.224,
+     13.432,
+     "can"
+    ],
+    [
+     13.446,
+     13.654,
+     "wear"
+    ],
+    [
+     13.668,
+     13.935,
+     "pink"
+    ],
+    [
+     13.952,
+     14.16,
+     "that"
+    ],
+    [
+     14.174,
+     14.382,
+     "day"
+    ],
+    [
+     14.396,
+     14.547,
+     "too."
+    ]
+   ],
+   "audio": "audio/why-pink.m4a",
+   "dur": 14.913
+  },
+  {
    "id": "light-candle",
    "say": "Now light the first purple candle. Tap it!",
    "ask": {
@@ -1601,6 +1808,213 @@
    ],
    "audio": "audio/goodbye.m4a",
    "dur": 6.017
+  }
+ ],
+ "sources": [
+  {
+   "id": "ccc",
+   "label": "Catechism of the Catholic Church",
+   "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+  },
+  {
+   "id": "norms",
+   "label": "Universal Norms on the Liturgical Year and the Calendar",
+   "url": "https://www.catholicculture.org/culture/library/view.cfm?id=10842"
+  },
+  {
+   "id": "girm",
+   "label": "General Instruction of the Roman Missal",
+   "url": "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-6"
+  },
+  {
+   "id": "usccb",
+   "label": "United States Conference of Catholic Bishops",
+   "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+  },
+  {
+   "id": "matthew",
+   "label": "The Bible",
+   "url": "https://bible.usccb.org/bible/matthew/2"
+  },
+  {
+   "id": "john",
+   "label": "The Bible",
+   "url": "https://bible.usccb.org/bible/john/14"
+  },
+  {
+   "id": "cop",
+   "label": "Christ \u2013 Our Pascha: Catechism of the Ukrainian Catholic Church",
+   "file": "sources-local/ugcc-catechism.txt",
+   "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+  }
+ ],
+ "claims": [
+  {
+   "says": "In Advent the Church gets us ready for Jesus' two comings.",
+   "in": [
+    "lead",
+    "quote",
+    "comings"
+   ],
+   "quotes": [
+    {
+     "from": "ccc",
+     "cite": "CCC 524",
+     "text": "When the Church celebrates the liturgy of Advent each year, she makes present this ancient expectancy of the Messiah, for by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "norms",
+     "cite": "Norms 39",
+     "text": "Advent has a twofold character, for it is a time of preparation for the Solemnities of Christmas",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "says": "Jesus came the first time as a baby in Bethlehem.",
+   "in": [
+    "explain"
+   ],
+   "quotes": [
+    {
+     "from": "matthew",
+     "cite": "Matthew 2:1",
+     "text": "When Jesus was born in Bethlehem of Judea, in the days of King Herod",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "ccc",
+     "cite": "CCC 525",
+     "text": "Jesus was born in a humble stable, into a poor family.",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "says": "He promised to come again at the end of time.",
+   "in": [
+    "explain",
+    "comings"
+   ],
+   "quotes": [
+    {
+     "from": "john",
+     "cite": "John 14:3",
+     "text": "And if I go and prepare a place for you, I will come back again and take you to myself, so that where I am you also may be.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "norms",
+     "cite": "Norms 39",
+     "text": "a time when, by remembrance of this, minds and hearts are led to look forward to Christ's Second Coming at the end of time.",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "says": "God's people waited a long time for him.",
+   "in": [
+    "explain"
+   ],
+   "quotes": [
+    {
+     "from": "ccc",
+     "cite": "CCC 522",
+     "text": "The coming of God's Son to earth is an event of such immensity that God willed to prepare for it over centuries.",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "says": "Advent is four weeks of getting ready for Jesus.",
+   "in": [
+    "teach"
+   ],
+   "quotes": [
+    {
+     "from": "norms",
+     "cite": "Norms 41",
+     "text": "The Sundays of this time of year are named the First, Second, Third, and Fourth Sundays of Advent.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "usccb",
+     "cite": "What is Advent?",
+     "text": "the season encompassing the four Sundays (and weekdays) leading up to the celebration of Christmas.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "cop",
+     "cite": "Christ Our Pascha 175",
+     "text": "During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ",
+     "checked": null
+    }
+   ],
+   "note": "Advent always has four Sundays; its last week can be short, because Christmas falls on a different weekday each year. The Eastern Catholic Churches get ready with the Nativity Fast (Saint Philip's Fast) instead."
+  },
+  {
+   "says": "The wreath has three purple candles and one pink one, and we light a new one each week.",
+   "in": [
+    "build",
+    "light-candle",
+    "lit",
+    "goodbye"
+   ],
+   "quotes": [
+    {
+     "from": "usccb",
+     "cite": "What is Advent?",
+     "text": "Ideally, three candles are purple, and one is rose, but white candles can also be used.",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "usccb",
+     "cite": "What is Advent?",
+     "text": "The progressive lighting of the candles symbolizes the expectation and hope surrounding our Lord\u2019s first coming into the world",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "girm",
+     "cite": "GIRM 346",
+     "text": "The color violet or purple is used in Advent and Lent.",
+     "checked": "2026-12-07"
+    }
+   ],
+   "note": "The wreath is a family custom, not a teaching of the Catechism; its colours follow the priest's vestments. The lesson says pink for the Church's rose."
+  },
+  {
+   "says": "The pink candle is for the third Sunday, Gaudete Sunday, when we rejoice because Advent is half over.",
+   "in": [
+    "build",
+    "why-pink"
+   ],
+   "quotes": [
+    {
+     "from": "usccb",
+     "cite": "What is Advent?",
+     "text": "The rose candle is lit on the third Sunday, Gaudete Sunday, when the priest also wears rose vestments at Mass",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "usccb",
+     "cite": "What is Advent?",
+     "text": "The third Sunday of Advent is called \"Gaudete\" Sunday (coming from the first word of the Latin Entrance Antiphon for this day, meaning \"Rejoice\")",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "usccb",
+     "cite": "What is Advent?",
+     "text": "Gaudete Sunday is the Sunday of rejoicing, because the faithful have arrived at the midpoint of Advent",
+     "checked": "2026-12-07"
+    },
+    {
+     "from": "girm",
+     "cite": "GIRM 346",
+     "text": "The color rose may be used, where it is the practice, on Gaudete Sunday (Third Sunday of Advent)",
+     "checked": "2026-12-07"
+    }
+   ]
   }
  ]
 }

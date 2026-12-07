@@ -112,9 +112,14 @@ const shot = (label) => save(`p-${String(++n).padStart(2, "0")}-${label}`);
   }
   console.log("ended at", T(), els.time.textContent, "| sizes", els["sz-lesson"].textContent, els["sz-voice"].textContent, els["sz-video"].textContent);
   // back to the recap's end to see the stars, then watch straight through from the start
-  els.scrub.value = "131"; els.scrub.fire("input"); step(1 / 30); step(1 / 30); shot("learned-stars");
+  const at = (id, f = 0.5) => { const x = P.sections.find((s) => s.id === id); return +(x.t0 + (x.t1 - x.t0) * f).toFixed(2); };
+  els.scrub.value = String(at("goodbye", 0) - 0.2); els.scrub.fire("input"); step(1 / 30); step(1 / 30); shot("learned-stars");
+  // the parents' Sources section
+  fs.writeFileSync(path.join(out, "sources.html"), els.claims.innerHTML);
+  console.log("sources:", els["src-sum"].textContent, "|", (els.claims.innerHTML.match(/<article/g) || []).length, "claims");
   modeBtns[1].fire("click");
-  const times = (process.argv[4] || "37.6,53.8,65.4,88.9,107,129").split(",").map(Number);
+  const times = process.argv[4] ? process.argv[4].split(",").map(Number)
+    : ["comings", "build", "why-pink", "light-candle", "teach", "remember"].map((id) => at(id, id === "why-pink" ? 0.75 : 0.5));
   for (const at of times) { els.scrub.value = String(at); els.scrub.fire("input"); step(1 / 30); step(1 / 30); shot(`watch-${at}`); }
   els.scrub.value = "0"; els.scrub.fire("input"); els.play.fire("click"); await new Promise((r) => setTimeout(r, 20));
   let stops = 0;

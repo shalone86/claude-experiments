@@ -78,10 +78,29 @@ def time_words(words, x, sr, weight):
     return out
 
 
+def check_claims(lesson, here):
+    """The Sources page: each quote names a source, each claim names real sections, and quotes that
+    check_sources.py (or a check before it) matched to the real text are marked with that date."""
+    from check_sources import key
+    ids = {s["id"] for s in lesson["sections"]}
+    srcs = {s["id"] for s in lesson.get("sources") or []}
+    path = os.path.join(here, "sources-checked.json")
+    done = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    for c in lesson.get("claims") or []:
+        for sid in c.get("in") or []:
+            if sid not in ids:
+                sys.exit(f"claims: \"{c['says']}\" names a section \"{sid}\" that isn't in sections:")
+        for q in c["quotes"]:
+            if q["from"] not in srcs:
+                sys.exit(f"claims: a quote comes from \"{q['from']}\", which isn't in sources:")
+            q["checked"] = (done.get(key(q)) or {}).get("checked")
+
+
 def main():
     src, out = sys.argv[1], sys.argv[2]
     models = sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else None
     lesson = yaml.safe_load(open(src))
+    check_claims(lesson, os.path.dirname(os.path.abspath(src)))
     here = os.path.dirname(os.path.abspath(out))
     lines = []                                  # (target dict, id, text): sections and recap questions
     for s in lesson["sections"]:
@@ -103,10 +122,23 @@ def main():
     speaker = v.get("speaker", "am_michael")
     os.makedirs(os.path.join(here, "audio"), exist_ok=True)
 
+    say_as = {w.lower(): ipa for w, ipa in (v.get("say_as") or {}).items()}   # words the voice gets wrong, as IPA
+
+    def used(text):
+        return {w: ipa for w, ipa in say_as.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}
+
+    def speak(sent, speed):
+        if not used(sent):
+            return k.create(sent, voice=speaker, speed=speed, lang="en-us")
+        ph = k.tokenizer.phonemize(sent, "en-us")
+        for w, ipa in used(sent).items():
+            ph = ph.replace(k.tokenizer.phonemize(w, "en-us"), ipa)
+        return k.create(ph, voice=speaker, speed=speed, lang="en-us", is_phonemes=True)
+
     def weight(w):
         core = re.sub(r"[^\w']", "", w)
-        ph = re.sub(r"[ˈˌː\s]", "", k.tokenizer.phonemize(core, "en-us")) if core else ""
-        return max(len(ph), 1) + 0.6
+        ph = say_as.get(core.lower()) or (k.tokenizer.phonemize(core, "en-us") if core else "")
+        return max(len(re.sub(r"[ˈˌː\s]", "", ph)), 1) + 0.6
 
     cache_path = os.path.join(here, "audio", "tts-cache.json")    # unchanged lines are not made again
     cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
@@ -117,7 +149,7 @@ def main():
             tgt["words"], tgt["audio"] = json.load(open(own)), f"audio/{sid}.m4a"
             total_bytes += os.path.getsize(os.path.join(here, "audio", f"{sid}.m4a"))
             continue
-        key = f"{speaker}|{v.get('speed', 1.0) * rate}|{text}"
+        key = f"{speaker}|{v.get('speed', 1.0) * rate}|{text}" + (f"|{used(text)}" if used(text) else "")
         m4a = os.path.join(here, "audio", f"{sid}.m4a")
         if sid in cache and cache[sid]["key"] == key and os.path.exists(m4a):
             tgt.update(words=cache[sid]["words"], audio=f"audio/{sid}.m4a", dur=cache[sid]["dur"])
@@ -125,7 +157,7 @@ def main():
             continue
         parts, words, t = [np.zeros(int(24000 * LEAD), np.float32)], [], LEAD
         for sent in sentences(text):
-            x, sr = k.create(sent, voice=speaker, speed=v.get("speed", 1.0) * rate, lang="en-us")
+            x, sr = speak(sent, v.get("speed", 1.0) * rate)
             for a, b, w in time_words(sent.split(), x, sr, weight):
                 words.append([round(t + a, 3), round(t + b, 3), w])
             parts += [x.astype(np.float32), np.zeros(int(sr * SR_GAP), np.float32)]

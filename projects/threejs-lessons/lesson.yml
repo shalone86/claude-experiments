@@ -1,10 +1,14 @@
 # A three.js lesson: the same lesson.yml the Lesson Studio already uses, plus `stage:`, `cues:` and `ask:`.
+# Every teaching line has a source at the end (`claims:`), and parents can read them on the Sources page.
 # SAMPLE: the wording of the questions is a placeholder (Claude's), the voice is a computer voice until Shalone records
 # his own, the people are grey stand-ins for his <body>-poses.vox files, and the picture is a "your picture" card.
 title: What Is Advent?
 slug: what-is-advent
 sample: true
-voice: { tts: kokoro, speaker: am_michael }   # used for every section without a recording; a recording always wins
+voice:                        # used for every section without a recording; a recording always wins
+  tts: kokoro
+  speaker: am_michael
+  say_as: { Gaudete: ɡaʊdˈeɪteɪ }   # words it says wrong, as sounds (IPA): gow-DAY-tay
 
 images:                       # real pictures (icons, paintings, photos), saved with the lesson
   nativity: { file: images/nativity.jpg, credit: Your picture }
@@ -83,6 +87,15 @@ sections:
       - { at: 0, camera: wreath }
       - { at: build our wreath, camera: wreath-close }
 
+  # why the pink candle: said once all four candles are on the wreath
+  - id: why-pink
+    say: >-
+      Why is one candle pink? The third Sunday of Advent is called Gaudete Sunday, and gaudete means rejoice! We're
+      halfway through Advent, so we light a happy pink candle. The priest can wear pink that day too.
+    cues:
+      - { at: 0, camera: wreath-close }
+      - { at: priest, camera: dad, dad: point }
+
   # 3. tap: touch the thing in the room.
   - id: light-candle
     say: Now light the first purple candle. Tap it!
@@ -140,3 +153,70 @@ sections:
     say: Great remembering! Next week, we light the second purple candle. See you then!
     cues:
       - { at: 0, camera: end, dad: wave }
+
+# Where each thing the lesson teaches comes from: parents open these on the lesson's Sources page. Every `text` is the
+# source's exact words, never a paraphrase (check_sources.py checks each one against the real text and records it in
+# sources-checked.json; a quote that isn't there yet shows as "not checked yet"). `note:` lines are ours, not quotes.
+sources:
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }
+  - { id: norms, label: Universal Norms on the Liturgical Year and the Calendar, url: "https://www.catholicculture.org/culture/library/view.cfm?id=10842" }
+  - { id: girm, label: General Instruction of the Roman Missal, url: "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-6" }
+  - { id: usccb, label: United States Conference of Catholic Bishops, url: "https://www.usccb.org/prayer-worship/liturgical-year/advent" }
+  - { id: matthew, label: The Bible, url: "https://bible.usccb.org/bible/matthew/2" }
+  - { id: john, label: The Bible, url: "https://bible.usccb.org/bible/john/14" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt      # made on the Mac: pdftotext -layout <the PDF> sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: In Advent the Church gets us ready for Jesus' two comings.
+    in: [lead, quote, comings]
+    quotes:
+      - { from: ccc, cite: CCC 524, text: "When the Church celebrates the liturgy of Advent each year, she makes present this ancient expectancy of the Messiah, for by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming." }
+      - { from: norms, cite: Norms 39, text: "Advent has a twofold character, for it is a time of preparation for the Solemnities of Christmas" }
+
+  - says: Jesus came the first time as a baby in Bethlehem.
+    in: [explain]
+    quotes:
+      - { from: matthew, cite: Matthew 2:1, text: "When Jesus was born in Bethlehem of Judea, in the days of King Herod" }
+      - { from: ccc, cite: CCC 525, text: "Jesus was born in a humble stable, into a poor family." }
+
+  - says: He promised to come again at the end of time.
+    in: [explain, comings]
+    quotes:
+      - { from: john, cite: John 14:3, text: "And if I go and prepare a place for you, I will come back again and take you to myself, so that where I am you also may be." }
+      - { from: norms, cite: Norms 39, text: "a time when, by remembrance of this, minds and hearts are led to look forward to Christ's Second Coming at the end of time." }
+
+  - says: God's people waited a long time for him.
+    in: [explain]
+    quotes:
+      - { from: ccc, cite: CCC 522, text: "The coming of God's Son to earth is an event of such immensity that God willed to prepare for it over centuries." }
+
+  - says: Advent is four weeks of getting ready for Jesus.
+    in: [teach]
+    quotes:
+      - { from: norms, cite: Norms 41, text: "The Sundays of this time of year are named the First, Second, Third, and Fourth Sundays of Advent." }
+      - { from: usccb, cite: "What is Advent?", text: "the season encompassing the four Sundays (and weekdays) leading up to the celebration of Christmas." }
+      - { from: cop, cite: Christ Our Pascha 175, text: "During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ" }
+    note: >-
+      Advent always has four Sundays; its last week can be short, because Christmas falls on a different weekday each
+      year. The Eastern Catholic Churches get ready with the Nativity Fast (Saint Philip's Fast) instead.
+
+  - says: The wreath has three purple candles and one pink one, and we light a new one each week.
+    in: [build, light-candle, lit, goodbye]
+    quotes:
+      - { from: usccb, cite: "What is Advent?", text: "Ideally, three candles are purple, and one is rose, but white candles can also be used." }
+      - { from: usccb, cite: "What is Advent?", text: "The progressive lighting of the candles symbolizes the expectation and hope surrounding our Lord’s first coming into the world" }
+      - { from: girm, cite: GIRM 346, text: "The color violet or purple is used in Advent and Lent." }
+    note: >-
+      The wreath is a family custom, not a teaching of the Catechism; its colours follow the priest's vestments.
+      The lesson says pink for the Church's rose.
+
+  - says: The pink candle is for the third Sunday, Gaudete Sunday, when we rejoice because Advent is half over.
+    in: [build, why-pink]
+    quotes:
+      - { from: usccb, cite: "What is Advent?", text: "The rose candle is lit on the third Sunday, Gaudete Sunday, when the priest also wears rose vestments at Mass" }
+      - { from: usccb, cite: "What is Advent?", text: "The third Sunday of Advent is called \"Gaudete\" Sunday (coming from the first word of the Latin Entrance Antiphon for this day, meaning \"Rejoice\")" }
+      - { from: usccb, cite: "What is Advent?", text: "Gaudete Sunday is the Sunday of rejoicing, because the faithful have arrived at the midpoint of Advent" }
+      - { from: girm, cite: GIRM 346, text: "The color rose may be used, where it is the practice, on Gaudete Sunday (Third Sunday of Advent)" }

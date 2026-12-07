@@ -584,6 +584,33 @@
     return `<button type="button" data-t="${s.t0}" data-id="${s.id}">${s.id}${tag ? ` <b>${tag}</b>` : ""}</button>`;
   }).join("");
   chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) seek(+b.dataset.t); });
+
+  // Sources for parents: each thing the lesson teaches, with the exact words behind it and whether each quote has been
+  // matched word for word to its source (check_sources.py). Lesson text only goes in through esc().
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const SRC = Object.fromEntries((LESSON.sources || []).map((x) => [x.id, x]));
+  const day = (d) => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  const quotes = (LESSON.claims || []).flatMap((c) => c.quotes);
+  const nOk = quotes.filter((q) => q.checked).length;
+  $("src-sum").textContent = !quotes.length ? "" : nOk === quotes.length ? `All ${quotes.length} quotes are matched word for word to their sources.`
+    : `${nOk} of ${quotes.length} quotes are matched word for word to their sources; ${quotes.length - nOk} ${quotes.length - nOk === 1 ? "is" : "are"} not checked yet.`;
+  $("claims").innerHTML = (LESSON.claims || []).map((c) => {
+    const first = TL.sections.find((x) => (c.in || []).includes(x.id) && !x.recapOf);
+    return `<article class="claim"><h3>${esc(c.says)}</h3>`
+      + (first ? `<button class="hear" type="button" data-t="${first.t0}">Hear it in the lesson</button>` : "")
+      + c.quotes.map((q) => {
+        const src = SRC[q.from] || {}, link = /^https:\/\//.test(src.url || "") ? src.url : null;
+        const cite = link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(q.cite)}</a>` : esc(q.cite);
+        const mark = q.checked ? `<span class="ok">✓ matched word for word, ${esc(day(q.checked))}</span>`
+          : `<span class="todo">Not checked yet against the book</span>`;
+        return `<blockquote><p>“${esc(q.text)}”</p><p class="by">${cite}, ${esc(src.label || "")}. ${mark}</p></blockquote>`;
+      }).join("")
+      + (c.note ? `<p class="note">${esc(c.note)}</p>` : "") + "</article>";
+  }).join("");
+  $("claims").addEventListener("click", (e) => {
+    const b = e.target.closest(".hear"); if (!b) return;
+    seek(+b.dataset.t); $("stage").scrollIntoView({ behavior: "smooth", block: "center" }); if (!playing) play();
+  });
   scrub.addEventListener("input", () => seek(+scrub.value));
   playBtn.addEventListener("click", () => (playing ? pause() : play()));
   bigPlay.addEventListener("click", play);
@@ -646,7 +673,7 @@
   }
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
   ui();
-  window.LessonPlayer = { get t() { return t; }, get waiting() { return waiting; }, get hits() { return lastHits; }, stage, steps: STEPS };
+  window.LessonPlayer = { get t() { return t; }, get waiting() { return waiting; }, get hits() { return lastHits; }, stage, steps: STEPS, sections: TL.sections };
 
   // ───────── sizes ─────────
   const spoken = TL.sections.reduce((s, x) => s + x.spoken, 0);
