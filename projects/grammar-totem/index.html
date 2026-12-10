@@ -1637,7 +1637,7 @@
         combo: 0,
         bestCombo: 1,
         comboTimer: 0,
-        comboMaxTime: 3.4,
+        comboMaxTime: 4.2,
 
         sortedTotal: 0,
         roomWords: 0,
@@ -1713,10 +1713,10 @@
       ];
 
       const CALL_COSTS = [15, 30, 50, 85, 130, 185, 250];
-      const AUTO_SHIFT_WORDS = 100;
-      const COMBO_HEAL_STEP = 10;
-      const COMBO_HEAL_AMT = 6;
-      const SHIFT_HEAL_AMT = 25;
+      const AUTO_SHIFT_WORDS = 70;
+      const COMBO_HEAL_STEP = 5;
+      const COMBO_HEAL_AMT = 5;
+      const SHIFT_HEAL_AMT = 35;
 
       function isAutoFlowActive() {
         return !state.endlessMode && state.callsCompleted < 2;
@@ -3435,13 +3435,14 @@
               updateBoxVisuals();
             }
 
-            // Balanced Health Drain (gentle in Auto-Flow Rooms 1-4; escalating in Loop 5+ & Endless)
+            // Balanced Health Drain (room-tiered in Auto-Flow; escalating in Loop 5+ & Endless)
             const autoLoopDrain = (isAutoFlowActive() && state.autoShiftCount >= 4)
               ? (state.autoShiftCount - 3) * 0.28
               : 0;
+            const autoBaseDrain = 0.28 + state.autoShiftCount * 0.12 + autoLoopDrain;
             const baseDrain = state.endlessMode
               ? (1.85 + state.endlessElapsed * 0.085 + (state.endlessElapsed > 35 ? Math.pow((state.endlessElapsed - 35) / 14, 2) * 2.2 : 0))
-              : (isAutoFlowActive() ? (0.48 + state.elapsed * 0.004 + autoLoopDrain) : (0.48 + state.elapsed * 0.005));
+              : (isAutoFlowActive() ? autoBaseDrain : (0.48 + state.elapsed * 0.005));
             const pilePenalty = state.pile.length >= 10 ? (state.pile.length - 9) * 0.48 : 0;
             state.health = Math.max(0, state.health - (baseDrain + pilePenalty) * dt);
 
