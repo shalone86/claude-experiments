@@ -6,7 +6,7 @@
   <title>Grammar Totem — 3D Survivors Word Thriller</title>
   <meta name="description" content="Grammar Totem — a 3D psychological thriller word-sorting game across four grammar rooms." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230d0b0c' stroke='%23c4b5a3' stroke-opacity='0.45' stroke-width='2.5'/%3E%3Cpolygon points='32,7 36,13 32,17 28,13' fill='%23e63946'/%3E%3Cpath d='M17 19 H47 V26 H25 V40 H41 V34 H32 V28 H49 V46 H17 Z' fill='%23ede3d2'/%3E%3Crect x='13' y='47' width='38' height='4' rx='1' fill='%238c7d70'/%3E%3Crect x='10' y='52' width='44' height='4' rx='1.5' fill='%23ede3d2'/%3E%3C/svg%3E" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="three.min.js"></script>
   <style>
     :root {
       --bg: #08090c;
@@ -649,7 +649,10 @@
   </div>
 
   <script>
-    window.addEventListener('load', () => {
+    function startGrammarTotem() {
+      if (window.__grammarTotemStarted) return;
+      window.__grammarTotemStarted = true;
+      try {
       // =========================================================
       // 1. GRAMMAR STAGES (Unique 80s Wallpaper, Desks & Stories)
       // =========================================================
@@ -1009,7 +1012,12 @@
       scene.fog = new THREE.FogExp2(0x0b0b0f, 0.068);
 
       const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 100);
-      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      } catch (e) {
+        renderer = new THREE.WebGLRenderer({ antialias: false, failIfMajorPerformanceCaveat: false });
+      }
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = true;
@@ -3607,7 +3615,23 @@
       });
 
       requestAnimationFrame(animate);
-    });
+      } catch (err) {
+        const banner = document.getElementById('intercom-banner');
+        const tag = document.getElementById('intercom-tag');
+        const txt = document.getElementById('intercom-text');
+        if (banner && tag && txt) {
+          tag.textContent = 'RENDER ERROR';
+          txt.textContent = 'Could not start 3D view: ' + (err && err.message ? err.message : String(err));
+          banner.style.top = '34%';
+          banner.classList.add('visible');
+        }
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startGrammarTotem);
+    } else {
+      startGrammarTotem();
+    }
   </script>
 </body>
 </html>
