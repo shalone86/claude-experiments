@@ -168,16 +168,18 @@
     }
     #phone-ring-pill.visible { display: inline-flex; }
 
-    /* Subtitle / Intercom Banner */
+    /* Subtitle / Intercom Banner (fixed below 3D wall phone) */
     #intercom-banner {
-      align-self: center; max-width: 600px; width: 92%;
+      position: fixed; left: 50%; top: 34%; z-index: 16;
+      width: min(560px, 90vw); max-width: 600px;
       background: rgba(10, 12, 16, 0.92); border: 1px solid rgba(242, 204, 143, 0.35);
       border-radius: 12px; padding: 9px 14px; text-align: center;
       box-shadow: 0 8px 30px rgba(0,0,0,0.65);
-      opacity: 0; transform: translateY(-8px); transition: opacity 0.35s, transform 0.35s;
+      opacity: 0; transform: translateX(-50%) translateY(-8px);
+      transition: opacity 0.35s, transform 0.35s, top 0.2s ease-out;
       pointer-events: none;
     }
-    #intercom-banner.visible { opacity: 1; transform: translateY(0); }
+    #intercom-banner.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
     .intercom-tag {
       font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--gold); font-weight: 700; margin-bottom: 2px;
@@ -284,6 +286,12 @@
     .radial-node:hover:not(:disabled) {
       border-color: var(--gold); transform: translate(-50%, -50%) scale(1.07);
     }
+    .radial-node.gp-selected {
+      border-color: var(--gold) !important;
+      background: rgba(242, 204, 143, 0.22) !important;
+      transform: translate(-50%, -50%) scale(1.12) !important;
+      box-shadow: 0 0 20px rgba(242, 204, 143, 0.65) !important;
+    }
     .radial-node:disabled { opacity: 0.36; cursor: not-allowed; }
     .radial-node .sub { display: block; font-size: 8.8px; color: var(--gold); margin-top: 2px; font-weight: 700; }
     .radial-node .lvl { color: var(--noun); font-size: 8.8px; }
@@ -356,8 +364,56 @@
     }
     .secondary-btn:hover { background: rgba(255,255,255,0.12); }
 
-    /* Main Menu Stage Cards */
-    .stage-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 14px 0; }
+    /* Main Menu Stage Cards & Controls Tab */
+    .menu-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0 12px; }
+    .menu-tab {
+      padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); color: var(--muted);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .menu-tab.active {
+      border-color: var(--gold); background: rgba(242, 204, 143, 0.14); color: var(--gold);
+    }
+    .controls-panel { display: none; flex-direction: column; gap: 11px; margin: 4px 0 10px; }
+    .controls-panel.active { display: flex; }
+    .seg-group-label {
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); font-weight: 700; margin-bottom: 5px;
+    }
+    .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .seg-btn {
+      padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); color: var(--text);
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .seg-btn.active {
+      border-color: var(--gold); background: rgba(242, 204, 143, 0.16); color: var(--gold);
+    }
+    .gp-status {
+      font-size: 11.5px; color: #a8dadc;
+      background: rgba(168, 218, 220, 0.08); border: 1px solid rgba(168, 218, 220, 0.25);
+      border-radius: 8px; padding: 7px 10px;
+    }
+    .gp-status.disconnected {
+      color: var(--muted); background: rgba(255,255,255,0.03); border-color: var(--border);
+    }
+    .bindings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .bind-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 9px; font-size: 11.5px;
+    }
+    .bind-action { color: var(--text); font-weight: 600; }
+    .bind-keys {
+      font-family: monospace; font-size: 10.5px; font-weight: 700; color: var(--gold);
+      background: rgba(242, 204, 143, 0.12); border: 1px solid rgba(242, 204, 143, 0.28);
+      border-radius: 6px; padding: 2px 6px; white-space: nowrap;
+    }
+    .gp-focus {
+      outline: 2px solid var(--gold) !important; outline-offset: 2px;
+      box-shadow: 0 0 16px rgba(242, 204, 143, 0.5) !important;
+    }
+    .stage-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 6px 0 14px; }
     .stage-opt {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 12px 14px; border-radius: 10px; text-align: left; cursor: pointer;
@@ -405,6 +461,8 @@
       .radial-center { width: 78px; height: 78px; font-size: 9.5px; }
       .radial-node { width: 72px; padding: 4px 3px; font-size: 8.8px; }
       .radial-node .sub, .radial-node .lvl { font-size: 8px; }
+      .bindings-grid { grid-template-columns: 1fr; }
+      .bind-row { font-size: 11px; padding: 6px 8px; }
     }
 
     #low-hp-vignette {
@@ -417,6 +475,10 @@
   <div id="canvas-wrap"></div>
   <div id="low-hp-vignette"></div>
   <div id="feedback-layer"></div>
+  <div id="intercom-banner">
+    <div class="intercom-tag" id="intercom-tag">INTERCOM</div>
+    <div id="intercom-text"></div>
+  </div>
 
   <div id="hud">
     <div class="hud-top-stack">
@@ -441,6 +503,7 @@
           <div class="pill" style="font-size:10.5px;color:var(--muted);">
             PILE: <strong id="pile-val" style="color:#fff;">0</strong>/14
           </div>
+          <button id="controls-btn" class="icon-btn" type="button">⌨️ Controls</button>
           <button id="menu-btn" class="icon-btn" type="button">☰ Menu</button>
           <button id="mute-btn" class="icon-btn" type="button">🔊</button>
         </div>
@@ -457,25 +520,21 @@
         </div>
         <div id="right-cap-pill" class="box-cap-pill" style="border-color:rgba(224,122,95,0.45);">0/10</div>
       </div>
-
-
-      <div id="intercom-banner">
-        <div class="intercom-tag" id="intercom-tag">INTERCOM</div>
-        <div id="intercom-text"></div>
-      </div>
     </div>
 
     <!-- Bottom Dock: On-Screen Drink & Granola Bar + Glowing Upgrades Pill -->
     <div class="hud-bottom">
       <button id="drink-btn" class="bottom-pill-btn heal-btn" type="button">
         <span>🥤 Water</span> <span id="drink-cost-lbl" style="color:var(--gold);">15</span>
+        <span class="kbd desktop-hint" id="drink-kbd">Q</span>
       </button>
       <button id="wheel-toggle-btn" class="bottom-pill-btn" type="button">
         <span>⚙️ Upgrades</span>
-        <span class="kbd desktop-hint">HOLD SPACE</span>
+        <span class="kbd desktop-hint" id="wheel-kbd">HOLD SPACE</span>
       </button>
       <button id="eat-btn" class="bottom-pill-btn heal-btn" type="button">
         <span>🍫 Granola</span> <span id="eat-cost-lbl" style="color:var(--gold);">32</span>
+        <span class="kbd desktop-hint" id="eat-kbd">E</span>
       </button>
     </div>
   </div>
@@ -502,17 +561,44 @@
     </div>
   </div>
 
-  <!-- Main Menu / Stage Select Modal -->
+  <!-- Main Menu / Stage Select & Controls Modal -->
   <div id="menu-modal" class="modal-backdrop">
     <div class="modal-card">
       <div class="call-header">
         <div>
           <div class="call-title" style="font-size:18px;">GRAMMAR TOTEM — MAIN MENU</div>
-          <div class="call-sub">Select a Grammar Room • Each has its own desk, wallpaper &amp; 7-call story</div>
+          <div class="call-sub">Select a Grammar Room or customize Keyboard &amp; Controller prompts</div>
         </div>
         <div style="font-size:22px;">🕯️</div>
       </div>
-      <div class="stage-grid" id="stage-grid"></div>
+      <div class="menu-tabs">
+        <button id="tab-rooms-btn" class="menu-tab active" type="button">Rooms</button>
+        <button id="tab-controls-btn" class="menu-tab" type="button">Controls</button>
+      </div>
+      <div id="panel-rooms">
+        <div class="stage-grid" id="stage-grid"></div>
+      </div>
+      <div id="panel-controls" class="controls-panel">
+        <div>
+          <div class="seg-group-label">On-Screen Control Prompts</div>
+          <div class="seg-row">
+            <button id="opt-scheme-keyboard" class="seg-btn active" type="button">⌨️ Keyboard</button>
+            <button id="opt-scheme-controller" class="seg-btn" type="button">🎮 Controller</button>
+          </div>
+        </div>
+        <div>
+          <div class="seg-group-label">Controller Button Style</div>
+          <div class="seg-row">
+            <button id="opt-gp-xbox" class="seg-btn active" type="button">Xbox (A/B/X/Y)</button>
+            <button id="opt-gp-ps" class="seg-btn" type="button">PlayStation (✕/○/□/△)</button>
+          </div>
+        </div>
+        <div id="gamepad-status" class="gp-status disconnected">No controller detected — connect a controller and press any button</div>
+        <div>
+          <div class="seg-group-label" id="bindings-heading">Active Bindings (Both Keyboard &amp; Controller Always Work)</div>
+          <div class="bindings-grid" id="controls-bindings-grid"></div>
+        </div>
+      </div>
       <button id="resume-menu-btn" class="secondary-btn" type="button">Resume Current Room</button>
     </div>
   </div>
@@ -693,7 +779,7 @@
         }
       ];
 
-      // Persistent High Scores per Stage (safe localStorage)
+      // Persistent High Scores & Control Preferences (safe localStorage)
       let savedProgress = {};
       try { savedProgress = JSON.parse(localStorage.getItem('totem_sorter_v2') || '{}'); } catch (e) {}
       function saveStageRecord(idx, score, words, combo, cleared) {
@@ -705,6 +791,20 @@
           cleared: prev.cleared || cleared
         };
         try { localStorage.setItem('totem_sorter_v2', JSON.stringify(savedProgress)); } catch (e) {}
+      }
+
+      let controlPrefs = { scheme: 'keyboard', gamepadStyle: 'xbox' };
+      try {
+        const rawPrefs = JSON.parse(localStorage.getItem('grammar_totem_controls_v1') || 'null');
+        if (rawPrefs && (rawPrefs.scheme === 'keyboard' || rawPrefs.scheme === 'controller')) {
+          controlPrefs.scheme = rawPrefs.scheme;
+        }
+        if (rawPrefs && (rawPrefs.gamepadStyle === 'xbox' || rawPrefs.gamepadStyle === 'playstation')) {
+          controlPrefs.gamepadStyle = rawPrefs.gamepadStyle;
+        }
+      } catch (e) {}
+      function saveControlPrefs() {
+        try { localStorage.setItem('grammar_totem_controls_v1', JSON.stringify(controlPrefs)); } catch (e) {}
       }
 
       // =========================================================
@@ -765,11 +865,12 @@
       function sfxHangUp() { ensureAudio(); playTone(240, 'triangle', 0.09, 0.1, 140); }
       function sfxIntercom() { ensureAudio(); playTone(220, 'sawtooth', 0.08, 0.06, 180); }
 
-      document.getElementById('mute-btn').addEventListener('click', () => {
+      function toggleMute() {
         ensureAudio();
         isMuted = !isMuted;
         document.getElementById('mute-btn').textContent = isMuted ? '🔇' : '🔊';
-      });
+      }
+      document.getElementById('mute-btn').addEventListener('click', toggleMute);
 
       // =========================================================
       // 3. PROCEDURAL TEXTURES (80s Wallpaper, Wood/Dust, Obsidian)
@@ -1324,6 +1425,23 @@
       const ghostLeftHand = createGhostHand('left', 0x4ea8de);
       const ghostRightHand = createGhostHand('right', 0xe07a5f);
 
+      const phoneBottomWorldVec = new THREE.Vector3(0, 1.22, -3.18);
+      let lastIdlePhoneBottomPx = 260;
+      let gameStateReady = false;
+      function positionIntercomBelowPhone() {
+        const banner = document.getElementById('intercom-banner');
+        if (!banner) return;
+        if (!gameStateReady || state.phoneAnimPhase === 'idle') {
+          camera.updateMatrixWorld(true);
+          const proj = phoneBottomWorldVec.clone().project(camera);
+          lastIdlePhoneBottomPx = (1 - proj.y) * 0.5 * window.innerHeight;
+        }
+        const wordRow = document.querySelector('.word-row');
+        const wordRowBottom = wordRow ? wordRow.getBoundingClientRect().bottom : 0;
+        const topPx = Math.round(Math.min(window.innerHeight - 135, Math.max(lastIdlePhoneBottomPx + 14, wordRowBottom + 10)));
+        banner.style.top = topPx + 'px';
+      }
+
       const camDefault = { pos: new THREE.Vector3(), look: new THREE.Vector3(), fov: 54 };
       function fitCamera() {
         const aspect = window.innerWidth / window.innerHeight;
@@ -1351,6 +1469,7 @@
         camera.position.copy(camDefault.pos);
         camera.lookAt(camDefault.look);
         camera.updateProjectionMatrix();
+        positionIntercomBelowPhone();
       }
       fitCamera();
 
@@ -1440,6 +1559,9 @@
         running: true,
         paused: false,
         radialOpen: false,
+        radialSelectedIdx: 0,
+        menuTab: 'rooms',
+        modalFocusIdx: 0,
         phoneAnimPhase: 'idle', // 'idle' | 'lifting' | 'oncall' | 'putting'
         phoneAnimT: 0,
         consumeAnim: null, // { type: 'drink'|'eat', t: 0 }
@@ -1509,6 +1631,7 @@
           mistakeGuard: 0
         }
       };
+      gameStateReady = true;
 
       const UPGRADE_DEFS = [
         { key: 'fasterSort',   icon: '⚡', name: 'Faster Sort', baseCost: 15, scale: 1.5, max: 8 },
@@ -1676,6 +1799,7 @@
       let intercomTimer = null;
       function showIntercom(tag, text, duration = 8500) {
         sfxIntercom();
+        positionIntercomBelowPhone();
         const banner = document.getElementById('intercom-banner');
         document.getElementById('intercom-tag').textContent = tag;
         document.getElementById('intercom-text').textContent = text;
@@ -1693,6 +1817,11 @@
         el.textContent = text;
         feedbackLayer.appendChild(el);
         setTimeout(() => el.remove(), 860);
+      }
+
+      function updateRadialSelection() {
+        const nodes = radialRing.querySelectorAll('.radial-node');
+        nodes.forEach((n, idx) => n.classList.toggle('gp-selected', idx === state.radialSelectedIdx));
       }
 
       function setRadialOpen(open) {
@@ -1718,7 +1847,8 @@
 
         const center = document.createElement('div');
         center.className = 'radial-center';
-        center.innerHTML = `UPGRADES<br/>${state.points} PTS<small>Tap to close</small>`;
+        const lbl = getControlLabels();
+        center.innerHTML = `UPGRADES<br/>${state.points} PTS<small>${lbl.wheelHint}</small>`;
         center.addEventListener('click', () => setRadialOpen(false));
         radialRing.appendChild(center);
 
@@ -1734,13 +1864,18 @@
 
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'radial-node';
+          btn.className = 'radial-node' + (idx === state.radialSelectedIdx ? ' gp-selected' : '');
           btn.disabled = isMax || state.points < cost;
           btn.style.left = x + '%';
           btn.style.top = y + '%';
           btn.innerHTML = `${def.icon} ${nm} <span class="lvl">L${lvl}</span><span class="sub">${isMax ? 'MAX' : `${cost} pts`}</span>`;
+          btn.addEventListener('mouseenter', () => {
+            state.radialSelectedIdx = idx;
+            updateRadialSelection();
+          });
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
+            state.radialSelectedIdx = idx;
             buyUpgrade(def.key);
           });
           radialRing.appendChild(btn);
@@ -1826,7 +1961,7 @@
           sfxPhoneRing();
           if (!state.firstPhoneRingShown) {
             state.firstPhoneRingShown = true;
-            showIntercom('WALL PHONE', 'Answer the phone', 5500);
+            showIntercom('WALL PHONE', getControlLabels().phoneRingText, 5500);
           }
         }
         state.wasPhoneReady = phoneReady;
@@ -2216,12 +2351,177 @@
       }
 
       // =========================================================
-      // 9. MAIN MENU & INPUTS
+      // 9. MAIN MENU, CONTROLS OPTIONS & INPUTS (KEYBOARD + CONTROLLER)
       // =========================================================
       const menuModal = document.getElementById('menu-modal');
       const stageGrid = document.getElementById('stage-grid');
+      const panelRooms = document.getElementById('panel-rooms');
+      const panelControls = document.getElementById('panel-controls');
+      const tabRoomsBtn = document.getElementById('tab-rooms-btn');
+      const tabControlsBtn = document.getElementById('tab-controls-btn');
+      const controlsBtn = document.getElementById('controls-btn');
+      const optSchemeKeyboard = document.getElementById('opt-scheme-keyboard');
+      const optSchemeController = document.getElementById('opt-scheme-controller');
+      const optGpXbox = document.getElementById('opt-gp-xbox');
+      const optGpPs = document.getElementById('opt-gp-ps');
+      const gamepadStatusEl = document.getElementById('gamepad-status');
+      const bindingsGridEl = document.getElementById('controls-bindings-grid');
+      const drinkKbdEl = document.getElementById('drink-kbd');
+      const wheelKbdEl = document.getElementById('wheel-kbd');
+      const eatKbdEl = document.getElementById('eat-kbd');
+      const hangupBtn = document.getElementById('hangup-btn');
 
-      function openMainMenu() {
+      function getControlLabels() {
+        if (controlPrefs.scheme === 'controller') {
+          const isPs = controlPrefs.gamepadStyle === 'playstation';
+          return {
+            schemeIcon: '🎮',
+            water: isPs ? '□' : 'X',
+            eat: isPs ? '○' : 'B',
+            wheel: isPs ? 'HOLD L2/R2' : 'HOLD LT/RT',
+            wheelHint: isPs ? 'Stick aim • ✕ buy' : 'Stick aim • A buy',
+            hangup: isPs ? 'Hang Up & Return to Table (✕ / ○)' : 'Hang Up & Return to Table (A / B)',
+            phoneRingText: isPs ? 'Answer the phone (Press △ or D-Pad ▲)' : 'Answer the phone (Press Y or D-Pad ▲)',
+            bindings: isPs ? [
+              ['Sort Left', 'L1 / D-Pad ◀ / Stick ◀'],
+              ['Sort Right', 'R1 / D-Pad ▶ / Stick ▶'],
+              ['Upgrades Wheel', 'Hold L2 / R2'],
+              ['Buy Upgrade', 'Left Stick + ✕'],
+              ['Answer Wall Phone', '△ / D-Pad ▲'],
+              ['Drink Water', '□'],
+              ['Eat Granola', '○'],
+              ['Menu / Mute', 'Options / Share']
+            ] : [
+              ['Sort Left', 'LB / D-Pad ◀ / Stick ◀'],
+              ['Sort Right', 'RB / D-Pad ▶ / Stick ▶'],
+              ['Upgrades Wheel', 'Hold LT / RT'],
+              ['Buy Upgrade', 'Left Stick + A'],
+              ['Answer Wall Phone', 'Y / D-Pad ▲'],
+              ['Drink Water', 'X'],
+              ['Eat Granola', 'B'],
+              ['Menu / Mute', 'Start / Select']
+            ]
+          };
+        }
+        return {
+          schemeIcon: '⌨️',
+          water: 'Q',
+          eat: 'E',
+          wheel: 'HOLD SPACE',
+          wheelHint: '←/→ + Enter • Esc close',
+          hangup: 'Hang Up & Return to Table (Enter / Esc)',
+          phoneRingText: 'Answer the phone (Click phone or press P)',
+          bindings: [
+            ['Sort Left', 'A / ← / Click Left'],
+            ['Sort Right', 'D / → / Click Right'],
+            ['Upgrades Wheel', 'Hold Space / Tab'],
+            ['Buy Upgrade', '←/→ + Enter / Click'],
+            ['Answer Wall Phone', 'P / Click Phone'],
+            ['Drink Water', 'Q / 8'],
+            ['Eat Granola', 'E / 9'],
+            ['Menu / Mute', 'Esc / M']
+          ]
+        };
+      }
+
+      function renderBindingsGrid() {
+        const lbl = getControlLabels();
+        bindingsGridEl.innerHTML = '';
+        lbl.bindings.forEach(([action, keys]) => {
+          const row = document.createElement('div');
+          row.className = 'bind-row';
+          row.innerHTML = `<span class="bind-action">${action}</span><span class="bind-keys">${keys}</span>`;
+          bindingsGridEl.appendChild(row);
+        });
+      }
+
+      function getConnectedGamepad() {
+        if (!navigator.getGamepads) return null;
+        const pads = navigator.getGamepads();
+        for (let i = 0; i < pads.length; i++) {
+          if (pads[i] && pads[i].connected) return pads[i];
+        }
+        return null;
+      }
+
+      function updateGamepadStatus() {
+        const gp = getConnectedGamepad();
+        if (gp) {
+          gamepadStatusEl.textContent = `Connected: ${gp.id}`;
+          gamepadStatusEl.classList.remove('disconnected');
+        } else {
+          gamepadStatusEl.textContent = 'No controller detected — connect a controller and press any button';
+          gamepadStatusEl.classList.add('disconnected');
+        }
+      }
+
+      function applyControlPrompts() {
+        const lbl = getControlLabels();
+        controlsBtn.textContent = `${lbl.schemeIcon} Controls`;
+        drinkKbdEl.textContent = lbl.water;
+        wheelKbdEl.textContent = lbl.wheel;
+        eatKbdEl.textContent = lbl.eat;
+        hangupBtn.textContent = lbl.hangup;
+
+        optSchemeKeyboard.classList.toggle('active', controlPrefs.scheme === 'keyboard');
+        optSchemeController.classList.toggle('active', controlPrefs.scheme === 'controller');
+        optGpXbox.classList.toggle('active', controlPrefs.gamepadStyle === 'xbox');
+        optGpPs.classList.toggle('active', controlPrefs.gamepadStyle === 'playstation');
+
+        updateGamepadStatus();
+        renderBindingsGrid();
+        if (state.radialOpen) renderRadialWheel();
+      }
+
+      function getActiveModalFocusable() {
+        const goModal = document.getElementById('gameover-modal');
+        const root = menuModal.classList.contains('open') ? menuModal : (goModal.classList.contains('open') ? goModal : null);
+        if (!root) return [];
+        return Array.from(root.querySelectorAll('button')).filter(btn => {
+          if (btn.disabled) return false;
+          const style = window.getComputedStyle(btn);
+          return style.display !== 'none' && style.visibility !== 'hidden' && btn.offsetParent !== null;
+        });
+      }
+
+      function applyModalFocus() {
+        document.querySelectorAll('.gp-focus').forEach(el => el.classList.remove('gp-focus'));
+        const items = getActiveModalFocusable();
+        if (!items.length) return;
+        state.modalFocusIdx = Math.max(0, Math.min(state.modalFocusIdx, items.length - 1));
+        items[state.modalFocusIdx].classList.add('gp-focus');
+        items[state.modalFocusIdx].scrollIntoView({ block: 'nearest' });
+      }
+
+      function moveModalFocus(delta) {
+        const items = getActiveModalFocusable();
+        if (!items.length) return;
+        state.modalFocusIdx = (state.modalFocusIdx + delta + items.length) % items.length;
+        applyModalFocus();
+      }
+
+      function activateModalFocus() {
+        const items = getActiveModalFocusable();
+        if (!items.length) return;
+        const target = items[Math.max(0, Math.min(state.modalFocusIdx, items.length - 1))];
+        if (target) target.click();
+      }
+
+      function setMenuTab(tab) {
+        state.menuTab = tab === 'controls' ? 'controls' : 'rooms';
+        tabRoomsBtn.classList.toggle('active', state.menuTab === 'rooms');
+        tabControlsBtn.classList.toggle('active', state.menuTab === 'controls');
+        panelRooms.style.display = state.menuTab === 'rooms' ? 'block' : 'none';
+        panelControls.classList.toggle('active', state.menuTab === 'controls');
+        if (state.menuTab === 'controls') {
+          updateGamepadStatus();
+          renderBindingsGrid();
+        }
+        state.modalFocusIdx = state.menuTab === 'controls' ? 1 : 0;
+        if (menuModal.classList.contains('open')) applyModalFocus();
+      }
+
+      function openMainMenu(defaultTab = 'rooms') {
         if (state.phoneAnimPhase !== 'idle' || state.climaxActive || state.epilogueActive) return;
         state.paused = true;
         setRadialOpen(false);
@@ -2243,19 +2543,50 @@
           `;
           btn.addEventListener('click', () => {
             menuModal.classList.remove('open');
+            document.querySelectorAll('.gp-focus').forEach(el => el.classList.remove('gp-focus'));
             resetGame(idx);
           });
           stageGrid.appendChild(btn);
         });
         menuModal.classList.add('open');
+        setMenuTab(typeof defaultTab === 'string' ? defaultTab : 'rooms');
       }
 
-      document.getElementById('menu-btn').addEventListener('click', openMainMenu);
-      document.getElementById('go-menu-btn').addEventListener('click', openMainMenu);
-      document.getElementById('resume-menu-btn').addEventListener('click', () => {
+      function closeMainMenu() {
         menuModal.classList.remove('open');
+        document.querySelectorAll('.gp-focus').forEach(el => el.classList.remove('gp-focus'));
         if (state.gameOver) resetGame(state.stageIdx);
         else state.paused = false;
+      }
+
+      controlsBtn.addEventListener('click', () => openMainMenu('controls'));
+      document.getElementById('menu-btn').addEventListener('click', () => openMainMenu('rooms'));
+      document.getElementById('go-menu-btn').addEventListener('click', () => openMainMenu('rooms'));
+      document.getElementById('resume-menu-btn').addEventListener('click', closeMainMenu);
+
+      tabRoomsBtn.addEventListener('click', () => setMenuTab('rooms'));
+      tabControlsBtn.addEventListener('click', () => setMenuTab('controls'));
+      optSchemeKeyboard.addEventListener('click', () => {
+        controlPrefs.scheme = 'keyboard';
+        saveControlPrefs();
+        applyControlPrompts();
+      });
+      optSchemeController.addEventListener('click', () => {
+        controlPrefs.scheme = 'controller';
+        saveControlPrefs();
+        applyControlPrompts();
+      });
+      optGpXbox.addEventListener('click', () => {
+        controlPrefs.gamepadStyle = 'xbox';
+        controlPrefs.scheme = 'controller';
+        saveControlPrefs();
+        applyControlPrompts();
+      });
+      optGpPs.addEventListener('click', () => {
+        controlPrefs.gamepadStyle = 'playstation';
+        controlPrefs.scheme = 'controller';
+        saveControlPrefs();
+        applyControlPrompts();
       });
 
       wheelToggleBtn.addEventListener('click', () => {
@@ -2267,13 +2598,82 @@
       });
 
       window.addEventListener('keydown', (e) => {
+        const k = e.key.toLowerCase();
+
+        if (k === 'm') {
+          toggleMute();
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          if (state.radialOpen) {
+            setRadialOpen(false);
+          } else if (phoneModal.classList.contains('open')) {
+            document.getElementById('hangup-btn').click();
+          } else if (menuModal.classList.contains('open')) {
+            closeMainMenu();
+          } else if (!state.climaxActive && !state.epilogueActive && !state.gameOver && state.phoneAnimPhase === 'idle') {
+            openMainMenu('rooms');
+          }
+          return;
+        }
+
+        if (phoneModal.classList.contains('open')) {
+          if (e.key === 'Enter' || e.code === 'Space') {
+            e.preventDefault();
+            if (callBodyEl.textContent.length < fullCallText.length) finishTypewriter();
+            else document.getElementById('hangup-btn').click();
+          }
+          return;
+        }
+
+        if (menuModal.classList.contains('open') || document.getElementById('gameover-modal').classList.contains('open')) {
+          if (e.key === 'ArrowDown' || k === 's') {
+            e.preventDefault();
+            moveModalFocus(1);
+          } else if (e.key === 'ArrowUp' || k === 'w') {
+            e.preventDefault();
+            moveModalFocus(-1);
+          } else if (menuModal.classList.contains('open') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+            e.preventDefault();
+            setMenuTab(state.menuTab === 'rooms' ? 'controls' : 'rooms');
+          } else if (e.key === 'Enter' || e.code === 'Space') {
+            e.preventDefault();
+            activateModalFocus();
+          }
+          return;
+        }
+
         if (state.paused || state.climaxActive || state.epilogueActive || state.gameOver || state.phoneAnimPhase !== 'idle') return;
+
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          setRadialOpen(!state.radialOpen);
+          return;
+        }
+
+        if (state.radialOpen) {
+          if (k === 'a' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            state.radialSelectedIdx = (state.radialSelectedIdx - 1 + UPGRADE_DEFS.length) % UPGRADE_DEFS.length;
+            updateRadialSelection();
+          } else if (k === 'd' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            state.radialSelectedIdx = (state.radialSelectedIdx + 1) % UPGRADE_DEFS.length;
+            updateRadialSelection();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            buyUpgrade(UPGRADE_DEFS[state.radialSelectedIdx].key);
+          }
+          return;
+        }
+
         if (e.code === 'Space') {
           e.preventDefault();
           if (!state.radialOpen) setRadialOpen(true);
           return;
         }
-        const k = e.key.toLowerCase();
         if (k === 'a' || e.key === 'ArrowLeft') sortActiveWord('left');
         else if (k === 'd' || e.key === 'ArrowRight') sortActiveWord('right');
         else if (k === 'p') triggerPhoneCall();
@@ -2286,6 +2686,162 @@
           setRadialOpen(false);
         }
       });
+
+      // Gamepad API Polling (Xbox / PlayStation / Standard Controllers)
+      let gpPrevButtons = [];
+      let gpStickXDir = 0;
+      let gpStickYDir = 0;
+      let gpStickNavAt = 0;
+      let gpHeldRadial = false;
+
+      window.addEventListener('gamepadconnected', (e) => {
+        const id = (e.gamepad && e.gamepad.id) ? e.gamepad.id : '';
+        if (/sony|dualshock|dualsense|playstation|054c/i.test(id)) {
+          controlPrefs.gamepadStyle = 'playstation';
+        }
+        controlPrefs.scheme = 'controller';
+        saveControlPrefs();
+        applyControlPrompts();
+      });
+      window.addEventListener('gamepaddisconnected', () => {
+        gpPrevButtons = [];
+        gpStickXDir = 0;
+        gpStickYDir = 0;
+        if (gpHeldRadial) {
+          gpHeldRadial = false;
+          if (state.radialOpen) setRadialOpen(false);
+        }
+        updateGamepadStatus();
+      });
+
+      function pollGamepad(now) {
+        const gp = getConnectedGamepad();
+        if (!gp) {
+          if (gpHeldRadial) {
+            gpHeldRadial = false;
+            if (state.radialOpen) setRadialOpen(false);
+          }
+          gpPrevButtons = [];
+          gpStickXDir = 0;
+          gpStickYDir = 0;
+          return;
+        }
+
+        const btnPressed = (i) => !!(gp.buttons[i] && (gp.buttons[i].pressed || gp.buttons[i].value > 0.5));
+        const justPressed = (i) => btnPressed(i) && !gpPrevButtons[i];
+
+        const anyNewBtn = gp.buttons.some((_, i) => justPressed(i));
+        if (anyNewBtn && controlPrefs.scheme !== 'controller') {
+          if (/sony|dualshock|dualsense|playstation|054c/i.test(gp.id || '')) {
+            controlPrefs.gamepadStyle = 'playstation';
+          }
+          controlPrefs.scheme = 'controller';
+          saveControlPrefs();
+          applyControlPrompts();
+        }
+
+        const ax = gp.axes[0] || 0;
+        const ay = gp.axes[1] || 0;
+        const trigHeld = !!(
+          (gp.buttons[6] && (gp.buttons[6].pressed || gp.buttons[6].value > 0.35)) ||
+          (gp.buttons[7] && (gp.buttons[7].pressed || gp.buttons[7].value > 0.35))
+        );
+
+        const goModalOpen = document.getElementById('gameover-modal').classList.contains('open');
+        const menuOpen = menuModal.classList.contains('open');
+        const phoneOpen = phoneModal.classList.contains('open');
+
+        if (justPressed(8)) toggleMute();
+
+        if (phoneOpen) {
+          if (justPressed(0)) {
+            if (callBodyEl.textContent.length < fullCallText.length) finishTypewriter();
+            else hangupBtn.click();
+          } else if (justPressed(1)) {
+            hangupBtn.click();
+          }
+        } else if (menuOpen || goModalOpen) {
+          let yDir = 0;
+          if (ay < -0.55 || justPressed(12)) yDir = -1;
+          else if (ay > 0.55 || justPressed(13)) yDir = 1;
+
+          if (justPressed(12)) moveModalFocus(-1);
+          else if (justPressed(13)) moveModalFocus(1);
+          else if (Math.abs(ay) > 0.55) {
+            if (yDir !== gpStickYDir || now >= gpStickNavAt) {
+              moveModalFocus(ay < 0 ? -1 : 1);
+              gpStickNavAt = now + 190;
+            }
+            gpStickYDir = yDir;
+          } else {
+            gpStickYDir = 0;
+          }
+
+          if (menuOpen && (justPressed(4) || justPressed(5) || justPressed(14) || justPressed(15))) {
+            setMenuTab(state.menuTab === 'rooms' ? 'controls' : 'rooms');
+          }
+          if (justPressed(0)) activateModalFocus();
+          if (menuOpen && (justPressed(1) || justPressed(9))) closeMainMenu();
+          else if (goModalOpen && justPressed(1)) openMainMenu('rooms');
+        } else if (!state.paused && !state.climaxActive && !state.epilogueActive && !state.gameOver && state.phoneAnimPhase === 'idle') {
+          if (justPressed(9)) {
+            openMainMenu('rooms');
+          } else {
+            if (trigHeld && !gpHeldRadial) {
+              gpHeldRadial = true;
+              setRadialOpen(true);
+            } else if (!trigHeld && gpHeldRadial) {
+              gpHeldRadial = false;
+              if (state.radialOpen) setRadialOpen(false);
+            }
+
+            if (state.radialOpen) {
+              if (Math.hypot(ax, ay) > 0.45) {
+                let rel = Math.atan2(ay, ax) + Math.PI / 2;
+                if (rel < 0) rel += Math.PI * 2;
+                const idx = Math.round((rel / (Math.PI * 2)) * UPGRADE_DEFS.length) % UPGRADE_DEFS.length;
+                if (idx !== state.radialSelectedIdx) {
+                  state.radialSelectedIdx = idx;
+                  updateRadialSelection();
+                }
+              } else if (justPressed(14) || justPressed(4)) {
+                state.radialSelectedIdx = (state.radialSelectedIdx - 1 + UPGRADE_DEFS.length) % UPGRADE_DEFS.length;
+                updateRadialSelection();
+              } else if (justPressed(15) || justPressed(5)) {
+                state.radialSelectedIdx = (state.radialSelectedIdx + 1) % UPGRADE_DEFS.length;
+                updateRadialSelection();
+              }
+              if (justPressed(0)) {
+                buyUpgrade(UPGRADE_DEFS[state.radialSelectedIdx].key);
+              } else if (justPressed(1)) {
+                gpHeldRadial = false;
+                setRadialOpen(false);
+              }
+            } else {
+              let xDir = 0;
+              if (ax < -0.55) xDir = -1;
+              else if (ax > 0.55) xDir = 1;
+              else if (Math.abs(ax) < 0.25) xDir = 0;
+              else xDir = gpStickXDir;
+
+              if ((xDir === -1 && gpStickXDir !== -1) || justPressed(4) || justPressed(14)) {
+                sortActiveWord('left');
+              } else if ((xDir === 1 && gpStickXDir !== 1) || justPressed(5) || justPressed(15)) {
+                sortActiveWord('right');
+              }
+              gpStickXDir = xDir;
+
+              if (justPressed(3) || justPressed(12)) triggerPhoneCall();
+              if (justPressed(2)) buyHeal(15, 25, 'drink');
+              if (justPressed(1)) buyHeal(32, 55, 'eat');
+            }
+          }
+        }
+
+        gpPrevButtons = gp.buttons.map((_, i) => btnPressed(i));
+      }
+
+      applyControlPrompts();
 
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
@@ -2346,6 +2902,8 @@
         document.getElementById('go-combo').textContent = `x${state.bestCombo}`;
         document.getElementById('go-time').textContent = Math.floor(state.elapsed) + 's';
         document.getElementById('gameover-modal').classList.add('open');
+        state.modalFocusIdx = 0;
+        applyModalFocus();
         updateHUD();
       }
 
@@ -2447,6 +3005,7 @@
 
       function animate(now) {
         requestAnimationFrame(animate);
+        pollGamepad(now);
         const rawDt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
@@ -2871,6 +3430,7 @@
       window.addEventListener('resize', () => {
         fitCamera();
         renderer.setSize(window.innerWidth, window.innerHeight);
+        positionIntercomBelowPhone();
       });
 
       requestAnimationFrame(animate);

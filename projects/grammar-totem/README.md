@@ -5,11 +5,11 @@ A single-file Three.js 3D psychological thriller word-sorting game across four g
 ## Status and next steps
 
 - **Status:** Live at https://shalonely.com/totem/ (Cloudflare Worker `grammar-totem` on `shalonely.com/totem*`).
-- **Last worked on:** 2026-12-10. Imported the single-file Three.js 3D word-sorting thriller from `totem-sorter-github.zip`, rebranded as Grammar Totem, added Cloudflare Workers static-asset deploy config (`web/wrangler.jsonc`, `web/deploy.sh`), and published to `shalonely.com/totem/`.
+- **Last worked on:** 2026-12-10. Added Keyboard & Controller (Xbox / PlayStation) prompt switching and full Gamepad API support, moved the intercom banner dynamically below the 3D wall phone so it never obscures the phone when ringing, and exported all verbatim dialogue/voiceover scripts to [SCRIPTS.md](SCRIPTS.md).
 - **Next steps:**
-  1. Play-test all four grammar rooms on desktop and mobile.
-  2. Merge the `grammar-totem` PR into `main`.
-  3. Add a custom PWA icon/manifest if desired.
+  1. Record/add voiceover tracks (using [SCRIPTS.md](SCRIPTS.md)) and background music.
+  2. Play-test all four grammar rooms on desktop, controller, and mobile.
+  3. Merge the `grammar-totem` PR into `main`.
 
 ## Play Online
 
@@ -17,10 +17,25 @@ Live at **https://shalonely.com/totem/** (served via its own Cloudflare Worker `
 
 ## Controls
 
-- **Sort Left / Right:** `A` / `D`, `←` / `→`, or tap/click the Left & Right boxes
-- **Upgrades Radial Wheel (Slow-Mo):** Hold `Space` or tap **Upgrades**
-- **Answer Wall Phone:** Click/tap the ringing wall phone or press `P`
-- **Drink Water / Eat Granola:** Tap the bottom pills or press `Q` / `E`
+Open `Controls` in the top bar (or `☰ Menu → Controls`) to switch on-screen prompts between **Keyboard**, **Controller (Xbox)**, and **Controller (PlayStation)** — both keyboard and gamepad inputs remain active at all times.
+
+### Keyboard & Mouse
+- **Sort Left / Right:** `A` / `D`, `←` / `→`, or click/tap the Left & Right boxes
+- **Upgrades Radial Wheel (Slow-Mo):** Hold `Space` (or `Tab` to toggle) / tap **Upgrades**; `←`/`→` + `Enter` or click to buy
+- **Answer Wall Phone:** Click/tap the ringing wall phone or press `P` (`Enter` / `Space` / `Esc` during a call)
+- **Drink Water / Eat Granola:** Tap the bottom pills or press `Q` (`8`) / `E` (`9`)
+- **Menu / Mute:** `Esc` / `M`
+
+### Controller (Gamepad API — Xbox / PlayStation)
+- **Sort Left / Right:** `LB`/`L1`, `D-Pad ◀`, or Left Stick ◀ / `RB`/`R1`, `D-Pad ▶`, or Left Stick ▶
+- **Upgrades Radial Wheel (Slow-Mo):** Hold `LT`/`L2` or `RT`/`R2`; aim Left Stick (or `D-Pad ◀/▶`) and press `A`/`✕` to buy
+- **Answer Wall Phone:** `Y`/`△` or `D-Pad ▲` (`A`/`✕` reveals/hangs up, `B`/`○` hangs up)
+- **Drink Water / Eat Granola:** `X`/`□` (Water) / `B`/`○` (Granola)
+- **Menu / Mute:** `Start`/`Options` / `Select`/`Share`
+
+## Voiceover Scripts
+
+All 28 phone call scripts (4 rooms × 7 calls) and every intercom, inner-thought, climax, and ending line are documented verbatim in [SCRIPTS.md](SCRIPTS.md).
 
 ## Local Preview
 
