@@ -623,6 +623,7 @@
       <p id="go-desc" style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;">
         Your hands finally stopped moving. Here is what you sorted:
       </p>
+      <div id="go-best-badge" style="margin:10px 0 4px;font-size:12px;font-weight:800;color:var(--gold);letter-spacing:0.04em;"></div>
       <div class="stats-grid">
         <div class="stat-box">
           <div class="big" id="go-score" style="color:#a8dadc;">0</div>
@@ -642,8 +643,8 @@
         </div>
       </div>
       <button id="next-stage-btn" class="primary-btn" type="button" style="display:none;margin-bottom:8px;">Advance to Next Stage</button>
-      <button id="go-menu-btn" class="primary-btn" type="button" style="margin-bottom:8px;">Open Main Menu</button>
-      <button id="restart-btn" class="secondary-btn" type="button">Play This Stage Again</button>
+      <button id="restart-btn" class="primary-btn" type="button" style="margin-bottom:8px;">Play Again</button>
+      <button id="go-menu-btn" class="secondary-btn" type="button">Open Main Menu</button>
     </div>
   </div>
 
@@ -799,6 +800,20 @@
         try { localStorage.setItem('totem_sorter_v2', JSON.stringify(savedProgress)); } catch (e) {}
       }
 
+      function saveArcadeBest(score, words, combo, rooms) {
+        const prev = savedProgress.arcadeBest || { bestScore: 0, bestWords: 0, bestCombo: 1, bestRooms: 1 };
+        const isNewBest = score > 0 && score > prev.bestScore;
+        const next = {
+          bestScore: Math.max(prev.bestScore, score),
+          bestWords: Math.max(prev.bestWords, words),
+          bestCombo: Math.max(prev.bestCombo, combo),
+          bestRooms: Math.max(prev.bestRooms, rooms)
+        };
+        savedProgress.arcadeBest = next;
+        try { localStorage.setItem('totem_sorter_v2', JSON.stringify(savedProgress)); } catch (e) {}
+        return { isNewBest, best: next };
+      }
+
       let controlPrefs = { scheme: 'keyboard', gamepadStyle: 'xbox' };
       try {
         const rawPrefs = JSON.parse(localStorage.getItem('grammar_totem_controls_v1') || 'null');
@@ -856,6 +871,11 @@
       function sfxBoxFull() { ensureAudio(); playTone(260, 'square', 0.16, 0.09, 180); }
       function sfxBoxCleared() { ensureAudio(); playTone(520, 'triangle', 0.14, 0.09, 740); }
       function sfxDrink() { ensureAudio(); playTone(320, 'sine', 0.12, 0.1, 540); setTimeout(() => playTone(460, 'sine', 0.14, 0.09, 680), 110); }
+      function sfxStreakHeal() {
+        ensureAudio();
+        playTone(523, 'sine', 0.1, 0.08, 659);
+        setTimeout(() => playTone(659, 'sine', 0.13, 0.08, 784), 60);
+      }
       function sfxEat() { ensureAudio(); playTone(180, 'triangle', 0.07, 0.11, 110); setTimeout(() => playTone(210, 'triangle', 0.08, 0.1, 130), 95); }
       function sfxUpgrade() {
         ensureAudio();
@@ -1562,6 +1582,8 @@
       // =========================================================
       const state = {
         stageIdx: 0,
+        startStageIdx: 0,
+        lastArcadeMeta: null,
         running: true,
         paused: false,
         radialOpen: false,
@@ -1586,6 +1608,10 @@
         comboMaxTime: 3.4,
 
         sortedTotal: 0,
+        roomWords: 0,
+        autoShiftCount: 0,
+        roomsVisited: 1,
+        shiftGraceTimer: 0,
         leftSorted: 0,
         rightSorted: 0,
         elapsed: 0,
@@ -1655,11 +1681,34 @@
       ];
 
       const CALL_COSTS = [15, 30, 50, 85, 130, 185, 250];
+      const AUTO_SHIFT_WORDS = 100;
+      const COMBO_HEAL_STEP = 10;
+      const COMBO_HEAL_AMT = 6;
+      const SHIFT_HEAL_AMT = 25;
+
+      function isAutoFlowActive() {
+        return !state.endlessMode && state.callsCompleted < 2;
+      }
+
+      function getAutoFlowScoreMult() {
+        if (!isAutoFlowActive()) return 1.0;
+        if (state.autoShiftCount === 0) return 1.0;
+        if (state.autoShiftCount === 1) return 1.25;
+        if (state.autoShiftCount === 2) return 1.5;
+        if (state.autoShiftCount === 3) return 2.0;
+        return 2.0 + (state.autoShiftCount - 3) * 0.5;
+      }
 
       function getLeftBoxCap() { return 10 + state.upgrades.leftBoxCap * 3; }
       function getRightBoxCap() { return 10 + state.upgrades.rightBoxCap * 3; }
-      function getClearDuration() { return Math.max(0.9, 4.5 - state.upgrades.fastClear * 0.6); }
-      function getWrongPenalty() { return Math.max(1, 6 - state.upgrades.mistakeGuard); }
+      function getClearDuration() {
+        const shiftTrim = isAutoFlowActive() ? Math.min(3, state.autoShiftCount) * 0.4 : 0;
+        return Math.max(0.9, 4.5 - state.upgrades.fastClear * 0.6 - shiftTrim);
+      }
+      function getWrongPenalty() {
+        const shiftScale = isAutoFlowActive() ? Math.min(4, state.autoShiftCount) * 2 : 0;
+        return Math.max(1, 6 + shiftScale - state.upgrades.mistakeGuard);
+      }
       function getUpgradeCost(def) { return Math.round(def.baseCost * Math.pow(def.scale, state.upgrades[def.key])); }
       function getHealCost(base) {
         return state.endlessMode ? Math.round(base * Math.pow(1.14, state.healPurchasesEndless)) : base;
@@ -1940,6 +1989,9 @@
         if (state.endlessMode) {
           modeBadgeEl.textContent = 'ENDLESS FRENZY';
           modeBadgeEl.classList.add('endless');
+        } else if (isAutoFlowActive()) {
+          modeBadgeEl.textContent = `ROOM ${state.roomsVisited} • ${state.roomWords}/${AUTO_SHIFT_WORDS}`;
+          modeBadgeEl.classList.toggle('endless', state.autoShiftCount >= 4);
         } else {
           modeBadgeEl.textContent = `CALLS ${state.callsCompleted}/7`;
           modeBadgeEl.classList.remove('endless');
@@ -2009,6 +2061,52 @@
         state.pile.forEach((p, idx) => {
           p.mesh.position.y = 0.09 + idx * 0.12;
         });
+      }
+
+      function triggerAutoRoomShift() {
+        state.autoShiftCount += 1;
+        state.roomsVisited += 1;
+        state.roomWords = 0;
+        state.callsCompleted = 0;
+        state.wasPhoneReady = false;
+        state.firstPhoneRingShown = true;
+        state.leftBag = [];
+        state.rightBag = [];
+        state.recentWords = [];
+
+        state.pile.forEach(p => {
+          spawnSmokeTotem(p.word, 'whirlwind');
+          scene.remove(p.mesh);
+        });
+        state.pile = [];
+        state.leftBoxCount = 0;
+        state.rightBoxCount = 0;
+        state.leftClearingTimer = 0;
+        state.rightClearingTimer = 0;
+
+        state.health = Math.min(state.maxHealth, state.health + SHIFT_HEAL_AMT);
+        if (state.health >= 45) {
+          state.hungerCueActive = false;
+          state.lowHpThoughtShown = false;
+        }
+        state.shiftGraceTimer = 2.0;
+
+        const nextIdx = (state.stageIdx + 1) % STAGES.length;
+        state.stageIdx = nextIdx;
+        applyStageVisuals(nextIdx);
+        dealWord();
+        dealWord();
+
+        const st = STAGES[nextIdx];
+        const mult = getAutoFlowScoreMult();
+        const multLabel = Number.isInteger(mult) ? `${mult}×` : `${mult}×`;
+        sfxBoxCleared();
+        spawnFloatText(`NEW ROOM +${SHIFT_HEAL_AMT} HP`, '#52b788', 0.5, 0.44);
+        showIntercom(
+          `ROOM ${state.roomsVisited} — ${st.name.toUpperCase()}`,
+          `${st.leftLabel} left, ${st.rightLabel} right • ${multLabel} Score • +${SHIFT_HEAL_AMT} HP`,
+          6500
+        );
       }
 
       function sortActiveWord(chosenSide, isAuto = false, autoIndex = -1) {
@@ -2094,14 +2192,24 @@
           const earned = basePts + bonus;
           state.points += earned;
 
-          // Number-Go-Up Score with Combo & Synergy multipliers!
+          // Number-Go-Up Score with Combo, Synergy & Auto-Flow multipliers!
           const comboMult = isAuto ? 1 : Math.max(1, state.combo);
-          const scoreGain = Math.round(earned * 10 * comboMult * getSynergyMultiplier());
+          const scoreGain = Math.round(earned * 10 * comboMult * getSynergyMultiplier() * getAutoFlowScoreMult());
           state.score += scoreGain;
           scoreValEl.style.transform = 'scale(1.22)';
           setTimeout(() => { scoreValEl.style.transform = 'scale(1)'; }, 90);
 
           state.sortedTotal += 1;
+          state.roomWords += 1;
+          if (!isAuto && state.combo > 0 && state.combo % COMBO_HEAL_STEP === 0) {
+            state.health = Math.min(state.maxHealth, state.health + COMBO_HEAL_AMT);
+            if (state.health >= 45) {
+              state.hungerCueActive = false;
+              state.lowHpThoughtShown = false;
+            }
+            sfxStreakHeal();
+            spawnFloatText(`${state.combo}x STREAK +${COMBO_HEAL_AMT} HP`, '#52b788', 0.5, 0.44);
+          }
           if (item.type === 'left') {
             state.leftSorted += 1;
             if (!isAuto) state.ghostLeftDone = true;
@@ -2136,6 +2244,10 @@
             `We've kidnapped you. Sort ${st.leftLabel.toLowerCase()} left and ${st.rightLabel.toLowerCase()} right. Answer the wall phone when it rings to earn your release.`,
             9500
           );
+        }
+
+        if (isAutoFlowActive() && state.roomWords >= AUTO_SHIFT_WORDS) {
+          triggerAutoRoomShift();
         }
 
         updateHUD();
@@ -2873,16 +2985,20 @@
         state.gameOver = true;
         setRadialOpen(false);
         saveStageRecord(state.stageIdx, state.score, state.sortedTotal, state.bestCombo, state.endlessMode);
+        const arcadeMeta = saveArcadeBest(state.score, state.sortedTotal, state.bestCombo, state.roomsVisited);
+        state.lastArcadeMeta = arcadeMeta;
 
         if (state.endlessMode) {
           startEndlessEpilogue();
         } else {
-          showGameOverCard(false);
+          showGameOverCard(false, arcadeMeta);
         }
       }
 
-      function showGameOverCard(isEndlessEnding) {
+      function showGameOverCard(isEndlessEnding, arcadeMeta = null) {
         const nextBtn = document.getElementById('next-stage-btn');
+        const bestBadgeEl = document.getElementById('go-best-badge');
+        const meta = arcadeMeta || state.lastArcadeMeta || { isNewBest: false, best: savedProgress.arcadeBest || { bestScore: state.score, bestRooms: state.roomsVisited } };
         if (isEndlessEnding) {
           document.getElementById('go-kicker').textContent = 'STAGE COMPLETE — MORNING SILENCE';
           document.getElementById('go-kicker').style.color = '#f2cc8f';
@@ -2903,6 +3019,10 @@
           nextBtn.style.display = 'none';
         }
 
+        bestBadgeEl.textContent = meta.isNewBest
+          ? `🏆 NEW HIGH SCORE! • Rooms Reached: ${state.roomsVisited}`
+          : `Personal Best: ${(meta.best.bestScore || 0).toLocaleString()} • Rooms Reached: ${state.roomsVisited}`;
+
         document.getElementById('go-score').textContent = state.score.toLocaleString();
         document.getElementById('go-total').textContent = state.sortedTotal;
         document.getElementById('go-combo').textContent = `x${state.bestCombo}`;
@@ -2921,6 +3041,8 @@
         smokeTotems.length = 0;
 
         state.stageIdx = newStageIdx;
+        state.startStageIdx = newStageIdx;
+        state.lastArcadeMeta = null;
         state.pile = [];
         state.flying = [];
         state.leftBag = [];
@@ -2933,6 +3055,10 @@
         state.bestCombo = 1;
         state.comboTimer = 0;
         state.sortedTotal = 0;
+        state.roomWords = 0;
+        state.autoShiftCount = 0;
+        state.roomsVisited = 1;
+        state.shiftGraceTimer = 0;
         state.leftSorted = 0;
         state.rightSorted = 0;
         state.leftBoxCount = 0;
@@ -2992,7 +3118,7 @@
         updateHUD();
       }
 
-      document.getElementById('restart-btn').addEventListener('click', () => resetGame(state.stageIdx));
+      document.getElementById('restart-btn').addEventListener('click', () => resetGame(state.startStageIdx));
       document.getElementById('next-stage-btn').addEventListener('click', () => {
         resetGame(Math.min(STAGES.length - 1, state.stageIdx + 1));
       });
@@ -3277,10 +3403,13 @@
               updateBoxVisuals();
             }
 
-            // Balanced Health Drain (less eat-spam in story; escalating climax in Endless)
+            // Balanced Health Drain (gentle in Auto-Flow Rooms 1-4; escalating in Loop 5+ & Endless)
+            const autoLoopDrain = (isAutoFlowActive() && state.autoShiftCount >= 4)
+              ? (state.autoShiftCount - 3) * 0.28
+              : 0;
             const baseDrain = state.endlessMode
               ? (1.85 + state.endlessElapsed * 0.085 + (state.endlessElapsed > 35 ? Math.pow((state.endlessElapsed - 35) / 14, 2) * 2.2 : 0))
-              : (0.48 + state.elapsed * 0.005);
+              : (isAutoFlowActive() ? (0.48 + state.elapsed * 0.004 + autoLoopDrain) : (0.48 + state.elapsed * 0.005));
             const pilePenalty = state.pile.length >= 10 ? (state.pile.length - 9) * 0.48 : 0;
             state.health = Math.max(0, state.health - (baseDrain + pilePenalty) * dt);
 
@@ -3288,15 +3417,29 @@
               triggerGameOver();
             }
 
-            // Human-playable deal speeds
-            const timeFactor = state.endlessMode
-              ? Math.max(0.34, 0.85 - (state.endlessElapsed * 0.006))
-              : Math.max(0.68, 2.35 - state.elapsed * 0.004);
-            const dealInterval = Math.max(0.28, timeFactor * Math.pow(0.88, state.upgrades.fasterDeal));
-            state.dealTimer += dt;
-            if (state.dealTimer >= dealInterval) {
-              state.dealTimer = 0;
-              dealWord();
+            // Deal speed: Auto-Flow scales across room shifts; Story & Call-7 Endless keep their own curves
+            let timeFactor;
+            if (state.endlessMode) {
+              timeFactor = Math.max(0.34, 0.85 - (state.endlessElapsed * 0.006));
+            } else if (isAutoFlowActive()) {
+              const prog = Math.min(1, state.roomWords / AUTO_SHIFT_WORDS);
+              if (state.autoShiftCount === 0) timeFactor = 2.25 - prog * 1.0;
+              else if (state.autoShiftCount === 1) timeFactor = 1.25 - prog * 0.35;
+              else if (state.autoShiftCount === 2) timeFactor = 0.90 - prog * 0.25;
+              else if (state.autoShiftCount === 3) timeFactor = 0.65 - prog * 0.17;
+              else timeFactor = Math.max(0.30, 0.48 - (state.autoShiftCount - 4) * 0.06 - prog * 0.08);
+            } else {
+              timeFactor = Math.max(0.68, 2.35 - state.elapsed * 0.004);
+            }
+            const dealInterval = Math.max(0.26, timeFactor * Math.pow(0.88, state.upgrades.fasterDeal));
+            if (state.shiftGraceTimer > 0) {
+              state.shiftGraceTimer = Math.max(0, state.shiftGraceTimer - dt);
+            } else {
+              state.dealTimer += dt;
+              if (state.dealTimer >= dealInterval) {
+                state.dealTimer = 0;
+                dealWord();
+              }
             }
 
             // Split Auto-Sort: ALWAYS pulls from the BOTTOM of the stack so it never snatches the top word you're sorting!

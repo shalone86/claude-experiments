@@ -5,7 +5,7 @@ A single-file Three.js 3D psychological thriller word-sorting game across four g
 ## Status and next steps
 
 - **Status:** Live at https://shalonely.com/totem/ (Cloudflare Worker `grammar-totem` on `shalonely.com/totem*`).
-- **Last worked on:** 2026-12-10. Added Keyboard & Controller (Xbox / PlayStation) prompt switching and full Gamepad API support, moved the intercom banner dynamically below the 3D wall phone so it never obscures the phone when ringing, exported all verbatim dialogue/voiceover scripts to [SCRIPTS.md](SCRIPTS.md), and replaced the menu candle and placeholder favicon with the Deco Altar (Bone & Crimson) SVG mark.
+- **Last worked on:** 2026-12-10. Added dual-mode **Auto-Flow (Arcade)** + **Story Mode**: automatic room shifts every 100 words until Call 2 locks a room's 7-call story, +6 HP on every 10x combo streak, +25 HP on room shifts, escalating deal speeds and mistake penalties, and an overall Arcade Personal Best badge on Game Over. Also includes Keyboard & Controller options, phone-below banner placement, `SCRIPTS.md`, and Deco Altar (Bone & Crimson) branding.
 - **Next steps:**
   1. Record/add voiceover tracks (using [SCRIPTS.md](SCRIPTS.md)) and background music.
   2. Play-test all four grammar rooms on desktop, controller, and mobile.
@@ -14,6 +14,11 @@ A single-file Three.js 3D psychological thriller word-sorting game across four g
 ## Play Online
 
 Live at **https://shalonely.com/totem/** (served via its own Cloudflare Worker `grammar-totem` on `shalonely.com/totem` and `shalonely.com/totem/*`).
+
+## Game Modes (Arcade Auto-Flow & Story Mode)
+
+- **Arcade Auto-Flow (No Menu Required):** Just start sorting. Every **100 words sorted**, the room transitions automatically (`Nouns & Verbs` → `Adjectives & Adverbs` → `Pronouns & Prepositions` → `Subjects & Predicates`, then looping) with `+25 HP`, a 2s breather, faster deals, and higher score multipliers (`1× → 1.25× → 1.5× → 2× → 2.5×+`). Every **10x combo streak** heals `+6 HP`, while wrong-sort penalties escalate across shifts (`-6 → -8 → -10 → -12 → -14 HP`).
+- **Story / Incremental Mode:** Answering **Call 1** does not interrupt Auto-Flow, while answering **Call 2** locks you into that room's 7-call story arc and radial upgrade tree until the climax and Morning Silence epilogue.
 
 ## Controls
 
