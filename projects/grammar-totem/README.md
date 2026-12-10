@@ -5,7 +5,7 @@ A single-file Three.js 3D psychological thriller word-sorting game across four g
 ## Status and next steps
 
 - **Status:** Live at https://shalonely.com/totem/ (Cloudflare Worker `grammar-totem` on `shalonely.com/totem*`).
-- **Last worked on:** 2026-12-10. Added Keyboard & Controller (Xbox / PlayStation) prompt switching and full Gamepad API support, moved the intercom banner dynamically below the 3D wall phone so it never obscures the phone when ringing, and exported all verbatim dialogue/voiceover scripts to [SCRIPTS.md](SCRIPTS.md).
+- **Last worked on:** 2026-12-10. Added Keyboard & Controller (Xbox / PlayStation) prompt switching and full Gamepad API support, moved the intercom banner dynamically below the 3D wall phone so it never obscures the phone when ringing, exported all verbatim dialogue/voiceover scripts to [SCRIPTS.md](SCRIPTS.md), and replaced the menu candle and placeholder favicon with the Deco Altar (Bone & Crimson) SVG mark.
 - **Next steps:**
   1. Record/add voiceover tracks (using [SCRIPTS.md](SCRIPTS.md)) and background music.
   2. Play-test all four grammar rooms on desktop, controller, and mobile.
