@@ -1,0 +1,11 @@
+{
+  // Serves Grammar Totem at shalonely.com/totem (Cloudflare Workers static assets, no code).
+  // deploy.sh stages index.html into public/totem/, then runs wrangler deploy.
+  "name": "grammar-totem",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
+  "routes": [
+    { "pattern": "shalonely.com/totem", "zone_name": "shalonely.com" },
+    { "pattern": "shalonely.com/totem/*", "zone_name": "shalonely.com" }
+  ]
+}

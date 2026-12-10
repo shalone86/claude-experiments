@@ -1,0 +1,2880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Grammar Totem — 3D Survivors Word Thriller</title>
+  <meta name="description" content="Grammar Totem — a 3D psychological thriller word-sorting game across four grammar rooms." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1016'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23f2cc8f' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23f2cc8f'%3ET%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #08090c;
+      --panel: rgba(14, 16, 22, 0.86);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --noun: #4ea8de;
+      --verb: #e07a5f;
+      --gold: #f2cc8f;
+      --health: #e63946;
+      --heal: #52b788;
+    }
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: var(--bg); color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    #canvas-wrap { position: fixed; inset: 0; z-index: 1; }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    /* Minimal Table-First HUD */
+    #hud {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 10px 14px 14px;
+    }
+    .hud-top-stack {
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+    }
+    .hud-top {
+      width: 100%;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+    }
+    .stat-group {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: auto;
+    }
+    .pill {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 5px 10px; backdrop-filter: blur(8px);
+      display: flex; align-items: center; gap: 6px; font-size: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+    }
+    .health-bar-wrap {
+      width: 86px; height: 8px; background: rgba(255,255,255,0.12);
+      border-radius: 999px; overflow: hidden;
+    }
+    #health-fill {
+      height: 100%; width: 100%; background: linear-gradient(90deg, #c1121f, #e63946, #ff6b6b);
+      transition: width 0.12s linear;
+    }
+    .points-val { color: var(--gold); font-weight: 800; font-size: 13.5px; }
+    .score-pill {
+      background: rgba(16, 22, 32, 0.92); border: 1px solid rgba(168, 218, 220, 0.45);
+      border-radius: 12px; padding: 5px 14px; backdrop-filter: blur(8px);
+      display: flex; align-items: baseline; gap: 7px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.55);
+    }
+    .score-val {
+      color: #f1faee; font-weight: 900; font-size: clamp(19px, 3vw, 24px);
+      letter-spacing: 0.03em; display: inline-block;
+      text-shadow: 0 0 12px rgba(168, 218, 220, 0.55);
+      transition: transform 0.08s ease;
+    }
+    .mode-badge {
+      background: rgba(224, 122, 95, 0.18); border: 1px solid rgba(224, 122, 95, 0.45);
+      color: #ffb4a2; font-weight: 700; font-size: 10.5px; letter-spacing: 0.07em;
+      text-transform: uppercase; padding: 4px 8px; border-radius: 999px;
+    }
+    .mode-badge.endless {
+      background: rgba(230, 57, 70, 0.28); border-color: #ff4d6d; color: #ffccd5;
+      animation: pulseBadge 1.1s infinite alternate;
+    }
+    @keyframes pulseBadge {
+      from { box-shadow: 0 0 6px rgba(255, 77, 109, 0.3); }
+      to { box-shadow: 0 0 18px rgba(255, 77, 109, 0.8); }
+    }
+
+    .icon-btn {
+      pointer-events: auto; cursor: pointer;
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 5px 9px; font-size: 11.5px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px; transition: 0.15s;
+      backdrop-filter: blur(8px);
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.12); }
+
+    /* Big High-Contrast Active Word Card + Box Capacity Row + Combo Meter */
+    .word-row {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .box-cap-pill {
+      background: rgba(12, 15, 22, 0.88); border: 1px solid var(--border);
+      border-radius: 10px; padding: 5px 10px; font-size: 11px; font-weight: 700;
+      backdrop-filter: blur(6px); min-width: 78px; text-align: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .box-cap-pill.clearing {
+      border-color: #f2cc8f; background: rgba(242, 204, 143, 0.18);
+      color: #f2cc8f; animation: phonePulse 0.7s infinite alternate;
+    }
+    .word-center-col {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    #big-word-card {
+      background: rgba(233, 223, 208, 0.96);
+      color: #16161a;
+      border: 3px solid #6c584c;
+      border-radius: 14px;
+      padding: 8px 24px;
+      font-size: clamp(22px, 4.5vw, 31px);
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+      text-align: center;
+      min-width: 175px;
+      max-width: 92vw;
+      transition: transform 0.08s, text-shadow 0.2s, border-color 0.2s;
+    }
+    /* Combo Hallucination tiers on the Word Card */
+    #big-word-card.combo-hallucinate-1 {
+      text-shadow: -2px 0 rgba(78,168,222,0.55), 2px 0 rgba(224,122,95,0.55);
+      border-color: #f2cc8f;
+    }
+    #big-word-card.combo-hallucinate-2 {
+      text-shadow: -3px 1px rgba(78,168,222,0.8), 3px -1px rgba(230,57,70,0.8);
+      border-color: #ff6b6b;
+      animation: wordWarp 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes wordWarp {
+      from { transform: skewX(-2deg) scale(1.01); filter: contrast(1.1); }
+      to { transform: skewX(2deg) scale(1.03); filter: contrast(1.25) hue-rotate(8deg); }
+    }
+
+    #combo-wrap {
+      display: none; align-items: center; gap: 8px;
+      background: rgba(14, 16, 24, 0.88); border: 1px solid rgba(242, 204, 143, 0.45);
+      border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 800; color: var(--gold);
+    }
+    #combo-wrap.visible { display: inline-flex; }
+    .combo-bar-track {
+      width: 62px; height: 5px; background: rgba(255,255,255,0.14);
+      border-radius: 99px; overflow: hidden;
+    }
+    #combo-bar-fill {
+      height: 100%; width: 100%; background: linear-gradient(90deg, #f2cc8f, #ff6b6b);
+    }
+
+    #phone-ring-pill {
+      pointer-events: auto; cursor: pointer;
+      display: none; align-items: center; gap: 7px;
+      background: rgba(242, 204, 143, 0.18); border: 1px solid rgba(242, 204, 143, 0.85);
+      color: var(--gold); border-radius: 999px; padding: 5px 14px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+      box-shadow: 0 0 18px rgba(242, 204, 143, 0.45);
+      animation: phonePulse 0.85s infinite alternate;
+    }
+    #phone-ring-pill.visible { display: inline-flex; }
+
+    /* Subtitle / Intercom Banner */
+    #intercom-banner {
+      align-self: center; max-width: 600px; width: 92%;
+      background: rgba(10, 12, 16, 0.92); border: 1px solid rgba(242, 204, 143, 0.35);
+      border-radius: 12px; padding: 9px 14px; text-align: center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.65);
+      opacity: 0; transform: translateY(-8px); transition: opacity 0.35s, transform 0.35s;
+      pointer-events: none;
+    }
+    #intercom-banner.visible { opacity: 1; transform: translateY(0); }
+    .intercom-tag {
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; margin-bottom: 2px;
+    }
+    #intercom-text { font-size: 12.5px; line-height: 1.4; color: #f1f3f5; }
+
+    /* Bottom Dock: Direct On-Screen Food/Drink + Glowing Upgrades Button */
+    .hud-bottom {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      flex-wrap: wrap; pointer-events: none;
+    }
+    .bottom-pill-btn {
+      pointer-events: auto; cursor: pointer;
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700;
+      backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55); transition: 0.15s;
+    }
+    .bottom-pill-btn:hover:not(:disabled) { background: rgba(255,255,255,0.13); transform: translateY(-1px); }
+    .bottom-pill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .bottom-pill-btn.heal-btn { border-color: rgba(82, 183, 136, 0.55); }
+    .bottom-pill-btn.heal-urgent {
+      border-color: #52b788; background: rgba(82, 183, 136, 0.22);
+      animation: healPulse 0.8s infinite alternate;
+    }
+    @keyframes healPulse {
+      from { box-shadow: 0 0 6px rgba(82, 183, 136, 0.3); }
+      to { box-shadow: 0 0 18px rgba(82, 183, 136, 0.9); }
+    }
+    .bottom-pill-btn.heal-wiggle {
+      border-color: #74e3ad !important;
+      background: rgba(82, 183, 136, 0.34) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 22px rgba(82, 183, 136, 0.95), 0 0 8px rgba(242, 204, 143, 0.7) !important;
+      animation: healWiggle 1.05s ease-in-out infinite !important;
+    }
+    @keyframes healWiggle {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      15% { transform: translateY(-3px) rotate(-4deg) scale(1.07); }
+      30% { transform: translateY(-3px) rotate(4deg) scale(1.07); }
+      45% { transform: translateY(-2px) rotate(-3deg) scale(1.05); }
+      60% { transform: translateY(0) rotate(2deg) scale(1.02); }
+      75% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+    #wheel-toggle-btn.upgrade-ready {
+      border-color: rgba(78, 168, 222, 0.9); color: #cdeeff;
+      background: rgba(78, 168, 222, 0.2);
+      animation: upgradePulse 0.95s infinite alternate;
+    }
+    #wheel-toggle-btn.phone-ready {
+      border-color: rgba(242, 204, 143, 0.95); color: var(--gold);
+      background: rgba(242, 204, 143, 0.2);
+      animation: phonePulse 0.95s infinite alternate;
+    }
+    @keyframes upgradePulse {
+      from { box-shadow: 0 0 6px rgba(78, 168, 222, 0.3); }
+      to { box-shadow: 0 0 18px rgba(78, 168, 222, 0.9); }
+    }
+    @keyframes phonePulse {
+      from { box-shadow: 0 0 6px rgba(242, 204, 143, 0.25); }
+      to { box-shadow: 0 0 18px rgba(242, 204, 143, 0.85); }
+    }
+    .kbd {
+      font-size: 10px; padding: 2px 5px; border-radius: 5px;
+      background: rgba(255,255,255,0.12); color: var(--muted); font-family: monospace;
+    }
+    .desktop-hint { display: inline; }
+
+    /* Slow-Mo Radial Wheel Overlay */
+    #radial-overlay {
+      position: fixed; inset: 0; z-index: 25;
+      background: rgba(5, 7, 12, 0.64); backdrop-filter: blur(3px);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 12px;
+    }
+    #radial-overlay.open { display: flex; }
+    .synergy-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 440px;
+    }
+    .syn-badge {
+      background: rgba(242, 204, 143, 0.14); border: 1px solid rgba(242, 204, 143, 0.5);
+      color: var(--gold); border-radius: 999px; padding: 3px 10px; font-size: 10.5px; font-weight: 700;
+    }
+    .radial-ring {
+      position: relative; width: min(390px, 88vw); height: min(390px, 88vw);
+      border-radius: 50%; border: 2px dashed rgba(242, 204, 143, 0.26);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .radial-center {
+      width: 98px; height: 98px; border-radius: 50%;
+      background: rgba(14, 17, 24, 0.94); border: 2px solid var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; font-size: 11px; font-weight: 800; color: var(--gold);
+      box-shadow: 0 0 28px rgba(242, 204, 143, 0.25); cursor: pointer;
+    }
+    .radial-center small { color: var(--muted); font-weight: 600; font-size: 9.5px; margin-top: 3px; }
+    .radial-node {
+      position: absolute; width: 84px; padding: 5px 4px; border-radius: 10px;
+      background: rgba(16, 19, 27, 0.95); border: 1px solid rgba(255,255,255,0.18);
+      color: var(--text); text-align: center; font-size: 9.5px; font-weight: 700;
+      cursor: pointer; transform: translate(-50%, -50%); transition: transform 0.12s, border-color 0.12s;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.65); line-height: 1.25;
+    }
+    .radial-node:hover:not(:disabled) {
+      border-color: var(--gold); transform: translate(-50%, -50%) scale(1.07);
+    }
+    .radial-node:disabled { opacity: 0.36; cursor: not-allowed; }
+    .radial-node .sub { display: block; font-size: 8.8px; color: var(--gold); margin-top: 2px; font-weight: 700; }
+    .radial-node .lvl { color: var(--noun); font-size: 8.8px; }
+
+    /* Feedback Floating Text */
+    #feedback-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 15; overflow: hidden;
+    }
+    .float-msg {
+      position: absolute; font-weight: 800; font-size: 15px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+      animation: floatUp 0.85s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.08); }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 30;
+      background: rgba(4, 5, 8, 0.82); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    #phone-modal {
+      background: rgba(4, 5, 8, 0.38); backdrop-filter: blur(2px);
+      align-items: flex-end; padding-bottom: 24px;
+    }
+    .modal-card {
+      max-width: 560px; width: 100%; background: rgba(16, 19, 26, 0.96);
+      border: 1px solid rgba(242, 204, 143, 0.38); border-radius: 16px;
+      padding: 20px 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.85);
+      max-height: 82vh; overflow-y: auto;
+    }
+    .call-header {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 10px;
+    }
+    .call-title { font-size: 15.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.04em; }
+    .call-sub { font-size: 11.5px; color: var(--muted); }
+    .call-wave {
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      height: 26px; margin-bottom: 12px; padding: 4px 10px;
+      background: rgba(242, 204, 143, 0.06); border-radius: 8px;
+      border: 1px solid rgba(242, 204, 143, 0.18);
+    }
+    .wave-bar {
+      width: 4px; height: 6px; border-radius: 99px; background: var(--gold);
+      animation: waveBounce 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes waveBounce {
+      0% { height: 5px; opacity: 0.45; }
+      100% { height: 20px; opacity: 1; }
+    }
+    .call-body {
+      font-size: 14px; line-height: 1.62; color: #e9ecef; margin-bottom: 16px;
+      white-space: pre-line; min-height: 80px; cursor: pointer;
+    }
+    .primary-btn {
+      width: 100%; padding: 11px 16px; border-radius: 10px; border: none;
+      background: var(--gold); color: #111; font-weight: 800; font-size: 14px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .primary-btn:hover { filter: brightness(1.08); }
+    .secondary-btn {
+      width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.06);
+      color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 8px;
+    }
+    .secondary-btn:hover { background: rgba(255,255,255,0.12); }
+
+    /* Main Menu Stage Cards */
+    .stage-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 14px 0; }
+    .stage-opt {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 14px; border-radius: 10px; text-align: left; cursor: pointer;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text);
+      transition: 0.15s;
+    }
+    .stage-opt.active { border-color: var(--gold); background: rgba(242, 204, 143, 0.12); }
+    .stage-opt:hover { background: rgba(255,255,255,0.1); }
+
+    #climax-overlay {
+      position: fixed; inset: 0; z-index: 40; pointer-events: none;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+      transition: background 1.4s ease;
+    }
+    #climax-overlay.active { display: flex; pointer-events: auto; }
+    #climax-text {
+      max-width: 560px; font-size: 20px; font-weight: 700; line-height: 1.5;
+      color: #f8f9fa; text-shadow: 0 2px 16px rgba(0,0,0,0.9);
+      opacity: 0; transition: opacity 0.7s;
+    }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0 18px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; text-align: center;
+    }
+    .stat-box .big { font-size: 22px; font-weight: 800; color: var(--gold); }
+    .stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    @media (max-width: 640px) {
+      #hud { padding: 8px 10px 64px; }
+      .pill { padding: 4px 7px; font-size: 10.5px; gap: 4px; border-radius: 8px; }
+      .health-bar-wrap { width: 52px; height: 7px; }
+      .points-val, .score-val { font-size: 11.5px; }
+      .mode-badge { font-size: 9.5px; padding: 3px 6px; }
+      .icon-btn { padding: 4px 7px; font-size: 10.5px; }
+      .desktop-hint { display: none; }
+      #big-word-card { padding: 7px 16px; min-width: 136px; }
+      .box-cap-pill { padding: 4px 6px; font-size: 10px; min-width: 62px; }
+      .bottom-pill-btn { padding: 7px 11px; font-size: 11px; }
+      .radial-ring { width: min(318px, 86vw); height: min(318px, 86vw); }
+      .radial-center { width: 78px; height: 78px; font-size: 9.5px; }
+      .radial-node { width: 72px; padding: 4px 3px; font-size: 8.8px; }
+      .radial-node .sub, .radial-node .lvl { font-size: 8px; }
+    }
+
+    #low-hp-vignette {
+      position: fixed; inset: 0; z-index: 8; pointer-events: none;
+      opacity: 0; transition: opacity 0.25s linear;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="low-hp-vignette"></div>
+  <div id="feedback-layer"></div>
+
+  <div id="hud">
+    <div class="hud-top-stack">
+      <div class="hud-top">
+        <div class="stat-group">
+          <div class="pill">
+            <span style="font-size:10.5px;color:#ff8fa3;font-weight:800;">HP</span>
+            <div class="health-bar-wrap"><div id="health-fill"></div></div>
+            <span id="health-num" style="font-size:11px;font-weight:700;min-width:24px;">100</span>
+          </div>
+          <div class="score-pill">
+            <span style="color:#a8dadc;font-size:10.5px;font-weight:800;letter-spacing:0.08em;">SCORE</span>
+            <span id="score-val" class="score-val">0</span>
+          </div>
+          <div class="pill">
+            <span style="color:var(--muted);font-size:10.5px;">PTS</span>
+            <span id="points-val" class="points-val">0</span>
+          </div>
+          <div id="mode-badge" class="mode-badge">CALLS 0/7</div>
+        </div>
+        <div class="stat-group">
+          <div class="pill" style="font-size:10.5px;color:var(--muted);">
+            PILE: <strong id="pile-val" style="color:#fff;">0</strong>/14
+          </div>
+          <button id="menu-btn" class="icon-btn" type="button">☰ Menu</button>
+          <button id="mute-btn" class="icon-btn" type="button">🔊</button>
+        </div>
+      </div>
+
+      <div class="word-row">
+        <div id="left-cap-pill" class="box-cap-pill" style="border-color:rgba(78,168,222,0.45);">0/10</div>
+        <div class="word-center-col">
+          <div id="big-word-card">---</div>
+          <div id="combo-wrap">
+            <span id="combo-text">COMBO x1</span>
+            <div class="combo-bar-track"><div id="combo-bar-fill"></div></div>
+          </div>
+        </div>
+        <div id="right-cap-pill" class="box-cap-pill" style="border-color:rgba(224,122,95,0.45);">0/10</div>
+      </div>
+
+
+      <div id="intercom-banner">
+        <div class="intercom-tag" id="intercom-tag">INTERCOM</div>
+        <div id="intercom-text"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Dock: On-Screen Drink & Granola Bar + Glowing Upgrades Pill -->
+    <div class="hud-bottom">
+      <button id="drink-btn" class="bottom-pill-btn heal-btn" type="button">
+        <span>🥤 Water</span> <span id="drink-cost-lbl" style="color:var(--gold);">15</span>
+      </button>
+      <button id="wheel-toggle-btn" class="bottom-pill-btn" type="button">
+        <span>⚙️ Upgrades</span>
+        <span class="kbd desktop-hint">HOLD SPACE</span>
+      </button>
+      <button id="eat-btn" class="bottom-pill-btn heal-btn" type="button">
+        <span>🍫 Granola</span> <span id="eat-cost-lbl" style="color:var(--gold);">32</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Slow-Mo Radial Wheel -->
+  <div id="radial-overlay">
+    <div class="synergy-strip" id="synergy-strip"></div>
+    <div class="radial-ring" id="radial-ring"></div>
+  </div>
+
+  <!-- Phone Call Modal -->
+  <div id="phone-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="call-header">
+        <div>
+          <div class="call-title" id="call-title">CALL 1 / 7</div>
+          <div class="call-sub" id="call-sub">Encrypted Line — Keep it brief</div>
+        </div>
+        <div style="font-size:24px;">☎️</div>
+      </div>
+      <div class="call-wave" id="call-wave"></div>
+      <div class="call-body" id="call-body" title="Click to reveal full text"></div>
+      <button id="hangup-btn" class="primary-btn" type="button">Hang Up &amp; Return to Table</button>
+    </div>
+  </div>
+
+  <!-- Main Menu / Stage Select Modal -->
+  <div id="menu-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="call-header">
+        <div>
+          <div class="call-title" style="font-size:18px;">GRAMMAR TOTEM — MAIN MENU</div>
+          <div class="call-sub">Select a Grammar Room • Each has its own desk, wallpaper &amp; 7-call story</div>
+        </div>
+        <div style="font-size:22px;">🕯️</div>
+      </div>
+      <div class="stage-grid" id="stage-grid"></div>
+      <button id="resume-menu-btn" class="secondary-btn" type="button">Resume Current Room</button>
+    </div>
+  </div>
+
+  <div id="climax-overlay">
+    <div id="climax-text"></div>
+  </div>
+
+  <!-- Game Over / Endless Ending Modal -->
+  <div id="gameover-modal" class="modal-backdrop">
+    <div class="modal-card" style="text-align:center;">
+      <div id="go-kicker" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#ff6b6b;font-weight:800;">
+        COLLAPSE
+      </div>
+      <h2 id="go-title" style="margin:6px 0 8px;font-size:22px;color:#fff;">The Totems Overwhelmed You</h2>
+      <p id="go-desc" style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;">
+        Your hands finally stopped moving. Here is what you sorted:
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="big" id="go-score" style="color:#a8dadc;">0</div>
+          <div class="lbl">Final Score</div>
+        </div>
+        <div class="stat-box">
+          <div class="big" id="go-total">0</div>
+          <div class="lbl">Words Sorted</div>
+        </div>
+        <div class="stat-box">
+          <div class="big" id="go-combo" style="color:var(--gold);">x1</div>
+          <div class="lbl">Best Combo</div>
+        </div>
+        <div class="stat-box">
+          <div class="big" id="go-time">0s</div>
+          <div class="lbl">Time Survived</div>
+        </div>
+      </div>
+      <button id="next-stage-btn" class="primary-btn" type="button" style="display:none;margin-bottom:8px;">Advance to Next Stage</button>
+      <button id="go-menu-btn" class="primary-btn" type="button" style="margin-bottom:8px;">Open Main Menu</button>
+      <button id="restart-btn" class="secondary-btn" type="button">Play This Stage Again</button>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      // =========================================================
+      // 1. GRAMMAR STAGES (Unique 80s Wallpaper, Desks & Stories)
+      // =========================================================
+      const STAGES = [
+        {
+          id: 0,
+          name: 'Stage 1: Nouns & Verbs',
+          desc: 'Dusty Walnut Desk • Faded 80s Ochre Wallpaper',
+          leftLabel: 'NOUNS', leftSingular: 'Noun', leftColor: 0x4ea8de, leftHex: '#4ea8de',
+          rightLabel: 'VERBS', rightSingular: 'Verb', rightColor: 0xe07a5f, rightHex: '#e07a5f',
+          tableType: 'wood', tableColor: '#2a1f18', matColor: 0x161922,
+          wallBase: '#1b1a18', wallAccent: '#2b261f', fogColor: 0x0b0b0f,
+          leftWords: [
+            'ANCHOR','MIRROR','LANTERN','FOREST','HAMMER','SILVER','WINDOW','BRIDGE',
+            'RIVER','STONE','SHADOW','VOICE','CLOCK','PAPER','NEEDLE','CROWN',
+            'TABLE','GLASS','BONE','ASH','DUST','BLOOD','HEART','DOOR','WIRE',
+            'CHAIN','SMOKE','BELL','SEED','ROOT','LEAF','CLOUD','OCEAN','EARTH',
+            'TOWER','ROOM','PHONE','PILLOW','KEY','CANDLE','GRAVE','THRONE',
+            'VINE','SHELL','FEATHER','CHALICE','VESSEL','CIPHER','TOTEM','SHIELD'
+          ],
+          rightWords: [
+            'SHATTER','WHISPER','BREATHE','WANDER','LISTEN','GATHER','VANISH','FORGET',
+            'REMEMBER','TREMBLE','CRAWL','CLIMB','SPEAK','AWAKEN','DEVOUR','MEND',
+            'HEAL','BURN','FREEZE','DRIFT','SCATTER','SINK','FLOAT','CARVE',
+            'WEAVE','BLEED','CHOKE','LAUGH','WEEP','SCREAM','KNEEL','STAND',
+            'REACH','GRASP','RELEASE','SURVIVE','ENDURE','DECAY','BLOOM','UNRAVEL',
+            'IGNITE','COLLAPSE','SWALLOW','BECOME','SUBMIT','ESCAPING','SHIVER','ECHOING'
+          ],
+          calls: [
+            { title: 'CALL 1 / 7 — THE SCRIPT', sub: 'Captor standing behind you • Read aloud only', body: `They hand you a folded sheet of paper and press the receiver to your ear. You are only allowed to read what's written:\n\n"The conspiracy of nouns and verbs has gone unchecked for centuries. Every sentence spoken is a contract signed in the dark. We are not criminals. We are linguists of the real. Do not look for us. Do not ask about ransom. Simply sort what is placed before you."` },
+            { title: 'CALL 2 / 7 — THE TOTEMS', sub: 'Static on the line • Voice over the speaker', body: `Before you can speak, a calm voice cuts onto the line:\n\n"You're wondering why you're still at that table. Look closer at the tiles. The nouns and verbs you're separating aren't just ink on wood—they're totems. Each one represents a piece of reality with weight and power over the world. Keep sorting them into their proper boxes."` },
+            { title: 'CALL 3 / 7 — THE HEALING', sub: 'Brief window • Supervised call', body: `The captors let the line click open for thirty seconds:\n\n"You're doing great. Better than most. Keep your hands moving and you can get free. Every totem you place in the left or right box untangles a knot out there. As the totems are sorted, the world is beginning to heal."` },
+            { title: 'CALL 4 / 7 — NO RANSOM', sub: 'The truth about the room', body: `"At any moment, you could be released. Understand that we don't want any ransom. In fact, we'd be rich if we asked for ransom—there are hundreds more totem sorters just like you in rooms just like this, and their families would pay handsomely to have them back. But it's not about the money. It's about healing the words that have damaged the world."` },
+            { title: 'CALL 5 / 7 — WISPY SMOKE', sub: 'First unscripted call home', body: `For the first time, they step back and let you speak your own feelings to your family:\n\n"I'm mostly healthy, and the work isn't too hard. I think there should only be one more call before I'm done. Lately, in this wave of words, I've started seeing the totems floating in the air as I sort them—like billowy, wispy smoke. Maybe it's just hallucinations from being cooped up for so long, staring at the same table, sorting boring words over and over. Either way, I'm so happy I got to call. I'll call again as soon as I can."` },
+            { title: 'CALL 6 / 7 — THE PARASITE', sub: 'Unfiltered transmission', body: `You are free to speak your mind, yet all you can think about are the totems:\n\n"Words have had so much power over me my whole life without me ever noticing. Everything you say becomes something. If you lie, things get worse. If you tell the truth, things might get better or worse, but you feel lighter. These totems have been running the world since cavemen turned grunts into words—except they didn't learn. The totems used us, the way a virus uses a host. It wasn't symbiotic, even though we liked to believe it was. We're being sucked dry. Even though I was brought here unwillingly... I believe it was for a higher purpose."` },
+            { title: 'CALL 7 / 7 — THE VACCINE', sub: 'Final call • Totems everywhere', body: `Totems drift through every corner of your vision now. You can barely force the syllables out:\n\n"Words... aren't our friends. I've finally realized that. I probably won't talk ever again once I'm released. None of us will have to. Because the totems are being sorted... and a vaccine of sorts will be derived from the work we're doing here. I will see you soon. Love you."` }
+          ]
+        },
+        {
+          id: 1,
+          name: 'Stage 2: Adjectives & Adverbs',
+          desc: 'Brushed Slate Desk • Retro 80s Teal Wallpaper',
+          leftLabel: 'ADJECTIVES', leftSingular: 'Adjective', leftColor: 0x52b788, leftHex: '#52b788',
+          rightLabel: 'ADVERBS', rightSingular: 'Adverb', rightColor: 0x9d4edd, rightHex: '#9d4edd',
+          tableType: 'slate', tableColor: '#1e262d', matColor: 0x10151b,
+          wallBase: '#111b1e', wallAccent: '#1c2f33', fogColor: 0x070d0f,
+          leftWords: [
+            'HOLLOW','FRAGILE','ANCIENT','SILENT','BITTER','FROZEN','CRIMSON','VELVET',
+            'BROKEN','SHARP','EMPTY','HEAVY','PALE','DARK','COLD','BLIND',
+            'WICKED','SACRED','HIDDEN','RUSTED','NARROW','DEEP','QUIET','FADED',
+            'STILL','ROUGH','THIN','BRIGHT','GOLDEN','WOODEN','IRON','CROOKED',
+            'SOLITARY','ENDLESS','DAMP','BLEAK','SEVERE','TENDER','STERN','VIVID'
+          ],
+          rightWords: [
+            'SOFTLY','SLOWLY','QUICKLY','SILENTLY','BLINDLY','DEEPLY','BARELY','RARELY',
+            'NEVER','ALWAYS','SOON','HERE','THERE','NEARLY','ALMOST','FULLY',
+            'GENTLY','HARSHLY','SADLY','CALMLY','FIERCELY','DIMLY','FAINTLY','COLDLY',
+            'TRULY','MERELY','HARDLY','SAFELY','LOUDLY','VAGUELY','FREELY','SWIFTLY',
+            'BOLDLY','QUIETLY','BRIEFLY','WARMLY','SHARPLY','STEADILY','SECRETLY','FOREVER'
+          ],
+          calls: [
+            { title: 'CALL 1 / 7 — THE PAINT', sub: 'Wing B • Slate Room Script', body: `A fresh script slides under the door:\n\n"Nouns and verbs are the bones, but adjectives and adverbs are the paint that hides the rot. People call a cage 'safe' or say they suffer 'quietly' and suddenly they believe it. Separate the descriptions from the distortions."` },
+            { title: 'CALL 2 / 7 — THE FILTER', sub: 'Static on the line', body: `The voice returns, softer this time:\n\n"Every adjective you drop left strips a coat of illusion off an object out there. Every adverb you drop right slows a frantic lie. Keep sorting the modifiers before they repaint the room."` },
+            { title: 'CALL 3 / 7 — RAW COLOR', sub: 'Supervised check-in', body: `"You're peeling the world back to bare stone. Out in the city, signs are losing their shine—people are seeing things as they actually are, not how they were described to them."` },
+            { title: 'CALL 4 / 7 — THE OTHER ROOMS', sub: 'No ransom • Wing B', body: `"We moved you to the slate room because your hands didn't shake. Down the hall, dozens of sorters are stripping 'always' and 'never' out of the air. Nobody here wants money. We want an unadorned world."` },
+            { title: 'CALL 5 / 7 — COLORED SMOKE', sub: 'Unscripted call home', body: `You press the receiver tight:\n\n"I'm okay, really. They gave me a slate desk this time. When I drop words like 'bitter' or 'softly', emerald and violet smoke curls out of the stack like a campfire. It feels like cleaning fog off a window. I'll call again soon."` },
+            { title: 'CALL 6 / 7 — UNDESCRIBED', sub: 'Unfiltered transmission', body: `"I used to think adjectives were how we loved things—calling a day 'bright' or a voice 'warm'. Now I see they're cages. If you never label a moment 'sad' or 'broken', it can't trap you. The modifiers have been steering our moods like reins."` },
+            { title: 'CALL 7 / 7 — BARE REALITY', sub: 'Final call • Wing B', body: `The walls look sharp and colorless now:\n\n"No more 'almost'. No more 'forever'. Once the modifiers are bottled, nothing can dress up a lie ever again. I'll see you soon. No adjectives needed."` }
+          ]
+        },
+        {
+          id: 2,
+          name: 'Stage 3: Pronouns & Prepositions',
+          desc: 'Mahogany Desk • 80s Burgundy Stripe Wallpaper',
+          leftLabel: 'PRONOUNS', leftSingular: 'Pronoun', leftColor: 0xf4a261, leftHex: '#f4a261',
+          rightLabel: 'PREPOSITIONS', rightSingular: 'Preposition', rightColor: 0x00bbf9, rightHex: '#00bbf9',
+          tableType: 'wood', tableColor: '#3a1a18', matColor: 0x1b1214,
+          wallBase: '#1e1214', wallAccent: '#331d22', fogColor: 0x0d080a,
+          leftWords: [
+            'I','ME','MYSELF','YOU','YOURSELF','HE','HIM','HIMSELF',
+            'SHE','HER','HERSELF','IT','ITSELF','WE','US','OURSELVES',
+            'THEY','THEM','THEMSELVES','WHO','WHOM','WHOSE','WHICH','THAT',
+            'THIS','THESE','THOSE','SOMEONE','ANYONE','NOBODY','EVERYONE','SOMETHING',
+            'NOTHING','ANYTHING','EACH','EITHER','NEITHER','MINE','YOURS','THEIRS'
+          ],
+          rightWords: [
+            'ABOVE','ACROSS','AFTER','AGAINST','ALONG','AMONG','AROUND','AT',
+            'BEFORE','BEHIND','BELOW','BENEATH','BESIDE','BETWEEN','BEYOND','BY',
+            'DOWN','DURING','EXCEPT','FOR','FROM','IN','INSIDE','INTO',
+            'NEAR','OF','OFF','ON','ONTO','OUTSIDE','OVER','PAST',
+            'SINCE','THROUGH','TOWARD','UNDER','UNTIL','UPON','WITH','WITHOUT'
+          ],
+          calls: [
+            { title: 'CALL 1 / 7 — BORDERS', sub: 'Wing C • Mahogany Room Script', body: `They slide a heavy card across the mahogany:\n\n"Pronouns invented 'us' and 'them'. Prepositions invented 'inside' and 'outside'. Together they built every wall on Earth. Sort the selves to the left and the distances to the right."` },
+            { title: 'CALL 2 / 7 — THE MAP', sub: 'Static on the line', body: `"Notice how small those words look? 'In', 'by', 'me', 'theirs'. The tiniest totems carry the heaviest locks. Every time someone says 'against' or 'beneath', the room gets smaller."` },
+            { title: 'CALL 3 / 7 — THIN WALLS', sub: 'Supervised call', body: `"You're dissolving the borders. Sorters in Wing C report that the walls don't feel as thick anymore. Keep separating identity from distance."` },
+            { title: 'CALL 4 / 7 — NO ONE LEFT OUT', sub: 'Wing C', body: `"If we asked for ransom, who would pay whom? Even that question is a trap made of pronouns. We don't want what's 'yours'. We want the spaces 'between' us cleared."` },
+            { title: 'CALL 5 / 7 — CLOSER', sub: 'Unscripted call home', body: `"Hey—I'm doing alright. The words are tiny now, just 'we', 'above', 'through', and they drift out of the mahogany stack like smoky sparks. Even though I'm locked in here, I don't feel far from you anymore."` },
+            { title: 'CALL 6 / 7 — THE ILLUSION OF ME', sub: 'Unfiltered transmission', body: `"Every time I say 'I' or 'myself', I feel a wall snap up around my chest. And every 'behind' or 'without' puts something out of reach. The totems didn't just name our loneliness—they engineered it."` },
+            { title: 'CALL 7 / 7 — NO DISTANCE', sub: 'Final call • Wing C', body: `Amber and cyan smoke fills the cell:\n\n"There isn't an 'inside' or 'outside' left in here. When this batch finishes, the distance is gone. See you soon."` }
+          ]
+        },
+        {
+          id: 3,
+          name: 'Stage 4: Subjects & Predicates',
+          desc: 'Reflective Obsidian Desk • Midnight Deco Wallpaper',
+          leftLabel: 'SUBJECTS', leftSingular: 'Subject', leftColor: 0xe63946, leftHex: '#e63946',
+          rightLabel: 'PREDICATES', rightSingular: 'Predicate', rightColor: 0xf2cc8f, rightHex: '#f2cc8f',
+          tableType: 'obsidian', tableColor: '#0e1017', matColor: 0x090a0e,
+          wallBase: '#0e1018', wallAccent: '#1c2030', fogColor: 0x05060a,
+          leftWords: [
+            'THE OLD CLOCK','A BROKEN KEY','THE PALE MOON','MY TIRED HANDS',
+            'THE LOCKED DOOR','AN EMPTY CHAIR','THE QUIET ROOM','A RUSTED CHAIN',
+            'THE COLD GLASS','OUR LOST VOICES','THE HEAVY TABLE','A DARK SHADOW',
+            'THE SMALL PHONE','HER GENTLE VOICE','THE BURNING LAMP','A SINGLE SEED',
+            'THE DEEP OCEAN','HIS STEADY BREATH','THE THIN WIRE','A SILENT CROWD'
+          ],
+          rightWords: [
+            'TICKED LOUDLY','FELL SILENT','SHONE BRIGHTLY','TREMBLED SOFTLY',
+            'CREAKED OPEN','STOOD EMPTY','GREW COLDER','SNAPPED IN TWO',
+            'SHATTERED FAST','FADED AWAY','HELD THE WEIGHT','MOVED CLOSER',
+            'RANG AGAIN','ECHOED CLEARLY','FLICKERED OUT','TOOK ROOT',
+            'ROSE HIGHER','SLOWED DOWN','HUMMED QUIETLY','WATCHED US'
+          ],
+          calls: [
+            { title: 'CALL 1 / 7 — THE ENGINE', sub: 'Final Vault • Obsidian Desk', body: `No paper script this time—just a quiet whisper on the wire:\n\n"Welcome to the final vault. Here, totems bind into full sentences: a Subject that commands, and a Predicate that obeys. Break them apart before they write what happens next."` },
+            { title: 'CALL 2 / 7 — CAUSE AND EFFECT', sub: 'Obsidian Vault', body: `"'The locked door' on the left. 'Creaked open' on the right. As long as they stay separated, fate can't complete a sentence. You are literally un-writing destiny."` },
+            { title: 'CALL 3 / 7 — THE FINAL BATCH', sub: 'Vault Intercom', body: `"Only a handful of sorters ever reach the Obsidian desk. Every clause you split weakens the oldest grammar of all. The vaccine is almost complete."` },
+            { title: 'CALL 4 / 7 — WHY YOU', sub: 'Vault Line', body: `"You asked why we took you instead of asking for money. Because you still listen when a sentence finishes. You felt the weight of every period at the end of a line."` },
+            { title: 'CALL 5 / 7 — HALF SENTENCES', sub: 'Unscripted call home', body: `"I'm at the shiny black glass table now. The smoke isn't just single words anymore—whole phrases are billowing up like a dark bonfire toward the vent and breaking in half. I think this is the very last room."` },
+            { title: 'CALL 6 / 7 — UNWRITTEN', sub: 'Unfiltered transmission', body: `"All our lives, someone else's Subject was attached to our Predicate. We were just verbs waiting to be told what to do. Splitting them apart feels like waking up from a thousand-year hypnosis."` },
+            { title: 'CALL 7 / 7 — SILENCE COMPLETE', sub: 'Final call • Obsidian Vault', body: `Crimson and gold smoke swirls off the reflective obsidian:\n\n"The last sentence is broken. Nothing can command us anymore. I'm coming home—and we won't have to say a single word."` }
+          ]
+        }
+      ];
+
+      // Persistent High Scores per Stage (safe localStorage)
+      let savedProgress = {};
+      try { savedProgress = JSON.parse(localStorage.getItem('totem_sorter_v2') || '{}'); } catch (e) {}
+      function saveStageRecord(idx, score, words, combo, cleared) {
+        const prev = savedProgress[idx] || { bestScore: 0, bestWords: 0, bestCombo: 1, cleared: false };
+        savedProgress[idx] = {
+          bestScore: Math.max(prev.bestScore, score),
+          bestWords: Math.max(prev.bestWords, words),
+          bestCombo: Math.max(prev.bestCombo, combo),
+          cleared: prev.cleared || cleared
+        };
+        try { localStorage.setItem('totem_sorter_v2', JSON.stringify(savedProgress)); } catch (e) {}
+      }
+
+      // =========================================================
+      // 2. WEB AUDIO SYNTHESIS
+      // =========================================================
+      let audioCtx = null;
+      let isMuted = false;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playTone(freq, type, duration, vol = 0.12, slideTo = null) {
+        if (isMuted || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      function sfxSort(ok, isLeft, combo = 1) {
+        ensureAudio();
+        const pitchBoost = Math.min(260, (combo - 1) * 18);
+        if (ok) playTone((isLeft ? 340 : 420) + pitchBoost, 'triangle', 0.11, 0.12, (isLeft ? 480 : 580) + pitchBoost);
+        else playTone(150, 'sawtooth', 0.22, 0.14, 85);
+      }
+      function sfxAutoSort() { ensureAudio(); playTone(620, 'sine', 0.08, 0.06, 860); }
+      function sfxDeal() { ensureAudio(); playTone(190, 'sine', 0.05, 0.035, 140); }
+      function sfxBoxFull() { ensureAudio(); playTone(260, 'square', 0.16, 0.09, 180); }
+      function sfxBoxCleared() { ensureAudio(); playTone(520, 'triangle', 0.14, 0.09, 740); }
+      function sfxDrink() { ensureAudio(); playTone(320, 'sine', 0.12, 0.1, 540); setTimeout(() => playTone(460, 'sine', 0.14, 0.09, 680), 110); }
+      function sfxEat() { ensureAudio(); playTone(180, 'triangle', 0.07, 0.11, 110); setTimeout(() => playTone(210, 'triangle', 0.08, 0.1, 130), 95); }
+      function sfxUpgrade() {
+        ensureAudio();
+        playTone(440, 'triangle', 0.12, 0.11, 660);
+        setTimeout(() => playTone(660, 'triangle', 0.14, 0.1, 880), 65);
+      }
+      function sfxPhoneRing() {
+        ensureAudio();
+        playTone(740, 'square', 0.11, 0.09, 780);
+        setTimeout(() => playTone(740, 'square', 0.14, 0.09, 780), 150);
+        setTimeout(() => playTone(320, 'sine', 0.25, 0.06, 280), 340);
+      }
+      function sfxHangUp() { ensureAudio(); playTone(240, 'triangle', 0.09, 0.1, 140); }
+      function sfxIntercom() { ensureAudio(); playTone(220, 'sawtooth', 0.08, 0.06, 180); }
+
+      document.getElementById('mute-btn').addEventListener('click', () => {
+        ensureAudio();
+        isMuted = !isMuted;
+        document.getElementById('mute-btn').textContent = isMuted ? '🔇' : '🔊';
+      });
+
+      // =========================================================
+      // 3. PROCEDURAL TEXTURES (80s Wallpaper, Wood/Dust, Obsidian)
+      // =========================================================
+      function make80sWallpaperTexture(baseHex, accentHex) {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = baseHex;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Vertical 80s retro stripes + geometric diamond motif
+        ctx.fillStyle = accentHex;
+        for (let x = 0; x < 512; x += 64) {
+          ctx.fillRect(x, 0, 18, 512);
+        }
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.lineWidth = 2;
+        for (let y = 0; y < 512; y += 64) {
+          for (let x = 0; x < 512; x += 64) {
+            ctx.beginPath();
+            ctx.moveTo(x + 32, y + 8);
+            ctx.lineTo(x + 56, y + 32);
+            ctx.lineTo(x + 32, y + 56);
+            ctx.lineTo(x + 8, y + 32);
+            ctx.closePath();
+            ctx.stroke();
+          }
+        }
+        // Subtle aged grime speckles
+        for (let i = 0; i < 600; i++) {
+          ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.14})`;
+          ctx.fillRect(Math.random() * 512, Math.random() * 512, 3, 3);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(3, 2);
+        return tex;
+      }
+
+      function makeDeskTexture(type, baseHex) {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = baseHex;
+        ctx.fillRect(0, 0, 512, 512);
+
+        if (type === 'wood') {
+          for (let i = 0; i < 90; i++) {
+            ctx.strokeStyle = `rgba(0,0,0,${0.08 + Math.random() * 0.12})`;
+            ctx.lineWidth = 1 + Math.random() * 4;
+            const y = Math.random() * 512;
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.bezierCurveTo(170, y + (Math.random() - 0.5) * 18, 340, y + (Math.random() - 0.5) * 18, 512, y);
+            ctx.stroke();
+          }
+        } else if (type === 'obsidian') {
+          // Glossy veined glass specular streaks
+          const grad = ctx.createLinearGradient(0, 0, 512, 512);
+          grad.addColorStop(0, 'rgba(255,255,255,0.06)');
+          grad.addColorStop(0.5, 'rgba(255,255,255,0.0)');
+          grad.addColorStop(1, 'rgba(242,204,143,0.06)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 512, 512);
+        }
+        // Fine table dust motes
+        for (let i = 0; i < 450; i++) {
+          ctx.fillStyle = `rgba(220,215,205,${Math.random() * 0.08})`;
+          ctx.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 2);
+        return tex;
+      }
+
+      // =========================================================
+      // 4. THREE.JS 3D SCENE (80s Room, Wall Phone, Food Props, Dust)
+      // =========================================================
+      const wrap = document.getElementById('canvas-wrap');
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b0b0f);
+      scene.fog = new THREE.FogExp2(0x0b0b0f, 0.068);
+
+      const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 100);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      wrap.appendChild(renderer.domElement);
+
+      const ambientLight = new THREE.AmbientLight(0x4a5268, 0.72);
+      scene.add(ambientLight);
+
+      const deskLamp = new THREE.SpotLight(0xffe1b0, 2.5, 24, Math.PI * 0.42, 0.5, 1.1);
+      deskLamp.position.set(0, 6.2, 1.2);
+      deskLamp.castShadow = true;
+      deskLamp.shadow.mapSize.set(1024, 1024);
+      scene.add(deskLamp);
+
+      // Morning sunlight beam for the Endless 3D Epilogue
+      const sunLight = new THREE.DirectionalLight(0xfff1cc, 0);
+      sunLight.position.set(0, 5.5, -5.0);
+      scene.add(sunLight);
+
+      const phoneSpot = new THREE.SpotLight(0xf2cc8f, 0, 12, Math.PI * 0.3, 0.45, 1.0);
+      phoneSpot.position.set(0, 4.2, -0.5);
+      scene.add(phoneSpot);
+
+      const leftGlow = new THREE.PointLight(0x4ea8de, 0.75, 6);
+      leftGlow.position.set(-2.0, 1.3, -0.3);
+      scene.add(leftGlow);
+
+      const rightGlow = new THREE.PointLight(0xe07a5f, 0.75, 6);
+      rightGlow.position.set(2.0, 1.3, -0.3);
+      scene.add(rightGlow);
+
+      // 80s Wallpapered Back Wall + Barred Vent + Hanging Lamp
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92 });
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(16, 9, 0.3), wallMat);
+      backWall.position.set(0, 3.6, -3.55);
+      backWall.receiveShadow = true;
+      scene.add(backWall);
+
+      const ventGlowMat = new THREE.MeshBasicMaterial({ color: 0x0a0c11 });
+      const ventFrame = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.15, 0.12), ventGlowMat);
+      ventFrame.position.set(0, 3.55, -3.38);
+      scene.add(ventFrame);
+      for (let i = -2; i <= 2; i++) {
+        const bar = new THREE.Mesh(
+          new THREE.BoxGeometry(0.06, 1.1, 0.14),
+          new THREE.MeshStandardMaterial({ color: 0x333947, metalness: 0.65, roughness: 0.4 })
+        );
+        bar.position.set(i * 0.45, 3.55, -3.34);
+        scene.add(bar);
+      }
+
+      const lampCord = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.02, 0.02, 2.8, 8),
+        new THREE.MeshBasicMaterial({ color: 0x222 })
+      );
+      lampCord.position.set(0, 5.5, -0.6);
+      scene.add(lampCord);
+      const lampShade = new THREE.Mesh(
+        new THREE.ConeGeometry(0.45, 0.34, 16, 1, true),
+        new THREE.MeshStandardMaterial({ color: 0x2a2e39, side: THREE.DoubleSide })
+      );
+      lampShade.position.set(0, 4.1, -0.6);
+      scene.add(lampShade);
+
+      // Atmospheric Floating Dust Motes in the Lamp Haze
+      const dustGeo = new THREE.BufferGeometry();
+      const dustCount = 110;
+      const dustPos = new Float32Array(dustCount * 3);
+      for (let i = 0; i < dustCount; i++) {
+        dustPos[i * 3] = (Math.random() - 0.5) * 7.5;
+        dustPos[i * 3 + 1] = 0.2 + Math.random() * 4.2;
+        dustPos[i * 3 + 2] = -2.8 + Math.random() * 5.2;
+      }
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+      const dustMat = new THREE.PointsMaterial({ color: 0xffe8c2, size: 0.045, transparent: true, opacity: 0.35 });
+      const dustPoints = new THREE.Points(dustGeo, dustMat);
+      scene.add(dustPoints);
+
+      // Table (supports Wood, Slate, and Shiny Reflective Obsidian)
+      const tableMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0.08 });
+      const table = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.4, 8.0), tableMat);
+      table.position.set(0, -0.2, 0.3);
+      table.receiveShadow = true;
+      scene.add(table);
+
+      const matMeshMat = new THREE.MeshStandardMaterial({ color: 0x161922, roughness: 0.9 });
+      const matMesh = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.03, 3.0), matMeshMat);
+      matMesh.position.set(0, 0.015, -0.15);
+      matMesh.receiveShadow = true;
+      scene.add(matMesh);
+
+      function makeLabelTexture(text, bg, fg, borderColor, fontSize = 54) {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 192;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 10;
+        ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
+        ctx.fillStyle = fg;
+        ctx.font = `bold ${fontSize}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, c.width / 2, c.height / 2);
+        const tex = new THREE.CanvasTexture(c);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function createSortBox(x, label, accentHex) {
+        const group = new THREE.Group();
+        group.position.set(x, 0, -0.35);
+
+        const wallMatBox = new THREE.MeshStandardMaterial({ color: 0x1d222d, roughness: 0.65, metalness: 0.25 });
+        const rimMat = new THREE.MeshStandardMaterial({ color: accentHex, emissive: accentHex, emissiveIntensity: 0.22, roughness: 0.4 });
+
+        const base = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.1, 2.05), wallMatBox);
+        base.position.y = 0.05;
+        base.receiveShadow = true;
+        group.add(base);
+
+        [
+          [1.75, 0.62, 0.1, 0, 0.34, -0.97],
+          [1.75, 0.62, 0.1, 0, 0.34, 0.97],
+          [0.1, 0.62, 2.05, -0.82, 0.34, 0],
+          [0.1, 0.62, 2.05, 0.82, 0.34, 0],
+        ].forEach(([w, h, d, wx, wy, wz]) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMatBox);
+          m.position.set(wx, wy, wz);
+          m.castShadow = true;
+          m.receiveShadow = true;
+          group.add(m);
+        });
+
+        [
+          [1.82, 0.06, 0.11, 0, 0.66, -0.98],
+          [1.82, 0.06, 0.11, 0, 0.66, 0.98],
+          [0.11, 0.06, 2.10, -0.84, 0.66, 0],
+          [0.11, 0.06, 2.10, 0.84, 0.66, 0],
+        ].forEach(([w, h, d, rx, ry, rz]) => {
+          const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), rimMat);
+          r.position.set(rx, ry, rz);
+          group.add(r);
+        });
+
+        const fillMat = new THREE.MeshStandardMaterial({ color: 0xd6cab8, roughness: 0.85 });
+        const fillMesh = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.52, 1.72), fillMat);
+        fillMesh.position.y = 0.1;
+        fillMesh.scale.y = 0.001;
+        fillMesh.visible = false;
+        group.add(fillMesh);
+
+        const plateMat = new THREE.MeshBasicMaterial({
+          map: makeLabelTexture(label, '#10141d', '#ffffff', '#' + accentHex.toString(16).padStart(6, '0'), 54)
+        });
+        const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.52), plateMat);
+        plate.position.set(0, 0.35, 1.03);
+        group.add(plate);
+
+        const hitMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(2.3, 1.5, 2.8),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
+        hitMesh.position.y = 0.5;
+        group.add(hitMesh);
+
+        scene.add(group);
+        return { group, rimMat, plateMat, fillMesh, hitMesh };
+      }
+
+      const leftBox = createSortBox(-1.95, 'NOUNS', 0x4ea8de);
+      const rightBox = createSortBox(1.95, 'VERBS', 0xe07a5f);
+
+      // REFINED 1980s WALL-MOUNTED PHONE (High above word pile)
+      const phoneMount = new THREE.Group();
+      phoneMount.position.set(0, 1.98, -3.28);
+      phoneSpot.target = phoneMount;
+      const phoneBodyMat = new THREE.MeshStandardMaterial({ color: 0x252833, roughness: 0.32, metalness: 0.35 });
+      const phoneTrimMat = new THREE.MeshStandardMaterial({ color: 0x4a5060, roughness: 0.3, metalness: 0.6 });
+
+      // Main housing + lower bevel
+      const phoneBox = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.92, 0.24), phoneBodyMat);
+      phoneMount.add(phoneBox);
+      const facePlate = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.78, 0.04), new THREE.MeshStandardMaterial({ color: 0x181b22, roughness: 0.5 }));
+      facePlate.position.z = 0.12;
+      phoneMount.add(facePlate);
+
+      // 3x4 metallic push-button keypad
+      const keyMat = new THREE.MeshStandardMaterial({ color: 0xd9dee6, roughness: 0.35, metalness: 0.25 });
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 3; c++) {
+          const k = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.09, 0.05), keyMat);
+          k.position.set(-0.16 + c * 0.16, 0.06 - r * 0.12, 0.15);
+          phoneMount.add(k);
+        }
+      }
+      // Cradle forks on top
+      [-0.26, 0.26].forEach(cx => {
+        const fork = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.16), phoneTrimMat);
+        fork.position.set(cx, 0.48, 0.06);
+        phoneMount.add(fork);
+      });
+      // Coiled cord loops hanging below
+      for (let i = 0; i < 6; i++) {
+        const loop = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.015, 6, 12), phoneBodyMat);
+        loop.position.set(-0.28 + i * 0.04, -0.52 - Math.sin(i * 0.55) * 0.14, 0.08);
+        loop.rotation.y = Math.PI / 2;
+        phoneMount.add(loop);
+      }
+      // Status indicator LED
+      const phoneLight = new THREE.Mesh(
+        new THREE.SphereGeometry(0.065, 12, 12),
+        new THREE.MeshStandardMaterial({ color: 0xf2cc8f, emissive: 0xf2cc8f, emissiveIntensity: 0.1 })
+      );
+      phoneLight.position.set(0.28, 0.29, 0.15);
+      phoneMount.add(phoneLight);
+
+      // Outer Ringing Halo & Wall Spill Light around the outside of the wall phone
+      function makePhoneHaloTex() {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 256;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createRadialGradient(128, 128, 34, 128, 128, 126);
+        grad.addColorStop(0.0, 'rgba(255, 224, 140, 0.95)');
+        grad.addColorStop(0.42, 'rgba(242, 204, 143, 0.62)');
+        grad.addColorStop(0.75, 'rgba(242, 180, 95, 0.18)');
+        grad.addColorStop(1.0, 'rgba(242, 180, 95, 0.0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 256, 256);
+        return new THREE.CanvasTexture(c);
+      }
+      const phoneHaloMat = new THREE.MeshBasicMaterial({
+        map: makePhoneHaloTex(),
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const phoneHaloPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 2.35), phoneHaloMat);
+      phoneHaloPlane.position.set(0, 0.04, -0.10);
+      phoneMount.add(phoneHaloPlane);
+
+      const phoneOutlineMat = new THREE.MeshBasicMaterial({
+        color: 0xffe094,
+        transparent: true,
+        opacity: 0
+      });
+      const phoneOutlineGroup = new THREE.Group();
+      [
+        [1.04, 0.055, 0.04, 0, 0.51, -0.02],
+        [1.04, 0.055, 0.04, 0, -0.51, -0.02],
+        [0.055, 1.07, 0.04, -0.49, 0, -0.02],
+        [0.055, 1.07, 0.04, 0.49, 0, -0.02]
+      ].forEach(([w, h, d, ox, oy, oz]) => {
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), phoneOutlineMat);
+        bar.position.set(ox, oy, oz);
+        phoneOutlineGroup.add(bar);
+      });
+      phoneMount.add(phoneOutlineGroup);
+
+      const phoneHaloLight = new THREE.PointLight(0xffd27d, 0, 7.5, 1.4);
+      phoneHaloLight.position.set(0, 0.05, 0.52);
+      phoneMount.add(phoneHaloLight);
+
+      const phoneHitMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(1.5, 1.35, 0.9),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      phoneMount.add(phoneHitMesh);
+      scene.add(phoneMount);
+
+
+
+      // Refined Curved Retro Handset
+      const handsetGroup = new THREE.Group();
+      const hsHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.72, 12), phoneBodyMat);
+      hsHandle.rotation.z = Math.PI / 2;
+      const hsEarNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.16, 12), phoneBodyMat);
+      hsEarNeck.rotation.x = Math.PI / 2; hsEarNeck.position.set(-0.36, -0.02, 0.06);
+      const hsEarCup = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.105, 0.07, 16), phoneTrimMat);
+      hsEarCup.rotation.x = Math.PI / 2; hsEarCup.position.set(-0.36, -0.02, 0.14);
+      const hsMouthNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.16, 12), phoneBodyMat);
+      hsMouthNeck.rotation.x = Math.PI / 2; hsMouthNeck.position.set(0.36, -0.02, 0.06);
+      const hsMouthCup = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.105, 0.07, 16), phoneTrimMat);
+      hsMouthCup.rotation.x = Math.PI / 2; hsMouthCup.position.set(0.36, -0.02, 0.14);
+      handsetGroup.add(hsHandle, hsEarNeck, hsEarCup, hsMouthNeck, hsMouthCup);
+      const handsetRestPos = new THREE.Vector3(0, 2.52, -3.14);
+      handsetGroup.position.copy(handsetRestPos);
+      scene.add(handsetGroup);
+
+      // WORKSHOP DESIGN 1: CLASSIC RIBBED WATER BOTTLE WITH PRINTED LABEL
+      function makePropLabelTex(text, bg, fg) {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 96;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 256, 96);
+        ctx.fillStyle = fg; ctx.font = 'bold 34px Inter, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(text, 128, 48);
+        return new THREE.CanvasTexture(c);
+      }
+      const bottleMesh = new THREE.Group();
+      const plasticMat = new THREE.MeshStandardMaterial({ color: 0xc2e7ff, transparent: true, opacity: 0.46, roughness: 0.14 });
+      const waterMat = new THREE.MeshStandardMaterial({ color: 0x3b9ee0, transparent: true, opacity: 0.8, roughness: 0.1 });
+      const bBody = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.44, 20), plasticMat);
+      bBody.position.y = 0.22; bottleMesh.add(bBody);
+      [0.11, 0.19, 0.35].forEach(ry => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.148, 0.0085, 6, 20), plasticMat);
+        ring.rotation.x = Math.PI / 2; ring.position.y = ry; bottleMesh.add(ring);
+      });
+      const bWater = new THREE.Mesh(new THREE.CylinderGeometry(0.136, 0.136, 0.31, 18), waterMat);
+      bWater.position.y = 0.165; bottleMesh.add(bWater);
+      const bShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.15, 0.11, 20), plasticMat);
+      bShoulder.position.y = 0.495; bottleMesh.add(bShoulder);
+      const bCap = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.075, 16), new THREE.MeshStandardMaterial({ color: 0x2574a9, roughness: 0.35 }));
+      bCap.position.y = 0.59; bottleMesh.add(bCap);
+      const bLabel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.154, 0.154, 0.145, 20, 1, true),
+        new THREE.MeshStandardMaterial({ map: makePropLabelTex('PURE', '#eef5fb', '#1d6fa5'), side: THREE.DoubleSide })
+      );
+      bLabel.position.y = 0.27; bottleMesh.add(bLabel);
+      const bottleRestPos = new THREE.Vector3(-2.65, 0.0, 1.45);
+      bottleMesh.position.copy(bottleRestPos);
+      scene.add(bottleMesh);
+
+      // REFINED 3D GRANOLA BAR (Foil wrapper + exposed textured oat bar)
+      const granolaMesh = new THREE.Group();
+      const foilMat = new THREE.MeshStandardMaterial({ color: 0x3b7a57, roughness: 0.35, metalness: 0.55 });
+      const oatMat = new THREE.MeshStandardMaterial({ color: 0xb87d43, roughness: 0.92 });
+      const gWrap = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.09, 0.21), foilMat);
+      gWrap.position.x = -0.06;
+      const gCrimp = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.025, 0.22), new THREE.MeshStandardMaterial({ color: 0xd9dee6, metalness: 0.7, roughness: 0.25 }));
+      gCrimp.position.x = -0.24;
+      const gBar = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.082, 0.18), oatMat);
+      gBar.position.x = 0.16;
+      // Little oat/chocolate flecks on top of exposed bar
+      const chocMat = new THREE.MeshStandardMaterial({ color: 0x422814, roughness: 0.8 });
+      [[0.12, 0.045, -0.04], [0.21, 0.045, 0.03], [0.16, 0.045, 0.05], [0.23, 0.045, -0.03]].forEach(([fx, fy, fz]) => {
+        const chip = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.015, 0.035), chocMat);
+        chip.position.set(fx, fy, fz);
+        granolaMesh.add(chip);
+      });
+      granolaMesh.add(gWrap, gCrimp, gBar);
+      const granolaRestPos = new THREE.Vector3(-2.05, 0.045, 1.72);
+      granolaMesh.position.copy(granolaRestPos);
+      granolaMesh.rotation.y = 0.42;
+      scene.add(granolaMesh);
+
+      // Grounded First-Person Arms
+      function createFirstPersonArm(side) {
+        const g = new THREE.Group();
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xd8a98c, roughness: 0.72 });
+        const sleeveMat = new THREE.MeshStandardMaterial({ color: 0x282f3b, roughness: 0.85 });
+        const cuffMat = new THREE.MeshStandardMaterial({ color: 0x3b4454, roughness: 0.8 });
+
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 3.6), sleeveMat);
+        arm.position.set(0, -0.05, 1.95);
+        arm.castShadow = true;
+        g.add(arm);
+
+        const cuff = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.3, 0.18), cuffMat);
+        cuff.position.set(0, -0.02, 0.24);
+        g.add(cuff);
+
+        const palm = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.15, 0.44), skinMat);
+        palm.position.set(0, 0.02, -0.02);
+        palm.castShadow = true;
+        g.add(palm);
+
+        const fingers = [];
+        for (let i = 0; i < 4; i++) {
+          const pivot = new THREE.Group();
+          // For left hand: index is at +0.14 (thumb side), pinky at -0.14
+          const fx = side === 'left' ? (0.14 - i * 0.093) : (-0.14 + i * 0.093);
+          pivot.position.set(fx, 0.01, -0.22);
+          const seg1 = new THREE.Mesh(new THREE.BoxGeometry(0.078, 0.09, 0.19), skinMat);
+          seg1.position.z = -0.095; seg1.castShadow = true;
+          const tip = new THREE.Group();
+          tip.position.z = -0.19;
+          const seg2 = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.082, 0.16), skinMat);
+          seg2.position.z = -0.08; seg2.castShadow = true;
+          tip.add(seg2);
+          pivot.add(seg1, tip);
+          pivot.rotation.x = 0.14;
+          g.add(pivot);
+          fingers.push({ pivot, tip });
+        }
+        const thumbPivot = new THREE.Group();
+        thumbPivot.position.set(side === 'left' ? 0.22 : -0.22, 0.0, -0.02);
+        const thumbMesh = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.095, 0.28), skinMat);
+        thumbMesh.position.z = -0.13; thumbMesh.castShadow = true;
+        thumbPivot.add(thumbMesh);
+        const baseThumbY = side === 'left' ? -0.42 : 0.42;
+        thumbPivot.rotation.set(0, baseThumbY, 0);
+        g.add(thumbPivot);
+
+        const holdSocket = new THREE.Group();
+        g.add(holdSocket);
+
+        const baseX = side === 'left' ? -0.82 : 0.82;
+        const baseY = 0.28;
+        const baseZ = 1.95;
+        const baseRotY = side === 'left' ? -0.26 : 0.26;
+        g.position.set(baseX, baseY, baseZ);
+        g.rotation.set(0.16, baseRotY, 0);
+        g.userData = { baseX, baseY, baseZ, baseRotY, baseThumbY, anim: 0, targetX: baseX, targetZ: baseZ, fingers, thumbPivot, holdSocket };
+        scene.add(g);
+        return g;
+      }
+
+      const leftHand = createFirstPersonArm('left');
+      const rightHand = createFirstPersonArm('right');
+
+      // OPTION B: Ghostly Translucent Onboarding Hands (echoes showing Left vs Right until first sort of each)
+      function createGhostHand(side, tintHex) {
+        const g = new THREE.Group();
+        const ghostMat = new THREE.MeshStandardMaterial({
+          color: tintHex,
+          emissive: tintHex,
+          emissiveIntensity: 0.55,
+          transparent: true,
+          opacity: 0.0,
+          roughness: 0.25,
+          depthWrite: false
+        });
+        const ghostSleeveMat = new THREE.MeshStandardMaterial({
+          color: tintHex,
+          emissive: tintHex,
+          emissiveIntensity: 0.3,
+          transparent: true,
+          opacity: 0.0,
+          roughness: 0.4,
+          depthWrite: false
+        });
+
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.24, 2.2), ghostSleeveMat);
+        arm.position.set(0, -0.04, 1.25);
+        g.add(arm);
+
+        const palm = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.14, 0.42), ghostMat);
+        palm.position.set(0, 0.02, -0.02);
+        g.add(palm);
+
+        for (let i = 0; i < 4; i++) {
+          const fx = side === 'left' ? (0.13 - i * 0.088) : (-0.13 + i * 0.088);
+          const f = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.08, 0.32), ghostMat);
+          f.position.set(fx, 0.01, -0.36);
+          f.rotation.x = 0.18;
+          g.add(f);
+        }
+        const thumb = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.085, 0.25), ghostMat);
+        thumb.position.set(side === 'left' ? 0.22 : -0.22, 0.0, -0.11);
+        thumb.rotation.y = side === 'left' ? -0.45 : 0.45;
+        g.add(thumb);
+
+        g.visible = false;
+        g.userData = { ghostMat, ghostSleeveMat };
+        scene.add(g);
+        return g;
+      }
+      const ghostLeftHand = createGhostHand('left', 0x4ea8de);
+      const ghostRightHand = createGhostHand('right', 0xe07a5f);
+
+      const camDefault = { pos: new THREE.Vector3(), look: new THREE.Vector3(), fov: 54 };
+      function fitCamera() {
+        const aspect = window.innerWidth / window.innerHeight;
+        camera.aspect = aspect;
+        if (aspect < 0.85) {
+          leftBox.group.position.x = -1.72; rightBox.group.position.x = 1.72; bottleRestPos.set(-2.35, 0, 1.55); granolaRestPos.set(-1.72, 0.045, 1.72); bottleMesh.position.copy(bottleRestPos); granolaMesh.position.copy(granolaRestPos);
+          leftGlow.position.x = -1.72; rightGlow.position.x = 1.72;
+          camDefault.fov = 64;
+          camDefault.pos.set(0, 4.3, 6.45);
+          camDefault.look.set(0, 0.85, -0.85);
+        } else if (aspect < 1.35) {
+          leftBox.group.position.x = -2.1; rightBox.group.position.x = 2.1;
+          leftGlow.position.x = -2.1; rightGlow.position.x = 2.1;
+          camDefault.fov = 58;
+          camDefault.pos.set(0, 4.2, 5.6);
+          camDefault.look.set(0, 0.65, -0.7);
+        } else {
+          leftBox.group.position.x = -2.45; rightBox.group.position.x = 2.45;
+          leftGlow.position.x = -2.45; rightGlow.position.x = 2.45;
+          camDefault.fov = 54;
+          camDefault.pos.set(0, 4.1, 5.15);
+          camDefault.look.set(0, 0.55, -0.6);
+        }
+        camera.fov = camDefault.fov;
+        camera.position.copy(camDefault.pos);
+        camera.lookAt(camDefault.look);
+        camera.updateProjectionMatrix();
+      }
+      fitCamera();
+
+      function createWordTileMesh(word) {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 192;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#e9dfd0';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#6c584c';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
+        ctx.fillStyle = '#1b1b1e';
+        const fontSize = word.length > 12 ? 42 : (word.length > 9 ? 54 : 70);
+        ctx.font = `bold ${fontSize}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(word, c.width / 2, c.height / 2);
+        const tex = new THREE.CanvasTexture(c);
+
+        const sideMat = new THREE.MeshStandardMaterial({ color: 0xb09e88, roughness: 0.8 });
+        const topMat = new THREE.MeshBasicMaterial({ map: tex });
+        const mats = [sideMat, sideMat, topMat, sideMat, sideMat, sideMat];
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.13, 0.72), mats);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        return mesh;
+      }
+
+      // Brooding Campfire / Bonfire Word-Smoke Plumes
+      const smokeTotems = [];
+      function spawnSmokeTotem(word, mode = 'campfire') {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 96;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, 256, 96);
+
+        const isDark = mode === 'campfire';
+        const grad = ctx.createRadialGradient(128, 48, 10, 128, 48, 120);
+        if (isDark) {
+          grad.addColorStop(0, 'rgba(35, 38, 48, 0.88)');
+          grad.addColorStop(0.55, 'rgba(20, 22, 28, 0.55)');
+          grad.addColorStop(1, 'rgba(10, 12, 16, 0.0)');
+        } else {
+          grad.addColorStop(0, 'rgba(235, 245, 255, 0.72)');
+          grad.addColorStop(1, 'rgba(200, 220, 255, 0.0)');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 256, 96);
+
+        ctx.fillStyle = isDark ? 'rgba(232, 222, 205, 0.85)' : 'rgba(255, 255, 255, 0.96)';
+        ctx.font = 'bold 26px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(word, 128, 48);
+
+        const tex = new THREE.CanvasTexture(c);
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: isDark ? 0.78 : 0.9, depthWrite: false });
+        const sprite = new THREE.Sprite(mat);
+        const scaleBase = mode === 'whirlwind' ? 2.1 : (1.55 + Math.random() * 0.7);
+        sprite.scale.set(scaleBase, scaleBase * 0.42, 1);
+
+        const angle = Math.random() * Math.PI * 2;
+        const radius = mode === 'whirlwind' ? (0.8 + Math.random() * 3.8) : (0.15 + Math.random() * 0.85);
+        sprite.position.set(
+          Math.cos(angle) * radius,
+          0.35 + state.pile.length * 0.08,
+          -0.15 + Math.sin(angle) * radius
+        );
+        sprite.userData = {
+          angle, radius,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: mode === 'whirlwind' ? (0.7 + Math.random() * 0.6) : (0.55 + Math.random() * 0.55),
+          life: 0,
+          maxLife: mode === 'whirlwind' ? 6.5 : (3.4 + Math.random() * 1.4),
+          mode
+        };
+        scene.add(sprite);
+        smokeTotems.push(sprite);
+      }
+
+      // =========================================================
+      // 5. GAME STATE, COMBO, SYNERGIES & CONSUMABLE ANIMATIONS
+      // =========================================================
+      const state = {
+        stageIdx: 0,
+        running: true,
+        paused: false,
+        radialOpen: false,
+        phoneAnimPhase: 'idle', // 'idle' | 'lifting' | 'oncall' | 'putting'
+        phoneAnimT: 0,
+        consumeAnim: null, // { type: 'drink'|'eat', t: 0 }
+        climaxActive: false,
+        epilogueActive: false,
+        endlessMode: false,
+        gameOver: false,
+
+        health: 100,
+        maxHealth: 100,
+        points: 0,
+        score: 0,
+        combo: 0,
+        bestCombo: 1,
+        comboTimer: 0,
+        comboMaxTime: 3.4,
+
+        sortedTotal: 0,
+        leftSorted: 0,
+        rightSorted: 0,
+        elapsed: 0,
+        endlessElapsed: 0,
+        healPurchasesEndless: 0,
+
+        leftBoxCount: 0,
+        rightBoxCount: 0,
+        leftClearingTimer: 0,
+        rightClearingTimer: 0,
+
+        pile: [],
+        flying: [],
+        maxPile: 14,
+        dealTimer: 0,
+        autoLeftTimer: 0,
+        autoRightTimer: 0,
+        bonfireTimer: 0,
+        sortCooldown: 0,
+        kidnapDialogueShown: false,
+        phoneNudgeShown: false,
+        firstPhoneRingShown: false,
+        wasPhoneReady: false,
+        lowHpThoughtShown: false,
+        hungerCueActive: false,
+        hasHealedOnce: false,
+        ghostLeftDone: false,
+        ghostRightDone: false,
+        ghostPhase: 0,
+        callsCompleted: 0,
+        unlockedSynergies: {},
+
+        leftBag: [],
+        rightBag: [],
+        recentWords: [],
+
+        upgrades: {
+          fasterSort: 0,
+          fasterDeal: 0,
+          moreLeft: 0,
+          moreRight: 0,
+          leftWorth: 0,
+          rightWorth: 0,
+          autoLeft: 0,
+          autoRight: 0,
+          leftBoxCap: 0,
+          rightBoxCap: 0,
+          fastClear: 0,
+          mistakeGuard: 0
+        }
+      };
+
+      const UPGRADE_DEFS = [
+        { key: 'fasterSort',   icon: '⚡', name: 'Faster Sort', baseCost: 15, scale: 1.5, max: 8 },
+        { key: 'fasterDeal',   icon: '🃏', name: 'Faster Deal', baseCost: 14, scale: 1.45, max: 8 },
+        { key: 'moreLeft',     icon: '🔵', getName: () => `More ${STAGES[state.stageIdx].leftLabel}`,  baseCost: 12, scale: 1.4, max: 6 },
+        { key: 'moreRight',    icon: '🟠', getName: () => `More ${STAGES[state.stageIdx].rightLabel}`, baseCost: 12, scale: 1.4, max: 6 },
+        { key: 'leftWorth',    icon: '💎', getName: () => `${STAGES[state.stageIdx].leftLabel}+`,  baseCost: 18, scale: 1.55, max: 8 },
+        { key: 'rightWorth',   icon: '🔥', getName: () => `${STAGES[state.stageIdx].rightLabel}+`, baseCost: 18, scale: 1.55, max: 8 },
+        { key: 'autoLeft',     icon: '🤖', getName: () => `Auto ${STAGES[state.stageIdx].leftSingular}`,  baseCost: 26, scale: 1.6, max: 6 },
+        { key: 'autoRight',    icon: '🦾', getName: () => `Auto ${STAGES[state.stageIdx].rightSingular}`, baseCost: 26, scale: 1.6, max: 6 },
+        { key: 'leftBoxCap',   icon: '📦', getName: () => `${STAGES[state.stageIdx].leftSingular} Box+`,  baseCost: 14, scale: 1.48, max: 6 },
+        { key: 'rightBoxCap',  icon: '📥', getName: () => `${STAGES[state.stageIdx].rightSingular} Box+`, baseCost: 14, scale: 1.48, max: 6 },
+        { key: 'fastClear',    icon: '🧹', name: 'Fast Clear',   baseCost: 16, scale: 1.5, max: 6 },
+        { key: 'mistakeGuard', icon: '🛡️', name: 'Less Penalty', baseCost: 18, scale: 1.5, max: 5 },
+      ];
+
+      const CALL_COSTS = [15, 30, 50, 85, 130, 185, 250];
+
+      function getLeftBoxCap() { return 10 + state.upgrades.leftBoxCap * 3; }
+      function getRightBoxCap() { return 10 + state.upgrades.rightBoxCap * 3; }
+      function getClearDuration() { return Math.max(0.9, 4.5 - state.upgrades.fastClear * 0.6); }
+      function getWrongPenalty() { return Math.max(1, 6 - state.upgrades.mistakeGuard); }
+      function getUpgradeCost(def) { return Math.round(def.baseCost * Math.pow(def.scale, state.upgrades[def.key])); }
+      function getHealCost(base) {
+        return state.endlessMode ? Math.round(base * Math.pow(1.14, state.healPurchasesEndless)) : base;
+      }
+
+      // Check active Build Synergies!
+      function getActiveSynergies() {
+        const u = state.upgrades;
+        const st = STAGES[state.stageIdx];
+        const list = [];
+        if (u.moreLeft >= 1 && u.leftWorth >= 1 && u.autoLeft >= 1) {
+          list.push({ id: 'leftEngine', label: `${st.leftSingular} Engine (+25% Score)` });
+        }
+        if (u.moreRight >= 1 && u.rightWorth >= 1 && u.autoRight >= 1) {
+          list.push({ id: 'rightEngine', label: `${st.rightSingular} Engine (+25% Score)` });
+        }
+        if ((u.leftBoxCap >= 1 || u.rightBoxCap >= 1) && u.fastClear >= 1) {
+          list.push({ id: 'logistics', label: 'Logistics (+15% Score)' });
+        }
+        if (u.fasterSort >= 2 && u.fasterDeal >= 2) {
+          list.push({ id: 'overdrive', label: 'Overdrive (+20% Score)' });
+        }
+        return list;
+      }
+
+      function getSynergyMultiplier() {
+        const syns = getActiveSynergies();
+        let mult = 1.0;
+        syns.forEach(s => {
+          if (s.id === 'leftEngine' || s.id === 'rightEngine') mult += 0.25;
+          if (s.id === 'logistics') mult += 0.15;
+          if (s.id === 'overdrive') mult += 0.20;
+        });
+        return mult;
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function drawWord(side) {
+        const st = STAGES[state.stageIdx];
+        const source = side === 'left' ? st.leftWords : st.rightWords;
+        let bag = side === 'left' ? state.leftBag : state.rightBag;
+
+        for (let attempt = 0; attempt < 5; attempt++) {
+          if (bag.length === 0) {
+            bag = shuffle(source);
+            if (side === 'left') state.leftBag = bag;
+            else state.rightBag = bag;
+          }
+          const candidate = bag.pop();
+          if (!state.recentWords.includes(candidate) || bag.length === 0) {
+            state.recentWords.push(candidate);
+            if (state.recentWords.length > 6) state.recentWords.shift();
+            return candidate;
+          }
+          bag.unshift(candidate);
+        }
+        return bag.pop() || source[0];
+      }
+
+      function applyStageVisuals(idx) {
+        const st = STAGES[idx];
+        // 80s Wallpaper on Back Wall
+        wallMat.map = make80sWallpaperTexture(st.wallBase, st.wallAccent);
+        wallMat.needsUpdate = true;
+
+        // Desk Material (Wood, Slate, or Shiny Reflective Obsidian!)
+        tableMat.map = makeDeskTexture(st.tableType, st.tableColor);
+        if (st.tableType === 'obsidian') {
+          tableMat.roughness = 0.14;
+          tableMat.metalness = 0.72;
+        } else if (st.tableType === 'slate') {
+          tableMat.roughness = 0.55;
+          tableMat.metalness = 0.28;
+        } else {
+          tableMat.roughness = 0.82;
+          tableMat.metalness = 0.08;
+        }
+        tableMat.needsUpdate = true;
+
+        matMeshMat.color.setHex(st.matColor);
+        scene.background.setHex(st.fogColor);
+        scene.fog.color.setHex(st.fogColor);
+
+        leftBox.rimMat.color.setHex(st.leftColor);
+        leftBox.rimMat.emissive.setHex(st.leftColor);
+        leftGlow.color.setHex(st.leftColor);
+        leftBox.plateMat.map = makeLabelTexture(st.leftLabel, '#10141d', '#ffffff', st.leftHex, st.leftLabel.length > 9 ? 44 : 54);
+        leftBox.plateMat.needsUpdate = true;
+
+        rightBox.rimMat.color.setHex(st.rightColor);
+        rightBox.rimMat.emissive.setHex(st.rightColor);
+        rightGlow.color.setHex(st.rightColor);
+        rightBox.plateMat.map = makeLabelTexture(st.rightLabel, '#10141d', '#ffffff', st.rightHex, st.rightLabel.length > 9 ? 44 : 54);
+        rightBox.plateMat.needsUpdate = true;
+
+        ghostLeftHand.userData.ghostMat.color.setHex(st.leftColor);
+        ghostLeftHand.userData.ghostMat.emissive.setHex(st.leftColor);
+        ghostLeftHand.userData.ghostSleeveMat.color.setHex(st.leftColor);
+        ghostLeftHand.userData.ghostSleeveMat.emissive.setHex(st.leftColor);
+        ghostRightHand.userData.ghostMat.color.setHex(st.rightColor);
+        ghostRightHand.userData.ghostMat.emissive.setHex(st.rightColor);
+        ghostRightHand.userData.ghostSleeveMat.color.setHex(st.rightColor);
+        ghostRightHand.userData.ghostSleeveMat.emissive.setHex(st.rightColor);
+
+        document.documentElement.style.setProperty('--noun', st.leftHex);
+        document.documentElement.style.setProperty('--verb', st.rightHex);
+      }
+
+      // =========================================================
+      // 6. UI, COMBO DISPLAY, ON-SCREEN FOOD & RADIAL WHEEL
+      // =========================================================
+      const healthFillEl = document.getElementById('health-fill');
+      const healthNumEl = document.getElementById('health-num');
+      const scoreValEl = document.getElementById('score-val');
+      const pointsValEl = document.getElementById('points-val');
+      const pileValEl = document.getElementById('pile-val');
+      const bigWordCard = document.getElementById('big-word-card');
+      const comboWrap = document.getElementById('combo-wrap');
+      const comboText = document.getElementById('combo-text');
+      const comboBarFill = document.getElementById('combo-bar-fill');
+      const leftCapPill = document.getElementById('left-cap-pill');
+      const rightCapPill = document.getElementById('right-cap-pill');
+      const modeBadgeEl = document.getElementById('mode-badge');
+      const wheelToggleBtn = document.getElementById('wheel-toggle-btn');
+      const drinkBtn = document.getElementById('drink-btn');
+      const eatBtn = document.getElementById('eat-btn');
+      const drinkCostLbl = document.getElementById('drink-cost-lbl');
+      const eatCostLbl = document.getElementById('eat-cost-lbl');
+      const radialOverlay = document.getElementById('radial-overlay');
+      const radialRing = document.getElementById('radial-ring');
+      const synergyStrip = document.getElementById('synergy-strip');
+      const feedbackLayer = document.getElementById('feedback-layer');
+      const lowHpVignette = document.getElementById('low-hp-vignette');
+
+      let intercomTimer = null;
+      function showIntercom(tag, text, duration = 8500) {
+        sfxIntercom();
+        const banner = document.getElementById('intercom-banner');
+        document.getElementById('intercom-tag').textContent = tag;
+        document.getElementById('intercom-text').textContent = text;
+        banner.classList.add('visible');
+        clearTimeout(intercomTimer);
+        intercomTimer = setTimeout(() => banner.classList.remove('visible'), duration);
+      }
+
+      function spawnFloatText(text, color, xRatio = 0.5, yRatio = 0.52) {
+        const el = document.createElement('div');
+        el.className = 'float-msg';
+        el.style.color = color;
+        el.style.left = (xRatio * 100) + '%';
+        el.style.top = (yRatio * 100) + '%';
+        el.textContent = text;
+        feedbackLayer.appendChild(el);
+        setTimeout(() => el.remove(), 860);
+      }
+
+      function setRadialOpen(open) {
+        if (state.paused || state.climaxActive || state.epilogueActive || state.gameOver || state.phoneAnimPhase !== 'idle') open = false;
+        state.radialOpen = open;
+        radialOverlay.classList.toggle('open', open);
+        if (open) renderRadialWheel();
+      }
+
+      function renderRadialWheel() {
+        radialRing.innerHTML = '';
+        synergyStrip.innerHTML = '';
+
+        const activeSyns = getActiveSynergies();
+        if (activeSyns.length > 0) {
+          activeSyns.forEach(s => {
+            const b = document.createElement('div');
+            b.className = 'syn-badge';
+            b.textContent = `✨ ${s.label}`;
+            synergyStrip.appendChild(b);
+          });
+        }
+
+        const center = document.createElement('div');
+        center.className = 'radial-center';
+        center.innerHTML = `UPGRADES<br/>${state.points} PTS<small>Tap to close</small>`;
+        center.addEventListener('click', () => setRadialOpen(false));
+        radialRing.appendChild(center);
+
+        const radiusPct = 47;
+        UPGRADE_DEFS.forEach((def, idx) => {
+          const lvl = state.upgrades[def.key];
+          const isMax = lvl >= def.max;
+          const cost = getUpgradeCost(def);
+          const nm = def.getName ? def.getName() : def.name;
+          const angle = -Math.PI / 2 + (idx / UPGRADE_DEFS.length) * Math.PI * 2;
+          const x = 50 + Math.cos(angle) * radiusPct;
+          const y = 50 + Math.sin(angle) * radiusPct;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'radial-node';
+          btn.disabled = isMax || state.points < cost;
+          btn.style.left = x + '%';
+          btn.style.top = y + '%';
+          btn.innerHTML = `${def.icon} ${nm} <span class="lvl">L${lvl}</span><span class="sub">${isMax ? 'MAX' : `${cost} pts`}</span>`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            buyUpgrade(def.key);
+          });
+          radialRing.appendChild(btn);
+        });
+      }
+
+      function updateBoxVisuals() {
+        const lCap = getLeftBoxCap();
+        const rCap = getRightBoxCap();
+        const st = STAGES[state.stageIdx];
+
+        const lRatio = Math.min(1, state.leftBoxCount / lCap);
+        leftBox.fillMesh.visible = state.leftBoxCount > 0;
+        leftBox.fillMesh.scale.y = Math.max(0.05, lRatio);
+        leftBox.fillMesh.position.y = 0.1 + (0.52 * leftBox.fillMesh.scale.y) / 2;
+        if (state.leftClearingTimer > 0) {
+          leftCapPill.textContent = `🧹 ${state.leftClearingTimer.toFixed(1)}s`;
+          leftCapPill.classList.add('clearing');
+        } else {
+          leftCapPill.textContent = `${st.leftLabel.slice(0, 4)} ${state.leftBoxCount}/${lCap}`;
+          leftCapPill.classList.remove('clearing');
+        }
+
+        const rRatio = Math.min(1, state.rightBoxCount / rCap);
+        rightBox.fillMesh.visible = state.rightBoxCount > 0;
+        rightBox.fillMesh.scale.y = Math.max(0.05, rRatio);
+        rightBox.fillMesh.position.y = 0.1 + (0.52 * rightBox.fillMesh.scale.y) / 2;
+        if (state.rightClearingTimer > 0) {
+          rightCapPill.textContent = `🧹 ${state.rightClearingTimer.toFixed(1)}s`;
+          rightCapPill.classList.add('clearing');
+        } else {
+          rightCapPill.textContent = `${st.rightLabel.slice(0, 4)} ${state.rightBoxCount}/${rCap}`;
+          rightCapPill.classList.remove('clearing');
+        }
+      }
+
+      function updateHUD() {
+        healthFillEl.style.width = Math.max(0, (state.health / state.maxHealth) * 100) + '%';
+        healthNumEl.textContent = Math.ceil(state.health);
+        scoreValEl.textContent = state.score.toLocaleString();
+        pointsValEl.textContent = state.points;
+        pileValEl.textContent = state.pile.length;
+        bigWordCard.textContent = state.pile.length ? state.pile[state.pile.length - 1].word : 'WAITING...';
+
+        // Combo UI & Hallucination Effect on Words
+        if (state.combo >= 2) {
+          comboWrap.classList.add('visible');
+          comboText.textContent = `COMBO x${state.combo}`;
+          comboBarFill.style.width = Math.max(0, (state.comboTimer / state.comboMaxTime) * 100) + '%';
+        } else {
+          comboWrap.classList.remove('visible');
+        }
+        bigWordCard.classList.toggle('combo-hallucinate-1', state.combo >= 5 && state.combo < 10);
+        bigWordCard.classList.toggle('combo-hallucinate-2', state.combo >= 10);
+
+        if (state.endlessMode) {
+          modeBadgeEl.textContent = 'ENDLESS FRENZY';
+          modeBadgeEl.classList.add('endless');
+        } else {
+          modeBadgeEl.textContent = `CALLS ${state.callsCompleted}/7`;
+          modeBadgeEl.classList.remove('endless');
+        }
+
+        // On-Screen Drink & Granola Buttons
+        const drinkCost = getHealCost(15);
+        const eatCost = getHealCost(32);
+        drinkCostLbl.textContent = `${drinkCost}p`;
+        eatCostLbl.textContent = `${eatCost}p`;
+        const busy = state.gameOver || state.climaxActive || state.epilogueActive || state.phoneAnimPhase !== 'idle';
+        drinkBtn.disabled = busy || state.points < drinkCost || state.health >= state.maxHealth;
+        eatBtn.disabled = busy || state.points < eatCost || state.health >= state.maxHealth;
+        drinkBtn.classList.toggle('heal-urgent', !drinkBtn.disabled && state.health < 45);
+        eatBtn.classList.toggle('heal-urgent', !eatBtn.disabled && state.health < 45);
+        drinkBtn.classList.toggle('heal-wiggle', state.hungerCueActive);
+        eatBtn.classList.toggle('heal-wiggle', state.hungerCueActive);
+
+        // Flash Upgrades button whenever ANY upgrade is affordable!
+        const canBuyAnyUpgrade = UPGRADE_DEFS.some(d => state.upgrades[d.key] < d.max && state.points >= getUpgradeCost(d));
+        const nextCost = state.callsCompleted < CALL_COSTS.length ? CALL_COSTS[state.callsCompleted] : Infinity;
+        const phoneReady = state.points >= nextCost && !state.endlessMode && !state.climaxActive && state.phoneAnimPhase === 'idle';
+
+        if (phoneReady && !state.wasPhoneReady && !state.paused && !state.gameOver) {
+          sfxPhoneRing();
+          if (!state.firstPhoneRingShown) {
+            state.firstPhoneRingShown = true;
+            showIntercom('WALL PHONE', 'Answer the phone', 5500);
+          }
+        }
+        state.wasPhoneReady = phoneReady;
+
+        wheelToggleBtn.classList.toggle('phone-ready', phoneReady);
+        wheelToggleBtn.classList.toggle('upgrade-ready', !phoneReady && canBuyAnyUpgrade);
+
+
+        updateBoxVisuals();
+        if (state.radialOpen) renderRadialWheel();
+      }
+
+      // =========================================================
+      // 7. CORE GAMEPLAY LOGIC
+      // =========================================================
+      function dealWord() {
+        if (state.pile.length >= state.maxPile) return;
+        const leftWeight = 1 + state.upgrades.moreLeft * 0.35;
+        const rightWeight = 1 + state.upgrades.moreRight * 0.35;
+        const isLeft = Math.random() < (leftWeight / (leftWeight + rightWeight));
+        const side = isLeft ? 'left' : 'right';
+        const word = drawWord(side);
+
+        const mesh = createWordTileMesh(word);
+        const idx = state.pile.length;
+        mesh.position.set(
+          (Math.random() - 0.5) * 0.14,
+          0.09 + idx * 0.12,
+          -0.15 + (Math.random() - 0.5) * 0.14
+        );
+        mesh.rotation.y = (Math.random() - 0.5) * 0.1;
+        scene.add(mesh);
+        state.pile.push({ word, type: side, mesh });
+        sfxDeal();
+        updateHUD();
+      }
+
+      function layoutPilePositions() {
+        state.pile.forEach((p, idx) => {
+          p.mesh.position.y = 0.09 + idx * 0.12;
+        });
+      }
+
+      function sortActiveWord(chosenSide, isAuto = false, autoIndex = -1) {
+        if (!state.running || state.paused || state.climaxActive || state.epilogueActive || state.gameOver || state.phoneAnimPhase !== 'idle') return;
+        if (!isAuto && state.sortCooldown > 0) return;
+        if (state.pile.length === 0) return;
+
+        const pickIdx = (isAuto && autoIndex >= 0 && autoIndex < state.pile.length)
+          ? autoIndex
+          : (state.pile.length - 1);
+        const pickedItem = state.pile[pickIdx];
+        const targetSide = isAuto ? pickedItem.type : chosenSide;
+
+        if (targetSide === 'left' && state.leftClearingTimer > 0) {
+          if (!isAuto) spawnFloatText('BOX FULL! WAIT FOR WORKER', '#f2cc8f', 0.32, 0.52);
+          return;
+        }
+        if (targetSide === 'right' && state.rightClearingTimer > 0) {
+          if (!isAuto) spawnFloatText('BOX FULL! WAIT FOR WORKER', '#f2cc8f', 0.68, 0.52);
+          return;
+        }
+
+        const st = STAGES[state.stageIdx];
+        const item = state.pile.splice(pickIdx, 1)[0];
+        layoutPilePositions();
+        const isCorrect = isAuto || (item.type === chosenSide);
+        const targetX = targetSide === 'left' ? leftBox.group.position.x : rightBox.group.position.x;
+
+        if (!isAuto) {
+          const hand = targetSide === 'left' ? leftHand : rightHand;
+          hand.userData.anim = 1.0;
+          hand.userData.targetX = targetX * 0.8;
+          hand.userData.targetZ = 0.55;
+          const baseCd = Math.max(0.05, 0.22 - state.upgrades.fasterSort * 0.022);
+          const slowMult = state.health < 45 ? (1 + ((45 - state.health) / 45) * 1.45) : 1;
+          state.sortCooldown = baseCd * slowMult;
+          bigWordCard.style.transform = 'scale(0.94)';
+          setTimeout(() => { bigWordCard.style.transform = 'scale(1)'; }, 70);
+        } else {
+          sfxAutoSort();
+        }
+
+        state.flying.push({
+          mesh: item.mesh,
+          startX: item.mesh.position.x,
+          startY: item.mesh.position.y,
+          startZ: item.mesh.position.z,
+          targetX,
+          targetZ: -0.35,
+          progress: 0
+        });
+
+        if (targetSide === 'left') {
+          state.leftBoxCount += 1;
+          if (state.leftBoxCount >= getLeftBoxCap()) {
+            state.leftClearingTimer = getClearDuration();
+            sfxBoxFull();
+            spawnFloatText('LEFT BOX FULL — CLEARING', '#f2cc8f', 0.32, 0.44);
+          }
+        } else {
+          state.rightBoxCount += 1;
+          if (state.rightBoxCount >= getRightBoxCap()) {
+            state.rightClearingTimer = getClearDuration();
+            sfxBoxFull();
+            spawnFloatText('RIGHT BOX FULL — CLEARING', '#f2cc8f', 0.68, 0.44);
+          }
+        }
+
+        if (state.callsCompleted >= 5 || state.endlessMode) {
+          spawnSmokeTotem(item.word, 'campfire');
+        }
+
+        if (isCorrect) {
+          // Manual combo increments only on manual correct sorts
+          if (!isAuto) {
+            state.combo += 1;
+            state.bestCombo = Math.max(state.bestCombo, state.combo);
+            state.comboTimer = state.comboMaxTime;
+          }
+
+          const basePts = 5;
+          const bonus = item.type === 'left' ? state.upgrades.leftWorth * 3 : state.upgrades.rightWorth * 3;
+          const earned = basePts + bonus;
+          state.points += earned;
+
+          // Number-Go-Up Score with Combo & Synergy multipliers!
+          const comboMult = isAuto ? 1 : Math.max(1, state.combo);
+          const scoreGain = Math.round(earned * 10 * comboMult * getSynergyMultiplier());
+          state.score += scoreGain;
+          scoreValEl.style.transform = 'scale(1.22)';
+          setTimeout(() => { scoreValEl.style.transform = 'scale(1)'; }, 90);
+
+          state.sortedTotal += 1;
+          if (item.type === 'left') {
+            state.leftSorted += 1;
+            if (!isAuto) state.ghostLeftDone = true;
+          } else {
+            state.rightSorted += 1;
+            if (!isAuto) state.ghostRightDone = true;
+          }
+
+          if (!isAuto) {
+            sfxSort(true, item.type === 'left', state.combo);
+            const comboTag = state.combo >= 2 ? ` x${state.combo}` : '';
+            spawnFloatText(`+${scoreGain}${comboTag}`, item.type === 'left' ? st.leftHex : st.rightHex, targetSide === 'left' ? 0.32 : 0.68, 0.56);
+          } else {
+            spawnFloatText(`AUTO +${earned}p`, '#f2cc8f', 0.5, 0.48);
+          }
+
+          const box = targetSide === 'left' ? leftBox : rightBox;
+          box.rimMat.emissiveIntensity = 1.4;
+        } else {
+          state.combo = 0;
+          state.comboTimer = 0;
+          const pen = getWrongPenalty();
+          sfxSort(false, false);
+          state.health = Math.max(0, state.health - pen);
+          spawnFloatText(`WRONG! -${pen} HP`, '#ff4d6d', 0.5, 0.56);
+        }
+
+        if (!state.kidnapDialogueShown && state.sortedTotal >= 5) {
+          state.kidnapDialogueShown = true;
+          showIntercom(
+            'INTERCOM — UNKNOWN CAPTORS',
+            `We've kidnapped you. Sort ${st.leftLabel.toLowerCase()} left and ${st.rightLabel.toLowerCase()} right. Answer the wall phone when it rings to earn your release.`,
+            9500
+          );
+        }
+
+        updateHUD();
+      }
+
+      function buyUpgrade(key) {
+        const def = UPGRADE_DEFS.find(u => u.key === key);
+        if (!def) return;
+        const lvl = state.upgrades[key];
+        const cost = getUpgradeCost(def);
+        if (lvl >= def.max || state.points < cost) return;
+        state.points -= cost;
+        state.upgrades[key] += 1;
+        sfxUpgrade();
+        const nm = def.getName ? def.getName() : def.name;
+        spawnFloatText(`${nm} Lv.${state.upgrades[key]}!`, '#f2cc8f', 0.5, 0.62);
+
+        // Notify on newly unlocked Synergy!
+        getActiveSynergies().forEach(syn => {
+          if (!state.unlockedSynergies[syn.id]) {
+            state.unlockedSynergies[syn.id] = true;
+            showIntercom('SYNERGY UNLOCKED', `✨ ${syn.label} is now active!`, 5500);
+          }
+        });
+
+        updateHUD();
+      }
+
+      // Direct On-Screen Drink / Eat with 3D Hand Lifting Bottle/Granola to Screen!
+      function buyHeal(baseCost, amount, type) {
+        const cost = getHealCost(baseCost);
+        if (state.points < cost || state.health >= state.maxHealth || state.gameOver || state.climaxActive || state.epilogueActive) return;
+        state.points -= cost;
+        if (state.endlessMode) state.healPurchasesEndless += 1;
+        state.health = Math.min(state.maxHealth, state.health + amount);
+        state.hasHealedOnce = true;
+        state.hungerCueActive = false;
+
+        if (type === 'drink') sfxDrink();
+        else sfxEat();
+
+        state.consumeAnim = { type, t: 0 };
+        spawnFloatText(`${type === 'drink' ? '🥤' : '🍫'} +${amount} HP`, '#52b788', 0.35, 0.65);
+        updateHUD();
+      }
+
+      drinkBtn.addEventListener('click', () => { ensureAudio(); buyHeal(15, 25, 'drink'); });
+      eatBtn.addEventListener('click', () => { ensureAudio(); buyHeal(32, 55, 'eat'); });
+
+      // =========================================================
+      // 8. WALL PHONE PICKUP (NO CLIPPING) & CLIMAX + 3D EPILOGUE
+      // =========================================================
+      const phoneModal = document.getElementById('phone-modal');
+      const callBodyEl = document.getElementById('call-body');
+      const callWaveEl = document.getElementById('call-wave');
+      let typewriterTimer = null;
+      let fullCallText = '';
+
+      function buildWaveBars() {
+        callWaveEl.innerHTML = '';
+        for (let i = 0; i < 24; i++) {
+          const bar = document.createElement('div');
+          bar.className = 'wave-bar';
+          bar.style.animationDelay = (i * 0.06) + 's';
+          callWaveEl.appendChild(bar);
+        }
+      }
+      buildWaveBars();
+
+      function finishTypewriter() {
+        clearInterval(typewriterTimer);
+        callBodyEl.textContent = fullCallText;
+      }
+      callBodyEl.addEventListener('click', finishTypewriter);
+
+      function triggerPhoneCall() {
+        if (state.callsCompleted >= 7 || state.climaxActive || state.epilogueActive || state.gameOver || state.phoneAnimPhase !== 'idle') return;
+        const cost = CALL_COSTS[state.callsCompleted];
+        if (state.points < cost) return;
+
+        state.points -= cost;
+        state.paused = true;
+        setRadialOpen(false);
+        sfxPhoneRing();
+
+        state.phoneAnimPhase = 'lifting';
+        state.phoneAnimT = 0;
+        updateHUD();
+      }
+
+      function openPhoneModalNow() {
+        const st = STAGES[state.stageIdx];
+        const call = st.calls[state.callsCompleted];
+        document.getElementById('call-title').textContent = call.title;
+        document.getElementById('call-sub').textContent = call.sub;
+        fullCallText = call.body;
+        callBodyEl.textContent = '';
+        phoneModal.classList.add('open');
+
+        let idx = 0;
+        clearInterval(typewriterTimer);
+        typewriterTimer = setInterval(() => {
+          idx += 3;
+          callBodyEl.textContent = fullCallText.slice(0, idx);
+          if (idx >= fullCallText.length) clearInterval(typewriterTimer);
+        }, 18);
+      }
+
+      document.getElementById('hangup-btn').addEventListener('click', () => {
+        clearInterval(typewriterTimer);
+        sfxHangUp();
+        phoneModal.classList.remove('open');
+        state.phoneAnimPhase = 'putting';
+        state.phoneAnimT = 0;
+      });
+
+      function finishPhoneHangUp() {
+        state.phoneAnimPhase = 'idle';
+        state.callsCompleted += 1;
+        state.paused = false;
+
+        if (state.callsCompleted === 4) {
+          showIntercom('SMOKE', 'Dark wisps begin rising from the center word stack...', 5000);
+        } else if (state.callsCompleted === 5) {
+          showIntercom('HALLUCINATION', 'Billowy, brooding smoke words pour upward like a campfire from the stack...', 6000);
+        } else if (state.callsCompleted === 7) {
+          startClimaxCutscene();
+          return;
+        }
+        updateHUD();
+      }
+
+      function startClimaxCutscene() {
+        state.climaxActive = true;
+        const overlay = document.getElementById('climax-overlay');
+        const cText = document.getElementById('climax-text');
+        overlay.classList.add('active');
+        overlay.style.background = 'rgba(255, 255, 255, 0)';
+        cText.textContent = '';
+        cText.style.opacity = 0;
+
+        const st = STAGES[state.stageIdx];
+        for (let i = 0; i < 55; i++) {
+          const w = (i % 2 === 0 ? st.leftWords : st.rightWords)[i % 18];
+          spawnSmokeTotem(w, 'whirlwind');
+        }
+
+        setTimeout(() => {
+          deskLamp.intensity = 9.5;
+          ambientLight.intensity = 3.0;
+          overlay.style.background = 'rgba(255, 255, 255, 0.94)';
+        }, 1400);
+
+        setTimeout(() => {
+          overlay.style.background = 'rgba(5, 6, 10, 0.98)';
+          cText.textContent = "You're choking—you realize you can't talk anymore. Then you start laughing, fall down, and black out.";
+          cText.style.opacity = 1;
+        }, 3600);
+
+        setTimeout(() => {
+          overlay.classList.remove('active');
+          deskLamp.intensity = 2.5;
+          ambientLight.intensity = 0.72;
+          state.climaxActive = false;
+          state.endlessMode = true;
+          state.endlessElapsed = 0;
+          state.healPurchasesEndless = 0;
+          state.health = state.maxHealth;
+          state.leftBoxCount = 0; state.rightBoxCount = 0;
+          state.leftClearingTimer = 0; state.rightClearingTimer = 0;
+          state.pile.forEach(p => scene.remove(p.mesh));
+          state.pile = [];
+          dealWord(); dealWord(); dealWord();
+          showIntercom('ENDLESS MODE — FRENZY', 'All your bonuses remain! Sort until the silence finally arrives.', 6500);
+          updateHUD();
+        }, 7200);
+      }
+
+      // Real 3D Visual Epilogue when Endless Mode finishes!
+      function startEndlessEpilogue() {
+        state.epilogueActive = true;
+        setRadialOpen(false);
+        lowHpVignette.style.opacity = '0';
+
+        // Dissolve remaining tiles upward into silver smoke
+        const st = STAGES[state.stageIdx];
+        state.pile.forEach(p => {
+          spawnSmokeTotem(p.word, 'whirlwind');
+          scene.remove(p.mesh);
+        });
+        state.pile = [];
+        state.leftBoxCount = 0; state.rightBoxCount = 0;
+        updateBoxVisuals();
+
+        // Warm morning sunlight streams through the barred vent, phone dies peacefully
+        const startTime = performance.now();
+        function stepEpilogue(now) {
+          const t = Math.min(1, (now - startTime) / 3400);
+          const ease = 1 - Math.pow(1 - t, 3);
+          sunLight.intensity = ease * 3.2;
+          ambientLight.intensity = THREE.MathUtils.lerp(0.72, 1.85, ease);
+          ambientLight.color.lerpColors(new THREE.Color(0x4a5268), new THREE.Color(0xffe8c2), ease);
+          ventGlowMat.color.lerpColors(new THREE.Color(0x0a0c11), new THREE.Color(0xfff4d6), ease);
+          scene.fog.color.lerpColors(new THREE.Color(st.fogColor), new THREE.Color(0x28231c), ease);
+          scene.background.copy(scene.fog.color);
+          phoneLight.material.emissiveIntensity = 0;
+          phoneHaloMat.opacity = 0;
+          phoneOutlineMat.opacity = 0;
+          phoneHaloLight.intensity = 0;
+
+          if (t < 1 && state.epilogueActive) {
+            requestAnimationFrame(stepEpilogue);
+          } else if (state.epilogueActive) {
+            state.epilogueActive = false;
+            showGameOverCard(true);
+          }
+        }
+        requestAnimationFrame(stepEpilogue);
+      }
+
+      // =========================================================
+      // 9. MAIN MENU & INPUTS
+      // =========================================================
+      const menuModal = document.getElementById('menu-modal');
+      const stageGrid = document.getElementById('stage-grid');
+
+      function openMainMenu() {
+        if (state.phoneAnimPhase !== 'idle' || state.climaxActive || state.epilogueActive) return;
+        state.paused = true;
+        setRadialOpen(false);
+        document.getElementById('gameover-modal').classList.remove('open');
+        stageGrid.innerHTML = '';
+
+        STAGES.forEach((st, idx) => {
+          const rec = savedProgress[idx] || { bestScore: 0, bestWords: 0, bestCombo: 1, cleared: false };
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'stage-opt' + (idx === state.stageIdx ? ' active' : '');
+          btn.innerHTML = `
+            <div>
+              <div style="font-weight:800;font-size:13.5px;color:#fff;">${st.name} ${rec.cleared ? '✅' : ''}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">${st.desc}</div>
+              <div style="font-size:10.5px;color:#a8dadc;margin-top:4px;">Best Score: <strong>${rec.bestScore.toLocaleString()}</strong> • Max Combo: <strong>x${rec.bestCombo}</strong></div>
+            </div>
+            <span style="font-size:11px;font-weight:800;color:var(--gold);">${idx === state.stageIdx ? 'PLAY' : 'START'}</span>
+          `;
+          btn.addEventListener('click', () => {
+            menuModal.classList.remove('open');
+            resetGame(idx);
+          });
+          stageGrid.appendChild(btn);
+        });
+        menuModal.classList.add('open');
+      }
+
+      document.getElementById('menu-btn').addEventListener('click', openMainMenu);
+      document.getElementById('go-menu-btn').addEventListener('click', openMainMenu);
+      document.getElementById('resume-menu-btn').addEventListener('click', () => {
+        menuModal.classList.remove('open');
+        if (state.gameOver) resetGame(state.stageIdx);
+        else state.paused = false;
+      });
+
+      wheelToggleBtn.addEventListener('click', () => {
+        ensureAudio();
+        setRadialOpen(!state.radialOpen);
+      });
+      radialOverlay.addEventListener('click', (e) => {
+        if (e.target === radialOverlay) setRadialOpen(false);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (state.paused || state.climaxActive || state.epilogueActive || state.gameOver || state.phoneAnimPhase !== 'idle') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (!state.radialOpen) setRadialOpen(true);
+          return;
+        }
+        const k = e.key.toLowerCase();
+        if (k === 'a' || e.key === 'ArrowLeft') sortActiveWord('left');
+        else if (k === 'd' || e.key === 'ArrowRight') sortActiveWord('right');
+        else if (k === 'p') triggerPhoneCall();
+        else if (k === 'q' || k === '8') buyHeal(15, 25, 'drink');
+        else if (k === 'e' || k === '9') buyHeal(32, 55, 'eat');
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space' && state.radialOpen) {
+          setRadialOpen(false);
+        }
+      });
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        ensureAudio();
+        if (state.paused || state.climaxActive || state.epilogueActive || state.gameOver || state.radialOpen || state.phoneAnimPhase !== 'idle') return;
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        if (raycaster.intersectObject(phoneHitMesh).length > 0) {
+          triggerPhoneCall();
+          return;
+        }
+        if (raycaster.intersectObject(leftBox.hitMesh).length > 0) sortActiveWord('left');
+        else if (raycaster.intersectObject(rightBox.hitMesh).length > 0) sortActiveWord('right');
+      });
+
+      // =========================================================
+      // 10. GAME OVER & RESTART
+      // =========================================================
+      function triggerGameOver() {
+        state.gameOver = true;
+        setRadialOpen(false);
+        saveStageRecord(state.stageIdx, state.score, state.sortedTotal, state.bestCombo, state.endlessMode);
+
+        if (state.endlessMode) {
+          startEndlessEpilogue();
+        } else {
+          showGameOverCard(false);
+        }
+      }
+
+      function showGameOverCard(isEndlessEnding) {
+        const nextBtn = document.getElementById('next-stage-btn');
+        if (isEndlessEnding) {
+          document.getElementById('go-kicker').textContent = 'STAGE COMPLETE — MORNING SILENCE';
+          document.getElementById('go-kicker').style.color = '#f2cc8f';
+          document.getElementById('go-title').textContent = 'The Words Are Gone';
+          document.getElementById('go-desc').textContent =
+            'Morning light warms the empty table. The wall phone is silent, the smoke has cleared, and your mind is finally your own.';
+          if (state.stageIdx < STAGES.length - 1) {
+            nextBtn.style.display = 'block';
+            nextBtn.textContent = `Advance to ${STAGES[state.stageIdx + 1].name}`;
+          } else {
+            nextBtn.style.display = 'none';
+          }
+        } else {
+          document.getElementById('go-kicker').textContent = 'COLLAPSE';
+          document.getElementById('go-kicker').style.color = '#ff6b6b';
+          document.getElementById('go-title').textContent = 'The Totems Overwhelmed You';
+          document.getElementById('go-desc').textContent = 'Your hands finally stopped moving. Here is how you did:';
+          nextBtn.style.display = 'none';
+        }
+
+        document.getElementById('go-score').textContent = state.score.toLocaleString();
+        document.getElementById('go-total').textContent = state.sortedTotal;
+        document.getElementById('go-combo').textContent = `x${state.bestCombo}`;
+        document.getElementById('go-time').textContent = Math.floor(state.elapsed) + 's';
+        document.getElementById('gameover-modal').classList.add('open');
+        updateHUD();
+      }
+
+      function resetGame(newStageIdx = state.stageIdx) {
+        document.getElementById('gameover-modal').classList.remove('open');
+        state.pile.forEach(p => scene.remove(p.mesh));
+        state.flying.forEach(f => scene.remove(f.mesh));
+        smokeTotems.forEach(s => scene.remove(s));
+        smokeTotems.length = 0;
+
+        state.stageIdx = newStageIdx;
+        state.pile = [];
+        state.flying = [];
+        state.leftBag = [];
+        state.rightBag = [];
+        state.recentWords = [];
+        state.health = 100;
+        state.points = 0;
+        state.score = 0;
+        state.combo = 0;
+        state.bestCombo = 1;
+        state.comboTimer = 0;
+        state.sortedTotal = 0;
+        state.leftSorted = 0;
+        state.rightSorted = 0;
+        state.leftBoxCount = 0;
+        state.rightBoxCount = 0;
+        state.leftClearingTimer = 0;
+        state.rightClearingTimer = 0;
+        state.elapsed = 0;
+        state.endlessElapsed = 0;
+        state.healPurchasesEndless = 0;
+        state.dealTimer = 0;
+        state.autoLeftTimer = 0;
+        state.autoRightTimer = 0;
+        state.bonfireTimer = 0;
+        state.kidnapDialogueShown = false;
+        state.phoneNudgeShown = false;
+        state.firstPhoneRingShown = false;
+        state.wasPhoneReady = false;
+        state.lowHpThoughtShown = false;
+        state.hungerCueActive = false;
+        state.hasHealedOnce = false;
+        state.ghostLeftDone = false;
+        state.ghostRightDone = false;
+        state.ghostPhase = 0;
+        ghostLeftHand.visible = false;
+        ghostRightHand.visible = false;
+        state.callsCompleted = 0;
+        state.unlockedSynergies = {};
+        state.endlessMode = false;
+        state.gameOver = false;
+        state.climaxActive = false;
+        state.epilogueActive = false;
+        state.paused = false;
+        state.phoneAnimPhase = 'idle';
+        state.consumeAnim = null;
+        lowHpVignette.style.opacity = '0';
+        setRadialOpen(false);
+        Object.keys(state.upgrades).forEach(k => state.upgrades[k] = 0);
+
+        sunLight.intensity = 0;
+        ventGlowMat.color.setHex(0x0a0c11);
+        ambientLight.color.setHex(0x4a5268);
+        ambientLight.intensity = 0.72;
+        deskLamp.intensity = 2.5;
+        phoneSpot.intensity = 0;
+        handsetGroup.position.copy(handsetRestPos);
+        handsetGroup.rotation.set(0, 0, 0);
+        if (bottleMesh.parent !== scene) scene.add(bottleMesh);
+        if (granolaMesh.parent !== scene) scene.add(granolaMesh);
+        bottleMesh.position.copy(bottleRestPos);
+        bottleMesh.rotation.set(0, 0, 0);
+        granolaMesh.position.copy(granolaRestPos);
+        granolaMesh.rotation.set(0, 0.42, 0);
+        camera.position.copy(camDefault.pos);
+        camera.lookAt(camDefault.look);
+        applyStageVisuals(newStageIdx);
+        dealWord(); dealWord();
+        updateHUD();
+      }
+
+      document.getElementById('restart-btn').addEventListener('click', () => resetGame(state.stageIdx));
+      document.getElementById('next-stage-btn').addEventListener('click', () => {
+        resetGame(Math.min(STAGES.length - 1, state.stageIdx + 1));
+      });
+
+      // =========================================================
+      // 11. MAIN ANIMATION & SURVIVORS LOOP
+      // =========================================================
+      let lastTime = performance.now();
+      applyStageVisuals(0);
+      dealWord(); dealWord();
+      updateHUD();
+
+      const phoneCamPos = new THREE.Vector3(0, 2.55, 0.45);
+      const phoneCamLook = new THREE.Vector3(0, 2.0, -3.28);
+      const tempLook = new THREE.Vector3();
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const rawDt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // Subtle Moody Lamp Flicker (unless climax/epilogue/phone call)
+        if (!state.climaxActive && !state.epilogueActive && state.phoneAnimPhase === 'idle') {
+          const flicker = Math.sin(now * 0.017) * 0.06 + (Math.random() < 0.012 ? -0.45 : 0);
+          deskLamp.intensity = Math.max(1.7, 2.5 + flicker);
+        }
+
+        // Drift Atmospheric Dust Motes
+        const dArr = dustGeo.attributes.position.array;
+        for (let i = 0; i < dustCount; i++) {
+          dArr[i * 3 + 1] += rawDt * 0.06;
+          dArr[i * 3] += Math.sin(now * 0.0008 + i) * 0.0008;
+          if (dArr[i * 3 + 1] > 4.4) dArr[i * 3 + 1] = 0.2;
+        }
+        dustGeo.attributes.position.needsUpdate = true;
+
+        // Wall Phone Pickup Animation (Right Hand cleanly grips receiver—no clipping!)
+        if (state.phoneAnimPhase === 'lifting') {
+          state.phoneAnimT = Math.min(1, state.phoneAnimT + rawDt / 1.0);
+          const ease = 1 - Math.pow(1 - state.phoneAnimT, 3);
+          deskLamp.intensity = THREE.MathUtils.lerp(2.5, 0.4, ease);
+          phoneSpot.intensity = THREE.MathUtils.lerp(0, 4.8, ease);
+          camera.position.lerpVectors(camDefault.pos, phoneCamPos, ease);
+          tempLook.lerpVectors(camDefault.look, phoneCamLook, ease);
+          camera.lookAt(tempLook);
+
+          // Stage A (0..0.5): Hand reaches to wall handset; Stage B (0.5..1): Hand holds & pulls handset toward ear
+          if (state.phoneAnimT < 0.5) {
+            const p = state.phoneAnimT * 2;
+            rightHand.position.set(
+              THREE.MathUtils.lerp(rightHand.userData.baseX, 0.1, p),
+              THREE.MathUtils.lerp(rightHand.userData.baseY, 2.22, p),
+              THREE.MathUtils.lerp(rightHand.userData.baseZ, -2.8, p)
+            );
+            rightHand.rotation.set(THREE.MathUtils.lerp(0.16, -0.45, p), THREE.MathUtils.lerp(rightHand.userData.baseRotY, 0.05, p), 0);
+          } else {
+            const p = (state.phoneAnimT - 0.5) * 2;
+            const hx = THREE.MathUtils.lerp(0.1, 0.35, p);
+            const hy = THREE.MathUtils.lerp(2.22, 2.15, p);
+            const hz = THREE.MathUtils.lerp(-2.8, -1.6, p);
+            rightHand.position.set(hx, hy, hz);
+            // Handset rests directly in the palm!
+            handsetGroup.position.set(hx - 0.02, hy + 0.12, hz - 0.18);
+            handsetGroup.rotation.set(0.3, 0.25 * p, 0.15 * p);
+          }
+
+          if (state.phoneAnimT >= 1) {
+            state.phoneAnimPhase = 'oncall';
+            openPhoneModalNow();
+          }
+        } else if (state.phoneAnimPhase === 'putting') {
+          state.phoneAnimT = Math.min(1, state.phoneAnimT + rawDt / 0.65);
+          const ease = 1 - Math.pow(1 - state.phoneAnimT, 3);
+          deskLamp.intensity = THREE.MathUtils.lerp(0.4, 2.5, ease);
+          phoneSpot.intensity = THREE.MathUtils.lerp(4.8, 0, ease);
+          camera.position.lerpVectors(phoneCamPos, camDefault.pos, ease);
+          tempLook.lerpVectors(phoneCamLook, camDefault.look, ease);
+          camera.lookAt(tempLook);
+
+          rightHand.position.set(
+            THREE.MathUtils.lerp(0.35, rightHand.userData.baseX, ease),
+            THREE.MathUtils.lerp(2.15, rightHand.userData.baseY, ease),
+            THREE.MathUtils.lerp(-1.6, rightHand.userData.baseZ, ease)
+          );
+          rightHand.rotation.set(THREE.MathUtils.lerp(-0.45, 0.16, ease), THREE.MathUtils.lerp(0.05, rightHand.userData.baseRotY, ease), 0);
+          handsetGroup.position.lerpVectors(new THREE.Vector3(0.33, 2.27, -1.78), handsetRestPos, ease);
+          handsetGroup.rotation.set((1 - ease) * 0.3, (1 - ease) * 0.25, (1 - ease) * 0.15);
+
+          if (state.phoneAnimT >= 1) {
+            finishPhoneHangUp();
+          }
+        }
+
+        // NATURAL THUMB-UP FIRST-PERSON GRIP (+Math.PI/2 Z-rotation: thumb UP, palm facing inward, zero clipping!)
+        if (state.consumeAnim) {
+          state.consumeAnim.t += rawDt / 1.15;
+          const t = state.consumeAnim.t;
+          const isDrink = state.consumeAnim.type === 'drink';
+          const prop = isDrink ? bottleMesh : granolaMesh;
+          const rest = isDrink ? bottleRestPos : granolaRestPos;
+          const socket = leftHand.userData.holdSocket;
+          const grabHandPos = new THREE.Vector3(rest.x - 0.22, rest.y + (isDrink ? 0.28 : 0.18), rest.z + 0.18);
+          const mouthHandPos = new THREE.Vector3(-0.36, 2.38, 3.35);
+          const targetRotZ = Math.PI / 2; // +90° puts Left Hand THUMB UP (+Y) and PALM facing RIGHT (+X)!
+
+          if (t < 0.22) {
+            // Phase 1: Reach hand to left side of prop & rotate thumb UP (+90° Z)
+            const p = t / 0.22;
+            leftHand.position.lerpVectors(
+              new THREE.Vector3(leftHand.userData.baseX, leftHand.userData.baseY, leftHand.userData.baseZ),
+              grabHandPos, p
+            );
+            leftHand.rotation.set(
+              THREE.MathUtils.lerp(0.16, 0.05, p),
+              THREE.MathUtils.lerp(leftHand.userData.baseRotY, -0.18, p),
+              p * targetRotZ
+            );
+          } else if (t < 0.78) {
+            // Phase 2: Lock prop cleanly inside the palm/thumb-up C-grip & lift toward screen!
+            if (prop.parent !== socket) {
+              socket.add(prop);
+              if (isDrink) {
+                // Local -Y becomes World +X (inward into palm); bottle stands upright along World +Y (Local +X)!
+                prop.position.set(-0.24, -0.22, -0.24);
+                prop.rotation.set(0, 0, -Math.PI / 2);
+              } else {
+                // Granola bar held by the green foil wrapper (-X), with the exposed oat bar (+X) pointing UP & tilted toward your mouth!
+                prop.position.set(0.10, -0.15, -0.27);
+                prop.rotation.set(0.12, 0.28, -0.22);
+              }
+            }
+            const p = Math.sin(((t - 0.22) / 0.56) * Math.PI);
+            leftHand.position.lerpVectors(grabHandPos, mouthHandPos, p);
+            leftHand.rotation.set(
+              THREE.MathUtils.lerp(0.05, isDrink ? -0.35 : -0.18, p),
+              THREE.MathUtils.lerp(-0.18, -0.32, p),
+              targetRotZ
+            );
+            // Curl fingers around far side & press thumb across near/top face
+            leftHand.userData.fingers.forEach(f => {
+              f.pivot.rotation.x = THREE.MathUtils.lerp(0.14, isDrink ? -0.45 : -0.22, p);
+              f.tip.rotation.x = THREE.MathUtils.lerp(0, isDrink ? -0.68 : -0.35, p);
+            });
+            leftHand.userData.thumbPivot.rotation.set(
+              THREE.MathUtils.lerp(0, -0.38, p),
+              THREE.MathUtils.lerp(leftHand.userData.baseThumbY, -0.12, p),
+              0
+            );
+          } else if (t < 1.0) {
+            // Phase 3: Set prop back on table & smoothly return hand
+            if (prop.parent !== scene) {
+              scene.add(prop);
+              prop.position.copy(rest);
+              prop.rotation.set(0, isDrink ? 0 : 0.42, 0);
+            }
+            const p = (t - 0.78) / 0.22;
+            leftHand.position.lerpVectors(
+              grabHandPos,
+              new THREE.Vector3(leftHand.userData.baseX, leftHand.userData.baseY, leftHand.userData.baseZ),
+              p
+            );
+            leftHand.rotation.set(
+              THREE.MathUtils.lerp(0.05, 0.16, p),
+              THREE.MathUtils.lerp(-0.18, leftHand.userData.baseRotY, p),
+              (1 - p) * targetRotZ
+            );
+            leftHand.userData.fingers.forEach(f => { f.pivot.rotation.x = 0.14; f.tip.rotation.x = 0; });
+            leftHand.userData.thumbPivot.rotation.set(0, leftHand.userData.baseThumbY, 0);
+          } else {
+            if (prop.parent !== scene) scene.add(prop);
+            prop.position.copy(rest);
+            prop.rotation.set(0, isDrink ? 0 : 0.42, 0);
+            leftHand.position.set(leftHand.userData.baseX, leftHand.userData.baseY, leftHand.userData.baseZ);
+            leftHand.rotation.set(0.16, leftHand.userData.baseRotY, 0);
+            leftHand.userData.fingers.forEach(f => { f.pivot.rotation.x = 0.14; f.tip.rotation.x = 0; });
+            leftHand.userData.thumbPivot.rotation.set(0, leftHand.userData.baseThumbY, 0);
+            state.consumeAnim = null;
+          }
+        }
+
+        // Option B: Ghostly Translucent Onboarding Hands (glides from top tile to matching box until first sort of each side)
+        const topTile = state.pile.length > 0 ? state.pile[state.pile.length - 1] : null;
+        const canShowGhost = !state.paused && !state.gameOver && !state.climaxActive && !state.epilogueActive && state.phoneAnimPhase === 'idle' && !state.radialOpen && topTile;
+        const showGhostLeft = canShowGhost && topTile.type === 'left' && !state.ghostLeftDone;
+        const showGhostRight = canShowGhost && topTile.type === 'right' && !state.ghostRightDone;
+
+        if (showGhostLeft || showGhostRight) {
+          state.ghostPhase = (state.ghostPhase + rawDt / 1.45) % 1.0;
+          const p = state.ghostPhase;
+          // Smooth glide: 0..0.18 fade in at center stack, 0.18..0.78 sweep to target box, 0.78..1.0 fade out
+          const moveT = Math.max(0, Math.min(1, (p - 0.14) / 0.64));
+          const easeMove = moveT * moveT * (3 - 2 * moveT);
+          const fadeIn = Math.min(1, p / 0.18);
+          const fadeOut = p > 0.78 ? Math.max(0, 1 - (p - 0.78) / 0.22) : 1;
+          const alpha = 0.42 * fadeIn * fadeOut;
+          const arcY = Math.sin(easeMove * Math.PI) * 0.48;
+
+          const activeGhost = showGhostLeft ? ghostLeftHand : ghostRightHand;
+          const inactiveGhost = showGhostLeft ? ghostRightHand : ghostLeftHand;
+          const targetBoxX = showGhostLeft ? leftBox.group.position.x : rightBox.group.position.x;
+
+          inactiveGhost.visible = false;
+          activeGhost.visible = true;
+          activeGhost.position.set(
+            THREE.MathUtils.lerp(showGhostLeft ? -0.18 : 0.18, targetBoxX * 0.92, easeMove),
+            0.46 + arcY,
+            THREE.MathUtils.lerp(0.32, 0.05, easeMove)
+          );
+          activeGhost.rotation.set(
+            0.14 - arcY * 0.3,
+            THREE.MathUtils.lerp(showGhostLeft ? -0.18 : 0.18, showGhostLeft ? 0.28 : -0.28, easeMove),
+            showGhostLeft ? easeMove * 0.18 : -easeMove * 0.18
+          );
+          activeGhost.userData.ghostMat.opacity = alpha;
+          activeGhost.userData.ghostSleeveMat.opacity = alpha * 0.52;
+
+          // Gently pulse the target box rim in sync with the ghostly hand
+          const targetBox = showGhostLeft ? leftBox : rightBox;
+          if (easeMove > 0.35) {
+            targetBox.rimMat.emissiveIntensity = Math.max(targetBox.rimMat.emissiveIntensity, 0.45 + easeMove * 0.75);
+          }
+        } else {
+          ghostLeftHand.visible = false;
+          ghostRightHand.visible = false;
+        }
+
+        const timeScale = state.radialOpen ? 0.14 : 1.0;
+        const dt = rawDt * timeScale;
+
+        if (!state.paused && !state.gameOver && state.phoneAnimPhase === 'idle') {
+          if (!state.climaxActive && !state.epilogueActive) {
+            state.elapsed += dt;
+            if (state.endlessMode) state.endlessElapsed += dt;
+            if (state.sortCooldown > 0) state.sortCooldown -= rawDt;
+
+            // Manual Combo Lapse Timer
+            if (state.combo > 0) {
+              state.comboTimer -= dt;
+              if (state.comboTimer <= 0) {
+                state.combo = 0;
+                state.comboTimer = 0;
+                updateHUD();
+              } else if (state.combo >= 2) {
+                comboBarFill.style.width = Math.max(0, (state.comboTimer / state.comboMaxTime) * 100) + '%';
+              }
+            }
+
+            // Brooding Campfire / Bonfire Word-Smoke from Center Stack (grows across Calls 4 -> 7 & Endless!)
+            if (state.callsCompleted >= 4 || state.endlessMode) {
+              const rate = state.endlessMode ? 0.22 : (state.callsCompleted === 4 ? 1.4 : (state.callsCompleted === 5 ? 0.72 : 0.36));
+              state.bonfireTimer += dt;
+              if (state.bonfireTimer >= rate) {
+                state.bonfireTimer = 0;
+                const st = STAGES[state.stageIdx];
+                const pool = Math.random() < 0.5 ? st.leftWords : st.rightWords;
+                spawnSmokeTotem(pool[Math.floor(Math.random() * pool.length)], 'campfire');
+              }
+            }
+
+            // Worker Box Clearing Timers
+            let clearedAny = false;
+            if (state.leftClearingTimer > 0) {
+              state.leftClearingTimer = Math.max(0, state.leftClearingTimer - dt);
+              if (state.leftClearingTimer === 0) {
+                state.leftBoxCount = 0;
+                sfxBoxCleared();
+                spawnFloatText('LEFT BOX CLEARED', '#52b788', 0.32, 0.46);
+                clearedAny = true;
+              }
+            }
+            if (state.rightClearingTimer > 0) {
+              state.rightClearingTimer = Math.max(0, state.rightClearingTimer - dt);
+              if (state.rightClearingTimer === 0) {
+                state.rightBoxCount = 0;
+                sfxBoxCleared();
+                spawnFloatText('RIGHT BOX CLEARED', '#52b788', 0.68, 0.46);
+                clearedAny = true;
+              }
+            }
+            if (clearedAny || state.leftClearingTimer > 0 || state.rightClearingTimer > 0) {
+              updateBoxVisuals();
+            }
+
+            // Balanced Health Drain (less eat-spam in story; escalating climax in Endless)
+            const baseDrain = state.endlessMode
+              ? (1.85 + state.endlessElapsed * 0.085 + (state.endlessElapsed > 35 ? Math.pow((state.endlessElapsed - 35) / 14, 2) * 2.2 : 0))
+              : (0.48 + state.elapsed * 0.005);
+            const pilePenalty = state.pile.length >= 10 ? (state.pile.length - 9) * 0.48 : 0;
+            state.health = Math.max(0, state.health - (baseDrain + pilePenalty) * dt);
+
+            if (state.health <= 0) {
+              triggerGameOver();
+            }
+
+            // Human-playable deal speeds
+            const timeFactor = state.endlessMode
+              ? Math.max(0.34, 0.85 - (state.endlessElapsed * 0.006))
+              : Math.max(0.68, 2.35 - state.elapsed * 0.004);
+            const dealInterval = Math.max(0.28, timeFactor * Math.pow(0.88, state.upgrades.fasterDeal));
+            state.dealTimer += dt;
+            if (state.dealTimer >= dealInterval) {
+              state.dealTimer = 0;
+              dealWord();
+            }
+
+            // Split Auto-Sort: ALWAYS pulls from the BOTTOM of the stack so it never snatches the top word you're sorting!
+            if (state.upgrades.autoLeft > 0 && state.pile.length > 0 && state.leftClearingTimer === 0) {
+              const interval = Math.max(0.42, 3.0 - state.upgrades.autoLeft * 0.42);
+              state.autoLeftTimer += dt;
+              if (state.autoLeftTimer >= interval) {
+                const bottomIdx = state.pile.findIndex(p => p.type === 'left');
+                if (bottomIdx !== -1 && (state.pile.length > 1 ? bottomIdx < state.pile.length - 1 : true)) {
+                  state.autoLeftTimer = 0;
+                  sortActiveWord('left', true, bottomIdx);
+                }
+              }
+            }
+            if (state.upgrades.autoRight > 0 && state.pile.length > 0 && state.rightClearingTimer === 0) {
+              const interval = Math.max(0.42, 3.0 - state.upgrades.autoRight * 0.42);
+              state.autoRightTimer += dt;
+              if (state.autoRightTimer >= interval) {
+                const bottomIdx = state.pile.findIndex(p => p.type === 'right');
+                if (bottomIdx !== -1 && (state.pile.length > 1 ? bottomIdx < state.pile.length - 1 : true)) {
+                  state.autoRightTimer = 0;
+                  sortActiveWord('right', true, bottomIdx);
+                }
+              }
+            }
+
+            healthFillEl.style.width = Math.max(0, (state.health / state.maxHealth) * 100) + '%';
+            healthNumEl.textContent = Math.ceil(state.health);
+
+            if (state.health < 45) {
+              const severity = Math.min(1, (45 - state.health) / 45);
+              const innerClear = Math.max(4, 56 - severity * 52);
+              const edgeAlpha = (0.45 + severity * 0.53).toFixed(3);
+              lowHpVignette.style.background = `radial-gradient(circle, rgba(0,0,0,${(severity * 0.45).toFixed(3)}) ${innerClear.toFixed(1)}%, rgba(0,0,0,${edgeAlpha}) 100%)`;
+              lowHpVignette.style.opacity = Math.min(1, 0.25 + severity * 0.75).toFixed(3);
+
+              if (state.health < 40 && !state.lowHpThoughtShown) {
+                state.lowHpThoughtShown = true;
+                showIntercom('INNER THOUGHT', "I'm hungry...", 5500);
+                if (!state.hasHealedOnce) {
+                  state.hungerCueActive = true;
+                  updateHUD();
+                }
+              }
+            } else {
+              lowHpVignette.style.opacity = '0';
+              if (state.health >= 55) state.lowHpThoughtShown = false;
+            }
+          }
+        }
+
+        const lowHpSlowFactor = state.health < 45 ? Math.max(0.42, 1 - ((45 - state.health) / 45) * 0.58) : 1.0;
+
+        if (state.phoneAnimPhase === 'idle') {
+          [leftHand, rightHand].forEach(h => {
+            if (h === leftHand && state.consumeAnim) return;
+            if (h.userData.anim > 0) {
+              h.userData.anim = Math.max(0, h.userData.anim - rawDt * 5.2 * lowHpSlowFactor);
+              const t = Math.sin(h.userData.anim * Math.PI);
+              h.position.x = THREE.MathUtils.lerp(h.userData.baseX, h.userData.targetX, t);
+              h.position.z = THREE.MathUtils.lerp(h.userData.baseZ, h.userData.targetZ, t);
+              h.position.y = h.userData.baseY + t * 0.22;
+              h.rotation.y = THREE.MathUtils.lerp(h.userData.baseRotY, 0, t * 0.65);
+            } else {
+              h.position.y = h.userData.baseY + Math.sin(now * 0.003) * 0.015;
+            }
+          });
+        }
+
+        for (let i = state.flying.length - 1; i >= 0; i--) {
+          const f = state.flying[i];
+          f.progress += rawDt * 4.2 * lowHpSlowFactor;
+          if (f.progress >= 1) {
+            scene.remove(f.mesh);
+            state.flying.splice(i, 1);
+          } else {
+            const p = f.progress;
+            f.mesh.position.x = THREE.MathUtils.lerp(f.startX, f.targetX, p);
+            f.mesh.position.z = THREE.MathUtils.lerp(f.startZ, f.targetZ, p);
+            f.mesh.position.y = THREE.MathUtils.lerp(f.startY, 0.35, p) + Math.sin(p * Math.PI) * 1.15;
+            f.mesh.rotation.z = p * (f.targetX < 0 ? 0.6 : -0.6);
+          }
+        }
+
+        leftBox.rimMat.emissiveIntensity = THREE.MathUtils.lerp(leftBox.rimMat.emissiveIntensity, state.leftClearingTimer > 0 ? 0.9 : 0.22, rawDt * 6);
+        rightBox.rimMat.emissiveIntensity = THREE.MathUtils.lerp(rightBox.rimMat.emissiveIntensity, state.rightClearingTimer > 0 ? 0.9 : 0.22, rawDt * 6);
+
+        if (state.phoneAnimPhase === 'idle' && !state.paused && !state.epilogueActive) {
+          const nextCost = state.callsCompleted < CALL_COSTS.length ? CALL_COSTS[state.callsCompleted] : Infinity;
+          if (state.points >= nextCost && !state.endlessMode) {
+            const ringPulse = 0.5 + 0.5 * Math.sin(now * 0.014);
+            phoneLight.material.emissiveIntensity = 0.8 + ringPulse * 1.1;
+            phoneHaloMat.opacity = 0.42 + ringPulse * 0.52;
+            const haloScale = 0.96 + ringPulse * 0.14;
+            phoneHaloPlane.scale.set(haloScale, haloScale, 1);
+            phoneOutlineMat.opacity = 0.55 + ringPulse * 0.45;
+            phoneHaloLight.intensity = 1.6 + ringPulse * 2.2;
+            handsetGroup.position.y = handsetRestPos.y + Math.abs(Math.sin(now * 0.032)) * 0.035;
+            handsetGroup.rotation.z = Math.sin(now * 0.045) * 0.06;
+          } else {
+            phoneLight.material.emissiveIntensity = 0.1;
+            phoneHaloMat.opacity = THREE.MathUtils.lerp(phoneHaloMat.opacity, 0, rawDt * 8);
+            phoneOutlineMat.opacity = THREE.MathUtils.lerp(phoneOutlineMat.opacity, 0, rawDt * 8);
+            phoneHaloLight.intensity = THREE.MathUtils.lerp(phoneHaloLight.intensity, 0, rawDt * 8);
+            handsetGroup.position.copy(handsetRestPos);
+            handsetGroup.rotation.set(0, 0, 0);
+          }
+        }
+
+        // Brooding Bonfire & Whirlwind Smoke Totems
+        for (let i = smokeTotems.length - 1; i >= 0; i--) {
+          const s = smokeTotems[i];
+          s.userData.life += rawDt;
+          if (s.userData.life >= s.userData.maxLife) {
+            scene.remove(s);
+            smokeTotems.splice(i, 1);
+            continue;
+          }
+          if (s.userData.mode === 'whirlwind') {
+            s.userData.angle += rawDt * (state.climaxActive ? 5.2 : 1.8);
+            s.position.x = Math.cos(s.userData.angle) * s.userData.radius;
+            s.position.z = Math.sin(s.userData.angle) * s.userData.radius - 0.3;
+            s.position.y += s.userData.vy * rawDt * (state.climaxActive ? 2.4 : 0.9);
+          } else {
+            // Campfire / Bonfire plume billowing upward from center word stack
+            s.position.y += s.userData.vy * rawDt;
+            s.position.x += (s.userData.vx + Math.sin(now * 0.002 + i) * 0.14) * rawDt;
+            const grow = 1 + (s.userData.life / s.userData.maxLife) * 0.65;
+            s.scale.set(1.7 * grow, 0.72 * grow, 1);
+          }
+          s.material.opacity = Math.max(0, 0.82 * (1 - s.userData.life / s.userData.maxLife));
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener('resize', () => {
+        fitCamera();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>
