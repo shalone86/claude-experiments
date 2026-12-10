@@ -5,7 +5,7 @@ A single-file Three.js 3D psychological thriller word-sorting game across four g
 ## Status and next steps
 
 - **Status:** Live at https://shalonely.com/totem/ (Cloudflare Worker `grammar-totem` on `shalonely.com/totem*`).
-- **Last worked on:** 2026-12-10. Tuned dual-mode **Auto-Flow (Arcade)** + **Story Mode** (room shifts every 70 words, +5 HP on every 5x combo streak, +35 HP on room shifts, 4.2s combo window, room-tiered passive drain), vendored `three.min.js` same-origin with `DOMContentLoaded` + WebGL fallback, and kept Keyboard/Controller options, phone-below banner placement, `SCRIPTS.md`, and Deco Altar (Bone & Crimson) branding.
+- **Last worked on:** 2026-12-10. Tuned dual-mode **Auto-Flow (Arcade)** + **Story Mode** (room shifts every 50 words, +5 HP on every 5x combo streak, +35 HP on room shifts, 4.2s combo window, room-tiered passive drain), vendored `three.min.js` same-origin with `DOMContentLoaded` + WebGL fallback, and kept Keyboard/Controller options, phone-below banner placement, `SCRIPTS.md`, and Deco Altar (Bone & Crimson) branding.
 - **Next steps:**
   1. Record/add voiceover tracks (using [SCRIPTS.md](SCRIPTS.md)) and background music.
   2. Play-test all four grammar rooms on desktop, controller, and mobile.
@@ -17,7 +17,7 @@ Live at **https://shalonely.com/totem/** (served via its own Cloudflare Worker `
 
 ## Game Modes (Arcade Auto-Flow & Story Mode)
 
-- **Arcade Auto-Flow (No Menu Required):** Just start sorting. Every **70 words sorted**, the room transitions automatically (`Nouns & Verbs` → `Adjectives & Adverbs` → `Pronouns & Prepositions` → `Subjects & Predicates`, then looping) with `+35 HP`, a 2s breather, faster deals, and higher score multipliers (`1× → 1.25× → 1.5× → 2× → 2.5×+`). Every **5x combo streak** heals `+5 HP`, while passive drain and wrong-sort penalties escalate across shifts (`-6 → -8 → -10 → -12 → -14 HP`).
+- **Arcade Auto-Flow (No Menu Required):** Just start sorting. Every **50 words sorted**, the room transitions automatically (`Nouns & Verbs` → `Adjectives & Adverbs` → `Pronouns & Prepositions` → `Subjects & Predicates`, then looping) with `+35 HP`, a 2s breather, faster deals, and higher score multipliers (`1× → 1.25× → 1.5× → 2× → 2.5×+`). Every **5x combo streak** heals `+5 HP`, while passive drain and wrong-sort penalties escalate across shifts (`-6 → -8 → -10 → -12 → -14 HP`).
 - **Story / Incremental Mode:** Answering **Call 1** does not interrupt Auto-Flow, while answering **Call 2** locks you into that room's 7-call story arc and radial upgrade tree until the climax and Morning Silence epilogue.
 
 ## Controls
