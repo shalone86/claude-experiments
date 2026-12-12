@@ -1,0 +1,289 @@
+# The Christmas lesson in three.js: the same lesson.yml format as ../lesson.yml (Advent), on a new set and props from
+# kit.js. The first lines, the quotes and the Holy Eve words come from his draft
+# (Angelio workshop/courses/celebrate/02-what-is-christmas/lesson.yml); its Epiphany and Theophany point is left out
+# here, because January 6 gets two lessons of its own.
+# SAMPLE: the build, tap and teach wording is a placeholder (Claude's), the voice is a computer voice until Shalone
+# records his own, the people are grey stand-ins for his <body>-poses.vox files (baby Jesus too), and the picture is a
+# "your picture" card.
+title: What Is Christmas?
+slug: what-is-christmas
+kicker: A Catechism lesson for Christmas
+sample: true
+voice:
+  tts: kokoro
+  speaker: am_michael
+  say_as: { magi: ˈmeɪdʒaɪ }           # MAY-jye
+
+images:
+  holy-eve: { file: images/holy-eve.jpg, credit: Your picture }
+
+stage:
+  set: bethlehem-cave
+  cast:                                # people are always his: <body>-poses.vox, one frame per pose
+    mary:     { body: mary, mark: mary, pose: kneel, standin: true }
+    joseph:   { body: joseph, mark: joseph, pose: hold, standin: true }
+    shepherd: { body: shepherd, mark: shepherd, standin: true }
+    angel:    { body: angel, mark: angel, pose: reach, hidden: true, standin: true }
+    wiseman:  { body: wise-man, mark: wiseman, pose: hold, hidden: true, standin: true }
+    kid: { body: child, mark: kid, standin: true }
+    s1:  { body: child-girl, mark: class-a, pose: sit, hidden: true, standin: true }
+    s2:  { body: child, mark: class-b, pose: sit, hidden: true, standin: true }
+  props:                               # made in code (kit.js); his .vox of the same name would win
+    manger: { kit: manger, mark: manger }              # baby Jesus inside is a grey stand-in: his to draw
+    gifts:  { kit: nativity-gifts, mark: gifts, start: empty }
+    star:   { kit: bethlehem-star, mark: star, start: empty }
+    glory:  { kit: angel-glory, mark: glory, hidden: true }
+    fire:   { kit: campfire, mark: fire }
+    flock:  { kit: flock, mark: flock }
+    ox:     { kit: ox, mark: ox }
+    donkey: { kit: donkey, mark: donkey }
+    table:  { kit: holy-eve-table, mark: table, hidden: true }
+    board:  { kit: chalkboard, mark: board, title: Christmas, hidden: true }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Born in a stable (his draft)
+  - id: lead
+    say: The Catechism tells us where the King of the world was born.
+    cues:
+      - { at: 0, camera: cave, card: none }
+
+  - id: quote
+    say: Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.
+    quote: { cite: Catechism 525, highlight: a humble stable }
+    cues:
+      - { at: 0, camera: manger, card: quote }
+      - { at: Simple shepherds, camera: field }
+      - { at: end, card: none }
+
+  - id: explain
+    say: >-
+      God's Son could have been born in a palace. Instead he was born where animals lived, and the first visitors were
+      shepherds from the fields. That shows us God loves the little and the poor, and he came for everyone.
+    cues:
+      - { at: 0, camera: cave }
+      - { at: where animals lived, camera: animals }
+      - { at: shepherds from the fields, camera: angel, show: [angel, glory], light: sky.glory }
+      - { at: That shows us, camera: wide, shepherd: { walk: shepherd-visit } }
+      - { at: came for everyone, shepherd: kneel }
+
+  # quiz (his question): pick a card
+  - id: shepherds
+    say: So, who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?
+    ask:
+      choose: [Shepherds, Kings and queens, Soldiers]
+      answer: 1
+      recap: { say: "Who were the first to see baby Jesus?" }
+    cues:
+      - { at: 0, camera: manger }
+
+  # 2. Everyone brings a gift (his draft)
+  - id: gifts-lead
+    say: A Byzantine catechism tells us how all of creation welcomed baby Jesus.
+    cues:
+      - { at: 0, camera: wide, show: wiseman, wiseman: { walk: wiseman-visit } }
+      - { at: end, wiseman: kneel }
+
+  - id: gifts-quote
+    say: angels — their song; the heavens — a star; the magi — gold, frankincense, and myrrh; the shepherds — their wonder
+    quote: { cite: Christ – Our Pascha 195, highlight: their wonder }
+    cues:
+      - { at: 0, camera: gifts, card: quote }
+      - { at: end, card: none }
+
+  # build: bring each gift to the manger. A wrong one wiggles and says why.
+  - id: build
+    say: Everyone gave baby Jesus what they had. Let's bring their gifts! Put each one by the manger.
+    ask:
+      build:
+        - { slot: gifts.song, takes: song, label: The angels, wrong: The angels sang a song! }
+        - { slot: star.star, takes: star, label: The sky, wrong: The sky gave a star! }
+        - { slot: gifts.treasure, takes: treasure, label: The wise men, wrong: The wise men brought treasure! }
+        - { slot: gifts.wonder, takes: wonder, label: The shepherds, wrong: The shepherds gave their wonder! }
+      tray:
+        song: { text: A song, icon: note }
+        star: { text: A star, icon: star }
+        treasure: { text: Treasure, icon: chest }
+        wonder: { text: Wonder, icon: heart }
+      recap:                           # his fill-in question, with his two wrong answers
+        say: What did the angels bring baby Jesus? A song, gold, or a star?
+        choose: [{ text: A song, icon: note, say: a song }, { text: Gold, icon: chest }, { text: A star, icon: star, say: a star }]
+        answer: 1
+    cues:
+      - { at: 0, camera: gifts }
+
+  - id: gifts-done
+    say: >-
+      The angels sang, the sky gave a star, the wise men brought treasure, and the shepherds gave their wonder. That's
+      what a nativity scene shows. What can you give Jesus this Christmas?
+    cues:
+      - { at: 0, camera: manger-close }
+      - { at: That's what, camera: cave }
+      - { at: What can you give, camera: wide, kid: { walk: kid-watch } }
+
+  # 3. Holy Eve (his draft)
+  - id: holy-eve-lead
+    say: In Byzantine families, Christmas Eve is a very special night. Their catechism explains.
+    cues:
+      - { at: 0, camera: table, show: table, hide: [angel, glory], unlight: sky.glory, kid: { walk: table-side } }
+
+  - id: home
+    say: Every home becomes a Bethlehem of the family
+    quote: { cite: Christ – Our Pascha 196, highlight: a Bethlehem of the family }
+    cues:
+      - { at: 0, camera: table, card: quote }
+      - { at: end, card: none }
+
+  - id: holy-eve
+    say: >-
+      On Holy Eve, the table becomes Bethlehem: straw goes under the tablecloth like the manger, a candle shines like
+      the star, and the family shares a meatless supper. Then everyone goes to church to celebrate Jesus' birth!
+    cues:
+      - { at: 0, camera: table-close }
+      - { at: straw goes under, camera: table-straw }
+      - { at: a candle shines, camera: table-close }
+      - { at: the family shares, card: { image: holy-eve, caption: Holy Supper } }
+      - { at: Then everyone goes, camera: wide }
+
+  # tap: touch the thing in the scene
+  - id: light-candle
+    say: Let's light the Holy Eve candle, like the star. Tap it!
+    ask:
+      tap: table.candle
+      q: Light the Holy Eve candle.
+      hint: 4
+      auto: 1.6
+      hold: 3.2
+      then: { light: table.candle }
+      recap:                           # his true-or-false question
+        say: True or false? On Holy Eve, Byzantine families put straw under the tablecloth, like the manger.
+        q: "True or false? On Holy Eve, straw goes under the tablecloth."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: table-close, kid: reach, card: none }
+
+  - id: lit
+    say: It's shining, just like the star over Bethlehem!
+    cues:
+      - { at: 0, camera: eve-star, light: star.shine, kid: stand }
+
+  # teach: the child is the teacher; the right sentence is chalked on the class board
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know what Christmas is. Which sentence goes on the board? God's Son
+      was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?
+    ask:
+      choose:
+        - { text: "At Christmas, God's Son was born as a baby for us.", say: "God's Son was born" }
+        - { text: "At Christmas, Jesus comes back at the end of time.", say: Jesus comes back }
+        - { text: Christmas is only about getting presents., say: only about presents }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: "What is Christmas?" }
+    cues:
+      - { at: 0, camera: class, show: [board, s1, s2], kid: { walk: board-side, speed: 1.1 } }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Merry Christmas! And as Byzantine Christians say, Christ is born! Glorify him!
+    cues:
+      - { at: 0, camera: end, kid: wave }
+
+# Where each thing the lesson teaches comes from (the Sources page for parents). Every `text` is the source's exact
+# words; `note:` lines are ours. check_sources.py checks each quote against the real text.
+sources:
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }
+  - { id: luke, label: The Bible, url: "https://bible.usccb.org/bible/luke/2" }
+  - { id: matthew, label: The Bible, url: "https://bible.usccb.org/bible/matthew/2" }
+  - { id: archpitt, label: "Byzantine Catholic Archeparchy of Pittsburgh: The Traditional Byzantine Celebration of the Feast of the Nativity", url: "https://archpitt.org/?p=7357" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt      # made on the Mac: pdftotext -layout <the PDF> sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Jesus was born in a humble stable, and simple shepherds were the first to see him.
+    in: [lead, quote, explain, shepherds]
+    quotes:
+      - { from: ccc, cite: CCC 525, text: "Jesus was born in a humble stable, into a poor family." }
+      - { from: ccc, cite: CCC 525, text: "Simple shepherds were the first witnesses to this event." }
+      - { from: luke, cite: Luke 2:7, text: "She wrapped him in swaddling clothes and laid him in a manger, because there was no room for them in the inn." }
+      - { from: luke, cite: Luke 2:16, text: "So they went in haste and found Mary and Joseph, and the infant lying in the manger." }
+
+  - says: He was born where animals lived, and the shepherds came from the fields.
+    in: [explain]
+    quotes:
+      - { from: luke, cite: Luke 2:8, text: "Now there were shepherds in that region living in the fields and keeping the night watch over their flock." }
+    note: >-
+      Luke names the manger, an animals' feeding trough. The ox and the donkey come from tradition (Isaiah 1:3), as in
+      every nativity scene and icon. The Byzantine icon shows a cave; Western crèches show a stable.
+
+  - says: God loves the little and the poor, and Jesus came for everyone.
+    in: [explain]
+    quotes:
+      - { from: ccc, cite: CCC 525, text: "In this poverty heaven's glory was made manifest." }
+      - { from: ccc, cite: CCC 544, text: "The kingdom belongs to the poor and lowly, which means those who have accepted it with humble hearts." }
+      - { from: luke, cite: Luke 2:10, text: "The angel said to them, “Do not be afraid; for behold, I proclaim to you good news of great joy that will be for all the people." }
+
+  - says: An angel told the shepherds the good news, and the angels praised God.
+    in: [explain, build, gifts-done]
+    quotes:
+      - { from: luke, cite: Luke 2:13, text: "And suddenly there was a multitude of the heavenly host with the angel, praising God and saying:" }
+      - { from: luke, cite: Luke 2:14, text: "Glory to God in the highest and on earth peace to those on whom his favor rests." }
+    note: >-
+      Luke says the angels were "praising God and saying"; Christmas hymns and icons show them singing.
+
+  - says: "All of creation brought baby Jesus a gift: the angels their song, the sky a star, the wise men treasure, the shepherds their wonder."
+    in: [gifts-lead, gifts-quote, build, gifts-done]
+    quotes:
+      - { from: cop, cite: Christ Our Pascha 195, text: "angels—their song; the heavens—a star; the magi—gold, frankincense, and myrrh; the shepherds—their wonder" }
+      - { from: matthew, cite: Matthew 2:9, text: "And behold, the star that they had seen at its rising preceded them, until it came and stopped over the place where the child was." }
+      - { from: matthew, cite: Matthew 2:11, text: "Then they opened their treasures and offered him gifts of gold, frankincense, and myrrh." }
+      - { from: luke, cite: Luke 2:20, text: "Then the shepherds returned, glorifying and praising God for all they had heard and seen, just as it had been told to them." }
+      - { from: ccc, cite: CCC 563, text: "No one, whether shepherd or wise man, can approach God here below except by kneeling before the manger at Bethlehem and adoring him hidden in the weakness of a new-born child." }
+    note: >-
+      The same gifts are sung in a Byzantine Christmas Vespers hymn ("What shall we offer you, O Christ?"). The wise
+      men's own feast, Epiphany, and Theophany each have a lesson of their own.
+
+  - says: "On Holy Eve, Byzantine families make the table like Bethlehem: straw under the tablecloth, a candle like the star, a meatless supper, then church."
+    in: [holy-eve-lead, home, holy-eve, light-candle, lit]
+    quotes:
+      - { from: cop, cite: Christ Our Pascha 196, text: "Every home becomes a Bethlehem of the family" }
+      - { from: archpitt, cite: "Feast of the Nativity", text: "The dining table is lightly strewn with hay or straw and then covered with a white linen." }
+      - { from: archpitt, cite: "Feast of the Nativity", text: "Before the supper begins, the father lights the candle, symbolizing the appearance of the star." }
+      - { from: archpitt, cite: "Feast of the Nativity", text: "meat or meat products are never served at the Holy Supper." }
+      - { from: archpitt, cite: "Feast of the Nativity", text: "just before midnight, all generally go to church to meet Emmanuel." }
+    note: >-
+      Holy Eve is a family custom of the Byzantine Churches, not a teaching of the Catechism; the details come from
+      the Pittsburgh archeparchy's page.
+
+  - says: At Christmas, God's Son was born as a baby for us.
+    in: [teach]
+    quotes:
+      - { from: luke, cite: Luke 2:11, text: "For today in the city of David a savior has been born for you who is Messiah and Lord." }
+      - { from: ccc, cite: CCC 525, text: "Jesus was born in a humble stable, into a poor family." }
+    note: >-
+      Jesus coming back at the end of time is his second coming, which Advent gets us ready for.
+
+  - says: "Byzantine Christians greet each other at Christmas with: Christ is born! Glorify him!"
+    in: [goodbye]
+    quotes:
+      - { from: archpitt, cite: "Feast of the Nativity", text: "We can also trace the origin of our traditional Christmas greeting: Christ is born! Glorify Him!" }

@@ -55,6 +55,7 @@ voxel marks the hand), 10 point (new, proposed for hosts). Cues name the pose (`
 | `core.js` | Timeline + scene. Everything on screen is a pure function of time t. No DOM: runs in node too |
 | `player.js` | Captions, cards, questions, recap, sound, the clock (stops at a question), Save MP4 (WebCodecs + mp4-muxer 5.2.2) |
 | `page.html` + `build.py` | Assemble one `index.html` (three.js r128 from cdnjs) |
+| `christmas/` | The second lesson, "What Is Christmas?": its own lesson.yml, a kit.js with the Bethlehem cave and its props, and a build.py that patches a few format gaps into its page only (see its README) |
 | `test/` | Headless checks: `render.cjs` saves frames, `player-test.cjs` plays along (wrong answers too) then watches straight through, `sheet.cjs` tiles frames, `tune.cjs` tries camera spots |
 
 ## Run it
