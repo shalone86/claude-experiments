@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cycle Chart</title>
+<meta name="description" content="A simple daily chart for Creighton-style cycle tracking. Stays on your phone; send a picture of the chart to your doctor or coach.">
+<meta name="theme-color" content="#0e6b6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cycle Chart">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f3ec,#141a1a);--card:light-dark(#fff,#1f2727);--ink:light-dark(#1c2222,#eef2f1);
+  --soft:light-dark(#5d6666,#a4b0ae);--line:light-dark(#d9d4c8,#334040);
+  --teal:#0e6b6b;--teal2:light-dark(#e1efee,#1d3534);
+  --red:#d7312e;--green:#1f8a4c;--lgreen:#a6d8a8;--yellow:#f4cd2a;--white:#fff;}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+header{background:var(--teal);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px}
+header .row{display:flex;align-items:center;gap:8px;max-width:720px;margin:auto}
+header h1{font-size:15px;font-weight:600;margin:0;opacity:.85;flex:1}
+main{max-width:720px;margin:auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+nav.tabs{position:fixed;inset:auto 0 0 0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{flex:1;border:0;background:none;padding:10px 4px 12px;font-size:14px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
+nav.tabs button[aria-current=true]{color:var(--teal);font-weight:700}
+nav.tabs svg{width:24px;height:24px}
+@media (prefers-color-scheme:dark){nav.tabs button[aria-current=true]{color:#6fd0cb}}
+.view[hidden]{display:none}
+
+/* day header */
+.daynav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.daynav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.daynav button:disabled{opacity:.3}
+.daynav .t{flex:1;text-align:center}
+.daynav .t b{display:block;font-size:24px;line-height:1.1}
+.daynav .t span{color:var(--soft);font-size:14px}
+.ask{font-size:20px;font-weight:700;margin:6px 0 12px}
+.big{display:grid;gap:12px}
+.big button{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;min-height:76px;font-size:20px;font-weight:600}
+.big button small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.big button.primary{border-color:var(--teal);background:var(--teal2)}
+.big button:active,.grid button:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px;min-height:72px;text-align:left;font-size:15px;color:var(--soft)}
+.grid button b{display:block;font-size:22px;color:var(--ink)}
+.grid button[aria-pressed=true]{border-color:var(--teal);background:var(--teal2)}
+.grid .wide{grid-column:1/-1}
+.stepbar{display:flex;gap:10px;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:14px 18px;min-height:52px;font-weight:700;font-size:17px;background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.grow{flex:1}
+.hint{color:var(--soft);font-size:14px;margin:12px 0 0}
+.warn{background:light-dark(#fff6d6,#3a3418);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:15px}
+.warn button{margin-left:auto;padding:10px 14px;min-height:44px}
+
+/* stamp */
+.stamp{width:44px;height:44px;border-radius:6px;flex:none;display:grid;place-items:center;position:relative;border:1px solid #0002}
+.stamp svg{width:70%;height:86%}
+.stamp .lab{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:20px;color:#3b2a8f;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.s-red{background:var(--red)}.s-green{background:var(--green)}.s-white{background:#fff}.s-gbaby{background:var(--lgreen)}.s-ybaby{background:var(--yellow)}
+.s-none{background:transparent;border:1px dashed var(--line)}
+
+.done{background:var(--card);border-radius:20px;padding:18px;display:flex;gap:16px;align-items:center;border:1px solid var(--line)}
+.done .stamp{width:84px;height:104px;border-radius:10px}
+.done .stamp .lab{font-size:36px}
+.done .code{font-size:30px;font-weight:800;line-height:1.1}
+.done .what{color:var(--soft);font-size:15px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:48px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+details.more{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+details.more summary{padding:12px 0;color:var(--soft);font-size:15px;cursor:pointer}
+.field{display:block;margin:10px 0}
+.field span{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+textarea,input[type=text]{width:100%;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;min-height:44px;display:flex;align-items:center;gap:8px;font-size:14px}
+.seg button .stamp{width:24px;height:28px}
+.seg button[aria-pressed=true]{border:2px solid var(--teal);background:var(--teal2)}
+.danger{color:var(--red);background:none;border:0;padding:12px 0;min-height:44px;font-weight:600}
+
+/* chart */
+.cyc{margin-bottom:18px}
+.cyc h3{font-size:15px;margin:0 0 6px;font-weight:700}
+.cyc h3 span{color:var(--soft);font-weight:400}
+.strip{display:flex;gap:3px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.cell{flex:none;width:52px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;line-height:1.15;text-align:center}
+.cell .n{color:var(--soft);font-size:10px}
+.cell .stamp{width:42px;height:46px}
+.cell .stamp .lab{font-size:19px}
+.cell .c{font-weight:700;font-size:11px;min-height:2.3em;word-break:break-word}
+.cell .i{color:var(--teal);font-weight:800}
+.cell.today{border:2px solid var(--teal)}
+.empty{text-align:center;color:var(--soft);padding:40px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--soft);margin:6px 0 18px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .stamp{width:20px;height:24px}
+
+/* send */
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.preview{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:46vh;margin-bottom:14px}
+.preview img{display:block;width:100%;min-width:640px}
+.stack{display:grid;gap:10px;margin-bottom:22px}
+h2{font-size:20px;margin:22px 0 10px}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1c2222;color:#fff;padding:12px 18px;border-radius:12px;display:flex;gap:14px;align-items:center;z-index:9;max-width:92vw}
+.toast button{background:none;border:0;color:#7fe0da;font-weight:700;min-height:40px}
+#printout{display:none}
+@media print{
+  body{background:#fff}
+  header,main,nav.tabs,.toast{display:none!important}
+  #printout{display:block}
+  #printout img{width:100%}
+  @page{size:landscape;margin:10mm}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="row"><h1 id="htitle">Cycle Chart</h1></div></header>
+
+<main>
+  <section class="view" id="v-day"></section>
+  <section class="view" id="v-chart" hidden></section>
+  <section class="view" id="v-send" hidden>
+    <h2 style="margin-top:4px">Send the chart</h2>
+    <div class="pick" id="range"></div>
+    <div class="preview"><img id="pimg" alt="Chart preview"></div>
+    <div class="stack">
+      <button class="btn" id="b-share">Send to doctor or coach</button>
+      <button class="btn ghost" id="b-print">Print or save as PDF</button>
+      <button class="btn ghost" id="b-csv">Send as a spreadsheet (CSV)</button>
+    </div>
+    <label class="field"><span>Name printed on the chart (optional)</span><input type="text" id="pname" autocomplete="off" placeholder="e.g. first name"></label>
+    <h2>Backup</h2>
+    <p class="hint" style="margin-top:0">Your chart is saved only on this phone. Save a backup now and then (to Files, Drive or email) so a new phone can get it back.</p>
+    <div class="stack">
+      <button class="btn ghost" id="b-backup">Save a backup</button>
+      <label class="btn ghost" style="text-align:center;display:block">Restore from a backup<input type="file" id="f-restore" accept=".json,application/json" hidden></label>
+    </div>
+    <p class="hint">Stamps and Peak are filled in automatically from what you record. They are a helper, not advice: your coach and doctor read the chart. You can change any day's stamp or Peak under "More" on that day.</p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-v="day" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14l3 3 5-5"/></svg>Today</button>
+  <button data-v="chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg>Chart</button>
+  <button data-v="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Send</button>
+</nav>
+<div id="printout"><img id="printimg" alt=""></div>
+
+<script>
+{
+// ---------- storage ----------
+const KEY='cyclechart.v1';
+let db={v:1,days:{},settings:{name:''}};
+try{const s=localStorage.getItem(KEY);if(s)db=Object.assign(db,JSON.parse(s));}catch(e){}
+db.days=db.days||{};db.settings=db.settings||{name:''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){toast('Could not save on this phone');}};
+try{navigator.storage?.persist?.();}catch(e){}
+
+// ---------- dates (local) ----------
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d);};
+const add=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d);};
+const todayK=()=>key(new Date());
+const long=k=>parse(k).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+const short=k=>{const d=parse(k);return `${d.getMonth()+1}/${d.getDate()}`;};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- vocabulary (from the recording system) ----------
+const BLEEDS=[['H','Heavy flow'],['M','Moderate flow'],['L','Light flow'],['VL','Very light (spotting)'],['B','Brown or black bleeding']];
+const MUCUS=[['0','Dry'],['2','Damp, no lubrication'],['2W','Wet, no lubrication'],['4','Shiny, no lubrication'],['6','Sticky (¼ inch)'],['8','Tacky (½–¾ inch)'],['10','Stretchy (1 inch +)'],['10DL','Damp with lubrication'],['10SL','Shiny with lubrication'],['10WL','Wet with lubrication']];
+const MODS=[['C','Cloudy (white)'],['C/K','Cloudy / clear'],['K','Clear'],['G','Gummy (gluey)'],['P','Pasty (creamy)'],['Y','Yellow'],['B','Brown / black'],['L','Lubricative']];
+const FREQ=[['X1','Seen once'],['X2','Seen twice'],['X3','Seen three times'],['AD','All day']];
+const STAMPS=[['red','Red','Bleeding'],['green','Green','Dry'],['white','White baby','Mucus (fertile)'],['gbaby','Green baby','Mucus after Peak'],['ybaby','Yellow baby','As your coach directs']];
+const BABY='M12 3.2a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2zM8.6 11.6h6.8c1.3 0 2 .7 2.4 1.8l2 4.6c.4.9-.9 1.5-1.4.6l-1.9-3.4v4.2l1.3 7.8c.2 1.1-1.4 1.4-1.7.3L13 20.6h-2l-1.9 7.1c-.3 1.1-1.9.8-1.7-.3l1.3-7.8v-4.2l-1.9 3.4c-.5.9-1.8.3-1.4-.6l2-4.6c.4-1.1 1.1-1.8 2.4-1.8z';
+const babySvg=`<svg viewBox="0 0 24 30" aria-hidden="true"><path d="${BABY}" fill="none" stroke="#1c2222" stroke-width="1.3"/></svg>`;
+const stampHtml=(s,lab)=>`<span class="stamp s-${s||'none'}">${/white|baby/.test(s)?babySvg:''}${lab?`<span class="lab">${esc(lab)}</span>`:''}</span>`;
+
+// ---------- interpretation ----------
+const isBleed=e=>!!(e&&e.bleed);
+const flow=e=>e&&['H','M','L'].includes(e.bleed);
+const hasMucus=e=>e&&e.mucus&&e.mucus!=='0';
+const peakType=e=>e&&(['10','10DL','10SL','10WL'].includes(e.mucus)||(e.mods||[]).some(m=>m==='K'||m==='C/K'||m==='L'));
+function code(e){
+  if(!e)return['',''];
+  let a=[];if(e.bleed)a.push(e.bleed);
+  if(e.mucus==='0'&&(e.freq==='AD'||!e.freq)){a.push('0AD');return[a.join(' '),''];}
+  if(e.mucus)a.push(e.mucus+(e.mods||[]).map(m=>m==='C/K'?'C/K':m).join(''));
+  return[a.join(' '),e.freq||''];
+}
+const codeStr=e=>code(e).filter(Boolean).join(' ');
+
+function cycles(){
+  const keys=Object.keys(db.days).sort();
+  if(!keys.length)return[];
+  const last=keys[keys.length-1]>todayK()?keys[keys.length-1]:todayK();
+  const out=[];let cur=null,prev=null;
+  for(let k=keys[0];k<=last;k=add(k,1)){
+    const e=db.days[k];
+    const start=!cur||(e&&e.newCycle)||(flow(e)&&!flow(prev)&&cur.days.length>=10);
+    if(start){cur={days:[]};out.push(cur);}
+    cur.days.push({k,e});prev=e;
+  }
+  out.forEach((c,ci)=>{
+    c.n=ci+1;c.start=c.days[0].k;
+    // menstrual run at the start of the cycle
+    let m=0;while(m<c.days.length&&isBleed(c.days[m].e))m++;
+    let p=c.days.findIndex(d=>d.e&&d.e.peak);
+    c.manual=p>=0;
+    if(p<0){
+      let lastPT=-1;c.days.forEach((d,i)=>{if(i>=m&&peakType(d.e))lastPT=i;});
+      // confirmed only once a later day has been recorded
+      if(lastPT>=0&&c.days.slice(lastPT+1).some(d=>d.e))p=lastPT;
+    }
+    c.peak=p>=0?p:null;
+    c.days.forEach((d,i)=>{
+      d.cd=i+1;d.lab='';
+      if(c.peak!=null){if(i===c.peak)d.lab='P';else if(i>c.peak&&i<=c.peak+3)d.lab=String(i-c.peak);}
+      const e=d.e;
+      if(!e){d.s='';return;}
+      if(e.stamp){d.s=e.stamp;return;}
+      if(isBleed(e))d.s='red';
+      else if(!hasMucus(e))d.s='green';
+      else d.s=(c.peak!=null&&i>c.peak)?'gbaby':'white';
+    });
+  });
+  return out;
+}
+function info(k){for(const c of cycles())for(const d of c.days)if(d.k===k)return{c,d};return null;}
+
+// ---------- day view ----------
+let cur=todayK(),step='start',draft=null;
+const V=id=>document.getElementById(id);
+function newDraft(){const o=db.days[cur]||{};draft={bleed:'',mucus:'',mods:[],freq:''};draft.keep={sex:o.sex,note:o.note,peak:o.peak,stamp:o.stamp,newCycle:o.newCycle};}
+function commit(fields){
+  const e=Object.assign({},draft.keep,fields);
+  Object.keys(e).forEach(k=>(e[k]===undefined||e[k]===''||e[k]===false)&&delete e[k]);
+  if(e.mods&&!e.mods.length)delete e.mods;
+  const before=db.days[cur];db.days[cur]=e;save();step='start';draft=null;
+  render();toast('Saved',()=>{if(before)db.days[cur]=before;else delete db.days[cur];save();render();});
+}
+function fromDraft(){const{bleed,mucus,mods,freq}=draft;return{bleed,mucus,mods:[...mods],freq};}
+
+function dayView(){
+  const el=V('v-day'),e=db.days[cur],t=todayK(),inf=info(cur);
+  const sub=inf?`Cycle ${inf.c.n}, day ${inf.d.cd}`:'';
+  let h=`<div class="daynav"><button id="prev" aria-label="Day before">‹</button><div class="t"><b>${cur===t?'Today':cur===add(t,-1)?'Yesterday':esc(parse(cur).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</b><span>${esc(long(cur))}${inf?' · '+esc(sub):''}</span></div><button id="next" aria-label="Day after" ${cur>=t?'disabled':''}>›</button></div>`;
+  const y=add(t,-1);
+  if(cur===t&&Object.keys(db.days).length&&!db.days[y]&&db.days[add(t,-2)])h+=`<div class="warn">Yesterday isn't filled in.<button class="btn ghost" id="goy">Fill it in</button></div>`;
+  if(e&&step==='start'&&!draft){
+    const[l1,l2]=code(e);
+    h+=`<div class="done">${stampHtml(inf?.d.s,inf?.d.lab)}<div><div class="code">${esc(l1)}${l2?' '+esc(l2):''}</div><div class="what">${esc(describe(e))}</div></div></div>
+    <div class="chips"><button class="chip" id="t-sex" aria-pressed="${!!e.sex}">I · Intercourse</button><button class="chip" id="t-change">Change</button></div>
+    <label class="field"><span>Note (pain, medicine, anything for the doctor)</span><textarea id="note" rows="2">${esc(e.note||'')}</textarea></label>
+    <details class="more"><summary>More: Peak, stamp, new cycle</summary>
+      <div class="chips"><button class="chip" id="t-peak" aria-pressed="${!!e.peak}">Mark as Peak day</button><button class="chip" id="t-new" aria-pressed="${!!e.newCycle}">New cycle starts today</button></div>
+      <div class="field"><span>Stamp</span><div class="seg" id="stampseg"><button data-s="" aria-pressed="${!e.stamp}">Automatic</button>${STAMPS.map(([s,n])=>`<button data-s="${s}" aria-pressed="${e.stamp===s}">${stampHtml(s)}${n}</button>`).join('')}</div></div>
+      <button class="danger" id="del">Delete this day</button>
+    </details>`;
+  }else{
+    if(!draft)newDraft();
+    h+=stepHtml();
+  }
+  el.innerHTML=h;
+  V('prev').onclick=()=>go(add(cur,-1));
+  V('next').onclick=()=>go(add(cur,1));
+  V('goy')&&(V('goy').onclick=()=>go(y));
+  if(e&&!draft){
+    V('t-sex').onclick=()=>{e.sex=!e.sex||undefined;save();render();};
+    V('t-change').onclick=()=>{newDraft();step='start';render();};
+    V('note').onchange=ev=>{e.note=ev.target.value.trim()||undefined;save();toast('Note saved');};
+    V('t-peak').onclick=()=>{const was=e.peak;const c=info(cur).c;c.days.forEach(d=>d.e&&delete d.e.peak);if(!was)e.peak=true;save();render();openMore();};
+    V('t-new').onclick=()=>{e.newCycle=!e.newCycle||undefined;save();render();openMore();};
+    V('stampseg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;e.stamp=b.dataset.s||undefined;save();render();openMore();};
+    V('del').onclick=()=>{const b=db.days[cur];delete db.days[cur];save();render();toast('Deleted',()=>{db.days[cur]=b;save();render();});};
+  }else bindStep();
+}
+const openMore=()=>{const d=document.querySelector('details.more');if(d)d.open=true;};
+function describe(e){
+  const p=[];
+  if(e.bleed)p.push(BLEEDS.find(b=>b[0]===e.bleed)?.[1]);
+  if(e.mucus)p.push(MUCUS.find(m=>m[0]===e.mucus)?.[1]);
+  (e.mods||[]).forEach(m=>p.push(MODS.find(x=>x[0]===m)?.[1].toLowerCase()));
+  if(e.freq&&!(e.mucus==='0'))p.push(FREQ.find(f=>f[0]===e.freq)?.[1].toLowerCase());
+  else if(e.mucus==='0')p.push('all day');
+  return p.filter(Boolean).join(', ');
+}
+function stepHtml(){
+  const prevK=add(cur,-1),pe=db.days[prevK];
+  const back=`<div class="stepbar"><button class="btn ghost grow" data-a="back">Back</button></div>`;
+  const editing=!!db.days[cur];
+  if(step==='start')return`<p class="ask">${editing?'Change this day':'What did you see?'}</p><div class="big">
+    ${pe?`<button class="primary" data-a="same">${stampHtml(info(prevK)?.d.s)}<span>Same as yesterday<small>${esc(codeStr(pe))}</small></span></button>`:''}
+    <button data-a="dry">${stampHtml('green')}<span>Dry all day<small>0AD</small></span></button>
+    <button data-a="mucus">${stampHtml('white')}<span>Mucus<small>pick what you saw</small></span></button>
+    <button data-a="bleed">${stampHtml('red')}<span>Bleeding or spotting<small>period, spotting, brown</small></span></button>
+  </div>${editing?back:''}`;
+  if(step==='bleed')return`<p class="ask">How much bleeding?</p><div class="grid">${BLEEDS.map(([c,n],i)=>`<button data-b="${c}" class="${i===4?'wide':''}"><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
+  if(step==='mucus')return`<p class="ask">${draft.bleed?'Any mucus? The most fertile sign today':'Most fertile sign today'}</p><div class="grid">${MUCUS.map(([c,n])=>`<button data-m="${c}"><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
+  if(step==='mods')return`<p class="ask">What did it look like? <span style="font-weight:400;color:var(--soft);font-size:15px">Tap all that fit</span></p><div class="grid">${MODS.map(([c,n])=>`<button data-o="${c}" aria-pressed="${draft.mods.includes(c)}"><b>${c}</b>${n}</button>`).join('')}</div><div class="stepbar"><button class="btn ghost" data-a="back">Back</button><button class="btn grow" data-a="next">Next</button></div>`;
+  if(step==='freq')return`<p class="ask">How often did you see it?</p><div class="grid">${FREQ.map(([c,n])=>`<button data-f="${c}"><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
+}
+const order={start:null,bleed:'start',mucus:null,mods:'mucus',freq:null};
+function bindStep(){
+  V('v-day').querySelectorAll('button').forEach(b=>{
+    const d=b.dataset;
+    if(d.a==='same')b.onclick=()=>{const p=db.days[add(cur,-1)];commit({bleed:p.bleed,mucus:p.mucus,mods:p.mods?[...p.mods]:undefined,freq:p.freq});};
+    if(d.a==='dry')b.onclick=()=>commit({mucus:'0',freq:'AD'});
+    if(d.a==='mucus')b.onclick=()=>{draft.bleed='';to('mucus');};
+    if(d.a==='bleed')b.onclick=()=>to('bleed');
+    if(d.a==='back')b.onclick=()=>{
+      if(step==='start'){draft=null;}
+      else if(step==='mucus')to(draft.bleed?'bleed':'start');
+      else if(step==='freq')to(['6','8','10'].includes(draft.mucus)?'mods':'mucus');
+      else to(order[step]);
+      render();
+    };
+    if(d.a==='next')b.onclick=()=>to('freq');
+    if(d.b)b.onclick=()=>{draft.bleed=d.b;if(d.b==='H'||d.b==='M')commit({bleed:d.b});else to('mucus');};
+    if(d.m)b.onclick=()=>{draft.mucus=d.m;draft.mods=[];if(d.m==='0')commit({bleed:draft.bleed,mucus:'0',freq:'AD'});else to(['6','8','10'].includes(d.m)?'mods':'freq');};
+    if(d.o)b.onclick=()=>{const i=draft.mods.indexOf(d.o);i<0?draft.mods.push(d.o):draft.mods.splice(i,1);draft.mods.sort((a,b)=>MODS.findIndex(m=>m[0]===a)-MODS.findIndex(m=>m[0]===b));b.setAttribute('aria-pressed',i<0);};
+    if(d.f)b.onclick=()=>{draft.freq=d.f;commit(fromDraft());};
+  });
+}
+function to(s){step=s;render();scrollTo({top:0});}
+function go(k){if(k>todayK())return;cur=k;step='start';draft=null;show('day');}
+
+// ---------- chart view ----------
+function chartView(){
+  const el=V('v-chart'),cs=cycles(),t=todayK();
+  if(!cs.length){el.innerHTML=`<p class="empty">Nothing recorded yet.<br>Fill in today and your chart starts here.</p>`;return;}
+  el.innerHTML=`<div class="legend">${STAMPS.map(([s,n,w])=>`<span>${stampHtml(s)}${w}</span>`).join('')}<span><b>P</b>&nbsp;Peak, <b>1 2 3</b>&nbsp;days after, <b>I</b>&nbsp;intercourse</span></div>`+
+  cs.slice().reverse().map(c=>`<div class="cyc"><h3>Cycle ${c.n} <span>· from ${esc(short(c.start))} · ${c.days.length} days${c.peak!=null?` · Peak day ${c.peak+1}`:''}</span></h3><div class="strip">${c.days.map(d=>{const[l1,l2]=code(d.e);return`<button class="cell${d.k===t?' today':''}" data-k="${d.k}"><span class="n">${d.cd} · ${esc(short(d.k))}</span>${stampHtml(d.s,d.lab)}<span class="c">${esc(l1)}${l2?'<br>'+esc(l2):''}</span>${d.e?.sex?'<span class="i">I</span>':''}</button>`}).join('')}</div></div>`).join('');
+  el.querySelectorAll('.cell').forEach(b=>b.onclick=()=>go(b.dataset.k));
+  el.querySelectorAll('.strip').forEach(s=>s.scrollLeft=s.scrollWidth);
+}
+
+// ---------- picture of the chart ----------
+let range='3';
+function pickCycles(){const cs=cycles();return range==='1'?cs.slice(-1):range==='3'?cs.slice(-3):cs;}
+function drawChart(){
+  const cs=pickCycles();
+  const cols=Math.max(35,...cs.map(c=>c.days.length));
+  const CW=40,LW=96,SH=44,RH=SH+40,TOP=78;
+  const notes=[];cs.forEach(c=>c.days.forEach(d=>d.e?.note&&notes.push(`${short(d.k)} (cycle ${c.n}, day ${d.cd}): ${d.e.note}`)));
+  const W=LW+cols*CW+20,H=TOP+20+cs.length*(RH+8)+64+notes.length*18+(notes.length?24:0);
+  const S=2,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;
+  const g=cv.getContext('2d');g.scale(S,S);
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#1c2222';g.textBaseline='alphabetic';
+  const F=(w,s)=>g.font=`${w} ${s}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`;
+  F(800,20);g.fillText('Fertility chart'+(db.settings.name?' — '+db.settings.name:''),12,28);
+  F(400,12);g.fillStyle='#5d6666';
+  g.fillText(cs.length?`${long(cs[0].start)} to ${long(cs[cs.length-1].days.at(-1).k)} · ${cs.length} cycle${cs.length>1?'s':''} · made ${long(todayK())}`:'No days recorded',12,46);
+  // header
+  g.textAlign='center';F(700,11);g.fillStyle='#1c2222';
+  for(let i=0;i<cols;i++)g.fillText(i+1,LW+i*CW+CW/2,TOP);
+  const baby=new Path2D(BABY);
+  const col={red:'#d7312e',green:'#1f8a4c',white:'#ffffff',gbaby:'#a6d8a8',ybaby:'#f4cd2a'};
+  cs.forEach((c,r)=>{
+    const y=TOP+10+r*(RH+8);
+    g.textAlign='left';F(700,12);g.fillStyle='#1c2222';g.fillText(`Cycle ${c.n}`,10,y+16);
+    F(400,11);g.fillStyle='#5d6666';g.fillText(`from ${short(c.start)}`,10,y+31);g.fillText(`${c.days.length} days`,10,y+45);
+    if(c.peak!=null)g.fillText(`Peak: day ${c.peak+1}`,10,y+59);
+    g.strokeStyle='#d0cbc0';g.lineWidth=1;
+    for(let i=0;i<cols;i++){g.strokeRect(LW+i*CW+.5,y+.5,CW,RH);}
+    c.days.forEach((d,i)=>{
+      const x=LW+i*CW;g.lineWidth=1;
+      if(d.s){g.fillStyle=col[d.s];g.fillRect(x+3,y+3,CW-6,SH-4);g.strokeStyle='#0003';g.strokeRect(x+3.5,y+3.5,CW-7,SH-5);
+        if(d.s!=='red'&&d.s!=='green'){g.save();g.translate(x+CW/2-12*1.2,y+5);g.scale(1.2,1.2);g.strokeStyle='#1c2222';g.lineWidth=1;g.stroke(baby);g.restore();}}
+      if(d.lab){F(900,20);g.textAlign='center';g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(d.lab,x+CW/2,y+31);g.fillStyle='#3b2a8f';g.fillText(d.lab,x+CW/2,y+31);}
+      g.textAlign='center';g.fillStyle='#5d6666';F(400,9);g.fillText(short(d.k),x+CW/2,y+SH+10);
+      const[l1,l2]=code(d.e);g.fillStyle='#1c2222';F(700,9.5);
+      fit(g,l1,x+CW/2,y+SH+21,CW-2);fit(g,[l2,d.e?.sex?'I':''].filter(Boolean).join(' '),x+CW/2,y+SH+32,CW-2);
+    });
+  });
+  let y=TOP+20+cs.length*(RH+8)+8;
+  g.textAlign='left';F(400,11);let x=12;
+  STAMPS.forEach(([s,n,w])=>{g.fillStyle=col[s];g.fillRect(x,y,14,16);g.strokeStyle='#0004';g.strokeRect(x+.5,y+.5,14,16);g.fillStyle='#1c2222';const t=`${n}: ${w}`;g.fillText(t,x+20,y+12);x+=g.measureText(t).width+36;});
+  g.fillText('P = Peak · 1 2 3 = days after Peak · I = intercourse',12,y+36);
+  if(notes.length){y+=62;F(700,12);g.fillText('Notes',12,y);F(400,11);notes.forEach((n,i)=>g.fillText(n,12,y+18+i*18));}
+  return cv;
+}
+function fit(g,t,x,y,w){if(!t)return;let s=9.5;while(g.measureText(t).width>w&&s>6){s-=.5;g.font=`700 ${s}px system-ui,sans-serif`;}g.fillText(t,x,y);}
+const blobOf=cv=>new Promise(r=>cv.toBlob(r,'image/png'));
+function csv(){
+  const rows=[['Date','Cycle','Cycle day','Stamp','Peak count','Bleeding','Mucus','Look','How often','Code','Intercourse','Note']];
+  pickCycles().forEach(c=>c.days.forEach(d=>{const e=d.e||{};rows.push([d.k,c.n,d.cd,(STAMPS.find(s=>s[0]===d.s)||['',''])[1],d.lab,e.bleed||'',e.mucus||'',(e.mods||[]).join(' '),e.freq||'',codeStr(d.e),e.sex?'I':'',e.note||''])}));
+  return rows.map(r=>r.map(v=>/[",\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v).join(',')).join('\n');
+}
+async function share(file,title){
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title});return;}}
+  catch(e){if(e.name==='AbortError')return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Saved to Downloads');
+}
+const fname=ext=>`cycle-chart-${todayK()}.${ext}`;
+function sendView(){
+  V('range').innerHTML=[['1','This cycle'],['3','Last 3 cycles'],['all','Everything']].map(([v,n])=>`<button class="chip" data-r="${v}" aria-pressed="${range===v}">${n}</button>`).join('');
+  V('range').querySelectorAll('button').forEach(b=>b.onclick=()=>{range=b.dataset.r;sendView();});
+  V('pname').value=db.settings.name||'';
+  const cv=drawChart();V('pimg').src=cv.toDataURL('image/png');V('printimg').src=V('pimg').src;
+}
+V('pname').onchange=e=>{db.settings.name=e.target.value.trim();save();sendView();};
+V('b-share').onclick=async()=>{const b=await blobOf(drawChart());share(new File([b],fname('png'),{type:'image/png'}),'Cycle chart');};
+V('b-csv').onclick=()=>share(new File([csv()],fname('csv'),{type:'text/csv'}),'Cycle chart');
+V('b-print').onclick=()=>{V('printimg').src=drawChart().toDataURL('image/png');setTimeout(()=>window.print(),150);};
+V('b-backup').onclick=()=>share(new File([JSON.stringify(db)],`cycle-chart-backup-${todayK()}.json`,{type:'application/json'}),'Cycle chart backup');
+V('f-restore').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d.days)throw 0;const n=Object.keys(d.days).length;
+    const old=JSON.stringify(db);db={v:1,days:Object.assign({},db.days,d.days),settings:Object.assign({},db.settings,d.settings)};save();render();
+    toast(`Restored ${n} days`,()=>{db=JSON.parse(old);save();render();});
+  }catch(x){toast('That file is not a Cycle Chart backup');}
+  e.target.value='';
+};
+
+// ---------- shell ----------
+let view='day';
+function show(v){view=v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+  ['day','chart','send'].forEach(x=>V('v-'+x).hidden=x!==v);render();scrollTo({top:0});}
+function render(){if(view==='day')dayView();else if(view==='chart')chartView();else sendView();
+  V('htitle').textContent=view==='day'?'Cycle Chart':view==='chart'?'Your chart':'Send';}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='day'){cur=todayK();step='start';draft=null;}show(b.dataset.v);});
+let tt;function toast(msg,undo){document.querySelector('.toast')?.remove();clearTimeout(tt);
+  const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=msg;
+  if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{d.remove();undo();};d.append(b);}
+  document.body.append(d);tt=setTimeout(()=>d.remove(),undo?6000:2500);}
+// a new day while the app sat open
+let seen=todayK();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t=todayK();if(t!==seen){if(cur===seen&&!draft)cur=t;seen=t;render();}});
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

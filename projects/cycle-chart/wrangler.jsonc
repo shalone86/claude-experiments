@@ -1,0 +1,9 @@
+{
+  // Serves Cycle Chart at shalonely.com/cyclechart (Cloudflare Workers static assets, no code).
+  // deploy.sh fills public/cyclechart/ from app/, then runs wrangler deploy.
+  // Nothing is stored on the server: each phone keeps its own chart.
+  "name": "cycle-chart",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
+  "routes": [ { "pattern": "shalonely.com/cyclechart*", "zone_name": "shalonely.com" } ]
+}
