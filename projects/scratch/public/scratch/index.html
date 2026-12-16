@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch design workshop</title>
+<meta name="claude:search" content="Scratch Entertainment, the Living-Room Cafe Cookbook, as a guided tonight planner app in warm cream, teal, terracotta and mustard. A Get an idea guide asks who is here, what you feel like (music, doodling, stories, games or dance) and an optional seasonal vibe, then builds one plan with a group or solo recipe, a twist from the Spice Rack and a DIY build. It also has a searchable pantry with a random pick and a Why page with source quotes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip;max-width:100%}
+html{scroll-padding-top:72px}
+body{margin:0;background:#141414;color:#fff;font:16px/1.5 system-ui,-apple-system,sans-serif}
+button{font:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffbf3f;outline-offset:2px}
+ul{padding-left:20px}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:140px;z-index:60;background:#141414;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:calc(100vw - 32px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+
+/* ---------- 4. Tonight planner (Outfit, warm colors) ---------- */
+.n{color-scheme:light;background:#fff7ec;color:#2b2320;font:17px/1.55 'Outfit',system-ui,sans-serif;padding-bottom:110px}
+.n-top{background:#1f5f5b;color:#fff7ec;padding:24px max(16px,5vw) 56px;border-radius:0 0 28px 28px}
+.n-wrap{max-width:760px;margin:0 auto}
+.n-brand{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#f4c95d}
+.n-top h1{font:800 clamp(36px,8vw,58px)/1.02 'Outfit',system-ui,sans-serif;margin:10px 0 12px;letter-spacing:-.01em}
+.n-top p{margin:0;font-size:18px;max-width:60ch;opacity:.95}
+.n-top .n-pitch{margin-top:20px}
+.n-body{padding:0 max(16px,4vw)}
+.n-q{background:#fff;border-radius:20px;padding:18px 18px 20px;margin-top:-32px;box-shadow:0 6px 18px rgba(60,35,20,.10)}
+.n-q+.n-q{margin-top:14px}
+.n-q h2{font:700 22px/1.2 'Outfit',system-ui,sans-serif;margin:0 0 12px}
+.n-chips{display:flex;flex-wrap:wrap;gap:8px}
+.n-chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #e3d3c2;background:#fff;font:600 16px 'Outfit',system-ui,sans-serif;cursor:pointer;color:#2b2320}
+.n-chip.on{background:#c8553d;border-color:#c8553d;color:#fff}
+.n-help{font-size:16px;color:#5a4d45;margin:12px 0 0}
+.n-help b{color:#2b2320}
+.n-plan{background:#fff;border-radius:24px;padding:22px 20px;margin-top:22px;box-shadow:0 6px 18px rgba(60,35,20,.10)}
+.n-plan>h2{font:800 clamp(30px,6vw,44px)/1.05 'Outfit',system-ui,sans-serif;margin:4px 0 12px}
+.n-small{font-size:14px;color:#c8553d;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.n-pills{display:flex;flex-wrap:wrap;gap:6px}
+.n-pills span{background:#fbe9d6;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600;white-space:nowrap}
+.n-pills.sm{margin-top:6px}
+.n-pills.sm span{font-size:14px;padding:3px 10px;background:#fff}
+.nw{white-space:nowrap}
+.n-blk{background:#fff7ec;border-radius:18px;padding:16px 18px;margin-top:12px}
+.n-blk h3{font:700 21px/1.2 'Outfit',system-ui,sans-serif;margin:2px 0 6px}
+.n-blk p{margin:0}
+.n-blk ul{margin:0;padding-left:22px}
+.n-tag{font-size:14px;color:#1f5f5b;font-weight:700}
+.n-tw{background:#fde7c8}
+.n-solo{background:#e1efe9}
+.n-why{font-style:italic;color:#5a4d45;margin:2px 0 6px!important}
+.n-btn{min-height:44px;border-radius:999px;border:0;background:#c8553d;color:#fff;font:700 16px 'Outfit',system-ui,sans-serif;padding:0 20px;cursor:pointer;margin-top:12px}
+.n-btn.dark{background:#1f5f5b;color:#fff}
+.n-btn.line{background:#fff;border:2px solid #c8553d;color:#a8412c}
+.n-acc-b{width:100%;text-align:left;background:none;border:0;font:700 19px/1.25 'Outfit',system-ui,sans-serif;min-height:44px;cursor:pointer;color:#2b2320;padding:0;display:flex;justify-content:space-between;gap:10px}
+.n-gear{background:#f4c95d;border-radius:20px;padding:18px 20px;margin-top:22px}
+.n-gear p{margin:0}
+.n-gear .n-btn{background:#2b2320}.n-gear .n-btn.line{background:#fff;color:#a8412c}
+.n-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.n-ws{font:14px/1.45 system-ui,sans-serif;background:#f3efe9;border:1px dashed #9c8f84;border-radius:12px;padding:10px 12px;margin-top:12px;color:#3d332d}
+.n-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #ead9c6;box-shadow:0 -4px 14px rgba(60,35,20,.08);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom))}
+.n-bar button{min-height:52px;background:none;border:0;border-radius:16px;color:#2b2320;font:700 16px 'Outfit',system-ui,sans-serif;cursor:pointer;line-height:1.1}
+.n-bar button small{display:block;font-weight:500;font-size:13px;opacity:.8}
+.n-bar button.on{color:#fff;background:#c8553d}
+.n-h2{font:800 clamp(28px,6vw,38px)/1.08 'Outfit',system-ui,sans-serif;margin:26px 0 8px}
+.n-search{display:block;width:100%;min-height:50px;font:16px 'Outfit',system-ui,sans-serif;border:2px solid #e3d3c2;border-radius:14px;padding:0 14px;background:#fff;color:#2b2320;margin-top:8px}
+.n-search:focus{border-color:#1f5f5b}
+.n-draw{background:#fff;border:2px dashed #c8553d;border-radius:22px;padding:18px 20px;margin-top:16px}
+.n-pt{font:800 28px/1.12 'Outfit',system-ui,sans-serif;margin:8px 0 4px}
+.n-draw p{margin:0}
+.n-res{display:grid;gap:10px;margin-top:10px}
+.n-item{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 3px 10px rgba(60,35,20,.07)}
+.n-item h3{font:700 20px/1.2 'Outfit',system-ui,sans-serif;margin:2px 0 4px}
+.n-item p{margin:0}
+.n-item.pick{background:#fde7c8;box-shadow:0 0 0 3px #f4c95d}
+.n-count{font-size:15px;color:#5a4d45;margin:12px 0 0}
+.n-rand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.n-card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 3px 10px rgba(60,35,20,.07)}
+.n-card h3{font:800 26px/1.12 'Outfit',system-ui,sans-serif;margin:4px 0 2px}
+.n-card .work{color:#5a4d45;font-size:15px;margin:0}
+.n-card blockquote{margin:12px 0;font-size:19px;font-style:italic;line-height:1.4;border-left:4px solid #f4c95d;padding-left:12px}
+.n-car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;overscroll-behavior-x:contain}
+.n-car>*{flex:0 0 min(88%,560px);scroll-snap-align:start}
+.n-ext{display:inline-flex;align-items:center;min-height:40px;color:#1f5f5b;font-weight:700}
+.n-more-b{background:none;border:0;font:700 15px 'Outfit',system-ui,sans-serif;color:#a8412c;min-height:40px;cursor:pointer;padding:0;margin-left:14px;text-decoration:underline}
+.n-more blockquote{font-size:17px!important;background:#fff7ec;border-radius:10px;padding:10px 12px}
+.n-nav{display:flex;justify-content:space-between;gap:10px;align-items:center}
+
+.n-go{margin-top:6px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:#f4c95d;color:#2b2320;font:800 18px 'Outfit',system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.n-plan>h2,.n-rt{font:800 clamp(28px,6vw,40px)/1.06 'Outfit',system-ui,sans-serif;margin:4px 0 12px}
+.n-rt{margin-top:22px;scroll-margin-top:16px}
+.n-rtsw{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}
+.n-tp{min-height:48px;padding:0;border:0;background:none;color:#9a8778;font:800 clamp(28px,6vw,40px)/1.1 'Outfit',system-ui,sans-serif;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:4px;text-underline-offset:8px}
+.n-tp.on{color:#2b2320;text-decoration-color:#c8553d}
+.n-tp:hover{color:#6b5a4f}
+.n-tp.on:hover{color:#2b2320}
+.n-sh{margin:14px 0 4px;font:800 15px/1.3 'Outfit',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1f5f5b}
+.n-steps{margin:0;padding-left:1.6em}
+.n-steps li{margin:6px 0;padding-left:4px}
+.n-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.n-plan>.n-chips{margin-bottom:6px}
+.n-sum{font:700 22px/1.3 'Outfit',system-ui,sans-serif;margin:2px 0 12px}
+.n-chip.sm{min-height:40px;padding:0 14px;font-size:15px}
+.n-btn.sm{min-height:40px;font-size:15px;margin-top:0}
+.n-seg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.n-seg>span{font-weight:700;color:#5a4d45}
+.n-sea .n-chips{margin-top:4px}
+.n-lbl{display:block;font:700 20px 'Outfit',system-ui,sans-serif;margin:22px 0 0}
+.n-list{display:grid;gap:12px}
+.n-ov{position:fixed;inset:0;z-index:50;background:rgba(43,35,32,.5);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.n-dlg{width:100%;max-width:520px;max-height:calc(100vh - 24px);overflow:auto;background:#fff7ec;border-radius:24px;padding:18px 20px 22px;box-shadow:0 12px 40px rgba(0,0,0,.3);cursor:auto}
+@media (min-width:640px){.n-ov{align-items:center}}
+.n-dlg-top{display:flex;justify-content:space-between;align-items:center}
+.n-x{min-width:44px;min-height:44px;border:0;background:none;font-size:20px;cursor:pointer;color:#2b2320}
+.n-dots{display:flex;gap:6px;margin:4px 0 12px}
+.n-dots i{flex:1;height:6px;border-radius:3px;background:#ead9c6}
+.n-dots i.on{background:#c8553d}
+.n-dlg h2{font:800 26px/1.15 'Outfit',system-ui,sans-serif;margin:0 0 6px}
+.n-dlg h2:focus{outline:none}
+.n-opts{display:grid;gap:8px;margin-top:14px}
+.n-opt{min-height:54px;border-radius:16px;border:2px solid #e3d3c2;background:#fff;color:#2b2320;font:700 18px 'Outfit',system-ui,sans-serif;text-align:left;padding:0 18px;cursor:pointer}
+.n-opt.on{border-color:#c8553d}
+.n-opt:hover{border-color:#c8553d}
+.n-back{margin-top:12px;min-height:44px;border:0;background:none;font:700 16px 'Outfit',system-ui,sans-serif;color:#1f5f5b;cursor:pointer;padding:0}
+.n-note{background:#1f5f5b;color:#fff7ec}
+.n-note h3{color:#f4c95d}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{#ws,#ws-up,#toast,.m-head,.m-acts,.m-chips,.m-foot,.b-tabs,.b-lid,.b-chips,.b-nav,.g-bar,.g-chips,.n-bar,.n-q,.n-acts,button{display:none!important}.m,.b,.g,.n{background:#fff!important;color:#000!important}.m-frame{background:#fff!important;box-shadow:none!important}.m-ticket,.b-card,.g-feat,.n-blk{break-inside:avoid;box-shadow:none!important}.acc-body{display:block!important}}
+</style>
+</head>
+<body class="night">
+<main>
+  <div id="d-tonight" class="n"></div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+    const RECIPES = [
+      {
+        id: 'music',
+        category: 'Music',
+        title: 'Group Jam',
+        prep: '2 min',
+        cost: '$0–$15 (DIY $0)',
+        group: '2–10+ players',
+        ingredients: [
+          'Mostly percussive, non-chromatic instruments (shakers, wooden spoons, cardboard box drum, hand drum, tambourine). Your voice counts as an instrument too.',
+          'A few instruments tuned to the same pentatonic or diatonic scale (e.g., C-major metal tongue drum, Boomwhackers, kalimba, or toy xylophone).',
+          'One chromatic instrument (piano, melodica, guitar, or voice) plus a little bit of music theory knowledge for the leader.',
+          'DIY Rule: Cheap toy instruments or homemade box drums and rice shakers work just as well as expensive gear.',
+          'Pocket synths, samplers and drum machines are welcome—they are instruments you play live with your hands. Phones, tablets, laptops and backing tracks stay off the table (see the Kitchen Test).'
+        ],
+        cook: 'The strongest musician plays or sings a simple 2-chord vamp on a chromatic instrument to lay down a steady groove for everyone. Everyone else grabs whatever instrument they feel comfortable with and starts making noise, taking turns or overlapping until everyone is tired. The goal is never to sound like a polished pop, rock, or jazz band—it is to have cooperative musical fun.',
+        spice: [
+          'Introduce simple music theory as the same crew plays more: timing, syncopation, and dramatic stop-time breaks.',
+          'Add 4-bar turnarounds, simple melodies, or explore new scales and modes (like D Dorian over all the white keys).',
+          'Trade short solos or slowly introduce more chromatic instruments into the mix.',
+          'Build your own instruments first—try a cardboard box drum, tissue-box guitar, or water-glass xylophone (see the Spice Rack).'
+        ],
+        culinarySchool: 'Individual musicians should find a tutor and take regular lessons in their instrument and style of choice. Every chord voicing, rhythm, or ear-training habit you learn on your own transfers straight back into the family jam.'
+      },
+      {
+        id: 'art',
+        category: 'Art',
+        title: 'Group Doodle',
+        prep: '1 min',
+        cost: '$0–$5 (DIY $0)',
+        group: '2–8+ artists',
+        ingredients: [
+          'A chalkboard with cheap sidewalk chalk, a shared whiteboard with dry-erase markers, or the driveway outside.',
+          'Optional: flattened shipping boxes, butcher paper, or homemade chalk paint & pantry watercolors (see Spice Rack).',
+          'DIY Rule: Broken chalk stubs and basic dollar-store markers are ideal—wipeable, ephemeral surfaces kill perfectionism.'
+        ],
+        cook: 'Everyone claims a spot and doodles whatever they want at the exact same time. You can connect your drawings to your neighbor’s or stay in your own corner, but the finished board is one shared group piece. When it fills up, admire the chaos, wipe it clean (or let the rain wash it away), and start again.',
+        spice: [
+          'Set a single shared theme or prompt for the whole board (e.g., “underwater village” or “chaotic medieval bakery”).',
+          'Start-and-Pass: One person draws three random squiggles or shapes, and the next person has to turn them into a character or scene.',
+          'Break into teams for timed 3-minute collaborative murals, or make your own paints, potato stamps, and salt-dough clay first.'
+        ],
+        culinarySchool: 'Take art classes, study from a drawing book, or find a tutor. Anything you learn—perspective, shading, cartooning, or anatomy—will immediately show up in any style during your next group doodle.'
+      },
+      {
+        id: 'acting',
+        category: 'Acting',
+        title: 'Pass-the-Book Dramatic Reading',
+        short: 'Dramatic Reading',
+        prep: '1 min',
+        cost: '$0',
+        group: '2–12+ readers',
+        ingredients: [
+          'Any single book with a linear story or a play—the Bible (especially narrative books like Genesis, Samuel, Jonah, or the Gospels) is a great option.',
+          'No multiple copies or printed scripts needed—just one book passed around the circle.'
+        ],
+        cook: 'People take turns reading a few pages or a short chapter while voicing ALL the characters during their turn (this avoids constant book-passing and keeps everyone engaged). When your turn ends, pass the book to the next person. The goal isn’t to be a Broadway actor—it’s to present your portion in an entertaining, lively way and see how everyone else handles the same material.',
+        spice: [
+          'Voice Continuity Challenge: Try to keep certain characters sounding the same as the book passes from person to person.',
+          'Add live Foley and soundtrack: While one person reads, others add background music on a melodica or sound effects with household objects (wooden spoons for hooves, crinkling paper for fire).',
+          'Add simple visual effects—dim the lights, use a flashlight for dramatic moments, or have someone quick-sketch key scenes on a whiteboard.'
+        ],
+        culinarySchool: 'Theater, poetry recitation, public speaking, or acting classes are all great here—but simply reading out loud on your own every day will immensely improve your pacing, breath, and inflection.'
+      },
+      {
+        id: 'games',
+        category: 'Games',
+        title: 'Obstacles and Abilities Card Game',
+        short: 'Obstacles and Abilities',
+        prep: '3 min',
+        cost: '$0–$2',
+        group: '2–8+ players',
+        ingredients: [
+          '14 cheap index cards (or torn slips of scrap paper) per player—7 for Obstacles and 7 for Abilities—plus pens or pencils.',
+          'Zero rules booklet or pre-printed box required—everyone invents the deck on the spot.'
+        ],
+        cook: 'Each player writes exactly 7 random Obstacles on separate cards (a brick wall, a huge utility bill, an angry mother, a flat tire) and 7 Abilities that they keep secret in their hand. Gather all the Obstacles into one center deck and shuffle it. Take turns flipping the top Obstacle and playing one of your 7 Abilities to overcome it. The group votes on whether your solution makes sense, is too overpowered, or is too weak. Score a point for every Obstacle you clear!',
+        spice: [
+          'Theme-Locked Decks (endless possibilities): Run Sci-Fi only, Horror only, Fantasy only, Outer Space only, or Colonial Times only—every Obstacle and Ability must fit the world.',
+          'Catechism Decks: Only use Patron Saints as your 7 Abilities, or only use the 12 Apostles as your Abilities!',
+          'Roguelike Mode: If the group votes your Ability too weak, discard it permanently. Clear 3 Obstacles in a row to write one brand-new “Upgrade” Ability card.',
+          '10-Second Lawyer Pitch: You get exactly 10 seconds to argue why your Ability beats the Obstacle before the table votes thumbs up or thumbs down.',
+          'Keep Your Deck: save your Obstacles and Abilities, then shuffle and deal them out in future games.'
+        ],
+        culinarySchool: 'Explore tabletop game design, probability, and playtesting on your own—tweak scoring rules, balance overpowered cards, and experiment with designing your own custom family card and board games from scratch.'
+      },
+      {
+        id: 'dance',
+        category: 'Dance',
+        title: 'Group Dance',
+        prep: '1 min',
+        cost: '$0',
+        group: '2+ dancers',
+        ingredients: [
+          'A beat: one or more people jamming on instruments, or a drum machine. A song works too, but it’s the canned option.',
+          'Some open floor.'
+        ],
+        cook: 'Start the beat and everyone walks in place to it, on the 4s, double time or syncopated. Then add moves. Swinging arms, shrugging shoulders, high knees, turning around or dipping down are just a few examples. A better dancer can lead the pack by calling out moves, but it’s a free-for-all. The looser you get, the more fun you’ll have.',
+        spice: [
+          'Partner Mirror: hold hands, hold one hand or stand apart, and try to match each other’s moves in unison. Walk left and right together, walk in a circle, or match arm moves. One person usually leads, but experiment.',
+          'Pass the Lead: every few songs, someone new calls the moves.',
+          'Pick a Style: once moving to any beat feels easy, try a set style like salsa as one more flavor.'
+        ],
+        culinarySchool: 'Watch dance videos online and copy the moves, or find group dance lessons near you. A tutor is great, but a group class is cheaper and more fun.'
+      }
+    ];
+
+    const DIY_INSTRUMENTS = [
+      {
+        name: 'Cardboard Box Drum (DIY Cajón)',
+        cost: '$0',
+        time: '2 min',
+        materials: '1 sturdy shipping box + packing tape (optional: cut a small sound hole on one side).',
+        how: 'Tape all flaps shut tightly so the box resonates. Tap the center for a deep bass thump and near the taped edges for a crisp snare snap. Sit on it or set it between your knees.'
+      },
+      {
+        name: 'Tissue-Box Rubber Band Guitar',
+        cost: '$0',
+        time: '3 min',
+        materials: '1 empty tissue box (or shoebox) + 4–5 rubber bands of different widths + 1 pencil.',
+        how: 'Stretch the rubber bands lengthwise over the open hole of the box. Slide a pencil underneath the bands on one side as a bridge. Thicker bands give bass notes; thinner bands give higher plucks.'
+      },
+      {
+        name: 'Pantry Maracas & Shakers',
+        cost: '$0',
+        time: '1 min',
+        materials: 'Empty plastic water bottles, spice jars, or toilet-paper tubes + dry rice, beans, or lentils + tape.',
+        how: 'Fill a container about one-quarter full (rice sounds bright and crisp; dried beans sound chunky and loud). Tape the lid shut securely for toddlers and shake on the off-beats.'
+      },
+      {
+        name: 'Water-Glass Pentatonic Xylophone',
+        cost: '$0',
+        time: '4 min',
+        materials: '3 to 5 matching drinking glasses + water + a wooden spoon or unsharpened pencil.',
+        how: 'Fill each glass to a slightly different height—more water makes a lower pitch, less water makes a higher pitch. Tune 3 or 5 glasses by ear so they match the chords of your vamp.'
+      },
+      {
+        name: 'Kitchen Claves & Pan-Lid Cymbal',
+        cost: '$0',
+        time: '1 min',
+        materials: '2 wooden spoons (or chopsticks) + 1 metal pot lid.',
+        how: 'Clack the backs of two wooden spoons together for crisp Latin-style claves, or hold a metal pot lid by its handle and tap the rim lightly with a wooden spoon for a bell-like ride cymbal.'
+      },
+      {
+        name: 'Paper-Tube Kazoo',
+        cost: '$0',
+        time: '2 min',
+        materials: '1 paper-towel tube + wax paper + 1 rubber band + a pencil to poke a tiny hole.',
+        how: 'Wrap a square of wax paper over one end of the tube and secure it with a rubber band. Poke one tiny air hole in the side of the tube, then hum (don’t blow) into the open end to play melodies.'
+      }
+    ];
+
+    const DIY_ART_SUPPLIES = [
+      {
+        name: '3-Ingredient Sidewalk Chalk Paint',
+        cost: '$0–$1',
+        time: '2 min',
+        materials: 'Equal parts cornstarch + water + a few drops of food coloring + a muffin tin.',
+        how: 'Whisk cornstarch and water in each muffin cup until smooth, add food coloring, and paint the driveway with cheap brushes or sponges. Dries into vibrant matte chalk and washes off with a hose.'
+      },
+      {
+        name: 'Pantry Natural Watercolors',
+        cost: '$0',
+        time: '3 min',
+        materials: 'Strong brewed coffee (sepia), turmeric (bright gold), paprika (rust), or mashed berries (purple) + tiny bowls.',
+        how: 'Mix a pinch of spice or berry juice with warm water. Paint on scrap printer paper or cardboard—great for aged “treasure map” doodles or saint-story illustrations.'
+      },
+      {
+        name: 'Cardboard Canvases & Backdrops',
+        cost: '$0',
+        time: '1 min',
+        materials: 'Flattened Amazon/shipping boxes or cereal boxes + scissors.',
+        how: 'Cut big brown cardboard panels for giant floor murals, or fold a box in half to stand upright like a tabletop puppet theater or comic backdrop. Zero preciousness, huge scale.'
+      },
+      {
+        name: 'Homemade Salt-Dough Clay',
+        cost: '$1',
+        time: '5 min',
+        materials: '2 cups flour + 1 cup salt + 1 cup warm water.',
+        how: 'Knead into smooth dough for sculpting characters, tabletop game tokens, or diorama pieces. Air-dry for 48 hours (or bake low at 250°F for 2 hours) and paint with pantry watercolors.'
+      },
+      {
+        name: 'Potato & Kitchen-Sponge Stamps',
+        cost: '$0–$1',
+        time: '3 min',
+        materials: '1 halved potato (or cheap dish sponge) + butter knife or scissors + washable paint.',
+        how: 'Carve simple shapes (stars, crosses, fish, triangles, paw prints) into the flat face of a potato or cut sponges into shapes. Stamp patterns across butcher paper or cardboard.'
+      },
+      {
+        name: 'Found-Object Brushes & Tools',
+        cost: '$0',
+        time: '1 min',
+        materials: 'Clothespins clipped to cotton balls, Q-tips, twigs, leaves, crumpled foil, or old toothbrushes.',
+        how: 'Skip standard paintbrushes and experiment with textures—splatter stars with an old toothbrush, dab clouds with foil, or draw bold ink-style lines with dipped twigs.'
+      }
+    ];
+
+    const SPICE_PROMPTS = [
+      { cat: 'music', label: 'Music Spice', title: 'The Silent-Bar Drop', detail: 'The chord leader raises one hand—everyone stops playing for 4 full beats except one percussionist, then crashes back in together on beat 1.' },
+      { cat: 'music', label: 'Music Spice', title: 'Whisper to Thunder', detail: 'Play the same 2-chord vamp for 3 minutes, starting as quietly as humanly possible and slowly building to maximum living-room volume.' },
+      { cat: 'music', label: 'Music Spice', title: 'Dinner-Table Lyrics', detail: 'Keep the groove rolling while each person has to sing one ridiculous line about whatever is sitting on the kitchen table right now.' },
+      { cat: 'art', label: 'Drawing Spice', title: 'Squiggle Rescue', detail: 'Person A closes their eyes and draws 3 wild squiggles. Person B has 2 minutes to turn those exact lines into a creature, vehicle, or building.' },
+      { cat: 'art', label: 'Drawing Spice', title: 'Border-Crossing Mural', detail: 'Divide the whiteboard into squares—one per person—but every drawing must have a road, river, or creature that crosses into a neighbor’s square.' },
+      { cat: 'art', label: 'Drawing Spice', title: 'Coffee-Stain Map Jam', detail: 'Dab brewed coffee watercolors on scrap paper, let them dry for 5 minutes, and turn the stains into continents for a shared fantasy map.' },
+      { cat: 'acting', label: 'Reading Spice', title: 'Carry the Voice', detail: 'Whatever goofy voice the first reader invents for the main character, every reader who gets the book next has to try their best to keep that exact voice going.' },
+      { cat: 'acting', label: 'Reading Spice', title: 'Live Kitchen Foley', detail: 'Assign two listeners to be the sound-effects department—every door knock, storm, gallop, or dramatic pause gets a live household sound effect.' },
+      { cat: 'games', label: 'Games Spice', title: 'Sci-Fi & Outer Space Only', detail: 'Write 7 Obstacles and 7 Abilities strictly set in deep space (rogue asteroid, broken airlock, zero-gravity spaghetti) and vote on every pitch.' },
+      { cat: 'games', label: 'Games Spice', title: 'Colonial Times Only', detail: 'All 7 Obstacles and 7 Abilities must belong to the 1700s—broken wagon wheel, runaway sheep, damp gunpowder, stubborn mule.' },
+      { cat: 'games', label: 'Games Spice', title: 'Fantasy or Horror Only', detail: 'Lock tonight’s Obstacles & Abilities deck to high fantasy (dragons, cursed bridges) or cozy spooky horror (creaky attic, flickering lantern).' },
+      { cat: 'dance', label: 'Dance Spice', title: 'Partner Mirror', detail: 'Hold hands, hold one hand or stand apart, and try to match each other’s moves in unison. Walk left and right together, walk in a circle, or match arm moves. One person usually leads, but experiment.' },
+      { cat: 'dance', label: 'Dance Spice', title: 'Pass the Lead', detail: 'Every few songs, someone new calls the moves.' },
+      { cat: 'dance', label: 'Dance Spice', title: 'Pick a Style', detail: 'Once moving to any beat feels easy, try a set style like salsa as one more flavor.' },
+      { cat: 'dance', label: 'Dance Spice', title: 'Freeze Dance', detail: 'Whoever keeps the beat stops playing without warning. Everyone freezes in whatever pose they’re in until the beat comes back. The first one to wobble calls the next move.' },
+      { cat: 'dance', label: 'Dance Spice', title: 'Slow Motion, Full Speed', detail: 'Keep the same beat, but do every move as slowly as you can for a minute. On the leader’s call, snap back to full speed together on beat 1.' },
+      { cat: 'dance', label: 'Dance Spice', title: 'Player Swap', detail: 'Every couple of minutes, one dancer trades places with someone keeping the beat on a shaker or box guitar, so everyone gets a turn to play and to dance.' },
+      { cat: 'music', label: 'Music Spice', title: 'Instrument Pass', detail: 'Every 8 bars, everyone hands their instrument to the person on their left without letting the groove stop.' },
+      { cat: 'music', label: 'Music Spice', title: 'Secret Style', detail: 'The leader starts a groove in a secret style (march, lullaby, waltz or rock) and everyone joins in. Afterward, everyone guesses the style.' },
+      { cat: 'music', label: 'Music Spice', title: 'Story Soundtrack', detail: 'One person makes up a short story out loud while the band plays music to match each moment: sneaking, a chase, a storm, a happy ending.' },
+      { cat: 'art', label: 'Drawing Spice', title: 'Blind Contour Portraits', detail: 'Pair up and draw the person across from you without looking at your paper. Then trade and admire the results.' },
+      { cat: 'art', label: 'Drawing Spice', title: 'One-Line Challenge', detail: 'Draw a whole picture without lifting the chalk or marker from the board.' },
+      { cat: 'art', label: 'Drawing Spice', title: 'Draw-and-Guess Telephone', detail: 'Write a short sentence and pass it on. The next person draws it, the next writes what they see, and so on around the circle.' },
+      { cat: 'acting', label: 'Reading Spice', title: 'Freeze Frame', detail: 'At the end of each turn, the reader calls “freeze!” and everyone else strikes a pose as a character from that page.' },
+      { cat: 'acting', label: 'Reading Spice', title: 'Cliffhanger Pass', detail: 'Each reader has to stop at the most dramatic moment they can find, even in the middle of a sentence, before passing the book.' },
+      { cat: 'acting', label: 'Reading Spice', title: 'Reading Style Draw', detail: 'Before your turn, draw a slip that tells you how to read: whisper, opera singer, robot, pirate or someone very sleepy.' },
+      { cat: 'acting', label: 'Reading Spice', title: 'What Happens Next?', detail: 'Before taking the book, the next reader guesses out loud what will happen next. Then read on and see who was closest.' },
+      { cat: 'acting', label: 'Documentary Spice', title: 'Rare Creature', detail: 'One actor is a newly discovered animal. The narrator has never seen one before and has to name it and explain its strange habits.', rec: 'documentary' },
+      { cat: 'acting', label: 'Documentary Spice', title: 'Time-Lapse Camera', detail: 'The narrator calls “time-lapse” and the actors do everything at triple speed, then “slow motion” for the dramatic part.', rec: 'documentary' },
+      { cat: 'acting', label: 'Documentary Spice', title: 'The Interview', detail: 'Mid-scene, the narrator interviews one actor, who can only answer with gestures and sounds. The narrator translates for the audience.', rec: 'documentary' },
+      { cat: 'acting', label: 'Documentary Spice', title: 'Hidden Mission', detail: 'Each actor secretly draws a slip with one odd thing to keep doing (looking for a lost sock, guarding a chair). The narrator has to notice and explain it.', rec: 'documentary' },
+      { cat: 'acting', label: 'Documentary Spice', title: 'Rewind', detail: 'The narrator calls “rewind!” and the actors replay the last moment backward, then play it forward again with a different ending.', rec: 'documentary' },
+      { cat: 'games', rec: 'mystery', label: 'Mystery Spice', title: 'Locked Room', detail: 'The case happened in a room nobody could get into. Every clue and every confession has to explain how the culprit did it.' },
+      { cat: 'games', rec: 'mystery', label: 'Mystery Spice', title: 'Ticking Clock', detail: 'Set a 10-minute timer. If nobody makes an arrest the table agrees on before it rings, the culprit gets away and everyone loses.' },
+      { cat: 'games', rec: 'mystery', label: 'Mystery Spice', title: 'Silent Witness', detail: 'One player sits out the cards as a witness. During an arrest, the detective may ask the witness three yes-or-no questions, answered only with nods and head shakes.' },
+      { cat: 'games', label: 'Games Spice', title: 'Team Deck', detail: 'Play in pairs. Partners can combine two Abilities to beat one Obstacle, but they have to explain how the two work together.' },
+      { cat: 'games', label: 'Games Spice', title: 'Obstacle Chain', detail: 'Each new Obstacle has to be caused by the one before it (“the flat tire made you late, so now the bakery is closed”).' },
+      { cat: 'dance', label: 'Dance Spice', title: 'Animal Moves', detail: 'The beat-keeper calls out an animal (elephant, rabbit, snake, flamingo) and everyone dances like it, on the beat.' },
+      { cat: 'dance', label: 'Dance Spice', title: 'Follow the Leader Line', detail: 'Line up behind the leader and copy every move. When the leader turns around, the line turns too, and the new front person leads.' }
+    ];
+
+    const CATECHISM_CORE = [
+      {
+        tag: 'Card game',
+        title: 'Patron Saints Only Deck',
+        text: 'Play Obstacles & Abilities (7 cards each) where your Abilities can ONLY be Patron Saints. Flip an Obstacle (“lost keys” or “stage fright”) and pitch why St. Anthony or St. Cecilia saves the day.'
+      },
+      {
+        tag: 'Card game',
+        title: '12 Apostles Only Deck',
+        text: 'Write 7 Obstacles and use ONLY the 12 Apostles as your Abilities. Great for helping kids and OCIA adults remember each Apostle’s personality, trade, and story.'
+      },
+      {
+        tag: 'Dramatic Reading',
+        title: 'Scripture Pass-the-Book',
+        text: 'Pick a vivid narrative (Jonah, David & Goliath, Acts). Pass one Bible around—each person voices every character in their section while the class supplies live sound effects.'
+      },
+      {
+        tag: 'Card game',
+        title: 'Obstacles & Virtues Deck',
+        text: 'Write everyday moral obstacles on index cards (gossip at lunch, impatience in traffic) and hold the Cardinal & Theological Virtues as your Ability hand.'
+      },
+      {
+        tag: 'Group Doodle',
+        title: 'Saint Symbol Doodle Board',
+        text: 'Give the class a shared whiteboard or cardboard sheet to draw clues/symbols of a saint’s life or a mystery of the Rosary all at once, then tour the mural together.'
+      },
+      {
+        tag: 'Group Jam',
+        title: '2-Chord Psalm Response',
+        text: 'Hold a gentle 2-chord vamp on piano or melodica while the class sings or chants a short Psalm refrain together between spoken verses, with shakers keeping a pulse.'
+      },
+      { tag: 'Card game', title: 'Works of Mercy Deck', text: 'Hold the seven corporal works of mercy as your Abilities (feed the hungry, give drink to the thirsty, clothe the naked, shelter the homeless, visit the sick, visit the imprisoned, bury the dead). Six of them come from Matthew 25:35–36.' },
+      { tag: 'Card game', title: 'Seven Sacraments Deck', text: 'Hold the seven sacraments as your Abilities (Baptism, Confirmation, Eucharist, Penance, Anointing of the Sick, Holy Orders, Matrimony) and explain which one helps with each life Obstacle.' },
+      { tag: 'Dramatic Reading', title: 'Parable Pass-the-Book', text: 'Read a Gospel parable aloud around the room. One person voices every character, while two others add live sound effects or sketch the scene on the board.' },
+      { tag: 'Dramatic Reading', title: 'Psalm 136 Response', text: 'One reader reads the first half of each verse of Psalm 136, and everyone answers together with its repeated refrain. Pass the Bible to a new reader every few verses.' },
+      { tag: 'Dramatic Reading', title: 'Old Testament Adventures', text: 'Pass the Bible through the big adventure stories: Joseph and his brothers (Genesis 37–45), the Red Sea (Exodus 14) or Daniel in the lions’ den (Daniel 6).' },
+      { tag: 'Dramatic Reading', title: 'Miracles Marathon', text: 'Read Mark 4:35–5:43 around the circle: the storm calmed, the man freed from demons, Jairus’s daughter and the woman healed by touching Jesus’ cloak.' },
+      { tag: 'Documentary', title: 'Creation Documentary', text: 'The actors become the sky, seas, plants, birds, fish and animals of Genesis 1 as each day arrives, while the narrator calmly explains what was made.' },
+      { tag: 'Documentary', title: 'Noah’s Ark Documentary', text: 'The actors are the animals boarding the ark two by two and riding out the flood (Genesis 6–8). The narrator explains their behavior on the long voyage.' },
+      { tag: 'Documentary', title: 'Good Samaritan Documentary', text: 'Act out Luke 10:30–35 with no words: the traveler, the robbers, the priest, the Levite and the Samaritan who stops to help. The narrator explains each choice.' },
+      { tag: 'Documentary', title: 'Jonah Documentary', text: 'Act out Jonah 1–4: the storm at sea, the big fish, Nineveh in sackcloth and Jonah sulking under the plant. The narrator keeps a perfectly straight face.' },
+      { tag: 'Documentary', title: 'Saint’s Life Documentary', text: 'Pick a saint the group knows and act out moments from their life with no words, while the narrator explains them like a nature film.' },
+      { tag: 'Group Jam', title: 'Sung Grace', text: 'Make up a simple tune for grace before meals over a 2-chord vamp, and sing it together before dinner all week.' },
+      { tag: 'Group Jam', title: 'Psalm 150 Band', text: 'Read Psalm 150 slowly. Each time it names an instrument (horn, harp, lyre, timbrel, strings, pipe, cymbals), the player with the closest household stand-in plays it.' },
+      { tag: 'Group Jam', title: 'Books of the Bible Beat', text: 'Chant the books of the New Testament in order over a steady box-drum beat, a few at a time, until everyone can get through all 27.' },
+      { tag: 'Group Jam', title: 'Ten Commandments Count', text: 'Chant the Ten Commandments in order over a beat, everyone holding up one more finger for each.' },
+      { tag: 'Group Doodle', title: 'Parable Picture Guess', text: 'Each person secretly draws a parable, like the lost sheep (Luke 15:4–7), the mustard seed (Matthew 13:31–32) or the sower (Matthew 13:3–9), and everyone guesses.' },
+      { tag: 'Group Doodle', title: 'Draw Our Church', text: 'Draw your parish church together from memory, inside and out, and label what you know: altar, ambo, tabernacle, baptismal font, candles.' },
+      { tag: 'Group Doodle', title: 'Stained Glass Saints', text: 'Draw a saint in thick black outlines, then fill each section with a different color so it looks like a stained glass window.' },
+      { tag: 'Group Doodle', title: 'Beatitudes Comic', text: 'Draw the eight Beatitudes from Matthew 5:3–10 as a comic strip, one panel per person, and read it together at the end.' },
+      { tag: 'Group Dance', title: 'David Dances', text: 'Dance with all your might, like David before the ark of the Lord (2 Samuel 6:14), while the band plays its loudest, happiest beat.' },
+      { tag: 'Group Dance', title: 'Miriam’s Tambourines', text: 'After reading Exodus 15:20–21, grab shakers and tambourines and follow a leader in a celebration dance like Miriam’s.' },
+      { tag: 'Group Dance', title: 'Walls of Jericho', text: 'March around the room seven times to a steady drumbeat. On the kazoo “trumpet” blast, everyone shouts and tumbles down like the walls (Joshua 6:15–20).' },
+      { tag: 'Group Dance', title: 'Psalm 149 Praise', text: 'Read Psalm 149:3, “Let them praise his name in dance,” then make up a simple praise dance together, one move from each person.' },
+      { tag: 'Group Dance', title: 'Cana Wedding Circle', text: 'Read the wedding at Cana (John 2:1–11), then hold hands in a circle and dance a wedding celebration to a bright beat.' }
+    ];
+
+    const SEASONAL_SPICE = {
+      fall: [
+        { type: 'Art', title: 'All Saints Sidewalk Mural', text: 'Take cheap chalk or homemade chalk paint outside on All Saints’ Day and turn the driveway into a giant gallery of patron saints and their symbols.' },
+        { type: 'Games', title: 'Patron Saints Obstacles Deck', text: 'Play Obstacles & Abilities (7 each) with autumn/All Saints themes—only Patron Saints allowed as Abilities around the kitchen table.' },
+        { type: 'Acting', title: 'Fireside Saint Stories', text: 'Dim the lights, grab one book of short saint biographies, and pass it around the couch with each reader acting out all the voices.' },
+        { type: 'Music', title: 'Harvest Call and Response', text: 'Keep a steady beat on a box drum. One person sings a made-up line about a fall chore (raking leaves, stacking wood, picking apples), and everyone answers with the same short refrain.' },
+        { type: 'Music', title: 'Family Litany of Saints', text: 'For All Saints’ Day, hold a slow two-chord vamp. Take turns singing the name of a favorite saint, and everyone answers “pray for us.”' },
+        { type: 'Art', title: 'Leaf Rubbing Collage', text: 'Gather fallen leaves, lay paper on top and rub with the side of a crayon or chalk. Everyone adds their rubbings to one big shared sheet.' },
+        { type: 'Games', title: 'Harvest Obstacles Deck', text: 'Play Obstacles & Abilities where every Obstacle is a fall mishap (the leaf pile blows away, an early frost, a squirrel in the attic) and every Ability is a harvest tool or helper.' },
+        { type: 'Acting', title: 'Scarecrow Documentary', text: 'Play Documentary with the actors as scarecrows, squirrels and farmers getting ready for winter, while the narrator calmly explains the harvest.' },
+        { type: 'Dance', title: 'Falling Leaves', text: 'The beat-keeper slowly speeds up and slows down. Dancers drift and swirl like leaves in the wind, then sink into a heap on the floor when the beat stops.' },
+        { type: 'Dance', title: 'Barn Dance Circle', text: 'Stand in a circle and follow simple calls over a steady beat: everyone in, everyone out, circle left, circle right, swing your partner.' },
+        { type: 'Music', title: 'Fall Storm Soundscape', text: 'Make a fall storm with instruments: rice shakers for rain, kazoos for wind and the box drum for thunder. Build it up, then let it fade away.' },
+        { type: 'Art', title: 'Pumpkin Face Gallery', text: 'Everyone draws a different face on a paper pumpkin (or a real one with markers), then line them all up as a gallery.' },
+        { type: 'Acting', title: 'Saint Hot Seat', text: 'For All Saints’ Day, one player becomes a saint they know. Everyone else asks questions, and the saint answers in character.' },
+        { type: 'Games', title: 'Trading Day Deck', text: 'Before each round of Obstacles & Abilities, every player may trade one Ability card with someone else, like a harvest market.' },
+        { type: 'Dance', title: 'Wheat Field Wave', text: 'Stand in rows and sway like wheat in the wind. The leader sends waves down the rows by leaning, and everyone follows in turn.' }
+      ],
+      advent: [
+        { type: 'Music', title: 'Minor-Key O Antiphon Vamp', text: 'Hold a slow, mysterious D-Dorian 2-chord vamp (Dm to C) by candlelight while family members hum, tap a tongue drum, or sing “O Come, O Come, Emmanuel” phrases.' },
+        { type: 'Art', title: 'Jesse Tree Whiteboard Countdown', text: 'Each evening of Advent, add one new Old Testament symbol to a shared living-room chalkboard until the whole salvation-history mural is full by Christmas Eve.' },
+        { type: 'Acting', title: 'Prophet Pass-the-Book', text: 'Read short passages from Isaiah or the Annunciation in Luke 1 around the Advent wreath, passing one Bible so everyone takes a turn voicing angels and prophets.' },
+        { type: 'Music', title: 'Wreath Chord', text: 'After lighting the Advent wreath, hum one long note together. Each week add one more note for each lit candle, so the chord grows until Christmas.' },
+        { type: 'Art', title: 'Road to Bethlehem Mural', text: 'Draw a long road across a big sheet. Each night, draw Mary and Joseph one step further along, adding whatever they might pass on the way.' },
+        { type: 'Acting', title: 'Zechariah’s Silence', text: 'Act out the angel’s visit to Zechariah in Luke 1:5–22. Afterward, one player can only answer by gestures for the rest of the evening, like Zechariah after he doubted (Luke 1:20).' },
+        { type: 'Games', title: 'Waiting Well Deck', text: 'Play Obstacles & Abilities where every Obstacle makes waiting hard (cookies cooling, a long car ride, a present under the tree) and every Ability is a way to wait well.' },
+        { type: 'Games', title: 'Who Am I in Advent?', text: 'One player secretly picks an Advent figure (Isaiah, John the Baptist, Mary, Joseph, Zechariah or Elizabeth). Everyone else asks yes-or-no questions until someone guesses.' },
+        { type: 'Dance', title: 'Quiet Candle Sway', text: 'Dim the lights, light the wreath and keep a soft beat. Everyone sways and moves slowly, trying not to make a single sound.' },
+        { type: 'Dance', title: 'The Long Road', text: 'Line up and travel around the house to a steady walking beat. The leader changes the step every so often: tiptoe, march, giant steps, or walking with a heavy pack.' },
+        { type: 'Music', title: 'Candlelight Drone', text: 'By candlelight, one person holds a low note on voice or box guitar while the others take turns humming short melodies over it.' },
+        { type: 'Art', title: 'Peaceable Kingdom Drawing', text: 'Draw the picture in Isaiah 11:6–9 together: the wolf with the lamb, the leopard with the young goat, and a little child leading them.' },
+        { type: 'Acting', title: 'The Visitation', text: 'Act out Mary’s visit to Elizabeth in Luke 1:39–56, including the baby who leaps for joy (Luke 1:41).' },
+        { type: 'Games', title: 'Advent Memory Match', text: 'Draw pairs of Advent pictures (candle, star, lamb, angel, donkey, trumpet) on index cards, shuffle them face down and play a matching game.' },
+        { type: 'Dance', title: 'Lantern Procession', text: 'Carry flashlights as lanterns and walk in a slow procession through the dark house to a soft, steady beat.' },
+        { type: 'Acting', title: 'Census Crowd Documentary', text: 'The actors are travelers crowding into Bethlehem for the census (Luke 2:1–5), hunting for a room. The narrator calmly explains the chaos.' }
+      ],
+      christmas: [
+        { type: 'Music', title: 'Living-Room Carol Jam', text: 'Skip the polished Spotify playlist—play simple 2- or 3-chord vamps under familiar carols while kids jump in on bells, shakers, and box drums.' },
+        { type: 'Acting', title: 'Nativity Foley Radio Play', text: 'Read Luke 2 aloud as a live radio drama: assign household sound effects for donkey hooves (wooden spoons), sheep, knocking on the inn door, and angel choirs.' },
+        { type: 'Games', title: 'Twelve Days Card Remix', text: 'Build a 7-card Obstacles & Abilities deck where all Abilities are ridiculous Christmas gifts and all Obstacles are holiday travel or kitchen disasters.' },
+        { type: 'Music', title: 'One-Note Bell Choir', text: 'Give each person one bell, water glass or box-guitar string. A leader points to players in turn to pick out a simple carol, one note each.' },
+        { type: 'Art', title: 'Window Star Doodles', text: 'Draw the star of Bethlehem, angels and shepherds on the windows with homemade chalk paint, then wash them off after Epiphany.' },
+        { type: 'Art', title: 'Card Assembly Line', text: 'Each person draws one part of a Christmas card (sky, stable, animals, star) and passes it on until every card is finished and ready to give away.' },
+        { type: 'Acting', title: 'Stable Documentary', text: 'Play Documentary with the actors as the stable animals, while the narrator calmly explains the strange visitors who keep arriving.' },
+        { type: 'Games', title: 'Follow the Star', text: 'Hide a paper star somewhere in the house. One player leads the Magi with “warmer” and “colder” until they find it, like the star in Matthew 2:1–12.' },
+        { type: 'Dance', title: 'Shepherds Run', text: 'Hop and leap to a fast beat like the shepherds hurrying to Bethlehem (Luke 2:15–16). When the beat stops, everyone kneels.' },
+        { type: 'Dance', title: 'Angel Ribbons', text: 'Wave paper ribbon wands overhead and twirl like a choir of angels (Luke 2:13–14) while someone plays a bright beat on bells and shakers.' },
+        { type: 'Music', title: 'Kazoo Shepherd Band', text: 'Paper-tube kazoos play the melody of a carol while the box drum and shakers keep the beat.' },
+        { type: 'Art', title: 'Gingerbread Blueprints', text: 'Everyone draws the design for a dream gingerbread house, then share them and pick favorite parts from each one.' },
+        { type: 'Acting', title: 'Gift Charades', text: 'Act out a Christmas gift without words while everyone else guesses what it is.' },
+        { type: 'Games', title: 'Hum That Carol', text: 'One player hums a carol with their mouth closed, and the first person to name it hums the next one.' },
+        { type: 'Dance', title: 'Drummer March', text: 'March around the room to a steady beat on the box drum, adding one new move each time through.' }
+      ],
+      lent: [
+        { type: 'Acting', title: 'Stations of the Cross Reading', text: 'Walk room-to-room with one booklet or Bible, taking turns reading each Station aloud slowly and thoughtfully, with a single gentle drum beat or silence between stations.' },
+        { type: 'Art', title: 'Chalk & Charcoal Desert Mural', text: 'Limit the group doodle board to just white chalk on a dark chalkboard (or coffee watercolor only) to reflect the simplicity of the 40 days in the desert.' },
+        { type: 'Games', title: 'Almsgiving & Sacrifice Deck', text: 'Play Obstacles & Virtues focused on fasting, patience, and generosity—brainstorming concrete, real-world ways to beat everyday temptations.' },
+        { type: 'Music', title: 'One-Drum Jam', text: 'Keep Lent simple: the whole jam is one drum and voices. Hum, chant or sing over a single slow beat.' },
+        { type: 'Music', title: 'Kyrie Echo', text: 'The leader sings “Lord, have mercy” to any simple tune and everyone echoes it back. Then “Christ, have mercy,” then “Lord, have mercy” again.' },
+        { type: 'Art', title: 'Stations Sketch Board', text: 'Over the weeks of Lent, draw one simple picture for each of the 14 Stations of the Cross, a few each week, until the board is full by Good Friday.' },
+        { type: 'Acting', title: 'Prodigal Son Documentary', text: 'Act out the parable of the prodigal son (Luke 15:11–32) with no words, while a narrator calmly describes what each son and the father are doing.' },
+        { type: 'Games', title: 'Forty Days Race Track', text: 'Draw a race-track play mat with 40 spaces. Each sacrifice or good deed moves your token one space closer to Easter.' },
+        { type: 'Dance', title: 'Desert Walk', text: 'Walk slowly to a single steady drumbeat, as if crossing the desert with a heavy load. On the last beat, everyone sets the load down together.' },
+        { type: 'Dance', title: 'Palm Sunday Parade', text: 'Wave paper ribbon wands like palm branches and march around the house to a bright beat, like the crowd welcoming Jesus into Jerusalem (Matthew 21:1–11).' },
+        { type: 'Music', title: 'Psalm 51 Chant', text: 'Chant “Have mercy on me, O God” (Psalm 51:1) together on one note, dropping to a lower note on the last word.' },
+        { type: 'Art', title: 'Thorns to Flowers', text: 'At the start of Lent, draw a crown of thorns. For each good deed, draw a flower over one thorn, so it is in full bloom by Easter.' },
+        { type: 'Acting', title: 'Holy Week Tableaux', text: 'Freeze in a still picture of a scene (the Last Supper, the garden, Peter by the fire) while everyone else guesses which one it is.' },
+        { type: 'Games', title: 'Bury the Alleluia', text: 'At the start of Lent, write “Alleluia” on a banner and hide it. On Easter, the kids hunt for it and bring it back out.' },
+        { type: 'Dance', title: 'Rooted Dance', text: 'Keep your feet planted and dance only with your hands, arms and shoulders to a slow, calm beat.' }
+      ],
+      easter: [
+        { type: 'Music', title: 'Alleluia Joy Vamp', text: 'Switch to a bright, upbeat C-major vamp with full percussion, bells, and tongue drums—trade joyful “Alleluia” call-and-response riffs until everyone is grinning.' },
+        { type: 'Art', title: 'Resurrection Garden Chalk Paint', text: 'Flood the driveway with homemade cornstarch chalk paint in bright colors—flowers, empty tomb, sunrise, and Emmaus road scenes drawn collaboratively.' },
+        { type: 'Acting', title: 'Acts of the Apostles Adventure', text: 'Pass the Bible around for the wild, fast-paced stories in Acts (prison escapes, shipwrecks, Pentecost wind) with full household sound effects.' },
+        { type: 'Music', title: 'Easter Bell Ringing', text: 'After the quiet of Lent, ring every bell, pan lid and shaker in the house together for one loud, joyful minute on Easter morning.' },
+        { type: 'Art', title: 'Empty Tomb Comic', text: 'Draw Easter morning from John 20:1–18 as a comic strip. Each person draws one panel, and you read it together at the end.' },
+        { type: 'Acting', title: 'Road to Emmaus Walk', text: 'Walk around the block acting out Luke 24:13–35. One player secretly plays Jesus and only reveals who he is when the bread is broken.' },
+        { type: 'Games', title: 'Peter and John Race', text: 'Race two tokens on a race-track play mat. John outran Peter to the tomb, but the winner has to let the other go in first (John 20:4–6).' },
+        { type: 'Games', title: 'Locked Room Deck', text: 'Play Obstacles & Abilities where every Obstacle keeps the disciples hidden behind locked doors (John 20:19) and every Ability helps carry the good news outside.' },
+        { type: 'Dance', title: 'Alleluia Line Dance', text: 'Make up an eight-count step together and repeat it over a bright beat, shouting “Alleluia!” on count eight.' },
+        { type: 'Dance', title: 'Spring Ribbon Spin', text: 'Take the paper ribbon wands outside and spin, skip and twirl around the yard to a bright beat.' },
+        { type: 'Music', title: 'Rolling Stone Drumroll', text: 'Everyone drumrolls on any surface, building louder as someone tells how the stone was rolled away. Then one big crash and “He is risen!”' },
+        { type: 'Art', title: 'Butterfly Prints', text: 'Fold a sheet of paper, paint one half with pantry watercolors and press it closed to make a butterfly.' },
+        { type: 'Acting', title: 'Breakfast on the Beach', text: 'Act out John 21:1–14: a night of catching nothing, a stranger on the shore, a huge catch of fish and breakfast by the fire.' },
+        { type: 'Games', title: 'Egg Clue Trail', text: 'Hide plastic eggs around the house or yard, each holding a clue that leads to the next one.' },
+        { type: 'Dance', title: 'Sunrise Rise', text: 'Start curled up on the floor like the dark before dawn. Rise and stretch slowly with the beat until everyone is dancing tall in the sunrise.' },
+        { type: 'Acting', title: 'Pentecost Documentary', text: 'Act out Acts 2:1–13 with no words: the rushing wind, the tongues of fire and the crowd amazed to hear the apostles in their own languages. The narrator explains.' }
+      ]
+    };
+
+    const SOURCES = [
+      {
+        id: 'artloud',
+        badge: 'The Spark · Video Essay',
+        author: 'Sam Hamper (Artloud)',
+        work: '“Art Became Artificial Long Before AI” (2026)',
+        url: 'https://www.youtube.com/watch?v=f7pu2IniQ6A',
+        linkLabel: 'Watch on YouTube',
+        note: 'This video essay sparked the Canned vs. Scratch framework by tracing how recorded media turned art from a local, social verb into a disembodied product—and why AI is simply scraping the last 100 years of canned creativity.',
+        mainQuote: 'We have so much more music around us in recorded form, but less in reality.',
+        moreQuotes: [
+          'Our ancestors didn’t have these barriers. They made music to connect, they danced to connect, they made art to connect.',
+          'AI is coming along and it is taking out the most messy bit: us. It was the mess where all the beauty comes from in the first place.',
+          'All that it can access is everything that we have canned over the last 100 years, so in a way it’s like the death howl of the past 100 years of canned creativity.',
+          'Toddlers have no interest in drawing on a tablet; they want to navigate a tactile world—a crayon breaking, running out, how its energy is transferred... it doesn’t disappear when a battery dies, it lives in the real world.'
+        ]
+      },
+      {
+        id: 'sousa',
+        badge: '1906 Essay',
+        author: 'John Philip Sousa',
+        work: '“The Menace of Mechanical Music,” Appleton’s Magazine (1906)',
+        url: 'https://ocw.mit.edu/courses/21m-380-music-and-technology-contemporary-history-and-aesthetics-fall-2009/18ab3aba9fe7aa1502a55cd049333659_MIT21M_380F09_read02_sousa.pdf',
+        linkLabel: 'Read Essay (MIT OCW PDF)',
+        note: 'Writing right as phonographs entered homes, Sousa warned that machine-made music was already causing families to stop buying home instruments and threatening everyday amateur singing and lullabies.',
+        mainQuote: 'Let us not hamper it with a machine that tells the story day by day, without variation, without soul, barren of the joy, the passion, the ardor that is the inheritance of man alone.',
+        moreQuotes: [
+          'The cheaper of these instruments of the home are no longer being purchased as formerly, and all because the automatic music devices are usurping their places.',
+          'When a mother can turn on the phonograph with the same ease that she applies to the electric light, will she croon her baby to slumber with sweet lullabys, or will the infant be put to sleep by machinery?',
+          'It is at the fireside that we look for virtue and patriotism; for songs that stir the blood and fire the zeal; for songs of home, of mother, and of love, that touch the heart and brighten the eye.',
+          'When I was a boy... in front of every house in the summer evenings you would find young people together singing the songs of the day or the old songs. Today you hear these infernal machines going night and day. We will not have a vocal chord left.'
+        ]
+      },
+      {
+        id: 'turino',
+        badge: 'Ethnomusicology · 2008',
+        author: 'Thomas Turino',
+        work: 'Music as Social Life: The Politics of Participation (2008)',
+        url: 'https://press.uchicago.edu/ucp/books/book/chicago/M/bo5867463.html',
+        linkLabel: 'View Book (U. of Chicago Press)',
+        note: 'Divides music-making into four distinct fields—participatory, presentational, high fidelity, and studio audio art—giving an academic backbone to the difference between living-room jams and studio recordings.',
+        mainQuote: 'Through moving and sounding together in synchrony, people can experience a feeling of oneness with others.',
+        moreQuotes: [
+          'Music, dance, festivals, and other public expressive cultural practices are a primary way that people articulate the collective identities that are fundamental to forming and sustaining social groups.',
+          'The signs of this social intimacy are experienced directly—body to body—and thus in the moment are felt to be true.',
+          'Perhaps the most important condition for flow is that the activity must include the proper balance between inherent challenges and the skill level of the actor.',
+          'The arts are essential to human survival because they serve the function of integrating different parts of the self and integrating individuals with each other and their environment.'
+        ]
+      },
+      {
+        id: 'lessig',
+        badge: 'Culture & Media · 2008',
+        author: 'Lawrence Lessig',
+        work: 'Remix: Making Art and Commerce Thrive in the Hybrid Economy (2008)',
+        url: 'https://archive.org/details/LawrenceLessigRemix',
+        linkLabel: 'Read on Internet Archive',
+        note: 'Building on Sousa’s 1906 warning, Lessig contrasts passive “Read-Only” (RO) consumption with participatory “Read-Write” (RW) amateur culture—where everyday people take the songs and stories around them and create with them.',
+        mainQuote: 'There’s a part of culture that we simply consume. We listen to music. We watch a movie. We read a book. With each, we’re not expected to do much more than simply consume... Once we’ve finished it, we put the work away.',
+        moreQuotes: [
+          'Remix is an essential act of RW creativity. It is the expression of a freedom to take “the songs of the day or the old songs” and create with them. In Sousa’s time, the creativity was performance.',
+          'Sousa was not offering a prediction about the evolution of the human voice box. He was describing how a technology... would change our relationship to culture. These “machines,” Sousa feared, would lead us away from... “amateur” culture.',
+          'We are living in the middle of a remix culture—one which sees people participating in the act of making meaning, and not just passively absorbing it.',
+          'Before the 20th century, this culture flourished. The 21st century could see its return... A professional fearful that new technology would destroy the amateur. “The tide of amateurism cannot but recede,” he predicted. A recession that he believed would only weaken culture.'
+        ]
+      },
+      {
+        id: 'illich',
+        badge: 'Philosophy of Tools · 1973',
+        author: 'Ivan Illich',
+        work: 'Tools for Conviviality (1973)',
+        url: 'https://arl.human.cornell.edu/linked%20docs/Illich_Tools_for_Conviviality.pdf',
+        linkLabel: 'Read Text (Cornell PDF)',
+        note: 'Champions “convivial tools”—human-scaled, simple tools anyone can use and maintain without professional gatekeepers. Cheap chalk, box drums, and parlor games are textbook convivial tools.',
+        mainQuote: 'As the power of machines increases, the role of persons more and more decreases to that of mere consumers.',
+        moreQuotes: [
+          'I choose the term “conviviality” to designate the opposite of industrial productivity. I intend it to mean autonomous and creative intercourse among persons, and the intercourse of persons with their environment.',
+          'Tools foster conviviality to the extent to which they can be easily used, by anybody, as often or as seldom as desired, for the accomplishment of a purpose chosen by the user.',
+          'Progress should mean growing competence in self-care rather than growing dependence.',
+          'New models constantly renovate poverty. The consumer feels the lag between what he has and what he ought to get... The “better” replaces the “good” as the fundamental normative concept.'
+        ]
+      },
+      {
+        id: 'pieper',
+        badge: 'Catholic Philosophy · 1952',
+        author: 'Josef Pieper',
+        work: 'Leisure: The Basis of Culture (1952)',
+        url: 'https://ignatius.com/leisure-lbcp/',
+        linkLabel: 'View Book (Ignatius Press)',
+        note: 'A cornerstone Catholic philosophical text distinguishing passive entertainment from true leisure—the active, whole-person engagement (making art, music, and conversation) out of which real culture grows.',
+        mainQuote: 'Leisure is not the attitude of someone who intervenes, but of the one who opens himself, not of someone who seizes, but of one who lets go.',
+        moreQuotes: [
+          'The soul of leisure, it can be said, lies in “celebration”. Celebration is the point at which the three elements of leisure come to a focus: relaxation, effortlessness, and superiority of “active leisure” to all functions.',
+          'Leisure, it must be remembered, is not a Sunday afternoon idyll, but the preserve of freedom, of education and culture, and of that undiminished humanity which views the world as a whole.',
+          'Leisure is only possible when we are at one with ourselves. We tend to overwork as a means of self-escape, as a way of trying to justify our existence.',
+          'The itch for sensation, even though disguised in the mask of Boheme, is a sure indication of a bourgeois mind and a deadened sense of wonder.'
+        ]
+      }
+    ];
+
+const PITCH = 'Most of our free time is spent consuming “canned” entertainment—streaming, scrolling, and trying to imitate the pros. “Scratch” entertainment brings family and friends together by turning your living room into a “cafe”: grab a few cheap ingredients, invite everyone to cook up music, doodles, or games together, and save the perfectionism for the pros.';
+const CAFE = 'Low-stakes, chaotic, cooperative fun with whoever is in the room. Zero training required—the goal is making something live together right now.';
+const SCHOOL = 'Where individuals go on their own time—lessons, tutors, or focused practice—to build real depth and bring richer skills back to the Cafe.';
+const GEAR = 'The point isn’t expensive equipment. Dollar-store chalk, cheap markers, toy instruments, or stuff you make from household boxes are just as good—if you make it yourself, it’s even better.';
+const SPICE_INTRO = 'You only need a handful of core Cafe recipes. The magic—and the future prompt book—lives in the Spice: homemade instruments and art supplies, endless Obstacles &amp; Abilities themes, and dedicated Catechism &amp; liturgical-season ideas.';
+const INST_INTRO = 'Zero-dollar Music Spice using stuff already lying around the house—making the instrument is half the fun.';
+const ART_INTRO = 'Pantry-made paints, dough, stamps, and canvases so kids and adults can doodle without a trip to the craft store.';
+const FAITH_INTRO = 'Participatory, zero-worksheet ways to live the Faith at home or in catechism class across the year.';
+const ABS_TITLE = 'Reclaiming Participatory Culture in an Age of Canned Media and AI';
+const ABS = [
+  '<strong>Abstract:</strong> Over the past 150 years, recorded audio, broadcast media, and algorithmic feeds gradually replaced everyday participatory play with “canned” entertainment—polished products manufactured by professionals elsewhere for passive consumption at home. The rise of generative AI is not the beginning of artificial art, but the logical endpoint of a century spent canning human creativity. Rather than trying to out-produce machines at canned output, this project proposes a deliberate return to <strong>“scratch” entertainment</strong>: tactile, live, cooperative music, drawing, dramatic reading, and tabletop play made with the people physically in the room.',
+  'To balance low-barrier inclusion with genuine mastery, the framework separates creative life into two complementary spaces: <strong>The Cafe</strong> (ephemeral, zero-judgment group play where cheap or homemade manipulatives let non-specialists participate immediately) and <strong>Culinary School</strong> (focused solo or tutored study where individuals sharpen craft and bring richer skills back to the group). Organized as a modular teacher’s cookbook—<em>Ingredients, Cook, Spice, and Culinary School</em>—the site is designed to grow alongside living-room families, friend groups, and parish classrooms alike.'
+];
+const IDEA = 'This site intentionally skips an open comment board to stay calm and clutter-free. Copy the recipe template below and send your favorite family jam, DIY build, or prompt idea to be curated into the cookbook.';
+const KITCHEN_TEST = 'If it’s a dedicated instrument you play with your hands in real time, you’re cooking from scratch. If it’s a general-purpose screen (phone, tablet, laptop) or pre-arranged backing tracks, you’re reheating leftovers.';
+const HOUSE_RULES = [
+  ['Art &amp; games: no screens', 'A screen puts a glass wall between people and pulls eyes away from the table. Paper, pencils, cards, dice and voices keep the room as the center of gravity.'],
+  ['Music: instrument, not computer', 'A dedicated electronic instrument (a pocket sampler, mini synth or drum machine) behaves like an acoustic one: physical limits, muscle memory, no notifications, and it only makes sound when real fingers play it. A tablet or laptop, even played live, is a general-purpose computer full of menus, automation and pre-baked loops.'],
+  ['House recipes, not laws', 'These are rules of thumb. Adapt them to whatever is in your own kitchen.']
+];
+const ELECTRIC_RULES = [
+  ['Play live instead of locking the clock', 'Acoustic jams breathe: people speed up on choruses and slow down on endings. A rigid, pre-programmed sequencer makes the humans chase a robot. Play melodies, basslines or finger-drumming live so the electronic player keeps listening to the room.'],
+  ['Claim an empty lane', 'Let guitars, ukuleles and voices own the warm middle. Use small synths for sub-bass (even a small speaker cuts through there), crisp percussive clicks or high melodic leads.'],
+  ['Match the unamplified voice', 'Keep electronic volume low enough that someone across the table can still sing or talk without straining.'],
+  ['Speakers are fine, Bluetooth isn’t', 'Plugging into a small amp or portable speaker doesn’t make the music canned; it’s a megaphone for a live player, like a mic at an open mic. Use a wired 3.5mm AUX cable, though: Bluetooth audio can lag a fifth of a second, which wrecks timing.']
+];
+const AMP_INTRO = 'Tiny synth speakers can be made louder with no electricity at all. A passive shape can’t add watts, so it won’t keep up with a loud drum kit, but it gathers scattered sound and aims it forward. The trick is horn geometry: a narrow throat behind the speaker that flares gradually toward the opening.';
+const AMP_GEAR = [
+  { kind: 'DIY', name: 'Ceramic Bowl or Mug', cost: '$0', time: '1 min', materials: 'A deep ceramic mixing bowl or a heavy coffee mug.', how: 'Set a pocket synth speaker-side up inside it. The hard curved walls reflect and focus the sound up into the room.' },
+  { kind: 'DIY', name: 'Tube-and-Cups Boombox', cost: '$0', time: '5 min', materials: 'A paper towel or chip-can tube + 2 paper or plastic cups.', how: 'Cut a slot in the middle of the tube for the synth to sit in, then press a cup onto each open end as a flaring cone.' },
+  { kind: 'DIY', name: 'Corner &amp; Table Boost', cost: '$0', time: '1 min', materials: 'A solid wooden table near a wall corner.', how: 'Set a small downward- or rear-firing synth on the table, tucked near the corner. The hard surfaces give a free bass and midrange bump.' },
+  { kind: 'DIY', name: 'Cardstock Horn', cost: '$0', time: '5 min', materials: 'A sheet of cardstock or thin scrap wood + tape.', how: 'Roll it into a megaphone cone, narrow end over the tiny speaker. Any funnel shape greatly increases how far forward it projects.' },
+  { kind: 'Buy', name: 'Bamboo or Ceramic Dock', cost: '$10–$20', materials: 'Sold as passive phone amplifiers.', how: 'Works well for pocket synths whose speaker lines up with the slot. Check the fit before you buy.' },
+  { kind: 'Buy', name: 'Mini Gramophone Horn', cost: '$10–$25', materials: 'Small brass or resin horns sold as acoustic phone stands.', how: 'Surprisingly loud, and it looks right at home in a living-room cafe.' },
+  { kind: 'Powered', name: 'The House Speaker', cost: 'Whatever you have', materials: 'Any small amp or battery speaker with a line-in jack + a 3.5mm AUX cable.', how: 'Always wired, never Bluetooth: Bluetooth audio lags about 100–250 ms, so a player hears each note late and loses the beat.' },
+  { kind: 'Powered', name: 'The $15 House Mixer', cost: '~$15', materials: 'A passive 4-channel mini mixer (no power needed) + one battery speaker or mini guitar amp + AUX cables.', how: 'When two or three people bring pocket synths, keep one speaker on the coffee table fed by the mixer. Everyone plugs in and balances their own volume knob.' }
+];
+const FOOT = 'Scratch Entertainment Cookbook · Built for the Living-Room Cafe · Static, lightweight, and meant to be played offline.';
+const TEMPLATE = ['SCRATCH ENTERTAINMENT — SPICE IDEA SUBMISSION','Category (Music / Art / Acting / Games / Dance / Catechism): ','Idea Title: ','Prep Time & Cost (DIY encouraged!): ','Ingredients: ','How to Cook / Play: ','First Name for Credit (optional): '].join('\n');
+
+const FILTERS = [['all','All (5)'],['music','Music'],['art','Art'],['acting','Acting'],['games','Games'],['dance','Dance']];
+const PCATS = [['all','All'],['music','Music'],['art','Drawing'],['acting','Acting'],['games','Games'],['dance','Dance'],['catechism','Catechism']];
+const SEASONS = [['fall','Fall'],['advent','Advent'],['christmas','Christmas'],['lent','Lent'],['easter','Easter']];
+const SNAME = Object.fromEntries(SEASONS);
+
+const pool = c => c === 'all' ? SPICE_PROMPTS : SPICE_PROMPTS.filter(p => p.cat === c);
+const recs = f => f === 'all' ? RECIPES : RECIPES.filter(r => r.id === f);
+const li = a => a.map(x => `<li>${x}</li>`).join('');
+const chips = (list, cur, act, cls) => list.map(([k, l]) => `<button type="button" class="${cls}${k === cur ? ' on' : ''}" data-a="${act}" data-v="${k}" aria-pressed="${k === cur}">${l}</button>`).join('');
+const more = (s, p) => `<div data-acc class="${p}-more"><button type="button" class="${p}-more-b" data-a="acc" data-show="Show 4 more quotes" data-hide="Hide 4 more quotes" aria-expanded="false"><span class="acc-lbl">Show 4 more quotes</span> <span aria-hidden="true">▾</span></button><div class="acc-body" hidden>${s.moreQuotes.map(q => `<blockquote>“${q}”</blockquote>`).join('')}</div></div>`;
+const ext = (s, cls) => `<a class="${cls}" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.linkLabel} ↗</a>`;
+
+const toastEl = document.getElementById('toast');
+function toast(m) { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 2800); }
+function fallbackCopy(t, msg) {
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select(); let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); toast(ok ? msg : 'Could not copy automatically here.');
+}
+function copyText(t, msg) {
+  try { navigator.clipboard.writeText(t).then(() => toast(msg), () => fallbackCopy(t, msg)); }
+  catch (e) { fallbackCopy(t, msg); }
+}
+function doPrint() {
+  try { window.print(); } catch (e) {}
+  toast('This preview may block printing. On your own site, Print opens the print dialog.');
+}
+function acc(b) {
+  const w = b.closest('[data-acc]'); const body = w.querySelector('.acc-body');
+  const open = body.hidden; body.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  const l = b.querySelector('.acc-lbl'); if (l && b.dataset.show) l.textContent = open ? b.dataset.hide : b.dataset.show;
+}
+function flip(b) {
+  const c = b.closest('[data-flip]'); const f = c.querySelector('.b-front'), k = c.querySelector('.b-back');
+  const toBack = !f.hidden; f.hidden = toBack; k.hidden = !toBack;
+  c.classList.toggle('b-flipped', toBack);
+  b.querySelector('.acc-lbl').textContent = toBack ? 'Turn back to the front' : 'Turn over for Spice & Culinary School';
+  c.classList.remove('turn'); void c.offsetWidth; c.classList.add('turn');
+}
+function car(b, dir) {
+  const c = b.closest('[data-carw]').querySelector('.car');
+  const first = c.firstElementChild; const step = first ? first.getBoundingClientRect().width + 12 : c.clientWidth;
+  c.scrollBy({ left: dir * step, behavior: 'smooth' });
+}
+
+function mount(id, st, render, extra) {
+  const root = document.getElementById(id);
+  const d = { root, st, jump: null, top: false };
+  d.render = () => {
+    root.innerHTML = render(st);
+    if (d.jump) { const el = document.getElementById(d.jump); d.jump = null; if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40); }
+    else if (d.top) { d.top = false; const y = root.getBoundingClientRect().top + window.scrollY; if (window.scrollY > y) window.scrollTo({ top: y }); }
+  };
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b || !root.contains(b)) return;
+    const a = b.dataset.a, v = b.dataset.v; d.ev = e;
+    switch (a) {
+      case 'acc': acc(b); return;
+      case 'flip': flip(b); return;
+      case 'car': car(b, Number(v)); return;
+      case 'copy': copyText(TEMPLATE, 'Submission template copied to clipboard!'); return;
+      case 'print': doPrint(); return;
+      case 'goto': { const el = document.getElementById(v); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      case 'filter': st.filter = v; if (v !== 'all') d.jump = 'n-rt'; break;
+      case 'pcat': st.pcat = v; st.pidx = 0; break;
+      case 'draw': st.pidx = (st.pidx + 1) % pool(st.pcat).length; break;
+      case 'season': st.season = v; break;
+      case 'view': st.view = v; d.top = true; break;
+      default: if (!extra || !extra(a, v, d)) return;
+    }
+    const wasFocused = document.activeElement === b;
+    d.render();
+    if (d.focus) { const n = root.querySelector(d.focus); d.focus = null; if (n) n.focus({ preventScroll: true }); }
+    else if (wasFocused) { const n = root.querySelector(`[data-a="${a}"]${v ? `[data-v="${v}"]` : ''}`); if (n) n.focus({ preventScroll: true }); }
+  });
+  root.addEventListener('keydown', e => {
+    const c = e.target.closest && e.target.closest('.car'); if (!c) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const f = c.firstElementChild; c.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * (f ? f.getBoundingClientRect().width + 12 : c.clientWidth), behavior: 'smooth' }); }
+  });
+  d.render();
+  return d;
+}
+
+/* ================= 4. TONIGHT PLANNER ================= */
+const WHO = [['solo','Just me'],['group','2 or more']];
+// Solo recipes: one per activity for now; add more objects to any list to grow it.
+const SOLO_RECIPES = {
+  music: [{ title: 'Solo Jam', ingredients: ['Your instrument (voice, drum, shaker, guitar or a DIY build)', 'A metronome or a drum machine to play grooves along with (a phone app works for either)'], cook: 'Get a metronome or a drum-machine groove going and play along to the beat with whatever you want. If you’re drumming, try humming a melody as well. If you’re singing, try clapping as well. If your instrument needs your hands, try singing along. Keep going, making up your song as you go, until you get tired or bored.', spice: ['Once the beat feels easy, play around it: land just before or after the click, try syncopation, or borrow a feel like bossa nova, swing or salsa.', 'Try nursery rhymes, hymns and folk songs', 'You can try popular music, but it isn’t advised: it’s so heavily produced that it doesn’t leave much room for free expression'], cafe: 'Take your part at the next jam: keep the beat, lead the vamp or add a melody.' }],
+  art: [{ title: 'The Daily Sketch Warm-Up', short: 'Sketch Warm-Up', ingredients: ['Scrap paper', 'A pencil', 'A timer', 'Whatever’s around the house'], cook: 'Five 30-second sketches of a person, pet or object, one drawing without looking at the paper, then one object built from boxes and cylinders.', spice: ['Shade from light to dark', 'Draw only the gaps around something', 'Copy a master drawing'], cafe: 'Bring a prompt to the next Group Doodle.' }, { title: 'Fill the Page', ingredients: ['One blank sheet', 'Any pen or pencil'], cook: 'Doodle everything you can see around you, quickly, one thing after another, anywhere on the page. Don’t erase. When you run out of things in view, doodle whatever pops into your head until no blank space is left.', spice: ['Set a 10-minute timer', 'Use only a pen so nothing can be erased', 'Fill the gaps between doodles with patterns'], cafe: 'Everyone fills a page in the same room, then compares what each person noticed.' }],
+  acting: [{ title: 'Read-Aloud Rehearsal', short: 'Read-Aloud', ingredients: ['A book with dialogue', 'A quiet room', 'A phone recorder if you like'], cook: 'Hum and say a tongue twister, then read a page aloud giving each character their own voice (low, high, raspy, faster or slower) and posture. Pause at punctuation.', spice: ['Record and listen back', 'Ask what each character wants', 'Write a one-minute scene of your own'], cafe: 'Carry your voices into Pass-the-Book.' }, { title: 'Narrate Your Chores', ingredients: ['A chore like dishes, laundry or sweeping', 'A phone recorder if you like'], cook: 'Do the chore while narrating yourself in a calm documentary voice, as if a film crew were following you. Describe each move as if it were rare and fascinating, and keep a straight face.', spice: ['Say what you’re about to do before you do it', 'Switch to a cooking show host', 'Record it and listen back'], cafe: 'Be the narrator in Documentary.' }],
+  dance: [{ title: 'Dance Along', ingredients: ['A drum machine, a metronome or your own instrument', 'A bit of floor'], cook: 'Walk in place to the beat, then add one move at a time (arms, shoulders, high knees, a turn, a dip) until you’re tired.', spice: ['Copy moves from a dance video', 'Switch between on the beat, double time and syncopated', 'Make up a short move sequence and repeat it'], cafe: 'Call the moves at the next dance.' }],
+  games: [{ title: 'Solo Playtest', ingredients: ['Index cards or scrap paper', 'A pen', 'A few tokens'], cook: 'Write a hand of Obstacles and Abilities, play against yourself and vote as strict or easy as you like, then change one rule and play again.', spice: ['Build a race-track or claim-a-space play mat', 'Add power-ups or house rules', 'Keep an ideas deck'], cafe: 'Show up to game night with a deck ready.' }]
+};
+// Game-board builds (no cost or build time listed yet).
+const DIY_GAME_BUILDS = [
+  { name: 'Race-Track Play Mat', materials: 'A sheet of cardboard or paper, a marker, your tokens', how: 'Draw a path of spaces from a start to a finish. Each time a player wins a round, they move their token forward one space. The first to reach the end wins.' },
+  { name: 'Claim-a-Space Play Mat', materials: 'A sheet of cardboard or paper, a marker, your tokens', how: 'Draw a board of spaces. When a player overcomes an obstacle, they claim a space and write a rule for what anyone who lands there has to do.' }
+];
+const MORE_GROUP = {
+  games: [{
+    id: 'games', rec: 'mystery', short: 'Mystery', category: 'Games', title: 'Mystery Card Game', prep: '5 min', cost: '$0–$2', group: '4+ players',
+    ingredients: ['11 index cards or torn slips of scrap paper per player, plus one extra slip each.', 'Pens or pencils.'],
+    cook: 'Draw a random case, chase clues past Obstacles, then make an arrest the table agrees on.',
+    cookSteps: [
+      ['Set up', ['Pick a mode: missing, murder or vandalized.', 'Everyone writes one person or thing on a slip. Shuffle the slips and draw one. That’s the case (“the cookie jar was vandalized”).', 'Everyone secretly writes 1 clue about the case.', 'Everyone writes 5 Obstacles that could stop a detective (a locked gate, a lying witness, a muddy trail), with their initials on the back.', 'Everyone writes 5 Abilities that help a detective (a flashlight, a sharp nose, a friendly dog) and keeps them in hand.', 'Shuffle all the Obstacles into one deck in the middle.']],
+      ['Play', ['On your turn, flip the top Obstacle.', 'Play one Ability and explain how it gets you past.', 'The table votes thumbs up or thumbs down.', 'If it passes, whoever wrote that Obstacle reads you their clue.']],
+      ['Solve', ['When you think you know, name another player as the culprit and say why (“I think it’s Dad, because the clues lead to the garden shed”). Anyone can be the culprit, but the table must agree.', 'The arrested player confesses with any silly or serious reason, and it has to match the clues.', 'The first arrest the table agrees on wins.']]
+    ],
+    spice: ['Theme the Case: set the mystery in a castle, on a spaceship or in your own kitchen, and every card has to fit.', 'Detective Partners: play in pairs who share their clues and must agree before making an arrest.', 'Alibi Round: before any arrest, every player gets 10 seconds to explain where they were.', 'Red Herring: each player may write one false clue, but has to admit it if the table asks during an arrest.'],
+    culinarySchool: 'Read classic detective stories like Father Brown or Sherlock Holmes and notice how the clues are planted. Anything you learn about game design from the card game helps here too.'
+  }],
+  acting: [{
+    id: 'acting', rec: 'documentary', short: 'Documentary', category: 'Acting', title: 'Documentary', prep: '0 min', cost: '$0', group: '3+ players',
+    ingredients: ['Some open floor.', '2 or more actors and 1 narrator.'],
+    cook: 'The actors act out anything they want together, without talking. It can be as mundane or as crazy as you like. The narrator describes what’s happening in a calm, monotone documentary voice. The actors can do strange things to make the narrator explain them, and the narrator’s challenge is to never laugh or crack up. The narrator can also say what the actors are about to do, and the actors have to follow along.',
+    spice: ['A group of narrators takes turns, one line each.', 'Swap so everyone gets a turn to narrate.', 'Try a cooking show or sports commentary voice.'],
+    culinarySchool: 'Watch a few minutes of a real nature documentary and copy the narrator’s calm voice and pauses. An improv class trains the same skills.'
+  }]
+};
+const DIY_DANCE_BUILDS = [
+  { name: 'Paper Ribbon Wands', cost: '$0', time: '3 min', materials: 'Crepe paper or long strips of paper, tape, a pencil or straw', how: 'Tape a few long strips of paper to one end of a pencil or straw. Wave them in circles and figure eights while you dance.' }
+];
+const byName = (list, start) => list.find(x => x.name.startsWith(start));
+const BUILDS = {
+  music: [...DIY_INSTRUMENTS.map(x => [x, '']), ...AMP_GEAR.filter(x => x.kind === 'DIY').map(x => [x, 'To make a pocket synth or tiny speaker louder, no power needed'])],
+  art: DIY_ART_SUPPLIES.map(x => [x, '']),
+  acting: [[byName(DIY_INSTRUMENTS, 'Kitchen Claves'), 'For live sound effects while someone tells the story'], [byName(DIY_INSTRUMENTS, 'Pantry Maracas'), 'For live sound effects while someone tells the story'], [byName(DIY_ART_SUPPLIES, 'Cardboard Canvases'), 'For a tabletop puppet theater or a backdrop']],
+  games: [[byName(DIY_ART_SUPPLIES, 'Homemade Salt-Dough'), 'For homemade game tokens and pieces'], ...DIY_GAME_BUILDS.map(x => [x, 'A board for your tokens'])],
+  dance: [[byName(DIY_INSTRUMENTS, 'Pantry Maracas'), 'Shake them while you dance'], [byName(DIY_INSTRUMENTS, 'Kitchen Claves'), 'Tap out the beat as you move'], [byName(DIY_INSTRUMENTS, 'Tissue-Box Rubber Band Guitar'), 'A small instrument you can strum while you dance'], [DIY_DANCE_BUILDS[0], 'Something to wave while you dance']]
+};
+const MOOD = [['all','Show me all 5'],['music','Make music'],['art','Doodle or draw'],['acting','Tell a story'],['games','Play a game'],['dance','Dance']];
+const strip = h => h.replace(/<[^>]+>/g, ' ');
+const fx = parts => parts.filter(Boolean).map(p => `<span class="nw">${p}</span>`).join(' · ');
+const PANTRY = [
+  ...SPICE_PROMPTS.map(p => ({ k: 'prompt', tag: p.label, title: p.title, text: p.detail })),
+  ...CATECHISM_CORE.map(c => ({ k: 'faith', tag: `Catechism · ${c.tag}`, title: c.title, text: c.text })),
+  ...Object.entries(SEASONAL_SPICE).flatMap(([s, a]) => a.map(x => ({ k: 'season', s, tag: `${SNAME[s]} · ${x.type}`, title: x.title, text: x.text }))),
+  ...DIY_INSTRUMENTS.map(x => ({ k: 'inst', tag: fx(['DIY instrument', x.cost, `Build: ${x.time}`]), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
+  ...DIY_ART_SUPPLIES.map(x => ({ k: 'art', tag: fx(['DIY art supply', x.cost, `Build: ${x.time}`]), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
+  ...AMP_GEAR.map(x => ({ k: 'amp', tag: fx([x.kind === 'DIY' ? 'DIY amplifier' : x.kind === 'Buy' ? 'Passive gear to buy' : 'Powered speaker', x.cost, x.time ? `Build: ${x.time}` : '']), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` }))
+];
+const KINDS = [['all','Everything'],['prompt','Prompts'],['faith','Catechism'],['season','Seasons'],['inst','Instruments'],['amp','Amplify'],['art','Art supplies']];
+
+function nList(s) {
+  const q = s.q.trim().toLowerCase();
+  return PANTRY.filter(x => (s.kind === 'all' || x.k === s.kind) && (x.k !== 'season' || q || s.kind === 'all' || x.s === s.season) && (!q || strip(x.title + ' ' + x.text + ' ' + x.tag).toLowerCase().includes(q)));
+}
+const nItem = (x, pick) => `<div class="n-item${pick ? ' pick' : ''}"><span class="n-tag">${pick ? 'Random pick · ' : ''}${x.tag}</span><h3>${x.title}</h3><p>${x.text}</p></div>`;
+function nResults(s) {
+  const q = s.q.trim().toLowerCase();
+  const list = nList(s);
+  const pick = s.rand ? list.find(x => x.title === s.rand) : null;
+  return `<div class="n-rand"><p class="n-count">${list.length} ${list.length === 1 ? 'idea' : 'ideas'}${q ? ` matching “${q.replace(/[&<>"']/g, '')}”` : ''}</p>${list.length > 1 ? `<button type="button" class="n-btn dark" data-a="rand">${pick ? 'Pick another at random' : 'Pick one at random'}</button>` : ''}</div>
+    <div class="n-res">${pick ? nItem(pick, true) : ''}${list.filter(x => x !== pick).map(x => nItem(x, false)).join('') || '<div class="n-item"><p>Nothing matches yet. Try another word or pick Everything.</p></div>'}</div>`;
+}
+
+const BROWSE = [['all','All 5'], ...MOOD.slice(1)];
+const STEPS = 3;
+function nList4(s) {
+  if (s.who === 'solo') return RECIPES.filter(r => SOLO_RECIPES[r.id]).map(r => { const o = SOLO_RECIPES[r.id][0]; return `<div class="n-blk n-solo"><span class="n-tag">Solo recipe · ${r.category}</span><h3>${o.title}</h3><p>${o.cook.split('. ')[0].replace(/\.$/, '')}.</p><button type="button" class="n-btn" data-a="filter" data-v="${r.id}">Open this one</button></div>`; }).join('');
+  return RECIPES.map(r => `<div class="n-blk"><span class="n-tag">${r.category}</span><h3>${r.title}</h3><div class="n-pills sm"><span>Prep ${r.prep}</span><span>${r.cost}</span><span>${r.group}</span></div><p style="margin-top:8px">${r.cook.split('. ')[0]}.</p><button type="button" class="n-btn" data-a="filter" data-v="${r.id}">Open this one</button></div>`).join('');
+}
+function nSeason(s, r) {
+  const sea = s.ps === 'none' ? [] : SEASONAL_SPICE[s.ps];
+  const match = sea.filter(x => x.type === r.category);
+  const list = match.length ? match : sea;
+  return `<div class="n-blk n-sea"><h3>Add a seasonal vibe?</h3><div class="n-chips">${chips(SEASONS, s.ps, 'ps', 'n-chip sm')}</div>
+    ${list.length ? `<p class="n-tag" style="margin-top:12px">${SNAME[s.ps]} spice${match.length ? '' : ' · no ' + r.category + ' idea for this season yet, so here is the full set'}</p>${list.map(x => `<h3 style="margin-top:8px">${x.title}</h3><p>${x.text}</p>`).join('')}` : ''}</div>`;
+}
+const steps = r => { let n = 1; return (r.cookSteps || []).map(([h, l]) => { const o = `<h4 class="n-sh">${h}</h4><ol class="n-steps" start="${n}">${l.map(x => `<li>${x}</li>`).join('')}</ol>`; n += l.length; return o; }).join(''); };
+const tSwitch = (list, cur, act, extra) => list.length > 1
+  ? `<h2 class="n-rt n-rtsw" id="n-rt" tabindex="-1"${extra || ''}><span class="n-sr">Pick a recipe: </span>${list.map((x, i) => `<button type="button" class="n-tp${i === cur ? ' on' : ''}" data-a="${act}" data-v="${i}" aria-pressed="${i === cur}">${x.short || x.title}</button>`).join('')}</h2>`
+  : `<h2 class="n-rt" id="n-rt" tabindex="-1"${extra || ''}>${list[0].title}</h2>`;
+function nPlan(s) {
+  if (s.filter === 'all') return nList4(s);
+  let r = RECIPES.find(x => x.id === s.filter);
+  const builds = (BUILDS[r.id] || []).filter(b => b[0]);
+  const [bld, why] = builds.length ? builds[s.bi % builds.length] : [null, ''];
+  const solo = s.who === 'solo';
+  const buildBlk = bld ? `<div class="n-blk"><span class="n-tag">${fx(['Build first', bld.cost, bld.time ? `Build: ${bld.time}` : ''])}</span><h3>${bld.name}</h3>${why ? `<p class="n-why">${why}</p>` : ''}<p><b>Need:</b> ${bld.materials}</p><p style="margin-top:6px">${bld.how}</p>${builds.length > 1 ? '<button type="button" class="n-btn" data-a="bi">Another build</button>' : ''}</div>` : '';
+  const sl = SOLO_RECIPES[r.id] || [], sri = (s.si || 0) % (sl.length || 1);
+  const sr = solo && sl.length ? sl[sri] : null;
+  if (sr) return `<div aria-live="polite">
+    <p class="n-small" style="margin-top:22px">Solo recipe · ${r.category}</p>
+    ${tSwitch(sl, sri, 'si', ' style="margin-top:4px"')}
+    <div class="n-seg" role="group" aria-label="Who is here"><span>For</span>${chips(WHO, s.who, 'who', 'n-chip sm')}</div>
+    <div class="n-blk n-solo"><h3>1. Ingredients</h3><ul>${li(sr.ingredients)}</ul></div>
+    <div class="n-blk n-solo"><h3>2. Cook</h3><p>${sr.cook}</p>${sr.cookList ? `<ul style="margin-top:6px">${li(sr.cookList)}</ul>` : ''}${sr.cookEnd ? `<p style="margin-top:6px">${sr.cookEnd}</p>` : ''}</div>
+    <div class="n-blk n-solo"><h3>3. Spice</h3><ul>${li(sr.spice)}</ul></div>
+    <div class="n-blk n-tw"><h3>4. Bring it to the cafe</h3><p>${sr.cafe}</p></div>
+    <div class="n-blk n-note"><h3>Ready to really improve?</h3><p>Find lessons or a tutor. You can only get so good on your own.</p><p style="margin-top:8px">And remember what Scratch is for: having fun with other people. Practicing alone is healthy and good, but it’s even better with family and friends.</p></div>
+    ${buildBlk}
+    <div class="n-blk" data-acc><button type="button" class="n-acc-b" data-a="acc" aria-expanded="false" data-show="From the cookbook: Culinary School ▾" data-hide="From the cookbook: Culinary School ▴"><span class="acc-lbl">From the cookbook: Culinary School ▾</span></button><div class="acc-body" hidden><p>${r.culinarySchool}</p></div></div>
+    <div class="n-blk" data-acc><button type="button" class="n-acc-b" data-a="acc" aria-expanded="false" data-show="The group recipe for next time: ${r.title} ▾" data-hide="The group recipe for next time: ${r.title} ▴"><span class="acc-lbl">The group recipe for next time: ${r.title} ▾</span></button><div class="acc-body" hidden><p><b>Gather:</b> ${r.ingredients.join(', ')}</p><p style="margin-top:6px">${r.cook}</p>${steps(r)}</div></div>
+    <div class="n-acts"><button type="button" class="n-btn" data-a="print">Print this plan</button></div>
+  </div>`;
+  const gl = [r, ...(MORE_GROUP[r.id] || [])];
+  r = gl[(s.gi || 0) % gl.length];
+  const tw = SPICE_PROMPTS.filter(p => p.cat === r.id && (p.rec || '') === (r.rec || '')), t = tw[s.tw % tw.length];
+  return `<div aria-live="polite">
+    ${tSwitch(gl, (s.gi || 0) % gl.length, 'gi')}
+    <div class="n-pills"><span>${r.category}</span><span>Prep ${r.prep}</span><span>${r.cost}</span><span>${r.group}</span></div>
+    <div class="n-seg" role="group" aria-label="Who is here"><span>For</span>${chips(WHO, s.who, 'who', 'n-chip sm')}</div>
+    <div class="n-blk"><h3>1. Gather (Ingredients)</h3><ul>${li(r.ingredients)}</ul></div>
+    <div class="n-blk"><h3>2. Cook (The Cafe)</h3><p>${r.cook}</p>${steps(r)}</div>
+    ${!t ? '' : `<div class="n-blk n-tw"><span class="n-tag">${t.label}</span><h3>Twist: ${t.title}</h3><p>${t.detail}</p><button type="button" class="n-btn dark" data-a="tw">Draw another twist</button></div>`}
+    ${buildBlk}
+    ${nSeason(s, r)}
+    <div class="n-blk" data-acc><button type="button" class="n-acc-b" data-a="acc" aria-expanded="false" data-show="3. More Spice (Keep It Fresh) ▾" data-hide="3. More Spice (Keep It Fresh) ▴"><span class="acc-lbl">3. More Spice (Keep It Fresh) ▾</span></button><div class="acc-body" hidden><ul>${li(r.spice)}</ul></div></div>
+    ${`<div class="n-blk" data-acc><button type="button" class="n-acc-b" data-a="acc" aria-expanded="false" data-show="4. Culinary School (Level Up Solo) ▾" data-hide="4. Culinary School (Level Up Solo) ▴"><span class="acc-lbl">4. Culinary School (Level Up Solo) ▾</span></button><div class="acc-body" hidden><p>${r.culinarySchool}</p></div></div>`}
+    <div class="n-acts"><button type="button" class="n-btn" data-a="print">Print this plan</button></div>
+  </div>`;
+}
+function nGuide(s) {
+  if (!s.guide) return '';
+  const g = s.guide;
+  const q = g === 1 ? ['Who’s here tonight?', chips(WHO, s.who, 'g-who', 'n-opt')]
+    : g === 2 ? ['What do you feel like?', chips(MOOD, s.filter, 'g-mood', 'n-opt')]
+    : ['Add a seasonal vibe?', chips([['none','No thanks'], ...SEASONS], s.ps, 'g-ps', 'n-opt')];
+  return `<div class="n-ov" data-a="g-close" data-v="bg"><div class="n-dlg" role="dialog" aria-modal="true" aria-labelledby="n-gq">
+    <div class="n-dlg-top"><span class="n-small">Step ${g} of ${STEPS}</span><button type="button" class="n-x" data-a="g-close" aria-label="Close">✕</button></div>
+    <div class="n-dots" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i <= g ? 'on' : ''}"></i>`).join('')}</div>
+    <h2 id="n-gq" tabindex="-1">${q[0]}</h2>
+    ${g === 1 ? `<p class="n-help">Just me is Culinary School (Solo Craft). 2 or more is the Cafe (Group Play).</p>` : ''}
+    <div class="n-opts">${q[1]}</div>
+    ${g > 1 ? `<button type="button" class="n-back" data-a="g-back">← Back</button>` : ''}
+  </div></div>`;
+}
+function nRender(s) {
+  let body = '';
+  if (s.tab === 'plan') {
+    const summary = s.planned ? `${s.who === 'solo' ? 'Just me' : '2 or more'} · ${MOOD.find(m => m[0] === s.filter)[1]}${s.ps !== 'none' ? ' · ' + SNAME[s.ps] : ''}` : '';
+    body = `<header class="n-top"><div class="n-wrap"><span class="n-brand">Scratch Entertainment · Living-Room Cafe</span><h1>Stop canning all your fun.</h1>
+      <button type="button" class="n-go" data-a="g-open">Get an idea →</button><p class="n-pitch">${PITCH}</p></div></header>
+    <div class="n-body"><div class="n-wrap">
+      <section class="n-plan">
+        ${s.planned ? `<p class="n-small">Your idea for tonight</p><p class="n-sum" tabindex="-1">${summary}</p><div class="n-acts" style="margin-top:0"><button type="button" class="n-btn line sm" data-a="g-open">Change answers</button><button type="button" class="n-btn line sm" data-a="g-browse">Browse all recipes</button></div>`
+        : `<p class="n-small">Or skip the guide</p><h2>Browse the recipes</h2><div class="n-chips">${chips(BROWSE, s.filter, 'filter', 'n-chip')}</div>`}
+        ${nPlan(s)}
+      </section>
+      <div class="n-gear"><p><b>The Gear Rule:</b> ${GEAR}</p><p style="margin-top:8px"><b>The Kitchen Test:</b> ${KITCHEN_TEST}</p><div class="n-acts"><button type="button" class="n-btn" data-a="diy">See DIY builds</button><button type="button" class="n-btn line" data-a="tab" data-v="why">Read the house rules</button></div></div>
+    </div></div>${nGuide(s)}`;
+  } else if (s.tab === 'pantry') {
+    body = `<div class="n-body"><div class="n-wrap">
+      <h2 class="n-h2">The pantry</h2><p style="margin:0">Every idea in one place. Search, filter or pick one at random.</p>
+      <label for="n-q" class="n-lbl">Search every idea</label>
+      <input id="n-q" class="n-search" type="search" placeholder="Try “saints”, “chalk” or “Lent”" value="${s.q.replace(/"/g, '&quot;')}" autocomplete="off">
+      <div class="n-chips" style="margin-top:10px">${chips(KINDS, s.kind, 'kind', 'n-chip sm')}</div>
+      ${s.kind === 'amp' ? `<p class="n-help" style="margin-top:12px">${AMP_INTRO}</p>` : ''}
+      ${s.kind === 'season' ? `<p class="n-help" style="margin-top:12px">Liturgical season (OCIA, CCD &amp; Domestic Church)</p><div class="n-chips" style="margin-top:6px">${chips(SEASONS, s.season, 'season', 'n-chip sm')}</div>` : ''}
+      <div id="n-res">${nResults(s)}</div>
+    </div></div>`;
+  } else {
+    body = `<div class="n-body"><div class="n-wrap">
+      <h2 class="n-h2">Why scratch?</h2>
+      <article class="n-card"><span class="n-tag">Abstract &amp; thesis</span><h3>${ABS_TITLE}</h3>${ABS.map(x => `<p style="margin:10px 0 0">${x}</p>`).join('')}</article>
+      <h2 class="n-h2">House rules: the Kitchen Test</h2>
+      <article class="n-card"><span class="n-tag">Cafe &amp; Culinary School</span><h3>Single-purpose and hands-on, not general-purpose screens</h3><blockquote>${KITCHEN_TEST}</blockquote>${HOUSE_RULES.map(([h, t]) => `<p style="margin:10px 0 0"><b>${h}.</b> ${t}</p>`).join('')}</article>
+      <article class="n-card" style="margin-top:16px"><span class="n-tag">Music</span><h3>Electronic gear in the Cafe</h3><p style="margin:6px 0 0">Small synths can disappear under acoustic guitars or take over the whole room. These keep them cooperative.</p><ol style="margin:10px 0 0;padding-left:22px">${ELECTRIC_RULES.map(([h, t]) => `<li style="margin-top:6px"><b>${h}.</b> ${t}</li>`).join('')}</ol><button type="button" class="n-btn" style="margin-top:12px" data-a="amp">See ways to amplify</button></article>
+      <h2 class="n-h2">The spark &amp; further reading</h2><p style="margin:0 0 10px">Six sources, each with one key quote. Open any of them for four more.</p>
+      <div class="n-list">${SOURCES.map(x => `<article class="n-card"><span class="n-tag">${x.badge}</span><h3>${x.author}</h3><p class="work">${x.work}</p><blockquote>“${x.mainQuote}”</blockquote><p>${x.note}</p>${ext(x, 'n-ext')}${more(x, 'n')}</article>`).join('')}</div>
+      <article class="n-card" style="margin-top:16px"><h3>Have a Spice idea?</h3><p style="margin-top:6px">${IDEA}</p><button type="button" class="n-btn" data-a="copy">Copy submission template</button></article>
+      <p style="font-size:14px;color:#555;margin-top:18px">${FOOT}</p>
+    </div></div>`;
+  }
+  return body + `<nav class="n-bar" aria-label="Main">${[['plan','Plan','Tonight'],['pantry','Pantry','Spice Rack'],['why','Why','About']].map(([k, l, sub]) => `<button type="button" class="${k === s.tab ? 'on' : ''}" data-a="tab" data-v="${k}" aria-pressed="${k === s.tab}">${l}<small>${sub}</small></button>`).join('')}</nav>`;
+}
+const night = mount('d-tonight', { tab: 'plan', guide: 0, planned: false, si: 0, gi: 0, who: 'group', rand: '', filter: 'all', ps: 'none', tw: 0, bi: 0, kind: 'all', q: '', season: 'advent' }, nRender, (a, v, d) => {
+  const s = d.st;
+  if (a === 'tab') { s.tab = v; s.guide = 0; d.top = true; return true; }
+  if (a === 'who') { s.who = v; s.bi = 0; return true; }
+  if (a === 'ps') { s.ps = s.ps === v ? 'none' : v; return true; }
+  if (a === 'tw') { s.tw++; return true; }
+  if (a === 'bi') { s.bi++; return true; }
+  if (a === 'si') { s.si = +v || 0; return true; }
+  if (a === 'gi') { s.gi = +v || 0; s.tw = 0; return true; }
+  if (a === 'g-open') { s.guide = 1; d.focus = '#n-gq'; d.back = '[data-a="g-open"]'; return true; }
+  if (a === 'g-close') { if (v === 'bg' && d.ev && d.ev.target.closest('.n-dlg')) return false; s.guide = 0; d.focus = '.n-go'; return true; }
+  if (a === 'g-back') { s.guide = Math.max(1, s.guide - 1); d.focus = '#n-gq'; return true; }
+  if (a === 'g-who') { s.who = v; s.bi = 0; s.guide = 2; d.focus = '#n-gq'; return true; }
+  if (a === 'g-mood') { s.filter = v; s.bi = 0; s.tw = 0; s.guide = 3; d.focus = '#n-gq'; return true; }
+  if (a === 'g-ps') { s.ps = v; s.guide = 0; s.planned = true; d.focus = s.filter === 'all' ? '.n-sum' : '#n-rt'; return true; }
+  if (a === 'g-browse') { s.planned = false; s.filter = 'all'; return true; }
+  if (a === 'kind') { s.kind = v; s.rand = ''; return true; }
+  if (a === 'rand') {
+    const list = nList(s).filter(x => x.title !== s.rand);
+    if (list.length) s.rand = list[Math.floor(Math.random() * list.length)].title;
+    document.getElementById('n-res').innerHTML = nResults(s);
+    const b = document.querySelector('#n-res [data-a="rand"]'); if (b) b.focus({ preventScroll: true });
+    return false;
+  }
+  if (a === 'amp') { s.tab = 'pantry'; s.kind = 'amp'; s.q = ''; s.rand = ''; d.top = true; return true; }
+  if (a === 'diy') { s.tab = 'pantry'; s.kind = 'inst'; s.q = ''; s.rand = ''; d.top = true; return true; }
+});
+night.root.addEventListener('input', e => {
+  if (e.target.id !== 'n-q') return;
+  night.st.q = e.target.value; night.st.rand = '';
+  document.getElementById('n-res').innerHTML = nResults(night.st);
+});
+night.root.addEventListener('keydown', e => {
+  if (!night.st.guide) return;
+  if (e.key === 'Escape') { night.st.guide = 0; night.render(); const g = night.root.querySelector('.n-go'); if (g) g.focus(); return; }
+  if (e.key === 'Tab') {
+    const f = [...night.root.querySelectorAll('.n-dlg button')]; if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !night.root.querySelector('.n-dlg').contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+}
+</script>
+</body>
+</html>

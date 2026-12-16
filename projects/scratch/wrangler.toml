@@ -1,0 +1,9 @@
+name = "scratch"
+compatibility_date = "2026-12-01"
+routes = [
+  { pattern = "shalonely.com/scratch*", zone_name = "shalonely.com" }
+]
+
+[assets]
+directory = "./public"
+html_handling = "auto-trailing-slash"
