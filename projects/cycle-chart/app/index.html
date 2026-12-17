@@ -52,6 +52,7 @@ nav.tabs svg{width:24px;height:24px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .grid button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px;min-height:72px;text-align:left;font-size:15px;color:var(--soft)}
 .grid button b{display:block;font-size:22px;color:var(--ink)}
+.pic{display:block;margin:-4px -4px 8px}.pic svg{display:block;width:100%;height:auto;border-radius:10px}
 .grid button[aria-pressed=true]{border-color:var(--teal);background:var(--teal2)}
 .grid .wide{grid-column:1/-1}
 .stepbar{display:flex;gap:10px;margin-top:14px}
@@ -112,7 +113,7 @@ textarea,input[type=text]{width:100%;font-size:16px;border:1px solid var(--line)
 .stack{display:grid;gap:10px;margin-bottom:22px}
 h2{font-size:20px;margin:22px 0 10px}
 .sbadge{font-size:13px;opacity:.9;display:flex;align-items:center;gap:6px}
-.sbadge::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fe0b0}
+.sbadge[hidden]{display:none}.sbadge::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fe0b0}
 .sbadge.off::before{background:#f4cd2a}
 .sync{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:8px}
 .sync .code{font:700 24px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin:6px 0 10px;overflow-wrap:anywhere;user-select:all}
@@ -201,6 +202,42 @@ const babySvg=`<svg viewBox="0 0 24 30" aria-hidden="true"><path d="${BABY}" fil
 const stampHtml=(s,lab)=>`<span class="stamp s-${s||'none'}">${/white|baby/.test(s)?babySvg:''}${lab?`<span class="lab">${esc(lab)}</span>`:''}</span>`;
 
 // ---------- interpretation ----------
+// ---------- drawings for the buttons (original sketches, roughly what each looks like) ----------
+const PIC=(()=>{
+  const svg=b=>`<svg viewBox="0 0 100 50" aria-hidden="true"><rect width="100" height="50" fill="#e6edef"/>${b}</svg>`;
+  const SK='fill="#d29a74" stroke="#9a6446" stroke-width="1"';
+  const fL=x=>`<path ${SK} d="M-2 14H${x-11}a11 11 0 0 1 0 22H-2Z"/><path fill="#ecc3a6" d="M${x-14} 17h5a6 6 0 0 1 0 9h-5Z" opacity=".8"/>`;
+  const fR=x=>`<path ${SK} d="M102 14H${x+11}a11 11 0 0 0 0 22H102Z"/><path fill="#ecc3a6" d="M${x+14} 17h-5a6 6 0 0 0 0 9h5Z" opacity=".8"/>`;
+  const MU='fill="#fff" fill-opacity=".85" stroke="#7fa6b5" stroke-width="1"';
+  const lab=t=>`<text x="50" y="46" text-anchor="middle" font-size="7.5" font-family="system-ui,sans-serif" fill="#3f4b4f">${t}</text>`;
+  const tissue=b=>`<g transform="translate(0 -5)"><rect x="20" y="6" width="60" height="38" rx="3" fill="#fff" stroke="#c3cbcf"/><path d="M20 19h60M20 31h60" stroke="#edf0f1"/>${b}</g>`;
+  const spot=(o,r)=>`<ellipse cx="50" cy="25" rx="${r}" ry="${r*.6}" fill="#8ea3ab" fill-opacity="${o}"/>`;
+  const drops=`<path d="M38 34q2-4 4 0a2 2 0 0 1-4 0ZM60 36q2-4 4 0a2 2 0 0 1-4 0ZM56 13q2-4 4 0a2 2 0 0 1-4 0Z" fill="#9fc3d1" stroke="#6d98a8" stroke-width=".6"/>`;
+  const shine=`<path d="M36 22q14-8 28 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M38 28q12-6 24 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>`;
+  const slip=`<path d="M8 14q6 11 0 22M13 16q5 9 0 18M92 14q-6 11 0 22M87 16q-5 9 0 18" fill="none" stroke="#4f8ea3" stroke-width="1.3" stroke-linecap="round"/>`;
+  const cone=(x1,x2,w)=>`<path ${MU} d="M${x1} ${25-w}Q${(x1+x2)/2} 25 ${x2} 25Q${(x1+x2)/2} 25 ${x1} ${25+w}Z"/>`;
+  const blob=(fill,stroke,extra='')=>fL(58)+`<ellipse cx="54" cy="25" rx="13" ry="8" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`+extra;
+  return{
+    '0':svg(tissue('')+lab('Dry: nothing on the tissue')),
+    '2':svg(tissue(spot(.25,14))+lab('Damp: barely there')),
+    '2W':svg(tissue(spot(.45,17)+drops)+lab('Wet: clearly wet')),
+    '4':svg(tissue(spot(.35,16)+shine)+lab('Shiny: glistens')),
+    '6':svg(fL(44)+fR(56)+cone(42,50,4)+cone(58,50,4)+lab('¼ inch, breaks')),
+    '8':svg(fL(34)+fR(66)+cone(32,47,5)+cone(68,53,5)+lab('½–¾ inch, breaks')),
+    '10':svg(fL(14)+fR(86)+`<path d="M12 23Q50 33 88 23L88 27Q50 37 12 27Z" fill="#fff" fill-opacity=".9" stroke="#7fa6b5" stroke-width=".8"/>`+lab('1 inch or more, no break')),
+    '10DL':svg(tissue(spot(.25,14))+slip+lab('Damp + slippery')),
+    '10SL':svg(tissue(spot(.35,16)+shine)+slip+lab('Shiny + slippery')),
+    '10WL':svg(tissue(spot(.45,17)+drops)+slip+lab('Wet + slippery')),
+    'mC':svg(blob('#fbfaf6','#a9a9a2')+lab('White, not see-through')),
+    'mC/K':svg(blob('#dff0f5','#6d98a8',`<path d="M42 23q6-5 12 0t12 1q-5 6-12 3t-12-4Z" fill="#fbfaf6" stroke="#b5b5ae" stroke-width=".6"/>`)+lab('Part clear, part cloudy')),
+    'mK':svg(blob('#d6ecf3','#5d90a3',`<ellipse cx="49" cy="21.5" rx="5" ry="1.8" fill="#fff"/><ellipse cx="61" cy="28" rx="2" ry="1" fill="#fff"/>`).replace('fill="#d6ecf3"','fill="#d6ecf3" fill-opacity=".55"')+lab('Clear, like egg white')),
+    'mG':svg(fL(58)+`<path d="M41 27c-2-6 4-9 8-7 2-4 9-4 10 0 4-2 9 1 7 6 3 3-1 8-6 6-3 3-9 3-11 0-4 2-10 0-8-5Z" fill="#eee3c4" stroke="#a89466"/><circle cx="50" cy="25" r="2.5" fill="#e3d5ad"/><circle cx="58" cy="28" r="2" fill="#e3d5ad"/>`+lab('Gummy: thick, gluey lumps')),
+    'mP':svg(fL(58)+`<path d="M38 19h28a6 6 0 0 1 0 12H38Z" fill="#f2e8d2" stroke="#b8a27a"/><path d="M43 24h18" stroke="#e2d4b4" stroke-width="2" stroke-linecap="round"/>`+lab('Pasty: thick, like lotion')),
+    'mY':svg(blob('#f1dc78','#b39a33')+lab('Yellow, even pale yellow')),
+    'mB':svg(blob('#86512f','#55331d')+lab('Brown or black')),
+    'mL':svg(fL(58)+`<ellipse cx="54" cy="25" rx="12" ry="6" fill="#cfe7f0" fill-opacity=".6" stroke="#5d90a3"/><path d="M46 22q8-4 16 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`+`<path d="M74 16q6 9 0 18M79 18q5 7 0 14" fill="none" stroke="#4f8ea3" stroke-width="1.3" stroke-linecap="round"/>`+lab('Slippery, like oil')),
+  };
+})();
 const isBleed=e=>!!(e&&e.bleed);
 const flow=e=>e&&['H','M','L'].includes(e.bleed);
 const hasMucus=e=>e&&e.mucus&&e.mucus!=='0';
@@ -320,8 +357,8 @@ function stepHtml(){
     <button data-a="bleed">${stampHtml('red')}<span>Bleeding or spotting<small>period, spotting, brown</small></span></button>
   </div>${editing?back:''}`;
   if(step==='bleed')return`<p class="ask">How much bleeding?</p><div class="grid">${BLEEDS.map(([c,n],i)=>`<button data-b="${c}" class="${i===4?'wide':''}"><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
-  if(step==='mucus')return`<p class="ask">${draft.bleed?'Any mucus? The most fertile sign today':'Most fertile sign today'}</p><div class="grid">${MUCUS.map(([c,n])=>`<button data-m="${c}"><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
-  if(step==='mods')return`<p class="ask">What did it look like? <span style="font-weight:400;color:var(--soft);font-size:15px">Tap all that fit</span></p><div class="grid">${MODS.map(([c,n])=>`<button data-o="${c}" aria-pressed="${draft.mods.includes(c)}"><b>${c}</b>${n}</button>`).join('')}</div><div class="stepbar"><button class="btn ghost" data-a="back">Back</button><button class="btn grow" data-a="next">Next</button></div>`;
+  if(step==='mucus')return`<p class="ask">${draft.bleed?'Any mucus? The most fertile sign today':'Most fertile sign today'}</p><div class="grid">${MUCUS.map(([c,n])=>`<button data-m="${c}"><span class="pic">${PIC[c]}</span><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
+  if(step==='mods')return`<p class="ask">What did it look like? <span style="font-weight:400;color:var(--soft);font-size:15px">Tap all that fit</span></p><div class="grid">${MODS.map(([c,n])=>`<button data-o="${c}" aria-pressed="${draft.mods.includes(c)}"><span class="pic">${PIC['m'+c]}</span><b>${c}</b>${n}</button>`).join('')}</div><div class="stepbar"><button class="btn ghost" data-a="back">Back</button><button class="btn grow" data-a="next">Next</button></div>`;
   if(step==='freq')return`<p class="ask">How often did you see it?</p><div class="grid">${FREQ.map(([c,n])=>`<button data-f="${c}"><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
 }
 const order={start:null,bleed:'start',mucus:null,mods:'mucus',freq:null};

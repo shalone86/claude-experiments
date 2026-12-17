@@ -9,7 +9,8 @@ With a sync code, the same chart works on several devices.
 
 - **Status:** Built and tested in a phone-sized browser. Sync was tested between two browsers against
   the worker running locally. Not deployed yet.
-- **Last worked on:** 2026-12-17. Added encrypted sync between devices with a sync code (Send tab),
+- **Last worked on:** 2026-12-17. Added a drawing to every mucus and colour button (sticky,
+  tacky, stretchy, shiny, gummy, clear, cloudy, pasty, yellow…). Added encrypted sync between devices with a sync code (Send tab),
   like Angelio's. Created the D1 database `cycle-chart-sync` and its tables in Cloudflare. First
   version (Dec 16): daily entry in 1 to 4 taps, automatic stamps and Peak count, a chart view,
   sending the chart as a picture, PDF or CSV, and backup and restore.
@@ -34,6 +35,10 @@ With a sync code, the same chart works on several devices.
 | Mucus, e.g. 2, 4, 10SL, then how often | 3 |
 | Mucus 6, 8 or 10, then colours (C, K, L…), then how often | 4 or more |
 | Light flow, spotting or brown, then mucus or dry | 3 to 5 |
+
+Each mucus and colour button has a small drawing of what it looks like: fingertips showing how far
+it stretches, a tissue for damp, wet and shiny, and a blob for each colour and texture. These are
+our own simple sketches, not the Creighton teaching photos, which are copyrighted.
 
 After saving, the day shows its stamp and code (e.g. `8CK X2`), an **I · Intercourse** toggle, a
 note box (for pain, medicine and the like), and **Change**. Under **More** she can mark the Peak by
