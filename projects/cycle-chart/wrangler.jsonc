@@ -1,9 +1,12 @@
 {
-  // Serves Cycle Chart at shalonely.com/cyclechart (Cloudflare Workers static assets, no code).
+  // Serves Cycle Chart at shalonely.com/cyclechart: the app as static assets, plus the optional sync store
+  // (worker/index.js, D1 database `cycle-chart-sync`). The server only ever holds encrypted charts.
   // deploy.sh fills public/cyclechart/ from app/, then runs wrangler deploy.
-  // Nothing is stored on the server: each phone keeps its own chart.
   "name": "cycle-chart",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "none", "run_worker_first": ["/cyclechart/api/*"] },
+  "d1_databases": [{ "binding": "SYNC", "database_name": "cycle-chart-sync", "database_id": "6e459f46-43e2-4469-aa35-3a395adc5f94", "migrations_dir": "migrations" }],
+  "triggers": { "crons": ["23 8 * * *"] },
   "routes": [ { "pattern": "shalonely.com/cyclechart*", "zone_name": "shalonely.com" } ]
 }

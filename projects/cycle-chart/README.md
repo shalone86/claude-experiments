@@ -3,15 +3,20 @@
 A phone app for Creighton-style daily charting that replaces the paper chart and stamps. You install
 it from a web link and add it to the home screen. Most days take one tap. It sends a picture of the
 chart to the doctor or coach.
+With a sync code, the same chart works on several devices.
 
 ## Status and next steps
 
-- **Status:** Built and tested in a phone-sized browser. Not deployed yet.
-- **Last worked on:** 2026-12-16. First version: daily entry in 1 to 4 taps, automatic stamps and
-  Peak count, a chart view, sending the chart as a picture, a PDF or a CSV, and backup and restore.
+- **Status:** Built and tested in a phone-sized browser. Sync was tested between two browsers against
+  the worker running locally. Not deployed yet.
+- **Last worked on:** 2026-12-17. Added encrypted sync between devices with a sync code (Send tab),
+  like Angelio's. Created the D1 database `cycle-chart-sync` and its tables in Cloudflare. First
+  version (Dec 16): daily entry in 1 to 4 taps, automatic stamps and Peak count, a chart view,
+  sending the chart as a picture, PDF or CSV, and backup and restore.
 - **Next steps:**
   1. Run `sh projects/cycle-chart/deploy.sh` (needs the Cloudflare login used for Tile Forge). Then
      open https://shalonely.com/cyclechart/ on her phone and choose **Add to Home Screen**.
+     Turn on sync there and link a second device with the code.
   2. Have her chart for a week. Note any tap that feels like too many.
   3. Ask the coach whether the automatic stamps match what she would stamp. Yellow stamps (BIP)
      are set by hand for now.
@@ -42,6 +47,28 @@ Today offers to fill it in. ‹ and › move between days.
 - **Print or save as PDF**, and **Send as a spreadsheet (CSV)**.
 - **Save a backup** and **Restore from a backup** (a `.json` file).
 
+## Sync between devices
+
+On the **Send** tab, **Turn on sync** makes a code like `ROSE-7K4M-2QXH-9PWD`. Typing that code on
+another device under **Already have a sync code?** links it, and both devices then show and edit the
+same chart. The app syncs when it opens, when it comes back on screen, and a moment after each change.
+A small "Synced" dot in the header shows it is on.
+
+- **End-to-end encrypted.** The code never leaves the device. From it the app derives (PBKDF2,
+  250,000 rounds) an AES-GCM key that locks the whole chart before it is sent, and a separate id the
+  server files it under. The server stores only unreadable bytes and can't recover the code from the
+  id. The code has about 65 bits of randomness. Anyone who has the code can read the chart, so it
+  should be shared only between your own devices.
+- **Merging.** Each day carries the time it was last changed. On sync, the newest change of each day
+  wins, and deleting a day counts as a change. Two devices editing different days never clash.
+- **Server.** `worker/index.js`, at `/cyclechart/api/sync/<id>`. GET returns `{data, rev}`. PUT
+  `{data, rev}` saves only if `rev` still matches; otherwise it returns 409 and the app merges and
+  tries again. DELETE erases the copy. Each address is limited to 600 reads and 600 writes an hour.
+  A chart not updated for 2 years is deleted by the nightly cron. The data lives in the D1 database
+  `cycle-chart-sync` (tables in `migrations/0001_sync.sql`).
+- **Stop syncing** keeps the chart on that device. **Stop and erase cloud copy** also deletes the
+  server copy.
+
 ## How it works out stamps
 
 These are suggestions for her coach to check. Any day can be changed by hand.
@@ -57,16 +84,20 @@ These are suggestions for her coach to check. Any day can be changed by hand.
 
 ## Privacy
 
-The app is one static page. The chart is saved only in the phone's browser storage (localStorage)
-and is never uploaded. Anything sent to a doctor goes through the phone's own share sheet. Deleting
-the home-screen app, or clearing Safari's website data, deletes the chart, so save a backup now and
-then.
+The chart is saved in the device's browser storage (localStorage). Without sync it never leaves the
+device. With sync it is encrypted on the device first (see above). Anything sent to a doctor goes
+through the phone's own share sheet. Without sync, deleting the home-screen app or clearing Safari's
+website data deletes the chart, so turn on sync or save a backup now and then.
 
 ## Files
 
 - `app/index.html`: the whole app (HTML, CSS and JS, no libraries)
 - `app/manifest.webmanifest`, `app/sw.js`, icons: make it installable and let it open offline
-- `wrangler.jsonc`, `deploy.sh`: serve `app/` at shalonely.com/cyclechart via the Cloudflare
-  Worker `cycle-chart`
+- `worker/index.js`: the sync store; `migrations/`: its D1 tables
+- `wrangler.jsonc`, `deploy.sh`: serve `app/` and the sync API at shalonely.com/cyclechart via the
+  Cloudflare Worker `cycle-chart`
 
-To try it locally, open `app/index.html` in a browser. Sending files needs the https version.
+To try it locally, open `app/index.html` in a browser (sync is off there). To test sync locally, copy
+`app/` into `public/cyclechart/` as `deploy.sh` does, then run
+`npx wrangler d1 migrations apply cycle-chart-sync --local` and `npx wrangler dev`, and open
+http://localhost:8787/cyclechart/. Sending files needs the https version.

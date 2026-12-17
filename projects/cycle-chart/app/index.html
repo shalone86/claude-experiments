@@ -111,6 +111,15 @@ textarea,input[type=text]{width:100%;font-size:16px;border:1px solid var(--line)
 .preview img{display:block;width:100%;min-width:640px}
 .stack{display:grid;gap:10px;margin-bottom:22px}
 h2{font-size:20px;margin:22px 0 10px}
+.sbadge{font-size:13px;opacity:.9;display:flex;align-items:center;gap:6px}
+.sbadge::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fe0b0}
+.sbadge.off::before{background:#f4cd2a}
+.sync{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:8px}
+.sync .code{font:700 24px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin:6px 0 10px;overflow-wrap:anywhere;user-select:all}
+.sync p{margin:0 0 10px}
+.sync .row2{display:flex;gap:10px;flex-wrap:wrap}
+.sync .row2>*{flex:1 1 140px}
+.sync input{text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace}
 .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1c2222;color:#fff;padding:12px 18px;border-radius:12px;display:flex;gap:14px;align-items:center;z-index:9;max-width:92vw}
 .toast button{background:none;border:0;color:#7fe0da;font-weight:700;min-height:40px}
 #printout{display:none}
@@ -125,7 +134,7 @@ h2{font-size:20px;margin:22px 0 10px}
 </style>
 </head>
 <body>
-<header><div class="row"><h1 id="htitle">Cycle Chart</h1></div></header>
+<header><div class="row"><h1 id="htitle">Cycle Chart</h1><span id="sbadge" class="sbadge" hidden></span></div></header>
 
 <main>
   <section class="view" id="v-day"></section>
@@ -140,8 +149,10 @@ h2{font-size:20px;margin:22px 0 10px}
       <button class="btn ghost" id="b-csv">Send as a spreadsheet (CSV)</button>
     </div>
     <label class="field"><span>Name printed on the chart (optional)</span><input type="text" id="pname" autocomplete="off" placeholder="e.g. first name"></label>
+    <h2>Sync between devices</h2>
+    <div class="sync" id="syncbox"></div>
     <h2>Backup</h2>
-    <p class="hint" style="margin-top:0">Your chart is saved only on this phone. Save a backup now and then (to Files, Drive or email) so a new phone can get it back.</p>
+    <p class="hint" style="margin-top:0">Without sync, your chart is saved only on this device. Save a backup now and then (to Files, Drive or email) so a new phone can get it back.</p>
     <div class="stack">
       <button class="btn ghost" id="b-backup">Save a backup</button>
       <label class="btn ghost" style="text-align:center;display:block">Restore from a backup<input type="file" id="f-restore" accept=".json,application/json" hidden></label>
@@ -161,10 +172,12 @@ h2{font-size:20px;margin:22px 0 10px}
 {
 // ---------- storage ----------
 const KEY='cyclechart.v1';
-let db={v:1,days:{},settings:{name:''}};
+let db={v:1,days:{},gone:{},settings:{name:''}};
 try{const s=localStorage.getItem(KEY);if(s)db=Object.assign(db,JSON.parse(s));}catch(e){}
-db.days=db.days||{};db.settings=db.settings||{name:''};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){toast('Could not save on this phone');}};
+db.days=db.days||{};db.gone=db.gone||{};db.settings=db.settings||{name:''};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){toast('Could not save on this phone');}};
+// save(...dates): stamp the changed days (newest change wins when devices sync), keep, and sync soon
+const save=(...ks)=>{const now=Date.now();ks.forEach(k=>{if(db.days[k]){db.days[k].t=now;delete db.gone[k];}else db.gone[k]=now;});store();syncSoon();};
 try{navigator.storage?.persist?.();}catch(e){}
 
 // ---------- dates (local) ----------
@@ -247,8 +260,8 @@ function commit(fields){
   const e=Object.assign({},draft.keep,fields);
   Object.keys(e).forEach(k=>(e[k]===undefined||e[k]===''||e[k]===false)&&delete e[k]);
   if(e.mods&&!e.mods.length)delete e.mods;
-  const before=db.days[cur];db.days[cur]=e;save();step='start';draft=null;
-  render();toast('Saved',()=>{if(before)db.days[cur]=before;else delete db.days[cur];save();render();});
+  const before=db.days[cur];db.days[cur]=e;save(cur);step='start';draft=null;
+  render();toast('Saved',()=>{if(before)db.days[cur]=before;else delete db.days[cur];save(cur);render();});
 }
 function fromDraft(){const{bleed,mucus,mods,freq}=draft;return{bleed,mucus,mods:[...mods],freq};}
 
@@ -277,13 +290,13 @@ function dayView(){
   V('next').onclick=()=>go(add(cur,1));
   V('goy')&&(V('goy').onclick=()=>go(y));
   if(e&&!draft){
-    V('t-sex').onclick=()=>{e.sex=!e.sex||undefined;save();render();};
+    V('t-sex').onclick=()=>{e.sex=!e.sex||undefined;save(cur);render();};
     V('t-change').onclick=()=>{newDraft();step='start';render();};
-    V('note').onchange=ev=>{e.note=ev.target.value.trim()||undefined;save();toast('Note saved');};
-    V('t-peak').onclick=()=>{const was=e.peak;const c=info(cur).c;c.days.forEach(d=>d.e&&delete d.e.peak);if(!was)e.peak=true;save();render();openMore();};
-    V('t-new').onclick=()=>{e.newCycle=!e.newCycle||undefined;save();render();openMore();};
-    V('stampseg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;e.stamp=b.dataset.s||undefined;save();render();openMore();};
-    V('del').onclick=()=>{const b=db.days[cur];delete db.days[cur];save();render();toast('Deleted',()=>{db.days[cur]=b;save();render();});};
+    V('note').onchange=ev=>{e.note=ev.target.value.trim()||undefined;save(cur);toast('Note saved');};
+    V('t-peak').onclick=()=>{const was=e.peak;const c=info(cur).c,ks=c.days.filter(d=>d.e&&d.e.peak).map(d=>d.k);c.days.forEach(d=>d.e&&delete d.e.peak);if(!was)e.peak=true;save(...ks,cur);render();openMore();};
+    V('t-new').onclick=()=>{e.newCycle=!e.newCycle||undefined;save(cur);render();openMore();};
+    V('stampseg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;e.stamp=b.dataset.s||undefined;save(cur);render();openMore();};
+    V('del').onclick=()=>{const b=db.days[cur];delete db.days[cur];save(cur);render();toast('Deleted',()=>{db.days[cur]=b;save(cur);render();});};
   }else bindStep();
 }
 const openMore=()=>{const d=document.querySelector('details.more');if(d)d.open=true;};
@@ -409,9 +422,10 @@ function sendView(){
   V('range').innerHTML=[['1','This cycle'],['3','Last 3 cycles'],['all','Everything']].map(([v,n])=>`<button class="chip" data-r="${v}" aria-pressed="${range===v}">${n}</button>`).join('');
   V('range').querySelectorAll('button').forEach(b=>b.onclick=()=>{range=b.dataset.r;sendView();});
   V('pname').value=db.settings.name||'';
+  syncBox();
   const cv=drawChart();V('pimg').src=cv.toDataURL('image/png');V('printimg').src=V('pimg').src;
 }
-V('pname').onchange=e=>{db.settings.name=e.target.value.trim();save();sendView();};
+V('pname').onchange=e=>{db.settings.name=e.target.value.trim();db.settings.t=Date.now();save();sendView();};
 V('b-share').onclick=async()=>{const b=await blobOf(drawChart());share(new File([b],fname('png'),{type:'image/png'}),'Cycle chart');};
 V('b-csv').onclick=()=>share(new File([csv()],fname('csv'),{type:'text/csv'}),'Cycle chart');
 V('b-print').onclick=()=>{V('printimg').src=drawChart().toDataURL('image/png');setTimeout(()=>window.print(),150);};
@@ -419,11 +433,107 @@ V('b-backup').onclick=()=>share(new File([JSON.stringify(db)],`cycle-chart-backu
 V('f-restore').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d.days)throw 0;const n=Object.keys(d.days).length;
-    const old=JSON.stringify(db);db={v:1,days:Object.assign({},db.days,d.days),settings:Object.assign({},db.settings,d.settings)};save();render();
-    toast(`Restored ${n} days`,()=>{db=JSON.parse(old);save();render();});
+    const old=JSON.stringify(db);db=merge(db,d);save();render();
+    toast(`Restored ${n} days`,()=>{db=JSON.parse(old);save(...Object.keys(d.days));render();});
   }catch(x){toast('That file is not a Cycle Chart backup');}
   e.target.value='';
 };
+
+// ---------- sync (end-to-end encrypted, by sync code) ----------
+// The code never leaves the device. From it the device makes two things: an AES key that locks the chart before it is
+// sent, and a separate id the server files it under. The server (worker/index.js) only ever sees locked bytes.
+const API='api/sync/',SKEY='cyclechart.sync';
+const WORDS='ROSE LILY IRIS FERN DAISY TULIP POPPY LOTUS MAPLE CEDAR WILLOW BIRCH OLIVE IVY CLOVER SAGE MINT BASIL THYME HAZEL ASPEN ALDER LAUREL MYRTLE ORCHID VIOLET PEONY DAHLIA ASTER LARK WREN ROBIN DOVE FINCH SWAN HERON OTTER FAWN LAMB HONEY PEARL AMBER CORAL OPAL RUBY JADE RIVER BROOK MEADOW HARBOR SHORE CANYON ISLAND COMET STAR MOON DAWN DUSK BREEZE CLOUD RAIN SNOW FROST EMBER'.split(' ');
+const ALPHA='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+let sync=null;try{sync=JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){}
+const storeSync=()=>{try{sync?localStorage.setItem(SKEY,JSON.stringify(sync)):localStorage.removeItem(SKEY);}catch(e){}};
+function newCode(){const r=crypto.getRandomValues(new Uint8Array(64)),out=[];for(const b of r)if(b<248&&out.length<12)out.push(ALPHA[b%31]);
+  const w=crypto.getRandomValues(new Uint8Array(1))[0]%WORDS.length;const t=out.join('');return `${WORDS[w]}-${t.slice(0,4)}-${t.slice(4,8)}-${t.slice(8)}`;}
+function normCode(raw){const s=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,''),w=s.slice(0,-12),t=s.slice(-12);
+  if(s.length<=12||!WORDS.includes(w)||![...t].every(c=>ALPHA.includes(c)))return'';return `${w}-${t.slice(0,4)}-${t.slice(4,8)}-${t.slice(8)}`;}
+const b64=u=>btoa(String.fromCharCode(...u)),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function keysFor(code){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('cyclechart sync v1'),iterations:250000},base,512));
+  return{id:hex(bits.slice(32)),k:b64(bits.slice(0,32))};
+}
+const aes=()=>crypto.subtle.importKey('raw',unb64(sync.k),'AES-GCM',false,['encrypt','decrypt']);
+async function lock(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aes(),new TextEncoder().encode(JSON.stringify(obj))));const o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return b64(o);}
+async function unlock(s){const u=unb64(s);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await aes(),u.slice(12))));}
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,k)=>(o[k]=x[k],o),{}):x);
+const part=d=>({days:d.days||{},gone:d.gone||{},settings:d.settings||{}});
+// newest change wins, day by day; a deletion is a change too
+function merge(a,b){
+  a=part(a);b=part(b);const days={},gone={};
+  for(const k of new Set([...Object.keys(a.days),...Object.keys(b.days),...Object.keys(a.gone),...Object.keys(b.gone)])){
+    const opts=[[a.days[k],a.days[k]?.t||0],[b.days[k],b.days[k]?.t||0],[null,a.gone[k]],[null,b.gone[k]]].filter(o=>o[0]||o[1]!=null);
+    opts.sort((x,y)=>y[1]-x[1]||(y[0]?1:0)-(x[0]?1:0));
+    const[e,t]=opts[0];if(e)days[k]=e;else gone[k]=t;
+  }
+  const settings=(b.settings.t||0)>(a.settings.t||0)?b.settings:a.settings;
+  return{v:1,days,gone,settings};
+}
+let busy=false,again=false,syncT,sState='';
+function syncSoon(){if(!sync)return;clearTimeout(syncT);syncT=setTimeout(syncNow,1500);}
+async function syncNow(){
+  if(!sync)return;if(busy){again=true;return;}busy=true;setSync('working');
+  try{
+    for(let i=0;i<5;i++){
+      const r=await fetch(API+sync.id,{cache:'no-store'});
+      let rev=0,remote=null;
+      if(r.ok){const j=await r.json();rev=j.rev;remote=await unlock(j.data);}
+      else if(r.status!==404)throw new Error(r.status);
+      const merged=merge(db,remote||{});
+      if(canon(part(merged))!==canon(part(db))){db=merged;store();if(!/TEXTAREA|INPUT/.test(document.activeElement?.tagName))render();}
+      if(remote&&canon(part(merged))===canon(part(remote)))break;
+      const w=await fetch(API+sync.id,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({data:await lock(part(merged)),rev})});
+      if(w.ok)break;if(w.status!==409)throw new Error(w.status);
+    }
+    sync.last=Date.now();storeSync();setSync('ok');
+  }catch(e){setSync('off');}
+  busy=false;if(again){again=false;syncNow();}
+}
+function setSync(s){sState=s;const b=V('sbadge');b.hidden=!sync;b.className='sbadge'+(s==='off'?' off':'');b.textContent=s==='off'?'Not synced':s==='working'?'Syncing…':'Synced';if(view==='send')syncBox();}
+function ago(t){if(!t)return'not yet';const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:new Date(t).toLocaleDateString();}
+function syncBox(){
+  const el=V('syncbox');
+  if(sync){
+    el.innerHTML=`<p><b>Sync is on.</b> ${sState==='off'?'Could not reach the internet; it will try again.':'Last synced '+esc(ago(sync.last))+'.'}</p>
+    <p class="hint" style="margin:0">Sync code: type this on another phone, tablet or computer to see and fill in the same chart.</p>
+    <div class="code">${esc(sync.code)}</div>
+    <div class="row2"><button class="btn" id="s-share">Share the code</button><button class="btn ghost" id="s-now">Sync now</button></div>
+    <details class="more"><summary>Stop syncing</summary>
+      <p class="hint">Stopping keeps the chart on this device. Erasing also deletes the cloud copy; other devices keep what they already have.</p>
+      <div class="row2"><button class="btn ghost" id="s-stop">Stop on this device</button><button class="btn ghost" id="s-erase" style="color:var(--red)">Stop and erase cloud copy</button></div>
+    </details>`;
+    V('s-share').onclick=async()=>{const t=`Cycle Chart sync code: ${sync.code}\nOpen ${location.origin}${location.pathname} and go to Send → Sync, then type the code.`;
+      try{if(navigator.share){await navigator.share({text:t});return;}}catch(e){if(e.name==='AbortError')return;}
+      try{await navigator.clipboard.writeText(sync.code);toast('Code copied');}catch(e){toast('Write the code down');}};
+    V('s-now').onclick=()=>syncNow();
+    V('s-stop').onclick=()=>{sync=null;storeSync();setSync('');syncBox();toast('Sync is off on this device');};
+    V('s-erase').onclick=async()=>{V('s-erase').textContent='Tap again to erase';V('s-erase').onclick=async()=>{
+      try{await fetch(API+sync.id,{method:'DELETE'});}catch(e){toast('No internet: try again later');return;}
+      sync=null;storeSync();setSync('');syncBox();toast('Cloud copy erased');};};
+  }else{
+    el.innerHTML=`<p>Use the same chart on more than one device, like her phone and a tablet. The chart is locked with the sync code before it leaves this device, so only devices with the code can read it.</p>
+    <div class="row2" style="margin-bottom:14px"><button class="btn" id="s-on">Turn on sync</button></div>
+    <label class="field"><span>Already have a sync code from another device?</span><input type="text" id="s-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ROSE-XXXX-XXXX-XXXX"></label>
+    <button class="btn ghost" id="s-link" style="width:100%">Link this device</button>`;
+    V('s-on').onclick=async()=>{V('s-on').disabled=true;V('s-on').textContent='Setting up…';
+      const code=newCode();sync=Object.assign({code},await keysFor(code));storeSync();setSync('working');await syncNow();
+      if(sState==='off'){sync=null;storeSync();setSync('');toast('No internet. Try again when online.');}syncBox();};
+    V('s-link').onclick=async()=>{const code=normCode(V('s-code').value);if(!code){toast('That code doesn\'t look right. Check the letters.');return;}
+      V('s-link').disabled=true;V('s-link').textContent='Linking…';
+      const ks=await keysFor(code);
+      try{const r=await fetch(API+ks.id,{cache:'no-store'});
+        if(r.status===404){toast('That code wasn\'t found. Check the letters.');syncBox();return;}
+        if(!r.ok)throw 0;
+        sync=Object.assign({code},ks);storeSync();await syncNow();toast('Linked. Your chart is up to date.');
+      }catch(e){toast('No internet. Try again when online.');syncBox();}
+    };
+  }
+}
 
 // ---------- shell ----------
 let view='day';
@@ -438,8 +548,10 @@ let tt;function toast(msg,undo){document.querySelector('.toast')?.remove();clear
   document.body.append(d);tt=setTimeout(()=>d.remove(),undo?6000:2500);}
 // a new day while the app sat open
 let seen=todayK();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t=todayK();if(t!==seen){if(cur===seen&&!draft)cur=t;seen=t;render();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t=todayK();if(t!==seen){if(cur===seen&&!draft)cur=t;seen=t;render();}syncNow();});
+addEventListener('online',()=>syncNow());
 render();
+if(sync){setSync('ok');syncNow();}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
