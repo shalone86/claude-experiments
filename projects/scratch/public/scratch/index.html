@@ -668,7 +668,8 @@ const CAFE = 'Low-stakes, chaotic, cooperative fun with whoever is in the room. 
 const SCHOOL = 'Where individuals go on their own time—lessons, tutors, or focused practice—to build real depth and bring richer skills back to the Cafe.';
 const GEAR = 'The point isn’t expensive equipment. Dollar-store chalk, cheap markers, toy instruments, or stuff you make from household boxes are just as good—if you make it yourself, it’s even better.';
 const SPICE_INTRO = 'You only need a handful of core Cafe recipes. The magic—and the future prompt book—lives in the Spice: homemade instruments and art supplies, endless Obstacles &amp; Abilities themes, and dedicated Catechism &amp; liturgical-season ideas.';
-const INST_INTRO = 'Zero-dollar Music Spice using stuff already lying around the house—making the instrument is half the fun.';
+const INST_INTRO = 'Zero-dollar Music Spice using stuff already lying around the house—making the instrument is half the fun. Builds marked “OK to wreck” are cheap and quick enough that a small child can destroy one and you just make another. Keep beans, caps and other small parts away from under-threes.';
+const GAME_INTRO = 'Dice, spinners, cards, boards and pawns from the recycling bin, so game night never waits on a trip to the store.';
 const ART_INTRO = 'Pantry-made paints, dough, stamps, and canvases so kids and adults can doodle without a trip to the craft store.';
 const FAITH_INTRO = 'Participatory, zero-worksheet ways to live the Faith at home or in catechism class across the year.';
 const ABS_TITLE = 'Reclaiming Participatory Culture in an Age of Canned Media and AI';
@@ -681,6 +682,7 @@ const KITCHEN_TEST = 'If it’s a dedicated instrument you play with your hands 
 const HOUSE_RULES = [
   ['Art &amp; games: no screens', 'A screen puts a glass wall between people and pulls eyes away from the table. Paper, pencils, cards, dice and voices keep the room as the center of gravity.'],
   ['Music: instrument, not computer', 'A dedicated electronic instrument (a pocket sampler, mini synth or drum machine) behaves like an acoustic one: physical limits, muscle memory, no notifications, and it only makes sound when real fingers play it. A tablet or laptop, even played live, is a general-purpose computer full of menus, automation and pre-baked loops.'],
+  ['Little kids: homemade first', 'Small children all want the shiniest thing in the room, and a pocket synth in small hands mostly makes noise or gets broken. Give them DIY and acoustic instruments they can wreck and rebuild in minutes, and keep the electronics for older kids and adults.'],
   ['House recipes, not laws', 'These are rules of thumb. Adapt them to whatever is in your own kitchen.']
 ];
 const ELECTRIC_RULES = [
@@ -828,8 +830,8 @@ const SOLO_RECIPES = {
 };
 // Game-board builds (no cost or build time listed yet).
 const DIY_GAME_BUILDS = [
-  { name: 'Race-Track Play Mat', materials: 'A sheet of cardboard or paper, a marker, your tokens', how: 'Draw a path of spaces from a start to a finish. Each time a player wins a round, they move their token forward one space. The first to reach the end wins.' },
-  { name: 'Claim-a-Space Play Mat', materials: 'A sheet of cardboard or paper, a marker, your tokens', how: 'Draw a board of spaces. When a player overcomes an obstacle, they claim a space and write a rule for what anyone who lands there has to do.' }
+  { name: 'Race-Track Play Mat', cost: '$0', time: '3 min', materials: 'A sheet of cardboard or paper, a marker, your tokens', how: 'Draw a path of spaces from a start to a finish. Each time a player wins a round, they move their token forward one space. The first to reach the end wins.' },
+  { name: 'Claim-a-Space Play Mat', cost: '$0', time: '3 min', materials: 'A sheet of cardboard or paper, a marker, your tokens', how: 'Draw a board of spaces. When a player overcomes an obstacle, they claim a space and write a rule for what anyone who lands there has to do.' }
 ];
 const MORE_GROUP = {
   music: [{
@@ -889,6 +891,50 @@ const MORE_GROUP = {
     culinarySchool: 'Read fairy tales, folk tales and lives of the saints, and notice how roles and flaws drive the plot. Then practice alone with the Story Drills solo recipe.'
   }]
 };
+// ---- DIY builds, part two: families of instruments, more art supplies, game supplies ----
+const FAMS = [['all','All'],['perc','Drums &amp; shakers'],['mel','Melodic'],['wind','Winds'],['reed','Reeds &amp; buzzers'],['str','Strings']];
+const FAMNAME = Object.fromEntries(FAMS);
+// wreck: true = cheap and quick enough that a small child can destroy it and you just build another.
+[['Cardboard Box Drum', 'perc', 1], ['Tissue-Box', 'str', 1], ['Pantry Maracas', 'perc', 1], ['Water-Glass', 'mel', 0], ['Kitchen Claves', 'perc', 1], ['Paper-Tube Kazoo', 'reed', 1]].forEach(([n, f, w]) => { const x = DIY_INSTRUMENTS.find(i => i.name.startsWith(n)); if (x) { x.fam = f; x.wreck = !!w; } });
+DIY_INSTRUMENTS.push(
+  { fam: 'perc', wreck: true, name: 'Bucket Drum Kit', cost: '$0', time: '1 min', materials: 'Upturned buckets, pots, plastic tubs and an oatmeal canister + 2 wooden spoons.', how: 'Turn everything upside down and arrange it in a half circle, biggest on the left. Big buckets are the bass drum, small tubs and pots are the toms, and a pot lid is the cymbal. Hit with wooden spoons.' },
+  { fam: 'perc', wreck: true, name: 'Paper-Plate Tambourine', cost: '$0', time: '3 min', materials: '2 paper plates + a handful of dry beans, bottle caps or jingle bells + a stapler or strong tape.', how: 'Put the beans or caps on one plate, set the other plate face down on top, and staple or tape all the way around the rim. Shake it, or slap it against your palm on beats 2 and 4.' },
+  { fam: 'perc', wreck: true, name: 'Foil Rainstick', cost: '$0', time: '5 min', materials: 'A paper-towel or mailing tube + aluminum foil + a handful of rice + tape.', how: 'Twist a long sheet of foil into a loose snake and coil it into a spring that fills the tube. Tape one end shut, pour in the rice, and tape the other end. Tip it slowly and the rice trickles through the foil like rain.' },
+  { fam: 'perc', wreck: true, name: 'Ridged-Bottle Guiro', cost: '$0', time: '0 min', materials: 'An empty ridged water bottle + a pencil or chopstick.', how: 'Scrape the pencil up and down the ridges in rhythm: one long scrape and two short ones is the classic pattern. Leave the cap on for a tighter sound.' },
+  { fam: 'perc', wreck: false, name: 'Balloon Bongos', cost: '$0–$1', time: '3 min', materials: '2 empty cans or sturdy cups of different sizes + 2 balloons + rubber bands.', how: 'Cut the neck off each balloon and stretch the rest tight over the open end of a can, then hold it with a rubber band. Tap with fingertips or a pencil eraser. A tighter skin and a smaller can give a higher note. Popped balloon bits are a choking hazard, so this one is for older kids.' },
+  { fam: 'perc', wreck: true, name: 'Secret Church Bell', cost: '$0', time: '1 min', materials: 'A metal spoon or fork + about 3 feet of string.', how: 'Tie the spoon to the middle of the string. Wrap one end of the string around each index finger, put your fingertips in your ears, and let the spoon swing against a table edge. Only you hear it: a huge, deep church bell.' },
+  { fam: 'mel', wreck: true, name: 'Ruler Thumb Piano', cost: '$0', time: '2 min', materials: 'A sturdy table edge + 5 rulers, craft sticks or paint stirrers + a heavy book.', how: 'Lay the sticks on the table with their ends hanging over the edge and pin them down with the book. Pluck the free ends. A shorter overhang gives a higher note, so slide each stick in or out until the five make a scale you like.' },
+  { fam: 'mel', wreck: true, name: 'Tuned Tube Whackers', cost: '$0', time: '5 min', materials: 'Cardboard tubes from wrapping paper and paper towels + scissors.', how: 'Whack the open end of a tube against your palm or knee and it gives a soft, pitched thump. Longer tubes sound lower. Cut five different lengths, then trim a little at a time until they sound good together. One tube per player.' },
+  { fam: 'mel', wreck: false, name: 'Flowerpot Bells', cost: '$0–$5', time: '10 min', materials: '3–5 clay flowerpots of different sizes + string + a broomstick + a wooden spoon.', how: 'Knot a string through the drain hole of each pot so it hangs upside down, and tie the pots in a row along a broomstick set across two chairs. Tap them with a wooden spoon. Bigger pots ring lower. They chip, so this is one for careful hands.' },
+  { fam: 'wind', wreck: true, name: 'Straw Pan Flute', cost: '$0', time: '5 min', materials: '5 drinking straws + scissors + tape + a little clay or tape to plug the ends.', how: 'Cut the straws to about 16.5, 14.5, 13, 11 and 9.5 cm for a C pentatonic scale. Plug the bottom of each one, line them up with the tops level, and tape them side by side. Blow across the tops, the way you blow across a bottle. Trim to raise a note that sounds flat.' },
+  { fam: 'wind', wreck: true, name: 'Bottle Flute Band', cost: '$0', time: '3 min', materials: '3–5 matching bottles (plastic for little kids) + water.', how: 'Blow across the top of a bottle until it hoots. Add water to raise the note: more water means less air, and a higher pitch. That’s the opposite of tapping water glasses. Tune a few bottles and give one to each player.' },
+  { fam: 'wind', wreck: true, name: 'Garden-Hose Bugle', cost: '$0', time: '2 min', materials: '3–6 feet of old garden hose + a kitchen funnel + tape.', how: 'Tape the funnel into one end as the bell. Press your lips together and buzz them into the other end, like blowing a raspberry. Tighten your lips to jump to higher notes. You get the notes of a bugle call, and a longer hose sounds lower.' },
+  { fam: 'wind', wreck: true, name: 'Straw Slide Whistle', cost: '$0', time: '1 min', materials: 'A drinking straw + a tall glass or bottle of water.', how: 'Stand the straw in the water and blow across its top. While you blow, slide the straw up and down. The water changes how much air is in the straw, so the note swoops like a slide whistle.' },
+  { fam: 'reed', wreck: true, name: 'Straw Oboe', cost: '$0', time: '2 min', materials: 'A plastic or stiff paper straw + scissors.', how: 'Flatten the last inch of the straw between your teeth and snip both corners off to make a point. Put the point just inside your lips, press lightly, and blow hard until it buzzes. Snip the far end shorter while you blow and the note climbs. Or cut three small finger holes and play tunes.' },
+  { fam: 'reed', wreck: true, name: 'Craft-Stick Harmonica', cost: '$0', time: '5 min', materials: '2 jumbo craft sticks + 1 wide rubber band + 2 small rubber bands + 2 one-inch pieces of straw.', how: 'Stretch the wide band lengthwise around one stick. Tuck one straw piece under the band near one end. Lay the second stick on top and bind that end with a small rubber band. Slip the other straw piece between the sticks at the far end, on top of the wide band this time, and bind that end too. Blow through the gap in the middle. Slide the straws closer together for a higher note.' },
+  { fam: 'reed', wreck: true, name: 'Grass-Blade Squawker', cost: '$0', time: '0 min', materials: 'One wide, flat blade of grass.', how: 'Hold the blade stretched tight between the sides of your two thumbs, edge toward you, and blow hard through the gap. The tighter you pull it, the higher it squeals. Good for a nature walk.' },
+  { fam: 'str', wreck: false, name: 'Bucket Bass', cost: '$0–$5', time: '10 min', materials: 'A plastic bucket or metal washtub + 4–5 feet of cord (clothesline works) + a broomstick + a washer or big button.', how: 'A grown-up pokes a small hole in the middle of the bucket’s bottom. Thread the cord through, knot it around the washer inside, and tie the other end to the top of the broomstick. Turn the bucket upside down, rest the bottom of the stick on its rim, and put a foot on the bucket. Pluck the cord and lean the stick back to raise the note.' },
+  { fam: 'str', wreck: false, name: 'One-String Diddley Bow', cost: '$0–$3', time: '15 min', materials: 'A board 2–3 feet long + 2 screws + fishing line or thin wire + a glass jar or tin can + a small bottle for a slide.', how: 'A grown-up puts a screw in each end of the board and stretches the wire tight between them. Wedge the jar under the wire near one end to lift and tighten it. Pluck near the jar with one hand and slide the small bottle along the wire with the other to find the notes.' }
+);
+DIY_ART_SUPPLIES.push(
+  { name: 'Soft Play Dough', cost: '$1', time: '5 min', materials: '2 cups flour + 1/2 cup salt + 2 tablespoons cooking oil + about 3/4 cup warm water + food coloring.', how: 'Mix the flour and salt, add the oil, then stir in the water a little at a time until it comes together. Knead until soft and smooth. Softer than salt dough and meant to be squashed and reused, not dried. Keeps about a week in a sealed bag.' },
+  { name: 'Flour Paste & Paper-Mâché', cost: '$0', time: '5 min', materials: '1 part flour + 1 to 2 parts water + torn newspaper strips + a balloon or bowl to build on.', how: 'Whisk the flour and water into a smooth, runny paste. It works as glue all by itself. For paper-mâché, dip the strips, wipe off the extra, and layer them over the balloon or bowl. Let it dry for a day, then paint it. Good for masks, puppets and props.' },
+  { name: 'Puffy Paint', cost: '$0', time: '3 min', materials: 'Equal parts flour, salt and water + food coloring + a squeeze bottle or a zip bag with one corner snipped.', how: 'Stir until smooth, color it, and squeeze out thick lines on cardboard. It dries raised and a little sparkly from the salt.' },
+  { name: 'Scratch-Art Paper', cost: '$0', time: '5 min', materials: 'Thick paper or a cereal-box panel + crayons, including a black one + a toothpick or coin.', how: 'Color the whole sheet with heavy patches of bright crayon, then cover all of it with a thick layer of black crayon. Scratch a drawing through the black with the toothpick and the colors show through.' },
+  { name: 'One-Sheet Pocket Book', cost: '$0', time: '2 min', materials: 'One sheet of paper + scissors.', how: 'Fold the sheet in half the long way and unfold. Fold it in half the short way, then fold each end back to that middle fold, so the creases make eight panels. Open it back to the short-way half fold and cut from the folded edge along the center crease, stopping at the first cross crease. Unfold, fold the long way again, push the two ends toward each other until the slit pops open into a plus, and flatten it into an eight-page booklet. Fits in a scratch bag.' },
+  { name: 'Coffee Ink & Stick Pens', cost: '$0', time: '3 min', materials: 'A spoonful of instant coffee or a strong tea bag + a few drops of hot water + a twig, feather or craft stick.', how: 'Mix the coffee into a dark, syrupy ink. Sharpen the twig or snip the feather tip at an angle, dip, and draw. Lines come out brown and uneven, like an old manuscript.' },
+  { name: 'Recycled Crayon Pucks', cost: '$0', time: '20 min', materials: 'Broken crayons with the paper peeled off + a muffin tin + an oven.', how: 'Fill each muffin cup with crayon bits, mixing colors however you like. A grown-up bakes them at 250°F for 10–15 minutes until melted. Let them cool completely and pop them out. Fat, multicolored and hard for small hands to snap.' },
+  { name: 'Rubbing Plates & Stencils', cost: '$0', time: '3 min', materials: 'Leaves, coins, string and cereal-box cardboard + paper + the side of a crayon.', how: 'Put a leaf or coin under the paper and rub the side of a crayon over it to lift the texture. For stencils, cut simple shapes out of cereal-box cardboard and dab or color through the holes.' }
+);
+DIY_GAME_BUILDS.push(
+  { name: 'Pencil Dice', cost: '$0', time: '1 min', why: 'For when nobody can find a die', materials: 'A six-sided pencil + a pen.', how: 'Write the numbers 1 to 6 on the six flat sides near the end. Roll the pencil across the table and read the side facing up.' },
+  { name: 'Paper-Clip Spinner', cost: '$0', time: '2 min', why: 'A spinner for any game', materials: 'A paper plate or a circle of cardboard + a paper clip + a pencil.', how: 'Divide the circle into wedges and write a number, color or action in each one. Hold the pencil tip on the center through one end of the paper clip and flick the clip.' },
+  { name: 'Scrap-Card Deck', cost: '$0', time: '5 min', why: 'Blank cards for Obstacles and Abilities', materials: 'Cereal boxes or scrap paper + scissors + a pen.', how: 'Cut each panel into playing-card rectangles, nine to a letter-size sheet. Leave them blank for Obstacles and Abilities, or number four sets of 1–10 for a deck that plays most card games.' },
+  { name: 'Bottle-Cap Checkers', cost: '$0', time: '5 min', why: 'Pawns and a board from the recycling bin', materials: '24 bottle caps in two colors (or mark half with a pen) + cardboard + a marker + a ruler.', how: 'Draw an 8-by-8 grid on the cardboard and shade every other square. Twelve caps each, flipped over when they become kings. The caps also work as pawns for any other game.' },
+  { name: 'Egg-Carton Mancala', cost: '$0', time: '3 min', why: 'A whole board game from one egg carton', materials: 'A 12-cup egg carton + 2 small bowls + 48 dried beans or pebbles.', how: 'Put a bowl at each end as the stores and four beans in every cup. On your turn, pick up all the beans from one cup on your side and drop them one at a time into the cups going counterclockwise, including your own store. Most beans in your store at the end wins.' },
+  { name: 'Sock Beanbags & Target', cost: '$0', time: '5 min', why: 'For tossing games', materials: 'Odd socks + dry rice or beans + string + cardboard and a marker, or a few bowls.', how: 'Fill each sock toe with a cup of rice, tie it off tightly and fold the cuff back over. Draw rings with point values on a sheet of cardboard, or set out bowls worth different points, and toss from across the room.' },
+  { name: 'Cardboard Dominoes', cost: '$0', time: '10 min', why: 'A full set of dominoes', materials: 'A cereal box + scissors + a marker.', how: 'Cut 28 matching rectangles. Draw a line across the middle of each and dot every pair of numbers from blank–blank up to six–six. Draw pictures or saints’ symbols in place of dots for a matching game little kids can play.' }
+);
 const DIY_DANCE_BUILDS = [
   { name: 'Paper Ribbon Wands', cost: '$0', time: '3 min', materials: 'Crepe paper or long strips of paper, tape, a pencil or straw', how: 'Tape a few long strips of paper to one end of a pencil or straw. Wave them in circles and figure eights while you dance.' }
 ];
@@ -897,7 +943,7 @@ const BUILDS = {
   music: [...DIY_INSTRUMENTS.map(x => [x, '']), ...AMP_GEAR.filter(x => x.kind === 'DIY').map(x => [x, 'To make a pocket synth or tiny speaker louder, no power needed'])],
   art: DIY_ART_SUPPLIES.map(x => [x, '']),
   acting: [[byName(DIY_INSTRUMENTS, 'Kitchen Claves'), 'For live sound effects while someone tells the story'], [byName(DIY_INSTRUMENTS, 'Pantry Maracas'), 'For live sound effects while someone tells the story'], [byName(DIY_ART_SUPPLIES, 'Cardboard Canvases'), 'For a tabletop puppet theater or a backdrop']],
-  games: [[byName(DIY_ART_SUPPLIES, 'Homemade Salt-Dough'), 'For homemade game tokens and pieces'], ...DIY_GAME_BUILDS.map(x => [x, 'A board for your tokens'])],
+  games: [[byName(DIY_ART_SUPPLIES, 'Homemade Salt-Dough'), 'For homemade game tokens and pieces'], ...DIY_GAME_BUILDS.map(x => [x, x.why || 'A board for your tokens'])],
   dance: [[byName(DIY_INSTRUMENTS, 'Pantry Maracas'), 'Shake them while you dance'], [byName(DIY_INSTRUMENTS, 'Kitchen Claves'), 'Tap out the beat as you move'], [byName(DIY_INSTRUMENTS, 'Tissue-Box Rubber Band Guitar'), 'A small instrument you can strum while you dance'], [DIY_DANCE_BUILDS[0], 'Something to wave while you dance']]
 };
 const MOOD = [['all','Show me all 6'],['music','Make music'],['art','Doodle or draw'],['acting','Tell a story'],['games','Play a game'],['dance','Dance'],['walk','Take a walk']];
@@ -907,16 +953,17 @@ const PANTRY = [
   ...SPICE_PROMPTS.map(p => ({ k: 'prompt', tag: p.label, title: p.title, text: p.detail })),
   ...CATECHISM_CORE.map(c => ({ k: 'faith', tag: `Catechism · ${c.tag}`, title: c.title, text: c.text })),
   ...Object.entries(SEASONAL_SPICE).flatMap(([s, a]) => a.map(x => ({ k: 'season', s, tag: `${SNAME[s]} · ${x.type}`, title: x.title, text: x.text }))),
-  ...DIY_INSTRUMENTS.map(x => ({ k: 'inst', tag: fx(['DIY instrument', x.cost, `Build: ${x.time}`]), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
+  ...DIY_INSTRUMENTS.map(x => ({ k: 'inst', fam: x.fam, tag: fx([FAMNAME[x.fam] || 'DIY instrument', x.cost, `Build: ${x.time}`, x.wreck ? 'OK to wreck' : '']), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
   ...DIY_ART_SUPPLIES.map(x => ({ k: 'art', tag: fx(['DIY art supply', x.cost, `Build: ${x.time}`]), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
+  ...DIY_GAME_BUILDS.map(x => ({ k: 'game', tag: fx(['DIY game supply', x.cost, `Build: ${x.time}`]), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
   ...BAG.map(x => ({ k: 'bag', tag: 'Scratch bag · Everyday carry', title: x.name, text: x.text })),
   ...AMP_GEAR.map(x => ({ k: 'amp', tag: fx([x.kind === 'DIY' ? 'DIY amplifier' : x.kind === 'Buy' ? 'Passive gear to buy' : 'Powered speaker', x.cost, x.time ? `Build: ${x.time}` : '']), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` }))
 ];
-const KINDS = [['all','Everything'],['prompt','Prompts'],['faith','Catechism'],['season','Seasons'],['inst','Instruments'],['amp','Amplify'],['art','Art supplies'],['bag','Scratch bag']];
+const KINDS = [['all','Everything'],['prompt','Prompts'],['faith','Catechism'],['season','Seasons'],['inst','Instruments'],['art','Art supplies'],['game','Game supplies'],['amp','Amplify'],['bag','Scratch bag']];
 
 function nList(s) {
   const q = s.q.trim().toLowerCase();
-  return PANTRY.filter(x => (s.kind === 'all' || x.k === s.kind) && (x.k !== 'season' || q || s.kind === 'all' || x.s === s.season) && (!q || strip(x.title + ' ' + x.text + ' ' + x.tag).toLowerCase().includes(q)));
+  return PANTRY.filter(x => (s.kind === 'all' || x.k === s.kind) && (x.k !== 'season' || q || s.kind === 'all' || x.s === s.season) && (s.kind !== 'inst' || q || s.fam === 'all' || x.fam === s.fam) && (!q || strip(x.title + ' ' + x.text + ' ' + x.tag).toLowerCase().includes(q)));
 }
 const nItem = (x, pick) => `<div class="n-item${pick ? ' pick' : ''}"><span class="n-tag">${pick ? 'Random pick · ' : ''}${x.tag}</span><h3>${x.title}</h3><p>${x.text}</p></div>`;
 function nResults(s) {
@@ -1017,7 +1064,7 @@ function nRender(s) {
       <label for="n-q" class="n-lbl">Search every idea</label>
       <input id="n-q" class="n-search" type="search" placeholder="Try “saints”, “chalk” or “Lent”" value="${s.q.replace(/"/g, '&quot;')}" autocomplete="off">
       <div class="n-chips" style="margin-top:10px">${chips(KINDS, s.kind, 'kind', 'n-chip sm')}</div>
-      ${s.kind === 'amp' ? `<p class="n-help" style="margin-top:12px">${AMP_INTRO}</p>` : ''}${s.kind === 'bag' ? `<p class="n-help" style="margin-top:12px">${BAG_INTRO}</p>` : ''}
+      ${s.kind === 'inst' ? `<p class="n-help" style="margin-top:12px">${INST_INTRO}</p><div class="n-chips" style="margin-top:8px" role="group" aria-label="Instrument family">${chips(FAMS, s.fam, 'fam', 'n-chip sm')}</div>` : ''}${s.kind === 'art' ? `<p class="n-help" style="margin-top:12px">${ART_INTRO}</p>` : ''}${s.kind === 'game' ? `<p class="n-help" style="margin-top:12px">${GAME_INTRO}</p>` : ''}${s.kind === 'amp' ? `<p class="n-help" style="margin-top:12px">${AMP_INTRO}</p>` : ''}${s.kind === 'bag' ? `<p class="n-help" style="margin-top:12px">${BAG_INTRO}</p>` : ''}
       ${s.kind === 'season' ? `<p class="n-help" style="margin-top:12px">Liturgical season (OCIA, CCD &amp; Domestic Church)</p><div class="n-chips" style="margin-top:6px">${chips(SEASONS, s.season, 'season', 'n-chip sm')}</div>` : ''}
       <div id="n-res">${nResults(s)}</div>
     </div></div>`;
@@ -1047,7 +1094,7 @@ function nRender(s) {
   }
   return body + `<nav class="n-bar" aria-label="Main">${[['plan','Plan','Tonight'],['pantry','Pantry','Spice Rack'],['rules','Habits','House rules'],['why','Why','About']].map(([k, l, sub]) => `<button type="button" class="${k === s.tab ? 'on' : ''}" data-a="tab" data-v="${k}" aria-pressed="${k === s.tab}">${l}<small>${sub}</small></button>`).join('')}</nav>`;
 }
-const night = mount('d-tonight', { tab: 'plan', guide: 0, planned: false, si: 0, gi: 0, who: 'group', rand: '', filter: 'all', ps: 'none', tw: 0, bi: 0, kind: 'all', q: '', season: 'advent' }, nRender, (a, v, d) => {
+const night = mount('d-tonight', { tab: 'plan', guide: 0, planned: false, si: 0, gi: 0, who: 'group', rand: '', filter: 'all', ps: 'none', tw: 0, bi: 0, kind: 'all', fam: 'all', q: '', season: 'advent' }, nRender, (a, v, d) => {
   const s = d.st;
   if (a === 'tab') { s.tab = v; s.guide = 0; d.top = true; return true; }
   if (a === 'who') { s.who = v; s.bi = 0; return true; }
@@ -1063,7 +1110,8 @@ const night = mount('d-tonight', { tab: 'plan', guide: 0, planned: false, si: 0,
   if (a === 'g-mood') { s.filter = v; s.bi = 0; s.tw = 0; s.guide = 3; d.focus = '#n-gq'; return true; }
   if (a === 'g-ps') { s.ps = v; s.guide = 0; s.planned = true; d.focus = s.filter === 'all' ? '.n-sum' : '#n-rt'; return true; }
   if (a === 'g-browse') { s.planned = false; s.filter = 'all'; return true; }
-  if (a === 'kind') { s.kind = v; s.rand = ''; return true; }
+  if (a === 'kind') { s.kind = v; s.fam = 'all'; s.rand = ''; return true; }
+  if (a === 'fam') { s.fam = v; s.rand = ''; return true; }
   if (a === 'rand') {
     const list = nList(s).filter(x => x.title !== s.rand);
     if (list.length) s.rand = list[Math.floor(Math.random() * list.length)].title;
@@ -1074,7 +1122,7 @@ const night = mount('d-tonight', { tab: 'plan', guide: 0, planned: false, si: 0,
   if (a === 'walk') { s.tab = 'plan'; s.filter = 'walk'; s.planned = false; s.guide = 0; d.top = true; return true; }
   if (a === 'hr') { const e = document.getElementById('hr-' + v); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); return false; }
   if (a === 'amp') { s.tab = 'pantry'; s.kind = 'amp'; s.q = ''; s.rand = ''; d.top = true; return true; }
-  if (a === 'diy') { s.tab = 'pantry'; s.kind = 'inst'; s.q = ''; s.rand = ''; d.top = true; return true; }
+  if (a === 'diy') { s.tab = 'pantry'; s.kind = 'inst'; s.fam = 'all'; s.q = ''; s.rand = ''; d.top = true; return true; }
 });
 night.root.addEventListener('input', e => {
   if (e.target.id !== 'n-q') return;

@@ -12,17 +12,20 @@ Live at **https://shalonely.com/scratch/**
 ## Status and next steps
 
 - **Status:** Live on its own Cloudflare Worker `scratch` at `shalonely.com/scratch*`.
-- **Last worked on:** 2026-12-19. Added the owner's notes: a fourth tab (Habits) holding the Kitchen
-  Test, scratch bag, gear budget, electronic-gear rules, "Scratch vs. saving" and the movies and
-  subscriptions middle ground; a sixth recipe (Nature Walk, group and solo); group recipes Call and
-  Response Sing, Sing a Story, Speed Portraits and Serial Story with their twists; solo recipes Copy
-  a Random Page, Story Drills and Solo Walk; a Scratch bag filter in the Pantry. Earlier (Dec 16):
-  first deploy, Amplify section, dark band fix.
-  Then five design fixes: page title, pill recipe picker, one-sentence hero with Read more, the Gear
-  Rule box cut to one line (full text now in Habits), and no phone apps, recorders or dance videos in the recipes.
+- **Last worked on:** 2026-12-19. Bigger DIY section: 24 instruments sorted by family (drums and
+  shakers, melodic, winds, reeds and buzzers, strings) with an "OK to wreck" tag, 14 art supplies,
+  and a new Game supplies filter with 9 builds. New house rule: little kids get homemade
+  instruments first. Earlier the same day: Habits tab, Nature Walk, four new group recipes, three
+  solo recipes, Scratch bag filter, and five design fixes (title, pill recipe picker, short hero,
+  one-line house-rules box, no phones or videos in recipes). Dec 16: first deploy, Amplify, dark
+  band fix.
 - **Next steps:**
-  1. Check the new tab, recipes and pill-style recipe picker on a real phone.
-  2. Maybe a sketch of the horn shape for the Amplify intro.
+  1. Build the new instruments for real and fix any instructions that don't work as written
+     (none have been test-built; the straw pan flute lengths are calculated, not measured).
+  2. Check the pantry family chips and new recipes on a real phone.
+  3. Owner is still deciding how much electronic gear belongs in the Cafe; the rules currently
+     allow it but put homemade first for little kids.
+  4. Maybe sketches for the trickier builds (pocket book fold, craft-stick harmonica, horn shape).
 
 ## How it's built
 
