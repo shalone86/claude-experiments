@@ -7,8 +7,8 @@ With a sync code, the same chart works on several devices.
 
 ## Status and next steps
 
-- **Status:** Built and tested in a phone-sized browser. Sync was tested between two browsers against
-  the worker running locally. Not deployed yet.
+- **Status:** Live at https://shalonely.com/cyclechart/ (deployed 2026-12-19), with sync.
+  `deploy.sh` also works from a Claude cloud session, which has a Cloudflare token.
 - **Last worked on:** 2026-12-19. She now saves each check during the day (up to 3). The app works out
   the day's most fertile sign and X1/X2, and the 3rd matching check makes it AD. Earlier (Dec 17): added a drawing to every mucus and colour button (sticky,
   tacky, stretchy, shiny, gummy, clear, cloudy, pasty, yellow…). Added encrypted sync between devices with a sync code (Send tab),
@@ -16,12 +16,10 @@ With a sync code, the same chart works on several devices.
   version (Dec 16): daily entry in 1 to 4 taps, automatic stamps and Peak count, a chart view,
   sending the chart as a picture, PDF or CSV, and backup and restore.
 - **Next steps:**
-  1. Run `sh projects/cycle-chart/deploy.sh` (needs the Cloudflare login used for Tile Forge). Then
-     open https://shalonely.com/cyclechart/ on her phone and choose **Add to Home Screen**.
-     Turn on sync there and link a second device with the code.
-  2. Have her chart for a week. Note any tap that feels like too many.
-  3. Ask the coach whether the automatic stamps match what she would stamp. Yellow stamps (BIP)
-     are set by hand for now.
+  1. Have her chart for a week with up to 3 checks a day. Note any tap that feels like too many.
+  2. Ask the coach whether the automatic stamps and X1/X2/AD match what she would write. Yellow
+     stamps (BIP) are set by hand for now.
+  3. Merge the branch into `main`.
   4. Maybe add a daily reminder.
 
 ## How she uses it
