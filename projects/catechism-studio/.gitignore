@@ -1,0 +1,14 @@
+# Standalone pages are built files (one HTML each, audio inside). Rebuild with ./build-all.sh
+/lesson-*.html
+/demo-*.html
+# Voice auditions: the voices are chosen, these are kept on the owner's machine only
+/voice-samples/
+/voice-samples.html
+/voice-candidates/
+/voice-candidates.html
+# Test harness files, made and removed while checking changes
+/_test.html
+/_trial.html
+/_harness.js
+/.claude/
+.DS_Store
