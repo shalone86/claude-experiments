@@ -4,28 +4,34 @@ A one-page "Living-Room Cafe Cookbook" planner: ideas for live, homemade music, 
 games and dance with whoever is in the room, instead of "canned" entertainment. A **Get an idea**
 guide asks who is here and what you feel like, then builds one plan (group or solo recipe, a Spice
 twist and a DIY build). The **Pantry** searches every prompt, catechism and seasonal idea, DIY
-instrument, amplifier and art supply. **Why** holds the thesis, the house rules and the sources.
+instrument, amplifier, art supply and scratch-bag item. **Habits** holds the house rules. **Why**
+holds the thesis and the sources.
 
 Live at **https://shalonely.com/scratch/**
 
 ## Status and next steps
 
 - **Status:** Live on its own Cloudflare Worker `scratch` at `shalonely.com/scratch*`.
-- **Last worked on:** 2026-12-16. First deploy (from the Claude Duet zip), then added the Kitchen
-  Test house rules, an "Electronic gear in the Cafe" card, an Amplify section in the Pantry
-  (zero-power DIY, passive gear to buy, wired speaker and house mixer), and pocket synths in the
-  Group Jam ingredients.
+- **Last worked on:** 2026-12-19. Added the owner's notes: a fourth tab (Habits) holding the Kitchen
+  Test, scratch bag, gear budget, electronic-gear rules, "Scratch vs. saving" and the movies and
+  subscriptions middle ground; a sixth recipe (Nature Walk, group and solo); group recipes Call and
+  Response Sing, Sing a Story, Speed Portraits and Serial Story with their twists; solo recipes Copy
+  a Random Page, Story Drills and Solo Walk; a Scratch bag filter in the Pantry. Earlier (Dec 16):
+  first deploy, Amplify section, dark band fix.
 - **Next steps:**
-  1. Check the new sections on a phone.
-  2. Maybe a sketch of the horn shape (narrow throat flaring to the opening) for the Amplify intro.
-  3. The Solo Jam still suggests a phone metronome app; decide whether that's fine for Culinary
-     School practice under the Kitchen Test.
+  1. Check the new tab and recipes on a real phone.
+  2. Decide on the UI ideas: page title still says "Scratch design workshop"; the recipe switcher
+     reads as headings on phones; the hero pitch pushes recipes below the fold.
+  3. The solo recipes still suggest a phone metronome app and a phone recorder; decide whether
+     that fits the Kitchen Test and "Scratch vs. saving".
+  4. Maybe a sketch of the horn shape for the Amplify intro.
 
 ## How it's built
 
 Everything is one static file, `public/scratch/index.html` (HTML, CSS and JS inline; fonts from
 Google Fonts). Content lives in data arrays near the top of the script, such as `RECIPES`,
-`DIY_INSTRUMENTS`, `SPICE_PROMPTS`, `AMP_GEAR`, `HOUSE_RULES` and `ELECTRIC_RULES`. Edit those to
+`MORE_GROUP`, `SOLO_RECIPES`, `DIY_INSTRUMENTS`, `SPICE_PROMPTS`, `AMP_GEAR`, `BAG`, `SAVING` and
+`HOUSE_RULES`. Edit those to
 add ideas.
 
 ## Publish to Cloudflare

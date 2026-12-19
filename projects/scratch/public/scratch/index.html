@@ -63,7 +63,7 @@ ul{padding-left:20px}
 .n-gear .n-btn{background:#2b2320}.n-gear .n-btn.line{background:#fff;color:#a8412c}
 .n-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .n-ws{font:14px/1.45 system-ui,sans-serif;background:#f3efe9;border:1px dashed #9c8f84;border-radius:12px;padding:10px 12px;margin-top:12px;color:#3d332d}
-.n-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #ead9c6;box-shadow:0 -4px 14px rgba(60,35,20,.08);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom))}
+.n-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #ead9c6;box-shadow:0 -4px 14px rgba(60,35,20,.08);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom))}
 .n-bar button{min-height:52px;background:none;border:0;border-radius:16px;color:#2b2320;font:700 16px 'Outfit',system-ui,sans-serif;cursor:pointer;line-height:1.1}
 .n-bar button small{display:block;font-weight:500;font-size:13px;opacity:.8}
 .n-bar button.on{color:#fff;background:#c8553d}
@@ -244,6 +244,28 @@ ul{padding-left:20px}
           'Pick a Style: once moving to any beat feels easy, try a set style like salsa as one more flavor.'
         ],
         culinarySchool: 'Watch dance videos online and copy the moves, or find group dance lessons near you. A tutor is great, but a group class is cheaper and more fun.'
+      },
+      {
+        id: 'walk',
+        category: 'Walk',
+        title: 'Nature Walk',
+        prep: '0 min',
+        cost: '$0',
+        group: '1+ walkers',
+        ingredients: [
+          'Shoes, and whatever the weather calls for.',
+          'Somewhere with a bit of sky: a trail, a park, or just around the block.',
+          'Phones stay in pockets and earbuds stay home. Optional: something from the scratch bag, like a pocket notepad.'
+        ],
+        cook: 'Walk with no soundtrack and no destination that matters. Look around, point things out, talk, hum, or say nothing at all. A walk is scratch entertainment all by itself, and it’s the easiest recipe to reach for when you’re too tired for anything else.',
+        spice: [
+          'Play I Spy, or count how many kinds of birds, trees or dogs you pass.',
+          'Bring one small thing home (a leaf, a rock, a feather) and draw it later.',
+          'Hum or sing a walking song in step, call-and-response style.',
+          'Tell the next episode of your Serial Story as you go.',
+          'Stop for two minutes and sketch whatever is in front of you.'
+        ],
+        culinarySchool: 'Learn the names of the trees, birds and wildflowers where you live, a few at a time. A field guide from the library is plenty.'
       }
     ];
 
@@ -376,7 +398,22 @@ ul{padding-left:20px}
       { cat: 'games', label: 'Games Spice', title: 'Team Deck', detail: 'Play in pairs. Partners can combine two Abilities to beat one Obstacle, but they have to explain how the two work together.' },
       { cat: 'games', label: 'Games Spice', title: 'Obstacle Chain', detail: 'Each new Obstacle has to be caused by the one before it (“the flat tire made you late, so now the bakery is closed”).' },
       { cat: 'dance', label: 'Dance Spice', title: 'Animal Moves', detail: 'The beat-keeper calls out an animal (elephant, rabbit, snake, flamingo) and everyone dances like it, on the beat.' },
-      { cat: 'dance', label: 'Dance Spice', title: 'Follow the Leader Line', detail: 'Line up behind the leader and copy every move. When the leader turns around, the line turns too, and the new front person leads.' }
+      { cat: 'dance', label: 'Dance Spice', title: 'Follow the Leader Line', detail: 'Line up behind the leader and copy every move. When the leader turns around, the line turns too, and the new front person leads.' },
+      { cat: 'music', rec: 'echo', label: 'Echo Spice', title: 'Pass the Lead', detail: 'A new leader takes over for every verse, so everyone gets a turn at the front.' },
+      { cat: 'music', rec: 'echo', label: 'Echo Spice', title: 'Copy the Mood', detail: 'The leader sings each line a different way (whispered, booming, slow, silly) and the group has to send it back exactly.' },
+      { cat: 'music', rec: 'echo', label: 'Echo Spice', title: 'Across the Room', detail: 'Split into two halves. One half sings the line, the other half echoes it, then swap.' },
+      { cat: 'music', rec: 'refrain', label: 'Refrain Spice', title: 'Pass the Story', detail: 'Go around the circle. Each person sings the next line of the story, and everyone sings the refrain after it.' },
+      { cat: 'music', rec: 'refrain', label: 'Refrain Spice', title: 'New Refrain', detail: 'Whoever sings a line that makes the room laugh gets to pick a new refrain for the next round.' },
+      { cat: 'music', rec: 'refrain', label: 'Refrain Spice', title: 'A Story You Know', detail: 'Sing a Bible story or a saint’s life one line at a time, with the same refrain after every line.' },
+      { cat: 'art', rec: 'portrait', label: 'Portrait Spice', title: 'One-Minute Timer', detail: 'Set a timer for 60 seconds. Pencils down when it rings, no matter what the portrait looks like.' },
+      { cat: 'art', rec: 'portrait', label: 'Portrait Spice', title: 'No Peeking', detail: 'Draw the whole portrait without looking down at your paper. Keep your eyes on your partner’s face.' },
+      { cat: 'art', rec: 'portrait', label: 'Portrait Spice', title: 'Other Hand', detail: 'Draw with the hand you don’t write with.' },
+      { cat: 'art', rec: 'portrait', label: 'Portrait Spice', title: 'Round Robin', detail: 'Rotate partners after every portrait until everyone has drawn everyone, then hang the gallery.' },
+      { cat: 'acting', rec: 'serial', label: 'Story Spice', title: 'Pocket Oracle Die', detail: 'When nobody knows what happens next, roll one die. 1–2: no, and it gets worse. 3–4: yes, but at a cost. 5–6: yes, and there’s an unexpected bonus.' },
+      { cat: 'acting', rec: 'serial', label: 'Story Spice', title: 'The World Map', detail: 'Keep one hand-drawn map on the table. Every time the story visits a new town, ruin or tavern, add it. Going back to old places gives you callbacks without any notes.' },
+      { cat: 'acting', rec: 'serial', label: 'Story Spice', title: 'Two From the Cast', detail: 'Pick two archetypes (say, the Lantern-Keeper and the Pilgrim Knight) and drop them into a setting the last teller chooses. The argument writes itself.' },
+      { cat: 'acting', rec: 'serial', label: 'Story Spice', title: 'Episode Cards', detail: 'After each episode, the teller draws a tiny sketch or symbol of what happened on a card. Over the weeks the stack becomes an episode guide you can shuffle.' },
+      { cat: 'acting', rec: 'serial', label: 'Story Spice', title: 'Two-Noun Mashup', detail: 'Point at two unrelated things in the room. The next episode has to explain why the hero is trying to trade one for the other.' }
     ];
 
     const CATECHISM_CORE = [
@@ -651,6 +688,34 @@ const ELECTRIC_RULES = [
   ['Match the unamplified voice', 'Keep electronic volume low enough that someone across the table can still sing or talk without straining.'],
   ['Speakers are fine, Bluetooth isn’t', 'Plugging into a small amp or portable speaker doesn’t make the music canned; it’s a megaphone for a live player, like a mic at an open mic. Use a wired 3.5mm AUX cable, though: Bluetooth audio can lag a fifth of a second, which wrecks timing.']
 ];
+const GAS_RULES = [
+  ['Free first', 'Hum, clap, and use what’s already in the house. Spend as little as possible.'],
+  ['A jam doesn’t need a rig', 'Fun jams don’t require special pedals, amps or accessories. When one purchase needs three more to work, that’s Gear Acquisition Syndrome (GAS) talking.'],
+  ['The paycheck rule', 'Unless you’re a professional in that field, keep any one piece of gear under 5–10% of a regular paycheck. On a $1,000 paycheck, that’s $50–$100.'],
+  ['Use what you have', 'Only add gear when what you already own is getting played in real jams. Don’t buy so much that you stop using what you have.']
+];
+const BAG_INTRO = 'The easiest way to fall back into the canning trap is reaching for your phone in a quiet moment. Keep one or two small tools in your pocket, bag or nightstand so making something is always the path of least resistance. It takes deliberate practice at first; after a while it comes naturally. You don’t need a bag full of gear.';
+const BAG = [
+  { name: 'Pocket Notepad and Pen', text: 'Or a cheap LCD writing tablet that clears with one button. Doodle to amuse yourself, then flip the page. Jot down game rules, or keep a running list of odd character traits and one-line acting prompts. For a quick solo game, write three random powers, sketch a barrier, and combine two powers to get past it; the unintended consequence becomes your next obstacle. Keep it by the bed or couch, where you’d normally grab your phone.' },
+  { name: 'Pocket Sound Maker', text: 'Humming and beatboxing are free. Or carry something small enough to pull out without thinking: a harmonica, mini kalimba, musical spoons, ocarina, penny whistle, pocket sax or metal kazoo. Small battery synths with their own speaker and a tiny screen (or none) work too, like a Pocket Operator, Monotron or Stylophone. Avoid anything that makes you dive through menus. Tap out a beat on one and somebody can dance to live sound.' },
+  { name: 'One Tiny Randomizer', text: 'A single six-sided die or a small stack of blank index cards. Paired with the notepad, it turns any waiting room or kitchen table into a solo or party game.' }
+];
+const SAVING_INTRO = 'Scratch doesn’t mean you can never save your work. The difference is intention. When you create to entertain yourself and the people in the room, the goal is fun, skill and togetherness. Chasing a finished, polished “canned” product every time you sit down is the fastest way to catch imposter syndrome or GAS.';
+const SAVING = [
+  ['Music', 'Hum, beatbox or jam on small portable instruments without hitting record.', 'Learn to write sheet music or simple chord charts. Paper is a living record that invites someone else to play it, unlike a static audio file. If you do film a session, keep it casual. Don’t turn a fun jam into a production.'],
+  ['Visual art', 'Keep a pen and a small pad within arm’s reach. Doodle to amuse yourself, then clear the screen or close the notebook.', 'Save a piece only when you’re truly proud of it, when you want to push yourself with a larger project, or when you need work for a portfolio.'],
+  ['Games', 'Design rules, board games or party mechanics on paper, and play a game you invented on the spot.', 'Keep a notebook of game mechanics. Even as game-making shifts toward AI, designing fun on paper is the real skill, and it’s a ready blueprint if you ever build a prototype.'],
+  ['Acting &amp; storytelling', 'Tell ongoing spoken stories, run improv scenes, or write short skits to perform in the living room.', 'Skip the urge to turn every idea into a sprawling novel or comic. Long-form canned media is heavy to produce and easy for AI to imitate. Live storytelling with people you care about can’t be automated.'],
+  ['Dance', 'Move to music in the moment, without choreographing for a camera.', 'Treat video strictly as a family scrapbook, not a performance to publish. Smartphones have turned everyday life into an endless canning factory.']
+];
+const PHOTO_NOTE = 'A photo is a can by definition. Photography is a wonderful hobby and a fine way to document your life, so there’s no need to give it up. Just don’t confuse it with a scratch habit. To keep it slow and intentional, shoot instant or roll film, for home movies too if you can. Every shot costs money, so you take fewer and take more care. And a print is real: it can be damaged, but it can’t be hacked, and you need no electronics to look at it. You can always scan it later. Film movies come without sound. That’s the trade.';
+const LEGACY_NOTE = 'Be remembered for making music with people, not for a recording. If you want to leave something behind, leave sheet music, a book of lyrics in your own hand, or a canvas you painted for the song.';
+const CANNED = [
+  ['Does scratch replace the media collection?', 'Mostly, yes. When you entertain yourself and go to live shows, there’s less reason to buy albums and movies. One-of-a-kind art and your own family photos are different. Keep those.'],
+  ['Is there a middle ground?', 'Sure. Some movies are fine, especially when you’re too worn out to entertain yourself. The more scratch living you do, the easier it gets to stay entertained even when you’re tired. Or you’ll simply go to sleep.'],
+  ['What about subscriptions?', 'Go easy. More streaming and creator subscriptions mean more canned media, and more fuel for imposter syndrome and GAS. A subscription that sends handmade, one-of-a-kind things is another matter.'],
+  ['Too tired for any of it?', 'Take a walk. A walk is scratch entertainment.']
+];
 const AMP_INTRO = 'Tiny synth speakers can be made louder with no electricity at all. A passive shape can’t add watts, so it won’t keep up with a loud drum kit, but it gathers scattered sound and aims it forward. The trick is horn geometry: a narrow throat behind the speaker that flares gradually toward the opening.';
 const AMP_GEAR = [
   { kind: 'DIY', name: 'Ceramic Bowl or Mug', cost: '$0', time: '1 min', materials: 'A deep ceramic mixing bowl or a heavy coffee mug.', how: 'Set a pocket synth speaker-side up inside it. The hard curved walls reflect and focus the sound up into the room.' },
@@ -754,10 +819,11 @@ const WHO = [['solo','Just me'],['group','2 or more']];
 // Solo recipes: one per activity for now; add more objects to any list to grow it.
 const SOLO_RECIPES = {
   music: [{ title: 'Solo Jam', ingredients: ['Your instrument (voice, drum, shaker, guitar or a DIY build)', 'A metronome or a drum machine to play grooves along with (a phone app works for either)'], cook: 'Get a metronome or a drum-machine groove going and play along to the beat with whatever you want. If you’re drumming, try humming a melody as well. If you’re singing, try clapping as well. If your instrument needs your hands, try singing along. Keep going, making up your song as you go, until you get tired or bored.', spice: ['Once the beat feels easy, play around it: land just before or after the click, try syncopation, or borrow a feel like bossa nova, swing or salsa.', 'Try nursery rhymes, hymns and folk songs', 'You can try popular music, but it isn’t advised: it’s so heavily produced that it doesn’t leave much room for free expression'], cafe: 'Take your part at the next jam: keep the beat, lead the vamp or add a melody.' }],
-  art: [{ title: 'The Daily Sketch Warm-Up', short: 'Sketch Warm-Up', ingredients: ['Scrap paper', 'A pencil', 'A timer', 'Whatever’s around the house'], cook: 'Five 30-second sketches of a person, pet or object, one drawing without looking at the paper, then one object built from boxes and cylinders.', spice: ['Shade from light to dark', 'Draw only the gaps around something', 'Copy a master drawing'], cafe: 'Bring a prompt to the next Group Doodle.' }, { title: 'Fill the Page', ingredients: ['One blank sheet', 'Any pen or pencil'], cook: 'Doodle everything you can see around you, quickly, one thing after another, anywhere on the page. Don’t erase. When you run out of things in view, doodle whatever pops into your head until no blank space is left.', spice: ['Set a 10-minute timer', 'Use only a pen so nothing can be erased', 'Fill the gaps between doodles with patterns'], cafe: 'Everyone fills a page in the same room, then compares what each person noticed.' }],
-  acting: [{ title: 'Read-Aloud Rehearsal', short: 'Read-Aloud', ingredients: ['A book with dialogue', 'A quiet room', 'A phone recorder if you like'], cook: 'Hum and say a tongue twister, then read a page aloud giving each character their own voice (low, high, raspy, faster or slower) and posture. Pause at punctuation.', spice: ['Record and listen back', 'Ask what each character wants', 'Write a one-minute scene of your own'], cafe: 'Carry your voices into Pass-the-Book.' }, { title: 'Narrate Your Chores', ingredients: ['A chore like dishes, laundry or sweeping', 'A phone recorder if you like'], cook: 'Do the chore while narrating yourself in a calm documentary voice, as if a film crew were following you. Describe each move as if it were rare and fascinating, and keep a straight face.', spice: ['Say what you’re about to do before you do it', 'Switch to a cooking show host', 'Record it and listen back'], cafe: 'Be the narrator in Documentary.' }],
+  art: [{ title: 'The Daily Sketch Warm-Up', short: 'Sketch Warm-Up', ingredients: ['Scrap paper', 'A pencil', 'A timer', 'Whatever’s around the house'], cook: 'Five 30-second sketches of a person, pet or object, one drawing without looking at the paper, then one object built from boxes and cylinders.', spice: ['Shade from light to dark', 'Draw only the gaps around something', 'Copy a master drawing'], cafe: 'Bring a prompt to the next Group Doodle.' }, { title: 'Fill the Page', ingredients: ['One blank sheet', 'Any pen or pencil'], cook: 'Doodle everything you can see around you, quickly, one thing after another, anywhere on the page. Don’t erase. When you run out of things in view, doodle whatever pops into your head until no blank space is left.', spice: ['Set a 10-minute timer', 'Use only a pen so nothing can be erased', 'Fill the gaps between doodles with patterns'], cafe: 'Everyone fills a page in the same room, then compares what each person noticed.' }, { title: 'Copy a Random Page', short: 'Random Page', ingredients: ['Any book (the Bible or the Catechism is ideal)', 'One blank sheet', 'A pen or pencil'], cook: 'Open the book to a random page and copy out the first thing you see. Keep going until the whole sheet is full. Use any style you like: big letters, small letters, doodles in between, whatever.', spice: ['Change your lettering style every line', 'Decorate the first letter like a medieval manuscript', 'Fill the margins with doodles of what the words say'], cafe: 'Everyone opens the same book to a different page, fills a sheet, and reads theirs aloud.' }],
+  acting: [{ title: 'Read-Aloud Rehearsal', short: 'Read-Aloud', ingredients: ['A book with dialogue', 'A quiet room', 'A phone recorder if you like'], cook: 'Hum and say a tongue twister, then read a page aloud giving each character their own voice (low, high, raspy, faster or slower) and posture. Pause at punctuation.', spice: ['Record and listen back', 'Ask what each character wants', 'Write a one-minute scene of your own'], cafe: 'Carry your voices into Pass-the-Book.' }, { title: 'Narrate Your Chores', ingredients: ['A chore like dishes, laundry or sweeping', 'A phone recorder if you like'], cook: 'Do the chore while narrating yourself in a calm documentary voice, as if a film crew were following you. Describe each move as if it were rare and fascinating, and keep a straight face.', spice: ['Say what you’re about to do before you do it', 'Switch to a cooking show host', 'Record it and listen back'], cafe: 'Be the narrator in Documentary.' }, { title: 'Story Drills', ingredients: ['A recurring character or archetype', 'Two random objects in the room', 'Index cards and a pen'], cook: 'Pick two unrelated things you can see (a brass key and a storm cloud, say) and take 60 seconds, out loud, to explain why your character is trying to trade one for the other. Then pick up last week’s storyline and narrate one two-minute scene, testing voices, pacing and sound effects with zero pressure.', spice: ['Do it on a walk or during chores', 'Stuck? Roll a die: 1–2 no, and it gets worse; 3–4 yes, but at a cost; 5–6 yes, and a bonus', 'Afterward, sketch a tiny symbol of the scene on a card'], cafe: 'Bring your character and your cards to the next Serial Story.' }],
   dance: [{ title: 'Dance Along', ingredients: ['A drum machine, a metronome or your own instrument', 'A bit of floor'], cook: 'Walk in place to the beat, then add one move at a time (arms, shoulders, high knees, a turn, a dip) until you’re tired.', spice: ['Copy moves from a dance video', 'Switch between on the beat, double time and syncopated', 'Make up a short move sequence and repeat it'], cafe: 'Call the moves at the next dance.' }],
-  games: [{ title: 'Solo Playtest', ingredients: ['Index cards or scrap paper', 'A pen', 'A few tokens'], cook: 'Write a hand of Obstacles and Abilities, play against yourself and vote as strict or easy as you like, then change one rule and play again.', spice: ['Build a race-track or claim-a-space play mat', 'Add power-ups or house rules', 'Keep an ideas deck'], cafe: 'Show up to game night with a deck ready.' }]
+  games: [{ title: 'Solo Playtest', ingredients: ['Index cards or scrap paper', 'A pen', 'A few tokens'], cook: 'Write a hand of Obstacles and Abilities, play against yourself and vote as strict or easy as you like, then change one rule and play again.', spice: ['Build a race-track or claim-a-space play mat', 'Add power-ups or house rules', 'Keep an ideas deck'], cafe: 'Show up to game night with a deck ready.' }],
+  walk: [{ title: 'Solo Walk', ingredients: ['Shoes', 'No earbuds', 'A pocket notepad if you like'], cook: 'Walk for ten minutes or an hour with nothing playing in your ears. Try to notice five things you’ve never noticed on that route. If your mind wants a job, narrate one scene of a story out loud or hum a tune in step.', spice: ['Take a route you’ve never taken', 'Stop and sketch one thing', 'Pray a rosary as you walk'], cafe: 'Take someone with you next time and show them what you found.' }]
 };
 // Game-board builds (no cost or build time listed yet).
 const DIY_GAME_BUILDS = [
@@ -765,6 +831,26 @@ const DIY_GAME_BUILDS = [
   { name: 'Claim-a-Space Play Mat', materials: 'A sheet of cardboard or paper, a marker, your tokens', how: 'Draw a board of spaces. When a player overcomes an obstacle, they claim a space and write a rule for what anyone who lands there has to do.' }
 ];
 const MORE_GROUP = {
+  music: [{
+    id: 'music', rec: 'echo', short: 'Call and Response', category: 'Music', title: 'Call and Response Sing', prep: '0 min', cost: '$0', group: '2+ singers',
+    ingredients: ['Voices. No instruments needed.', 'A song at least one person knows well: a folk song, a hymn, or even a pop song.'],
+    cook: 'The best singer sings one line. Everyone else sings it straight back in unison. Back and forth, line by line, until everyone is tired. Nobody else needs to know the words or the tune ahead of time, which is the whole point.',
+    spice: ['Add claps, stomps or a box drum under the echo.', 'Start a new song the moment the last one ends, with whoever thinks of one first as leader.', 'Once a song is familiar, the echo group tries a harmony or a drone note under the line.'],
+    culinarySchool: 'Learn a handful of folk songs and hymns by heart so you always have one ready to lead. A choir or a voice teacher will take you further.'
+  }, {
+    id: 'music', rec: 'refrain', short: 'Refrain Story', category: 'Music', title: 'Sing a Story', prep: '0 min', cost: '$0', group: '2+ singers',
+    ingredients: ['Voices.', 'One short refrain everyone can sing, like “And I felt holy.”'],
+    cook: 'One person sings a story one line at a time, and after every line everyone sings the same refrain. “I went to the store.” “And I felt holy.” “I bought milk.” “And I felt holy.” The story goes on and on until you run out of ideas.',
+    spice: ['Keep a steady clap or shaker going under the refrain.', 'Speed up a little every verse.', 'End the story with everyone singing the refrain three times, slower each time.'],
+    culinarySchool: 'Listen for refrains in psalms, litanies, sea shanties and work songs, and borrow their shapes.'
+  }],
+  art: [{
+    id: 'art', rec: 'portrait', short: 'Portraits', category: 'Art', title: 'Speed Portraits', prep: '1 min', cost: '$0', group: '2+ artists, in pairs',
+    ingredients: ['Paper and anything that makes a mark.', 'A partner sitting across from you.', 'Optional: a timer.'],
+    cook: 'Sit in front of your partner and draw their portrait as fast as you can. Then switch, and they draw you. Fast is the point: nobody has time to worry about a good likeness.',
+    spice: ['Both draw at the same time, then trade portraits.', 'Draw only with one continuous line, never lifting the pen.', 'Sign and date them and tape them to the fridge for a week.'],
+    culinarySchool: 'Draw faces from life whenever you can: family at the table, people at the park. A drawing class or a portrait book from the library teaches proportion quickly.'
+  }],
   games: [{
     id: 'games', rec: 'mystery', short: 'Mystery', category: 'Games', title: 'Mystery Card Game', prep: '5 min', cost: '$0–$2', group: '4+ players',
     ingredients: ['11 index cards or torn slips of scrap paper per player, plus one extra slip each.', 'Pens or pencils.'],
@@ -783,6 +869,23 @@ const MORE_GROUP = {
     cook: 'The actors act out anything they want together, without talking. It can be as mundane or as crazy as you like. The narrator describes what’s happening in a calm, monotone documentary voice. The actors can do strange things to make the narrator explain them, and the narrator’s challenge is to never laugh or crack up. The narrator can also say what the actors are about to do, and the actors have to follow along.',
     spice: ['A group of narrators takes turns, one line each.', 'Swap so everyone gets a turn to narrate.', 'Try a cooking show or sports commentary voice.'],
     culinarySchool: 'Watch a few minutes of a real nature documentary and copy the narrator’s calm voice and pauses. An improv class trains the same skills.'
+  }, {
+    id: 'acting', rec: 'serial', short: 'Serial Story', category: 'Acting', title: 'Serial Story', prep: '0 min', cost: '$0', group: '2+ storytellers',
+    ingredients: ['A recurring character everyone knows: a folk hero, a saint, a famous character, or one from your own cast.', 'Optional: one six-sided die, index cards, and a sheet of paper for a map.'],
+    cook: 'Tell a spoken story in episodes. One person tells an episode in three beats and stops on a cliffhanger. The next person picks it up from there, and so on, tonight or next week.',
+    cookSteps: [['Each episode', [
+      '<b>The Hook</b> (about 1 minute). Put the character somewhere ordinary or slightly odd, then disrupt it with a small problem: a missing key, a locked bridge, a strange traveler.',
+      '<b>The Complication</b> (3–5 minutes). They try to solve it with their signature skill, and their signature flaw makes things worse.',
+      '<b>The Turn and Cliffhanger</b> (about 1 minute). Resolve the immediate mess, reveal one small clue about the wider world, and stop right before the next door opens.'
+    ]]],
+    spice: [
+      'Use archetypes instead of names. Roles and tensions are easier to remember than made-up names, which is how fairy tales have always worked. Build a cast of 4–6, each with a title, one trait and one flaw.',
+      'The Stubborn Cartographer always maps where he’s going and refuses to admit when the terrain has changed.',
+      'The Lantern-Keeper knows every shortcut in the dark and is terrified of daylight.',
+      'The Retired Clockmaker fixes broken things for a price and secretly collects strange debts.',
+      'The Pilgrim Knight is bound by an overly literal vow that keeps getting him into trouble.'
+    ],
+    culinarySchool: 'Read fairy tales, folk tales and lives of the saints, and notice how roles and flaws drive the plot. Then practice alone with the Story Drills solo recipe.'
   }]
 };
 const DIY_DANCE_BUILDS = [
@@ -796,7 +899,7 @@ const BUILDS = {
   games: [[byName(DIY_ART_SUPPLIES, 'Homemade Salt-Dough'), 'For homemade game tokens and pieces'], ...DIY_GAME_BUILDS.map(x => [x, 'A board for your tokens'])],
   dance: [[byName(DIY_INSTRUMENTS, 'Pantry Maracas'), 'Shake them while you dance'], [byName(DIY_INSTRUMENTS, 'Kitchen Claves'), 'Tap out the beat as you move'], [byName(DIY_INSTRUMENTS, 'Tissue-Box Rubber Band Guitar'), 'A small instrument you can strum while you dance'], [DIY_DANCE_BUILDS[0], 'Something to wave while you dance']]
 };
-const MOOD = [['all','Show me all 5'],['music','Make music'],['art','Doodle or draw'],['acting','Tell a story'],['games','Play a game'],['dance','Dance']];
+const MOOD = [['all','Show me all 6'],['music','Make music'],['art','Doodle or draw'],['acting','Tell a story'],['games','Play a game'],['dance','Dance'],['walk','Take a walk']];
 const strip = h => h.replace(/<[^>]+>/g, ' ');
 const fx = parts => parts.filter(Boolean).map(p => `<span class="nw">${p}</span>`).join(' · ');
 const PANTRY = [
@@ -805,9 +908,10 @@ const PANTRY = [
   ...Object.entries(SEASONAL_SPICE).flatMap(([s, a]) => a.map(x => ({ k: 'season', s, tag: `${SNAME[s]} · ${x.type}`, title: x.title, text: x.text }))),
   ...DIY_INSTRUMENTS.map(x => ({ k: 'inst', tag: fx(['DIY instrument', x.cost, `Build: ${x.time}`]), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
   ...DIY_ART_SUPPLIES.map(x => ({ k: 'art', tag: fx(['DIY art supply', x.cost, `Build: ${x.time}`]), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
+  ...BAG.map(x => ({ k: 'bag', tag: 'Scratch bag · Everyday carry', title: x.name, text: x.text })),
   ...AMP_GEAR.map(x => ({ k: 'amp', tag: fx([x.kind === 'DIY' ? 'DIY amplifier' : x.kind === 'Buy' ? 'Passive gear to buy' : 'Powered speaker', x.cost, x.time ? `Build: ${x.time}` : '']), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` }))
 ];
-const KINDS = [['all','Everything'],['prompt','Prompts'],['faith','Catechism'],['season','Seasons'],['inst','Instruments'],['amp','Amplify'],['art','Art supplies']];
+const KINDS = [['all','Everything'],['prompt','Prompts'],['faith','Catechism'],['season','Seasons'],['inst','Instruments'],['amp','Amplify'],['art','Art supplies'],['bag','Scratch bag']];
 
 function nList(s) {
   const q = s.q.trim().toLowerCase();
@@ -822,7 +926,7 @@ function nResults(s) {
     <div class="n-res">${pick ? nItem(pick, true) : ''}${list.filter(x => x !== pick).map(x => nItem(x, false)).join('') || '<div class="n-item"><p>Nothing matches yet. Try another word or pick Everything.</p></div>'}</div>`;
 }
 
-const BROWSE = [['all','All 5'], ...MOOD.slice(1)];
+const BROWSE = [['all','All 6'], ...MOOD.slice(1)];
 const STEPS = 3;
 function nList4(s) {
   if (s.who === 'solo') return RECIPES.filter(r => SOLO_RECIPES[r.id]).map(r => { const o = SOLO_RECIPES[r.id][0]; return `<div class="n-blk n-solo"><span class="n-tag">Solo recipe · ${r.category}</span><h3>${o.title}</h3><p>${o.cook.split('. ')[0].replace(/\.$/, '')}.</p><button type="button" class="n-btn" data-a="filter" data-v="${r.id}">Open this one</button></div>`; }).join('');
@@ -873,7 +977,7 @@ function nPlan(s) {
     <div class="n-blk"><h3>2. Cook (The Cafe)</h3><p>${r.cook}</p>${steps(r)}</div>
     ${!t ? '' : `<div class="n-blk n-tw"><span class="n-tag">${t.label}</span><h3>Twist: ${t.title}</h3><p>${t.detail}</p><button type="button" class="n-btn dark" data-a="tw">Draw another twist</button></div>`}
     ${buildBlk}
-    ${nSeason(s, r)}
+    ${r.id === 'walk' ? '' : nSeason(s, r)}
     <div class="n-blk" data-acc><button type="button" class="n-acc-b" data-a="acc" aria-expanded="false" data-show="3. More Spice (Keep It Fresh) ▾" data-hide="3. More Spice (Keep It Fresh) ▴"><span class="acc-lbl">3. More Spice (Keep It Fresh) ▾</span></button><div class="acc-body" hidden><ul>${li(r.spice)}</ul></div></div>
     ${`<div class="n-blk" data-acc><button type="button" class="n-acc-b" data-a="acc" aria-expanded="false" data-show="4. Culinary School (Level Up Solo) ▾" data-hide="4. Culinary School (Level Up Solo) ▴"><span class="acc-lbl">4. Culinary School (Level Up Solo) ▾</span></button><div class="acc-body" hidden><p>${r.culinarySchool}</p></div></div>`}
     <div class="n-acts"><button type="button" class="n-btn" data-a="print">Print this plan</button></div>
@@ -906,7 +1010,7 @@ function nRender(s) {
         : `<p class="n-small">Or skip the guide</p><h2>Browse the recipes</h2><div class="n-chips">${chips(BROWSE, s.filter, 'filter', 'n-chip')}</div>`}
         ${nPlan(s)}
       </section>
-      <div class="n-gear"><p><b>The Gear Rule:</b> ${GEAR}</p><p style="margin-top:8px"><b>The Kitchen Test:</b> ${KITCHEN_TEST}</p><div class="n-acts"><button type="button" class="n-btn" data-a="diy">See DIY builds</button><button type="button" class="n-btn line" data-a="tab" data-v="why">Read the house rules</button></div></div>
+      <div class="n-gear"><p><b>The Gear Rule:</b> ${GEAR}</p><p style="margin-top:8px"><b>The Kitchen Test:</b> ${KITCHEN_TEST}</p><div class="n-acts"><button type="button" class="n-btn" data-a="diy">See DIY builds</button><button type="button" class="n-btn line" data-a="tab" data-v="rules">Read the house rules</button></div></div>
     </div></div>${nGuide(s)}`;
   } else if (s.tab === 'pantry') {
     body = `<div class="n-body"><div class="n-wrap">
@@ -914,24 +1018,35 @@ function nRender(s) {
       <label for="n-q" class="n-lbl">Search every idea</label>
       <input id="n-q" class="n-search" type="search" placeholder="Try “saints”, “chalk” or “Lent”" value="${s.q.replace(/"/g, '&quot;')}" autocomplete="off">
       <div class="n-chips" style="margin-top:10px">${chips(KINDS, s.kind, 'kind', 'n-chip sm')}</div>
-      ${s.kind === 'amp' ? `<p class="n-help" style="margin-top:12px">${AMP_INTRO}</p>` : ''}
+      ${s.kind === 'amp' ? `<p class="n-help" style="margin-top:12px">${AMP_INTRO}</p>` : ''}${s.kind === 'bag' ? `<p class="n-help" style="margin-top:12px">${BAG_INTRO}</p>` : ''}
       ${s.kind === 'season' ? `<p class="n-help" style="margin-top:12px">Liturgical season (OCIA, CCD &amp; Domestic Church)</p><div class="n-chips" style="margin-top:6px">${chips(SEASONS, s.season, 'season', 'n-chip sm')}</div>` : ''}
       <div id="n-res">${nResults(s)}</div>
+    </div></div>`;
+  } else if (s.tab === 'rules') {
+    const card = (tag, h, inner, id) => `<article class="n-card" id="hr-${id}" style="margin-top:16px;scroll-margin-top:12px"><span class="n-tag">${tag}</span><h3>${h}</h3>${inner}</article>`;
+    const pl = list => list.map(([h, t]) => `<p style="margin:10px 0 0"><b>${h}.</b> ${t}</p>`).join('');
+    const ql = list => list.map(([h, t]) => `<p style="margin:10px 0 0"><b>${h}</b> ${t}</p>`).join('');
+    body = `<div class="n-body"><div class="n-wrap">
+      <h2 class="n-h2">House rules &amp; habits</h2><p style="margin:0">Rules of thumb for keeping the fun homemade. Treat them as house recipes and adapt them to your own kitchen.</p>
+      <div class="n-chips" style="margin-top:12px">${[['test','Kitchen Test'],['bag','Scratch bag'],['gear','Gear budget'],['elec','Electronic gear'],['save','Saving your work'],['canned','Movies &amp; subscriptions']].map(([k, l]) => `<button type="button" class="n-chip sm" data-a="hr" data-v="${k}">${l}</button>`).join('')}</div>
+      ${card('Cafe &amp; Culinary School', 'The Kitchen Test', `<blockquote>${KITCHEN_TEST}</blockquote>${pl(HOUSE_RULES)}`, 'test')}
+      ${card('Everyday carry', 'The scratch bag', `<p style="margin:6px 0 0">${BAG_INTRO}</p>${BAG.map(x => `<p style="margin:10px 0 0"><b>${x.name}.</b> ${x.text}</p>`).join('')}`, 'bag')}
+      ${card('Fun jam or GAS?', 'The gear budget', `<p style="margin:6px 0 0">A cheap pocket synth you actually play is a fun jam. A shelf of gear you don’t is GAS. Four checks before you buy:</p>${pl(GAS_RULES)}`, 'gear')}
+      ${card('Music', 'Electronic gear in the Cafe', `<p style="margin:6px 0 0">Small synths can disappear under acoustic guitars or take over the whole room. These keep them cooperative.</p><ol style="margin:10px 0 0;padding-left:22px">${ELECTRIC_RULES.map(([h, t]) => `<li style="margin-top:6px"><b>${h}.</b> ${t}</li>`).join('')}</ol><button type="button" class="n-btn" style="margin-top:12px" data-a="amp">See ways to amplify</button>`, 'elec')}
+      ${card('Why recording is not your friend', 'Scratch vs. saving', `<p style="margin:6px 0 0">${SAVING_INTRO}</p>${SAVING.map(([m, h, k]) => `<h4 class="n-sh" style="margin-top:16px">${m}</h4><p style="margin:4px 0 0"><b>The scratch habit:</b> ${h}</p><p style="margin:4px 0 0"><b>If you keep it:</b> ${k}</p>`).join('')}<h4 class="n-sh" style="margin-top:16px">A note on photography</h4><p style="margin:4px 0 0">${PHOTO_NOTE}</p><blockquote>${LEGACY_NOTE}</blockquote>`, 'save')}
+      ${card('The middle ground', 'Movies, collections &amp; subscriptions', `${ql(CANNED)}<button type="button" class="n-btn" style="margin-top:12px" data-a="walk">Open the walk recipe</button>`, 'canned')}
     </div></div>`;
   } else {
     body = `<div class="n-body"><div class="n-wrap">
       <h2 class="n-h2">Why scratch?</h2>
       <article class="n-card"><span class="n-tag">Abstract &amp; thesis</span><h3>${ABS_TITLE}</h3>${ABS.map(x => `<p style="margin:10px 0 0">${x}</p>`).join('')}</article>
-      <h2 class="n-h2">House rules: the Kitchen Test</h2>
-      <article class="n-card"><span class="n-tag">Cafe &amp; Culinary School</span><h3>Single-purpose and hands-on, not general-purpose screens</h3><blockquote>${KITCHEN_TEST}</blockquote>${HOUSE_RULES.map(([h, t]) => `<p style="margin:10px 0 0"><b>${h}.</b> ${t}</p>`).join('')}</article>
-      <article class="n-card" style="margin-top:16px"><span class="n-tag">Music</span><h3>Electronic gear in the Cafe</h3><p style="margin:6px 0 0">Small synths can disappear under acoustic guitars or take over the whole room. These keep them cooperative.</p><ol style="margin:10px 0 0;padding-left:22px">${ELECTRIC_RULES.map(([h, t]) => `<li style="margin-top:6px"><b>${h}.</b> ${t}</li>`).join('')}</ol><button type="button" class="n-btn" style="margin-top:12px" data-a="amp">See ways to amplify</button></article>
       <h2 class="n-h2">The spark &amp; further reading</h2><p style="margin:0 0 10px">Six sources, each with one key quote. Open any of them for four more.</p>
       <div class="n-list">${SOURCES.map(x => `<article class="n-card"><span class="n-tag">${x.badge}</span><h3>${x.author}</h3><p class="work">${x.work}</p><blockquote>“${x.mainQuote}”</blockquote><p>${x.note}</p>${ext(x, 'n-ext')}${more(x, 'n')}</article>`).join('')}</div>
       <article class="n-card" style="margin-top:16px"><h3>Have a Spice idea?</h3><p style="margin-top:6px">${IDEA}</p><button type="button" class="n-btn" data-a="copy">Copy submission template</button></article>
       <p style="font-size:14px;color:#555;margin-top:18px">${FOOT}</p>
     </div></div>`;
   }
-  return body + `<nav class="n-bar" aria-label="Main">${[['plan','Plan','Tonight'],['pantry','Pantry','Spice Rack'],['why','Why','About']].map(([k, l, sub]) => `<button type="button" class="${k === s.tab ? 'on' : ''}" data-a="tab" data-v="${k}" aria-pressed="${k === s.tab}">${l}<small>${sub}</small></button>`).join('')}</nav>`;
+  return body + `<nav class="n-bar" aria-label="Main">${[['plan','Plan','Tonight'],['pantry','Pantry','Spice Rack'],['rules','Habits','House rules'],['why','Why','About']].map(([k, l, sub]) => `<button type="button" class="${k === s.tab ? 'on' : ''}" data-a="tab" data-v="${k}" aria-pressed="${k === s.tab}">${l}<small>${sub}</small></button>`).join('')}</nav>`;
 }
 const night = mount('d-tonight', { tab: 'plan', guide: 0, planned: false, si: 0, gi: 0, who: 'group', rand: '', filter: 'all', ps: 'none', tw: 0, bi: 0, kind: 'all', q: '', season: 'advent' }, nRender, (a, v, d) => {
   const s = d.st;
@@ -957,6 +1072,8 @@ const night = mount('d-tonight', { tab: 'plan', guide: 0, planned: false, si: 0,
     const b = document.querySelector('#n-res [data-a="rand"]'); if (b) b.focus({ preventScroll: true });
     return false;
   }
+  if (a === 'walk') { s.tab = 'plan'; s.filter = 'walk'; s.planned = false; s.guide = 0; d.top = true; return true; }
+  if (a === 'hr') { const e = document.getElementById('hr-' + v); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); return false; }
   if (a === 'amp') { s.tab = 'pantry'; s.kind = 'amp'; s.q = ''; s.rand = ''; d.top = true; return true; }
   if (a === 'diy') { s.tab = 'pantry'; s.kind = 'inst'; s.q = ''; s.rand = ''; d.top = true; return true; }
 });
