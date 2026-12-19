@@ -19,12 +19,10 @@ Live at **https://shalonely.com/scratch/**
   a Random Page, Story Drills and Solo Walk; a Scratch bag filter in the Pantry. Earlier (Dec 16):
   first deploy, Amplify section, dark band fix.
   Then five design fixes: page title, pill recipe picker, one-sentence hero with Read more, the Gear
-  Rule box cut to one line (full text now in Habits), and no phone apps or recorders in solo recipes.
+  Rule box cut to one line (full text now in Habits), and no phone apps, recorders or dance videos in the recipes.
 - **Next steps:**
   1. Check the new tab, recipes and pill-style recipe picker on a real phone.
-  2. The solo dance recipe and dance Culinary School line still point to dance videos; decide whether
-     that fits the Kitchen Test.
-  3. Maybe a sketch of the horn shape for the Amplify intro.
+  2. Maybe a sketch of the horn shape for the Amplify intro.
 
 ## How it's built
 
