@@ -949,13 +949,19 @@ const SKETCH = {
     ${skL(75, 76, 75, 112)}${skT(22, 126, 'straw under the band')}
     ${skL(245, 73, 245, 112)}${skT(298, 126, 'straw on top of the band', 'end')}
     ${skL(160, 92, 160, 132)}${skT(160, 145, 'wide band around the bottom stick', 'middle')}`],
-  book: [330, 140, 'Three steps for the one-sheet pocket book: crease the sheet into eight panels, cut along the middle crease across the two center panels, then push the ends together so the slit opens into a plus and flatten it.',
-    `<rect class="p" x="10" y="20" width="100" height="64"/><path class="o d" d="M35,20V84M60,20V84M85,20V84M10,52H110"/>
-    ${skT(60, 104, '1. Crease into', 'middle')}${skT(60, 119, '8 panels', 'middle')}
-    <rect class="p" x="120" y="20" width="100" height="64"/><path class="o d" d="M145,20V84M170,20V84M195,20V84M120,52H145M195,52H220"/><path class="c" d="M145,52H195"/>
-    ${skT(170, 104, '2. Cut the middle', 'middle')}${skT(170, 119, 'crease (red)', 'middle')}
-    <path class="o" d="M279,24V80M253,52H305"/>${skA(234, 52, 249, 52)}${skA(324, 52, 309, 52)}
-    ${skT(279, 104, '3. Push the ends', 'middle')}${skT(279, 119, 'in, then flatten', 'middle')}`],
+  book: [330, 245, 'Four steps for the one-sheet pocket book. One: crease the sheet into eight panels. Two: cut along the middle crease across the two center panels. Three: fold the sheet the long way so the cut is on top, then push the two ends toward each other so the cut opens into a diamond. Four: keep pushing until the diamond closes into a plus, then flatten it into a booklet.',
+    `<rect class="p" x="40" y="16" width="100" height="64"/><path class="o d" d="M65,16V80M90,16V80M115,16V80M40,48H140"/>
+    ${skT(90, 100, '1. Crease into', 'middle')}${skT(90, 115, '8 panels', 'middle')}
+    <rect class="p" x="190" y="16" width="100" height="64"/><path class="o d" d="M215,16V80M240,16V80M265,16V80M190,48H215M265,48H290"/><path class="c" d="M215,48H265"/>
+    ${skT(240, 100, '2. Cut the middle', 'middle')}${skT(240, 115, 'crease (red)', 'middle')}
+    <path class="t" d="M75,150L114,140V180L75,190Z"/><path class="t" d="M114,140L135,150V190L114,180Z"/>
+    <path class="p" d="M25,150H75V190H25Z"/><path class="p" d="M135,150H185V190H135Z"/>
+    <path class="p" d="M75,150L96,160V200L75,190Z"/><path class="p" d="M96,160L135,150V190L96,200Z"/>
+    <path class="c" d="M75,150L96,160L135,150L114,140Z"/>
+    ${skA(4, 170, 21, 170)}${skA(206, 170, 189, 170)}
+    ${skT(105, 222, '3. Fold the long way, then', 'middle')}${skT(105, 237, 'push the ends in', 'middle')}
+    <path class="t" d="M240,150L302,153V200H240Z"/><path class="p" d="M240,150L297,148V198L240,200Z"/><path class="p" d="M240,150L290,143V193L240,200Z"/>
+    ${skT(270, 222, '4. Flatten into', 'middle')}${skT(270, 237, 'a booklet', 'middle')}`],
   oboe: [320, 110, 'The straw oboe: one end flattened and snipped to a point that goes between your lips, three optional finger holes, and the far end snipped shorter to raise the note.',
     `<rect class="p" x="80" y="46" width="220" height="12"/><path class="t" d="M80,46V58L46,52Z"/>
     <circle class="k" cx="190" cy="52" r="3.5"/><circle class="k" cx="220" cy="52" r="3.5"/><circle class="k" cx="250" cy="52" r="3.5"/>
