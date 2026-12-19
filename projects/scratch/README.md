@@ -15,7 +15,8 @@ Live at **https://shalonely.com/scratch/**
 - **Last worked on:** 2026-12-19. Bigger DIY section: 24 instruments sorted by family (drums and
   shakers, melodic, winds, reeds and buzzers, strings) with an "OK to wreck" tag, 14 art supplies,
   and a new Game supplies filter with 9 builds. New house rule: little kids get homemade
-  instruments first. Earlier the same day: Habits tab, Nature Walk, four new group recipes, three
+  instruments first. Inline SVG sketches (the `SKETCH` map) for the pan flute, straw oboe,
+  craft-stick harmonica, bucket bass, diddley bow, pocket book and the Amplify horn shape. Earlier the same day: Habits tab, Nature Walk, four new group recipes, three
   solo recipes, Scratch bag filter, and five design fixes (title, pill recipe picker, short hero,
   one-line house-rules box, no phones or videos in recipes). Dec 16: first deploy, Amplify, dark
   band fix.
@@ -25,7 +26,6 @@ Live at **https://shalonely.com/scratch/**
   2. Check the pantry family chips and new recipes on a real phone.
   3. Owner is still deciding how much electronic gear belongs in the Cafe; the rules currently
      allow it but put homemade first for little kids.
-  4. Maybe sketches for the trickier builds (pocket book fold, craft-stick harmonica, horn shape).
 
 ## How it's built
 

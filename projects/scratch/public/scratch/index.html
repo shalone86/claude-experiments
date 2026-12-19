@@ -60,7 +60,7 @@ ul{padding-left:20px}
 .n-acc-b{width:100%;text-align:left;background:none;border:0;font:700 19px/1.25 'Outfit',system-ui,sans-serif;min-height:44px;cursor:pointer;color:#2b2320;padding:0;display:flex;justify-content:space-between;gap:10px}
 .n-gear{background:#f4c95d;border-radius:20px;padding:18px 20px;margin-top:22px}
 .n-gear p{margin:0}
-.n-rtw{margin-top:22px;scroll-margin-top:16px}.n-rtw:focus{outline:none}.n-rtw .n-rt{margin-top:0}.n-rtw .n-chips{margin:6px 0 14px}.n-pm-b{background:none;border:0;padding:0;min-height:40px;color:#f4c95d;font:700 15px 'Outfit',system-ui,sans-serif;text-decoration:underline;cursor:pointer}.n-pm p{margin:4px 0 0}.n-gear{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.n-gear .n-btn{background:#2b2320}.n-gear .n-btn.line{background:#fff;color:#a8412c}
+.n-sk{margin:12px 0 0;background:#fff;border:1px solid #ead9c6;border-radius:14px;padding:10px 8px}.n-sk svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}.n-sk text{font:600 12px 'Outfit',system-ui,sans-serif;fill:#2b2320}.n-sk .o,.n-sk .p,.n-sk .w,.n-sk .q,.n-sk .t,.n-sk .m,.n-sk .s{stroke:#2b2320;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.n-sk .o{fill:none}.n-sk .d{stroke-dasharray:4 4}.n-sk .p{fill:#fff}.n-sk .w{fill:#f3dcae}.n-sk .q{fill:#e1efe9}.n-sk .t{fill:#fde7c8}.n-sk .m{fill:#f4c95d}.n-sk .s{fill:#fff}.n-sk .t2{fill:#c8553d}.n-sk .tl{fill:#1f5f5b}.n-sk .k{fill:#2b2320}.n-sk .b,.n-sk .c,.n-sk .r{fill:none;stroke:#c8553d;stroke-linecap:round;stroke-linejoin:round}.n-sk .b{stroke-width:3}.n-sk .c{stroke-width:2.5}.n-sk .r{stroke-width:2}.n-sk .g{fill:none;stroke:#1f5f5b;stroke-width:3}.n-sk .st{fill:none;stroke:#a9772f;stroke-width:6;stroke-linecap:round}.n-sk .l{fill:none;stroke:#2b2320;stroke-width:1}.n-rtw{margin-top:22px;scroll-margin-top:16px}.n-rtw:focus{outline:none}.n-rtw .n-rt{margin-top:0}.n-rtw .n-chips{margin:6px 0 14px}.n-pm-b{background:none;border:0;padding:0;min-height:40px;color:#f4c95d;font:700 15px 'Outfit',system-ui,sans-serif;text-decoration:underline;cursor:pointer}.n-pm p{margin:4px 0 0}.n-gear{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.n-gear .n-btn{background:#2b2320}.n-gear .n-btn.line{background:#fff;color:#a8412c}
 .n-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .n-ws{font:14px/1.45 system-ui,sans-serif;background:#f3efe9;border:1px dashed #9c8f84;border-radius:12px;padding:10px 12px;margin-top:12px;color:#3d332d}
 .n-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #ead9c6;box-shadow:0 -4px 14px rgba(60,35,20,.08);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom))}
@@ -935,6 +935,67 @@ DIY_GAME_BUILDS.push(
   { name: 'Sock Beanbags & Target', cost: '$0', time: '5 min', why: 'For tossing games', materials: 'Odd socks + dry rice or beans + string + cardboard and a marker, or a few bowls.', how: 'Fill each sock toe with a cup of rice, tie it off tightly and fold the cuff back over. Draw rings with point values on a sheet of cardboard, or set out bowls worth different points, and toss from across the room.' },
   { name: 'Cardboard Dominoes', cost: '$0', time: '10 min', why: 'A full set of dominoes', materials: 'A cereal box + scissors + a marker.', how: 'Cut 28 matching rectangles. Draw a line across the middle of each and dot every pair of numbers from blank–blank up to six–six. Draw pictures or saints’ symbols in place of dots for a matching game little kids can play.' }
 );
+// ---- Sketches for the trickier builds (inline SVG, drawn in the site palette) ----
+const skA = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7, q = d => `${(x2 - h * Math.cos(a + d)).toFixed(1)},${(y2 - h * Math.sin(a + d)).toFixed(1)}`; return `<path class="r" d="M${x1},${y1}L${x2},${y2}M${q(.45)}L${x2},${y2}L${q(-.45)}"/>`; };
+const skT = (x, y, t, anchor) => `<text x="${x}" y="${y}"${anchor ? ` text-anchor="${anchor}"` : ''}>${t}</text>`;
+const skL = (x1, y1, x2, y2) => `<path class="l" d="M${x1},${y1}L${x2},${y2}"/>`;
+const SKETCH = {
+  harm: [320, 150, 'Side view of the craft-stick harmonica: two sticks, a wide rubber band around the bottom stick, one straw piece under the band at the left end and one on top of the band at the right end, and a small rubber band binding each end.',
+    `<rect class="w" x="30" y="44" width="260" height="12" rx="6"/><rect class="w" x="30" y="76" width="260" height="12" rx="6"/>
+    <path class="b" d="M34,73 L58,73 Q75,53 92,73 L286,73 Q296,82 286,91 L34,91 Q24,82 34,73Z"/>
+    <circle class="s" cx="75" cy="70" r="5"/><circle class="s" cx="245" cy="66" r="6"/>
+    <rect class="g" x="44" y="40" width="8" height="52" rx="4"/><rect class="g" x="268" y="40" width="8" height="52" rx="4"/>
+    ${skT(160, 16, 'blow through the gap between the sticks', 'middle')}${skL(160, 22, 160, 60)}<circle class="r" cx="160" cy="65" r="5"/>
+    ${skL(75, 76, 75, 112)}${skT(22, 126, 'straw under the band')}
+    ${skL(245, 73, 245, 112)}${skT(298, 126, 'straw on top of the band', 'end')}
+    ${skL(160, 92, 160, 132)}${skT(160, 145, 'wide band around the bottom stick', 'middle')}`],
+  book: [330, 140, 'Three steps for the one-sheet pocket book: crease the sheet into eight panels, cut along the middle crease across the two center panels, then push the ends together so the slit opens into a plus and flatten it.',
+    `<rect class="p" x="10" y="20" width="100" height="64"/><path class="o d" d="M35,20V84M60,20V84M85,20V84M10,52H110"/>
+    ${skT(60, 104, '1. Crease into', 'middle')}${skT(60, 119, '8 panels', 'middle')}
+    <rect class="p" x="120" y="20" width="100" height="64"/><path class="o d" d="M145,20V84M170,20V84M195,20V84M120,52H145M195,52H220"/><path class="c" d="M145,52H195"/>
+    ${skT(170, 104, '2. Cut the middle', 'middle')}${skT(170, 119, 'crease (red)', 'middle')}
+    <path class="o" d="M279,24V80M253,52H305"/>${skA(234, 52, 249, 52)}${skA(324, 52, 309, 52)}
+    ${skT(279, 104, '3. Push the ends', 'middle')}${skT(279, 119, 'in, then flatten', 'middle')}`],
+  oboe: [320, 110, 'The straw oboe: one end flattened and snipped to a point that goes between your lips, three optional finger holes, and the far end snipped shorter to raise the note.',
+    `<rect class="p" x="80" y="46" width="220" height="12"/><path class="t" d="M80,46V58L46,52Z"/>
+    <circle class="k" cx="190" cy="52" r="3.5"/><circle class="k" cx="220" cy="52" r="3.5"/><circle class="k" cx="250" cy="52" r="3.5"/>
+    <path class="c d" d="M278,40V64M290,40V64"/>
+    ${skT(16, 22, 'lips here')}${skA(44, 27, 56, 44)}
+    ${skL(66, 58, 66, 80)}${skT(16, 94, 'flatten, then snip to a point')}
+    ${skT(220, 30, 'finger holes (optional)', 'middle')}
+    ${skL(284, 66, 284, 80)}${skT(306, 94, 'snip shorter = higher', 'end')}`],
+  pan: [320, 170, 'The straw pan flute: five straws taped side by side with their tops level, cut to 16.5, 14.5, 13, 11 and 9.5 centimetres, bottoms plugged, sounding C, D, E, G and A.',
+    [[40, 99, 'C'], [62, 87, 'D'], [84, 78, 'E'], [106, 66, 'G'], [128, 57, 'A']].map(([x, h, n]) => `<rect class="p" x="${x}" y="34" width="16" height="${h}"/><rect class="t2" x="${x}" y="${34 + h - 7}" width="16" height="7"/>${skT(x + 8, 34 + h + 16, n, 'middle')}`).join('') +
+    `<rect class="m" x="36" y="56" width="112" height="14" rx="3"/>
+    ${skT(92, 14, 'blow across the tops', 'middle')}${skA(30, 26, 154, 26)}
+    ${skT(170, 64, 'tape')}${skL(150, 62, 166, 62)}
+    ${skT(170, 92, 'Lengths, left to right:')}${skT(170, 108, '16.5, 14.5, 13,')}${skT(170, 124, '11 and 9.5 cm')}${skT(170, 148, 'plug the bottoms')}`],
+  bass: [320, 190, 'The bucket bass: an upturned bucket with a cord knotted through the middle of its bottom, running up to the top of a broomstick that rests on the bucket’s rim. One foot holds the bucket down.',
+    `<path class="q" d="M60,120H150L162,178H48Z"/><path class="o d" d="M105,120V136"/><circle class="k" cx="105" cy="139" r="3"/>
+    <path class="st" d="M146,120L196,22"/><path class="c" d="M105,120L196,24"/><ellipse class="k" cx="78" cy="115" rx="16" ry="5.5"/>
+    ${skT(105, 160, 'knot inside', 'middle')}
+    ${skT(8, 98, 'foot holds it down')}
+    ${skT(116, 62, 'pluck', 'end')}${skA(112, 68, 127, 90)}
+    ${skT(208, 44, 'lean back')}${skT(208, 59, '= higher note')}${skA(204, 24, 234, 24)}
+    ${skL(152, 122, 172, 138)}${skT(176, 144, 'stick rests on the rim')}`],
+  bow: [320, 120, 'The one-string diddley bow: a board with a screw at each end, a wire stretched between them and lifted by a jar wedged under it near one end. Pluck near the jar and slide a small bottle along the wire.',
+    `<rect class="w" x="20" y="70" width="280" height="12"/><circle class="q" cx="240" cy="56" r="14"/>
+    <path class="c" d="M34,66L240,42L286,66"/><circle class="k" cx="34" cy="67" r="3.5"/><circle class="k" cx="286" cy="67" r="3.5"/>
+    <rect class="p" x="113" y="48" width="34" height="12" rx="6" transform="rotate(-6.6 130 54)"/>
+    ${skT(110, 24, 'slide a small bottle', 'middle')}${skL(128, 30, 130, 46)}
+    ${skT(202, 16, 'pluck', 'middle')}${skA(202, 21, 202, 41)}
+    ${skT(20, 104, 'screw at each end')}
+    ${skL(240, 84, 240, 92)}${skT(312, 106, 'jar lifts and tightens the wire', 'end')}`],
+  horn: [320, 145, 'A horn shape: a tiny speaker at a narrow throat on the left, with walls that flare gradually to a wide mouth on the right, sending the sound forward.',
+    `<rect class="tl" x="16" y="58" width="34" height="24" rx="4"/><path class="t" d="M56,62C140,60 200,50 240,18V122C200,90 140,80 56,78Z"/>
+    <path class="c" d="M256,50Q268,70 256,90M270,38Q290,70 270,102M284,26Q312,70 284,114"/>
+    ${skT(16, 48, 'tiny speaker')}
+    ${skL(62, 80, 62, 104)}${skT(16, 118, 'narrow throat')}
+    ${skT(150, 34, 'gradual flare', 'middle')}
+    ${skT(244, 140, 'wide mouth', 'end')}`]
+};
+const sketch = k => { const d = SKETCH[k]; return d ? `<figure class="n-sk"><svg viewBox="0 0 ${d[0]} ${d[1]}" role="img" aria-label="${d[2]}">${d[3]}</svg></figure>` : ''; };
+[[DIY_INSTRUMENTS, 'Craft-Stick Harmonica', 'harm'], [DIY_INSTRUMENTS, 'Straw Oboe', 'oboe'], [DIY_INSTRUMENTS, 'Straw Pan Flute', 'pan'], [DIY_INSTRUMENTS, 'Bucket Bass', 'bass'], [DIY_INSTRUMENTS, 'One-String Diddley Bow', 'bow'], [DIY_ART_SUPPLIES, 'One-Sheet Pocket Book', 'book']].forEach(([l, n, k]) => { const x = l.find(i => i.name === n); if (x) x.sk = k; });
 const DIY_DANCE_BUILDS = [
   { name: 'Paper Ribbon Wands', cost: '$0', time: '3 min', materials: 'Crepe paper or long strips of paper, tape, a pencil or straw', how: 'Tape a few long strips of paper to one end of a pencil or straw. Wave them in circles and figure eights while you dance.' }
 ];
@@ -953,8 +1014,8 @@ const PANTRY = [
   ...SPICE_PROMPTS.map(p => ({ k: 'prompt', tag: p.label, title: p.title, text: p.detail })),
   ...CATECHISM_CORE.map(c => ({ k: 'faith', tag: `Catechism · ${c.tag}`, title: c.title, text: c.text })),
   ...Object.entries(SEASONAL_SPICE).flatMap(([s, a]) => a.map(x => ({ k: 'season', s, tag: `${SNAME[s]} · ${x.type}`, title: x.title, text: x.text }))),
-  ...DIY_INSTRUMENTS.map(x => ({ k: 'inst', fam: x.fam, tag: fx([FAMNAME[x.fam] || 'DIY instrument', x.cost, `Build: ${x.time}`, x.wreck ? 'OK to wreck' : '']), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
-  ...DIY_ART_SUPPLIES.map(x => ({ k: 'art', tag: fx(['DIY art supply', x.cost, `Build: ${x.time}`]), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
+  ...DIY_INSTRUMENTS.map(x => ({ k: 'inst', fam: x.fam, tag: fx([FAMNAME[x.fam] || 'DIY instrument', x.cost, `Build: ${x.time}`, x.wreck ? 'OK to wreck' : '']), title: x.name, sk: x.sk, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
+  ...DIY_ART_SUPPLIES.map(x => ({ k: 'art', sk: x.sk, tag: fx(['DIY art supply', x.cost, `Build: ${x.time}`]), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
   ...DIY_GAME_BUILDS.map(x => ({ k: 'game', tag: fx(['DIY game supply', x.cost, `Build: ${x.time}`]), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` })),
   ...BAG.map(x => ({ k: 'bag', tag: 'Scratch bag · Everyday carry', title: x.name, text: x.text })),
   ...AMP_GEAR.map(x => ({ k: 'amp', tag: fx([x.kind === 'DIY' ? 'DIY amplifier' : x.kind === 'Buy' ? 'Passive gear to buy' : 'Powered speaker', x.cost, x.time ? `Build: ${x.time}` : '']), title: x.name, text: `<b>Need:</b> ${x.materials}<br>${x.how}` }))
@@ -965,7 +1026,7 @@ function nList(s) {
   const q = s.q.trim().toLowerCase();
   return PANTRY.filter(x => (s.kind === 'all' || x.k === s.kind) && (x.k !== 'season' || q || s.kind === 'all' || x.s === s.season) && (s.kind !== 'inst' || q || s.fam === 'all' || x.fam === s.fam) && (!q || strip(x.title + ' ' + x.text + ' ' + x.tag).toLowerCase().includes(q)));
 }
-const nItem = (x, pick) => `<div class="n-item${pick ? ' pick' : ''}"><span class="n-tag">${pick ? 'Random pick · ' : ''}${x.tag}</span><h3>${x.title}</h3><p>${x.text}</p></div>`;
+const nItem = (x, pick) => `<div class="n-item${pick ? ' pick' : ''}"><span class="n-tag">${pick ? 'Random pick · ' : ''}${x.tag}</span><h3>${x.title}</h3><p>${x.text}</p>${x.sk ? sketch(x.sk) : ''}</div>`;
 function nResults(s) {
   const q = s.q.trim().toLowerCase();
   const list = nList(s);
@@ -995,7 +1056,7 @@ function nPlan(s) {
   const builds = (BUILDS[r.id] || []).filter(b => b[0]);
   const [bld, why] = builds.length ? builds[s.bi % builds.length] : [null, ''];
   const solo = s.who === 'solo';
-  const buildBlk = bld ? `<div class="n-blk"><span class="n-tag">${fx(['Build first', bld.cost, bld.time ? `Build: ${bld.time}` : ''])}</span><h3>${bld.name}</h3>${why ? `<p class="n-why">${why}</p>` : ''}<p><b>Need:</b> ${bld.materials}</p><p style="margin-top:6px">${bld.how}</p>${builds.length > 1 ? '<button type="button" class="n-btn" data-a="bi">Another build</button>' : ''}</div>` : '';
+  const buildBlk = bld ? `<div class="n-blk"><span class="n-tag">${fx(['Build first', bld.cost, bld.time ? `Build: ${bld.time}` : ''])}</span><h3>${bld.name}</h3>${why ? `<p class="n-why">${why}</p>` : ''}<p><b>Need:</b> ${bld.materials}</p><p style="margin-top:6px">${bld.how}</p>${bld.sk ? sketch(bld.sk) : ''}${builds.length > 1 ? '<button type="button" class="n-btn" data-a="bi">Another build</button>' : ''}</div>` : '';
   const sl = SOLO_RECIPES[r.id] || [], sri = (s.si || 0) % (sl.length || 1);
   const sr = solo && sl.length ? sl[sri] : null;
   if (sr) return `<div aria-live="polite">
@@ -1064,7 +1125,7 @@ function nRender(s) {
       <label for="n-q" class="n-lbl">Search every idea</label>
       <input id="n-q" class="n-search" type="search" placeholder="Try “saints”, “chalk” or “Lent”" value="${s.q.replace(/"/g, '&quot;')}" autocomplete="off">
       <div class="n-chips" style="margin-top:10px">${chips(KINDS, s.kind, 'kind', 'n-chip sm')}</div>
-      ${s.kind === 'inst' ? `<p class="n-help" style="margin-top:12px">${INST_INTRO}</p><div class="n-chips" style="margin-top:8px" role="group" aria-label="Instrument family">${chips(FAMS, s.fam, 'fam', 'n-chip sm')}</div>` : ''}${s.kind === 'art' ? `<p class="n-help" style="margin-top:12px">${ART_INTRO}</p>` : ''}${s.kind === 'game' ? `<p class="n-help" style="margin-top:12px">${GAME_INTRO}</p>` : ''}${s.kind === 'amp' ? `<p class="n-help" style="margin-top:12px">${AMP_INTRO}</p>` : ''}${s.kind === 'bag' ? `<p class="n-help" style="margin-top:12px">${BAG_INTRO}</p>` : ''}
+      ${s.kind === 'inst' ? `<p class="n-help" style="margin-top:12px">${INST_INTRO}</p><div class="n-chips" style="margin-top:8px" role="group" aria-label="Instrument family">${chips(FAMS, s.fam, 'fam', 'n-chip sm')}</div>` : ''}${s.kind === 'art' ? `<p class="n-help" style="margin-top:12px">${ART_INTRO}</p>` : ''}${s.kind === 'game' ? `<p class="n-help" style="margin-top:12px">${GAME_INTRO}</p>` : ''}${s.kind === 'amp' ? `<p class="n-help" style="margin-top:12px">${AMP_INTRO}</p>${sketch('horn')}` : ''}${s.kind === 'bag' ? `<p class="n-help" style="margin-top:12px">${BAG_INTRO}</p>` : ''}
       ${s.kind === 'season' ? `<p class="n-help" style="margin-top:12px">Liturgical season (OCIA, CCD &amp; Domestic Church)</p><div class="n-chips" style="margin-top:6px">${chips(SEASONS, s.season, 'season', 'n-chip sm')}</div>` : ''}
       <div id="n-res">${nResults(s)}</div>
     </div></div>`;
