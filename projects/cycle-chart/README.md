@@ -9,7 +9,8 @@ With a sync code, the same chart works on several devices.
 
 - **Status:** Built and tested in a phone-sized browser. Sync was tested between two browsers against
   the worker running locally. Not deployed yet.
-- **Last worked on:** 2026-12-17. Added a drawing to every mucus and colour button (sticky,
+- **Last worked on:** 2026-12-19. She now saves each check during the day (up to 3). The app works out
+  the day's most fertile sign and X1/X2, and the 3rd matching check makes it AD. Earlier (Dec 17): added a drawing to every mucus and colour button (sticky,
   tacky, stretchy, shiny, gummy, clear, cloudy, pasty, yellow…). Added encrypted sync between devices with a sync code (Send tab),
   like Angelio's. Created the D1 database `cycle-chart-sync` and its tables in Cloudflare. First
   version (Dec 16): daily entry in 1 to 4 taps, automatic stamps and Peak count, a chart view,
@@ -25,16 +26,23 @@ With a sync code, the same chart works on several devices.
 
 ## How she uses it
 
-**Today tab**, filled in once at the end of the day:
+**Today tab**: she taps each time she checks, up to 3 checks a day.
 
-| What she saw | Taps |
+| What she saw at a check | Taps |
 |---|---|
-| Same as yesterday | 1 |
-| Dry all day (0AD) | 1 |
+| Dry | 1 |
 | Heavy or moderate flow | 2 |
-| Mucus, e.g. 2, 4, 10SL, then how often | 3 |
-| Mucus 6, 8 or 10, then colours (C, K, L…), then how often | 4 or more |
-| Light flow, spotting or brown, then mucus or dry | 3 to 5 |
+| Mucus 2, 2W, 4 or 10DL/SL/WL | 2 |
+| Mucus 6, 8 or 10, then what it looked like (C, K, L…), then **Save check** | 4 or more |
+| Light flow, spotting or brown, then mucus or dry | 3 or more |
+| Same as yesterday, the whole day at once (first check only) | 1 |
+
+The app works out the day's entry from the checks. It takes the most fertile sign seen: peak-type
+(clear, stretchy or lubricative) beats the rest, then 10 > 8 > 6 > 4 > 2W > 2 > dry, and bleeding
+takes the heaviest. How often is the number of checks that showed that sign: 1 is X1, 2 is X2, and
+3 is AD (all day). After the 3rd check the day is done and **Add check** goes away. If the most
+fertile sign was seen at only one of the three checks, the day still says X1. Each check is listed
+with its time and an ✕ to remove it. Under **More**, how often can be set by hand.
 
 Each mucus and colour button has a small drawing of what it looks like: fingertips showing how far
 it stretches, a tissue for damp, wet and shiny, and a blob for each colour and texture. These are

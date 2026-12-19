@@ -121,6 +121,11 @@ h2{font-size:20px;margin:22px 0 10px}
 .sync .row2{display:flex;gap:10px;flex-wrap:wrap}
 .sync .row2>*{flex:1 1 140px}
 .sync input{text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace}
+.checks{margin:12px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.dots{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft);margin-bottom:4px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--teal)}.dots i.on{background:var(--teal)}.dots span{margin-left:6px}
+.ck{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:2px 0}.ck span{color:var(--soft);font-size:14px;width:72px}.ck b{flex:1}
+.ck button{border:0;background:none;color:var(--soft);font-size:18px;min-width:44px;min-height:44px}
 .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1c2222;color:#fff;padding:12px 18px;border-radius:12px;display:flex;gap:14px;align-items:center;z-index:9;max-width:92vw}
 .toast button{background:none;border:0;color:#7fe0da;font-weight:700;min-height:40px}
 #printout{display:none}
@@ -290,17 +295,58 @@ function cycles(){
 function info(k){for(const c of cycles())for(const d of c.days)if(d.k===k)return{c,d};return null;}
 
 // ---------- day view ----------
+// Through the day she adds up to 3 checks (each: bleeding and/or the mucus she saw). The day's entry is worked out
+// from them: the most fertile sign, and how many checks showed it (X1, X2; the 3rd makes it AD, all day).
 let cur=todayK(),step='start',draft=null;
 const V=id=>document.getElementById(id);
-function newDraft(){const o=db.days[cur]||{};draft={bleed:'',mucus:'',mods:[],freq:''};draft.keep={sex:o.sex,note:o.note,peak:o.peak,stamp:o.stamp,newCycle:o.newCycle};}
-function commit(fields){
-  const e=Object.assign({},draft.keep,fields);
-  Object.keys(e).forEach(k=>(e[k]===undefined||e[k]===''||e[k]===false)&&delete e[k]);
-  if(e.mods&&!e.mods.length)delete e.mods;
-  const before=db.days[cur];db.days[cur]=e;save(cur);step='start';draft=null;
-  render();toast('Saved',()=>{if(before)db.days[cur]=before;else delete db.days[cur];save(cur);render();});
+const MAXC=3;
+const RANK=['0','2','2W','4','6','8','10DL','10SL','10WL','10'];
+const BRANK=['','B','VL','L','M','H'];
+const score=c=>!c.mucus?-1:(peakType(c)?100:0)+RANK.indexOf(c.mucus)*10+(c.mods||[]).length;
+function recompute(e){
+  if(e.checks?.length){
+    const cs=e.checks;
+    e.bleed=cs.map(c=>c.bleed||'').sort((a,b)=>BRANK.indexOf(b)-BRANK.indexOf(a))[0]||undefined;
+    const best=cs.filter(c=>c.mucus).sort((a,b)=>score(b)-score(a))[0];
+    if(best){
+      e.mucus=best.mucus;e.mods=best.mods?.length?[...best.mods]:undefined;
+      const n=cs.filter(c=>c.mucus&&score(c)===score(best)).length;
+      e.freq=best.mucus==='0'||n>=MAXC?'AD':'X'+n;
+    }else{delete e.mucus;delete e.mods;delete e.freq;}
+  }
+  else if(e.freqSet||e.freqBase!==undefined){ // a whole-day entry: remember what it said before an override
+    if(e.freqBase===undefined)e.freqBase=e.freq||'';
+    if(!e.freqSet){e.freq=e.freqBase||undefined;delete e.freqBase;}
+  }
+  if(e.freqSet)e.freq=e.freqSet;
+  Object.keys(e).forEach(k=>e[k]===undefined&&delete e[k]);
+  return e;
 }
-function fromDraft(){const{bleed,mucus,mods,freq}=draft;return{bleed,mucus,mods:[...mods],freq};}
+const full=e=>!!e&&(e.whole||(e.checks?e.checks.length>=MAXC:true));
+function newDraft(redo){draft={bleed:'',mucus:'',mods:[],redo:!!redo};}
+function snap(){return db.days[cur]?JSON.parse(JSON.stringify(db.days[cur])):null;}
+function finish(before,msg){save(cur);step='start';draft=null;render();scrollTo({top:0});
+  toast(msg,()=>{if(before)db.days[cur]=before;else delete db.days[cur];save(cur);render();});}
+// one check from the wizard
+function addCheck(c){
+  const before=snap(),o=db.days[cur]||{};
+  const keep={sex:o.sex,note:o.note,peak:o.peak,stamp:o.stamp,newCycle:o.newCycle,freqSet:o.freqSet};
+  const checks=draft.redo||!o.checks?[]:o.checks.slice();
+  const ck={time:Date.now(),bleed:c.bleed||undefined,mucus:c.mucus||undefined,mods:c.mods?.length?[...c.mods]:undefined};
+  Object.keys(ck).forEach(k=>ck[k]===undefined&&delete ck[k]);
+  checks.push(ck);
+  db.days[cur]=recompute(Object.assign({},keep,{checks}));
+  const n=checks.length;
+  finish(before,n>=MAXC?'All 3 checks saved':`Check ${n} saved`);
+}
+// "Same as yesterday": the whole day at once
+function sameDay(p){
+  const before=snap(),o=db.days[cur]||{};
+  const e={sex:o.sex,note:o.note,peak:o.peak,stamp:o.stamp,newCycle:o.newCycle,whole:true,bleed:p.bleed,mucus:p.mucus,mods:p.mods?[...p.mods]:undefined,freq:p.freq};
+  db.days[cur]=recompute(e);finish(before,'Saved');
+}
+const hm=t=>new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+const ccode=c=>[c.bleed,c.mucus==='0'?'Dry':c.mucus?c.mucus+(c.mods||[]).join(''):''].filter(Boolean).join(' ');
 
 function dayView(){
   const el=V('v-day'),e=db.days[cur],t=todayK(),inf=info(cur);
@@ -309,11 +355,17 @@ function dayView(){
   const y=add(t,-1);
   if(cur===t&&Object.keys(db.days).length&&!db.days[y]&&db.days[add(t,-2)])h+=`<div class="warn">Yesterday isn't filled in.<button class="btn ghost" id="goy">Fill it in</button></div>`;
   if(e&&step==='start'&&!draft){
-    const[l1,l2]=code(e);
-    h+=`<div class="done">${stampHtml(inf?.d.s,inf?.d.lab)}<div><div class="code">${esc(l1)}${l2?' '+esc(l2):''}</div><div class="what">${esc(describe(e))}</div></div></div>
-    <div class="chips"><button class="chip" id="t-sex" aria-pressed="${!!e.sex}">I · Intercourse</button><button class="chip" id="t-change">Change</button></div>
+    const[l1,l2]=code(e),n=e.checks?.length||0;
+    h+=`<div class="done">${stampHtml(inf?.d.s,inf?.d.lab)}<div><div class="code">${esc(l1)}${l2?' '+esc(l2):''}</div><div class="what">${esc(describe(e))}</div></div></div>`;
+    if(e.checks){
+      h+=`<div class="checks"><div class="dots" aria-label="${n} of ${MAXC} checks">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}<span>${n>=MAXC?'3 checks: all day':`${n} of ${MAXC} checks`}</span></div>
+      ${e.checks.map((c,i)=>`<div class="ck"><span>${esc(hm(c.time))}</span><b>${esc(ccode(c))}</b><button data-x="${i}" aria-label="Remove this check">✕</button></div>`).join('')}</div>`;
+    }
+    if(!full(e))h+=`<div class="big" style="margin:12px 0"><button class="primary" id="addck">${stampHtml('white')}<span>Add check ${n+1} of ${MAXC}<small>tap each time you check</small></span></button></div>`;
+    h+=`<div class="chips"><button class="chip" id="t-sex" aria-pressed="${!!e.sex}">I · Intercourse</button><button class="chip" id="t-change">Start this day over</button></div>
     <label class="field"><span>Note (pain, medicine, anything for the doctor)</span><textarea id="note" rows="2">${esc(e.note||'')}</textarea></label>
-    <details class="more"><summary>More: Peak, stamp, new cycle</summary>
+    <details class="more"><summary>More: how often, Peak, stamp, new cycle</summary>
+      ${e.mucus&&e.mucus!=='0'?`<div class="field"><span>How often (normally worked out from her checks)</span><div class="seg" id="freqseg"><button data-f="" aria-pressed="${!e.freqSet}">Automatic</button>${FREQ.map(([f,n])=>`<button data-f="${f}" aria-pressed="${e.freqSet===f}">${f} · ${n.toLowerCase()}</button>`).join('')}</div></div>`:''}
       <div class="chips"><button class="chip" id="t-peak" aria-pressed="${!!e.peak}">Mark as Peak day</button><button class="chip" id="t-new" aria-pressed="${!!e.newCycle}">New cycle starts today</button></div>
       <div class="field"><span>Stamp</span><div class="seg" id="stampseg"><button data-s="" aria-pressed="${!e.stamp}">Automatic</button>${STAMPS.map(([s,n])=>`<button data-s="${s}" aria-pressed="${e.stamp===s}">${stampHtml(s)}${n}</button>`).join('')}</div></div>
       <button class="danger" id="del">Delete this day</button>
@@ -327,9 +379,14 @@ function dayView(){
   V('next').onclick=()=>go(add(cur,1));
   V('goy')&&(V('goy').onclick=()=>go(y));
   if(e&&!draft){
+    V('addck')&&(V('addck').onclick=()=>{newDraft();step='start';render();});
+    el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const before=snap();e.checks.splice(+b.dataset.x,1);
+      if(!e.checks.length)delete db.days[cur];else recompute(e);finish(before,'Check removed');});
     V('t-sex').onclick=()=>{e.sex=!e.sex||undefined;save(cur);render();};
-    V('t-change').onclick=()=>{newDraft();step='start';render();};
+    V('t-change').onclick=()=>{newDraft(true);step='start';render();};
     V('note').onchange=ev=>{e.note=ev.target.value.trim()||undefined;save(cur);toast('Note saved');};
+    V('freqseg')&&(V('freqseg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;e.freqSet=b.dataset.f||undefined;
+      recompute(e);save(cur);render();openMore();});
     V('t-peak').onclick=()=>{const was=e.peak;const c=info(cur).c,ks=c.days.filter(d=>d.e&&d.e.peak).map(d=>d.k);c.days.forEach(d=>d.e&&delete d.e.peak);if(!was)e.peak=true;save(...ks,cur);render();openMore();};
     V('t-new').onclick=()=>{e.newCycle=!e.newCycle||undefined;save(cur);render();openMore();};
     V('stampseg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;e.stamp=b.dataset.s||undefined;save(cur);render();openMore();};
@@ -347,40 +404,36 @@ function describe(e){
   return p.filter(Boolean).join(', ');
 }
 function stepHtml(){
-  const prevK=add(cur,-1),pe=db.days[prevK];
+  const prevK=add(cur,-1),pe=db.days[prevK],e=db.days[cur];
+  const adding=!!e&&!draft.redo,n=adding?(e.checks?.length||0)+1:1;
   const back=`<div class="stepbar"><button class="btn ghost grow" data-a="back">Back</button></div>`;
-  const editing=!!db.days[cur];
-  if(step==='start')return`<p class="ask">${editing?'Change this day':'What did you see?'}</p><div class="big">
-    ${pe?`<button class="primary" data-a="same">${stampHtml(info(prevK)?.d.s)}<span>Same as yesterday<small>${esc(codeStr(pe))}</small></span></button>`:''}
-    <button data-a="dry">${stampHtml('green')}<span>Dry all day<small>0AD</small></span></button>
+  if(step==='start')return`<p class="ask">${draft.redo?'Start this day over':`Check ${n} of ${MAXC}: what did you see?`}</p><div class="big">
+    ${pe&&!adding?`<button data-a="same">${stampHtml(info(prevK)?.d.s)}<span>Same as yesterday, all day<small>${esc(codeStr(pe))}</small></span></button>`:''}
+    <button data-a="dry">${stampHtml('green')}<span>Dry<small>nothing seen</small></span></button>
     <button data-a="mucus">${stampHtml('white')}<span>Mucus<small>pick what you saw</small></span></button>
     <button data-a="bleed">${stampHtml('red')}<span>Bleeding or spotting<small>period, spotting, brown</small></span></button>
-  </div>${editing?back:''}`;
+  </div>${e?back:''}`;
   if(step==='bleed')return`<p class="ask">How much bleeding?</p><div class="grid">${BLEEDS.map(([c,n],i)=>`<button data-b="${c}" class="${i===4?'wide':''}"><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
-  if(step==='mucus')return`<p class="ask">${draft.bleed?'Any mucus? The most fertile sign today':'Most fertile sign today'}</p><div class="grid">${MUCUS.map(([c,n])=>`<button data-m="${c}"><span class="pic">${PIC[c]}</span><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
-  if(step==='mods')return`<p class="ask">What did it look like? <span style="font-weight:400;color:var(--soft);font-size:15px">Tap all that fit</span></p><div class="grid">${MODS.map(([c,n])=>`<button data-o="${c}" aria-pressed="${draft.mods.includes(c)}"><span class="pic">${PIC['m'+c]}</span><b>${c}</b>${n}</button>`).join('')}</div><div class="stepbar"><button class="btn ghost" data-a="back">Back</button><button class="btn grow" data-a="next">Next</button></div>`;
-  if(step==='freq')return`<p class="ask">How often did you see it?</p><div class="grid">${FREQ.map(([c,n])=>`<button data-f="${c}"><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
+  if(step==='mucus')return`<p class="ask">${draft.bleed?'Any mucus?':'What did you see?'}</p><div class="grid">${MUCUS.map(([c,n])=>`<button data-m="${c}"><span class="pic">${PIC[c]}</span><b>${c}</b>${n}</button>`).join('')}</div>${back}`;
+  if(step==='mods')return`<p class="ask">What did it look like? <span style="font-weight:400;color:var(--soft);font-size:15px">Tap all that fit</span></p><div class="grid">${MODS.map(([c,n])=>`<button data-o="${c}" aria-pressed="${draft.mods.includes(c)}"><span class="pic">${PIC['m'+c]}</span><b>${c}</b>${n}</button>`).join('')}</div><div class="stepbar"><button class="btn ghost" data-a="back">Back</button><button class="btn grow" data-a="next">Save check</button></div>`;
 }
-const order={start:null,bleed:'start',mucus:null,mods:'mucus',freq:null};
 function bindStep(){
   V('v-day').querySelectorAll('button').forEach(b=>{
     const d=b.dataset;
-    if(d.a==='same')b.onclick=()=>{const p=db.days[add(cur,-1)];commit({bleed:p.bleed,mucus:p.mucus,mods:p.mods?[...p.mods]:undefined,freq:p.freq});};
-    if(d.a==='dry')b.onclick=()=>commit({mucus:'0',freq:'AD'});
+    if(d.a==='same')b.onclick=()=>sameDay(db.days[add(cur,-1)]);
+    if(d.a==='dry')b.onclick=()=>addCheck({mucus:'0'});
     if(d.a==='mucus')b.onclick=()=>{draft.bleed='';to('mucus');};
     if(d.a==='bleed')b.onclick=()=>to('bleed');
     if(d.a==='back')b.onclick=()=>{
-      if(step==='start'){draft=null;}
+      if(step==='start'){draft=null;render();}
       else if(step==='mucus')to(draft.bleed?'bleed':'start');
-      else if(step==='freq')to(['6','8','10'].includes(draft.mucus)?'mods':'mucus');
-      else to(order[step]);
-      render();
+      else if(step==='mods')to('mucus');
+      else to('start');
     };
-    if(d.a==='next')b.onclick=()=>to('freq');
-    if(d.b)b.onclick=()=>{draft.bleed=d.b;if(d.b==='H'||d.b==='M')commit({bleed:d.b});else to('mucus');};
-    if(d.m)b.onclick=()=>{draft.mucus=d.m;draft.mods=[];if(d.m==='0')commit({bleed:draft.bleed,mucus:'0',freq:'AD'});else to(['6','8','10'].includes(d.m)?'mods':'freq');};
+    if(d.a==='next')b.onclick=()=>addCheck(draft);
+    if(d.b)b.onclick=()=>{draft.bleed=d.b;if(d.b==='H'||d.b==='M')addCheck({bleed:d.b});else to('mucus');};
+    if(d.m)b.onclick=()=>{draft.mucus=d.m;draft.mods=[];if(['6','8','10'].includes(d.m))to('mods');else addCheck(draft);};
     if(d.o)b.onclick=()=>{const i=draft.mods.indexOf(d.o);i<0?draft.mods.push(d.o):draft.mods.splice(i,1);draft.mods.sort((a,b)=>MODS.findIndex(m=>m[0]===a)-MODS.findIndex(m=>m[0]===b));b.setAttribute('aria-pressed',i<0);};
-    if(d.f)b.onclick=()=>{draft.freq=d.f;commit(fromDraft());};
   });
 }
 function to(s){step=s;render();scrollTo({top:0});}
