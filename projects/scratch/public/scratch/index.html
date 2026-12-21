@@ -263,7 +263,8 @@ ul{padding-left:20px}
           'Bring one small thing home (a leaf, a rock, a feather) and draw it later.',
           'Hum or sing a walking song in step, call-and-response style.',
           'Tell the next episode of your Serial Story as you go.',
-          'Stop for two minutes and sketch whatever is in front of you.'
+          'Stop for two minutes and sketch whatever is in front of you.',
+          'Walk to the library, pick a few books, and read them aloud in a reserved study room.'
         ],
         culinarySchool: 'Learn the names of the trees, birds and wildflowers where you live, a few at a time. A field guide from the library is plenty.'
       }
@@ -719,6 +720,20 @@ const CANNED = [
   ['What about subscriptions?', 'Go easy. More streaming and creator subscriptions mean more canned media, and more fuel for imposter syndrome and GAS. A subscription that sends handmade, one-of-a-kind things is another matter.'],
   ['Too tired for any of it?', 'Take a walk. A walk is scratch entertainment.']
 ];
+const COURT_INTRO = [
+  'Courting isn’t casual dating. It’s getting to know someone well enough to see whether they’d make a good spouse, and that means actually learning about each other.',
+  'Canned entertainment is a poor way to do that. At a movie, two people experience something separately while sitting side by side. Scratch is two people experiencing something together: give and take, back and forth. You find out who the other person is.'
+];
+const COURT = [
+  ['Play a game', 'Obstacles and Abilities, or any tabletop card game. How do they think? Do they play fair, lose gracefully, make you laugh?'],
+  ['Read aloud to each other', 'How do they think this character sounds? Will they put in the effort to entertain you? Which books do they pick, and do they have interesting things to say after a chapter?'],
+  ['Doodle back and forth', 'I draw this, you draw that, and see where it goes. You learn how they think, even if neither of you can draw.'],
+  ['Sing', '“Here’s a hymn I love. Want to learn it with me?” Then call and response: one sings a line, the other sings it back.'],
+  ['Dance, modestly', 'Circle and line dances with space between you, ideally with family or friends around. Fun, not close.'],
+  ['Take a walk', 'The simplest one there is.'],
+  ['Go to the library', 'Wander the stacks quietly and each pick a few books that look interesting. Many American libraries have study or meeting rooms you can reserve, often free with a library card. Take the books in there and read them to each other.']
+];
+const COURT_PARENTS = 'Parents: make it easy. Offer the living room, a stack of index cards and a good book, so the young couple has something better to reach for than “let’s go see a movie.”';
 const AMP_INTRO = 'Tiny synth speakers can be made louder with no electricity at all. A passive shape can’t add watts, so it won’t keep up with a loud drum kit, but it gathers scattered sound and aims it forward. The trick is horn geometry: a narrow throat behind the speaker that flares gradually toward the opening.';
 const AMP_GEAR = [
   { kind: 'DIY', name: 'Ceramic Bowl or Mug', cost: '$0', time: '1 min', materials: 'A deep ceramic mixing bowl or a heavy coffee mug.', how: 'Set a pocket synth speaker-side up inside it. The hard curved walls reflect and focus the sound up into the room.' },
@@ -1153,6 +1168,7 @@ function nRender(s) {
     body = `<div class="n-body"><div class="n-wrap">
       <h2 class="n-h2">Why scratch?</h2>
       <article class="n-card"><span class="n-tag">Abstract &amp; thesis</span><h3>${ABS_TITLE}</h3>${ABS.map(x => `<p style="margin:10px 0 0">${x}</p>`).join('')}</article>
+      <article class="n-card" style="margin-top:16px"><span class="n-tag">For young adults &amp; parents</span><h3>Scratch for courting</h3>${COURT_INTRO.map(x => `<p style="margin:10px 0 0">${x}</p>`).join('')}${COURT.map(([h, t]) => `<p style="margin:10px 0 0"><b>${h}.</b> ${t}</p>`).join('')}<blockquote>${COURT_PARENTS}</blockquote></article>
       <h2 class="n-h2">The spark &amp; further reading</h2><p style="margin:0 0 10px">Six sources, each with one key quote. Open any of them for four more.</p>
       <div class="n-list">${SOURCES.map(x => `<article class="n-card"><span class="n-tag">${x.badge}</span><h3>${x.author}</h3><p class="work">${x.work}</p><blockquote>“${x.mainQuote}”</blockquote><p>${x.note}</p>${ext(x, 'n-ext')}${more(x, 'n')}</article>`).join('')}</div>
       <article class="n-card" style="margin-top:16px"><h3>Have a Spice idea?</h3><p style="margin-top:6px">${IDEA}</p><button type="button" class="n-btn" data-a="copy">Copy submission template</button></article>

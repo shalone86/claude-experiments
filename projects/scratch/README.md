@@ -12,14 +12,10 @@ Live at **https://shalonely.com/scratch/**
 ## Status and next steps
 
 - **Status:** Live on its own Cloudflare Worker `scratch` at `shalonely.com/scratch*`.
-- **Last worked on:** 2026-12-19. Bigger DIY section: 24 instruments sorted by family (drums and
-  shakers, melodic, winds, reeds and buzzers, strings) with an "OK to wreck" tag, 14 art supplies,
-  and a new Game supplies filter with 9 builds. New house rule: little kids get homemade
-  instruments first. Inline SVG sketches (the `SKETCH` map) for the pan flute, straw oboe,
-  craft-stick harmonica, bucket bass, diddley bow, pocket book and the Amplify horn shape. Earlier the same day: Habits tab, Nature Walk, four new group recipes, three
-  solo recipes, Scratch bag filter, and five design fixes (title, pill recipe picker, short hero,
-  one-line house-rules box, no phones or videos in recipes). Dec 16: first deploy, Amplify, dark
-  band fix.
+- **Last worked on:** 2026-12-21. Added a "Scratch for courting" card on the Why tab (courting vs.
+  dating, why canned entertainment teaches you little about someone, what each activity shows,
+  modest dancing, the library study-room idea, a note for parents) and a library spice on the
+  Nature Walk. Dec 19: bigger DIY section with sketches, Habits tab, new recipes, design fixes.
 - **Next steps:**
   1. Build the new instruments for real and fix any instructions that don't work as written
      (none have been test-built; the straw pan flute lengths are calculated, not measured).
