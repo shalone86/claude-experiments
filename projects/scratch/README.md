@@ -12,10 +12,11 @@ Live at **https://shalonely.com/scratch/**
 ## Status and next steps
 
 - **Status:** Live on its own Cloudflare Worker `scratch` at `shalonely.com/scratch*`.
-- **Last worked on:** 2026-12-21. Added a "Scratch for courting" card on the Why tab (courting vs.
-  dating, why canned entertainment teaches you little about someone, what each activity shows,
-  modest dancing, the library study-room idea, a note for parents) and a library spice on the
-  Nature Walk. Dec 19: bigger DIY section with sketches, Habits tab, new recipes, design fixes.
+- **Last worked on:** 2026-12-25. Added animation: Pass-Along Flipbook (group, with twists), Corner
+  Flipbook (solo), and zoetrope (with sketch) and thaumatrope builds. Two Why cards, "What scratch
+  quietly fixes" and "When the canning factory automates"; a video games answer on Habits; the 1930s
+  musicians' union "canned music" campaign as a seventh source. Dec 21: courting card. Dec 19: DIY
+  section with sketches, Habits tab, new recipes, design fixes.
 - **Next steps:**
   1. Build the new instruments for real and fix any instructions that don't work as written
      (none have been test-built; the straw pan flute lengths are calculated, not measured).

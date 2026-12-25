@@ -10,7 +10,7 @@ A home for random ideas and experiments. Each one lives in `projects/`.
 | [network-dashboard](projects/network-dashboard/) | Traffic, plays and downloads for all of Shalone's sites on one page (dashboard.shalonely.com) | Live |
 | [photo-booth-print-server](projects/photo-booth-print-server/) | Offline Wi-Fi photo booth: guests open print.local on the booth's own hotspot and print to a dye-sub printer | Working at events; print.local fixed on the hotspot (Dec 7) |
 | [tile-forge](projects/tile-forge/) | Painted "Scrabble Balatro" word roguelike: forge every copy of a letter at once, climb seven terraces under six Religious Orders | Playable; nine new forges and rarer Beatitude on a branch (Dec 1); live at [shalonely.com/tileforge](https://shalonely.com/tileforge/) after `web/deploy.sh` |
-| [scratch](projects/scratch/) | Scratch Entertainment: a living-room cafe planner for homemade music, art, stories, games and dance | Live at [shalonely.com/scratch](https://shalonely.com/scratch/); courting card added on the Why tab (Dec 21) |
+| [scratch](projects/scratch/) | Scratch Entertainment: a living-room cafe planner for homemade music, art, stories, games and dance | Live at [shalonely.com/scratch](https://shalonely.com/scratch/); flipbook recipes and two new Why cards added (Dec 25) |
 
 ## Picking up where you left off
 
