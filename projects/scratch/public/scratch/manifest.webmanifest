@@ -1,0 +1,20 @@
+{
+  "id": "/scratch/",
+  "name": "Scratch Entertainment",
+  "short_name": "Scratch",
+  "description": "Homemade music, art, stories, games, dance and walks to share with whoever is in the room.",
+  "start_url": "/scratch/",
+  "scope": "/scratch/",
+  "display": "standalone",
+  "background_color": "#fff7ec",
+  "theme_color": "#1f5f5b",
+  "icons": [
+    { "src": "/scratch/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/scratch/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/scratch/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Get an idea", "url": "/scratch/#idea" },
+    { "name": "The pantry", "url": "/scratch/#pantry" }
+  ]
+}

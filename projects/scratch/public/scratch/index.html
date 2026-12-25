@@ -17,6 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="/scratch/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/scratch/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Scratch">
 <link rel="apple-touch-icon" href="/scratch/icon-180.png">
 <meta name="claude:search" content="Scratch Entertainment, the Living-Room Cafe Cookbook, as a guided tonight planner app in warm cream, teal, terracotta and mustard. A Get an idea guide asks who is here, what you feel like (music, doodling, stories, games or dance) and an optional seasonal vibe, then builds one plan with a group or solo recipe, a twist from the Spice Rack and a DIY build. It also has a searchable pantry with a random pick and a Why page with source quotes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -853,6 +855,8 @@ const DOODLE = {
 const doodle = (id, t) => DOODLE[slug(t)] || ICON[id];
 const fold = (id, tag, h, inner, open) => `<details class="n-card n-fold" id="c-${id}" data-k="${id}"${open ? ' open' : ''}><summary><span class="n-tag">${tag}</span><h3>${h}</h3></summary>${inner}</details>`;
 
+let installer = null;
+const standalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const toastEl = document.getElementById('toast');
 function toast(m) { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 2800); }
 function fallbackCopy(t, msg) {
@@ -1290,6 +1294,7 @@ function nRender(s) {
       ].map(([k, tag, h, inner]) => fold(k, tag, h, inner, (s.open || 'fixes') === k)).join('')}
       <h2 class="n-h2">The spark &amp; further reading</h2><p style="margin:0">Seven sources. Open one for its key quotes and a link.</p>
       ${SOURCES.map(x => fold(x.id, x.badge, x.author, `<p class="work">${x.work}</p><blockquote>“${x.mainQuote}”</blockquote><p>${x.note}</p>${ext(x, 'n-ext')}${more(x, 'n')}`, s.open === x.id)).join('')}
+      ${standalone() ? '' : `<article class="n-card" style="margin-top:16px"><h3>Keep it handy</h3><p style="margin-top:6px">Put Scratch on your home screen like an app. After that it opens even without internet. On iPhone or iPad, tap Share, then Add to Home Screen. On Android or a computer, look for Install in the browser menu.</p>${installer ? '<button type="button" class="n-btn" data-a="install">Install Scratch</button>' : ''}</article>`}
       <article class="n-card" style="margin-top:16px"><h3>Have a Spice idea?</h3><p style="margin-top:6px">${IDEA}</p><button type="button" class="n-btn" data-a="copy">Copy submission template</button></article>
       <p style="font-size:14px;color:#555;margin-top:18px">${FOOT}</p>
     </div></div>`;
@@ -1299,6 +1304,7 @@ function nRender(s) {
 const night = mount('d-tonight', { tab: 'plan', guide: 0, planned: false, si: 0, gi: 0, who: 'group', rand: '', filter: 'all', ps: 'none', tw: 0, bi: 0, kind: 'all', fam: 'all', q: '', season: 'advent', open: '', lim: 30 }, nRender, (a, v, d) => {
   const s = d.st;
   if (a === 'tab') { if (v === 'plan' && s.tab === 'plan') { s.filter = 'all'; s.planned = false; } s.tab = v; s.open = ''; s.guide = 0; d.top = true; return true; }
+  if (a === 'install') { if (installer) { installer.prompt(); installer.userChoice.finally(() => { installer = null; const b = night.root.querySelector('[data-a="install"]'); if (b) b.remove(); }); } return false; }
   if (a === 'link') { copyText(location.href, 'Link copied. Send it to someone.'); return false; }
   if (a === 'who') { s.who = v; s.bi = 0; return true; }
   if (a === 'ps') { s.ps = s.ps === v ? 'none' : v; return true; }
@@ -1371,6 +1377,8 @@ const arrive = state => {
   if (el) el.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
 };
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/scratch/sw.js', { scope: '/scratch/' }).catch(() => {});
 window.addEventListener('popstate', e => arrive(e.state));
 arrive(history.state);
 night.root.addEventListener('click', e => {

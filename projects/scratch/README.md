@@ -18,6 +18,7 @@ Live at **https://shalonely.com/scratch/**
   menu on top, darker terracotta for contrast, tab icon and link preview image. Same day: flipbooks,
   zoetrope, thaumatrope, two Why cards, seventh source. Every recipe has its own doodle
   (`ICON` per category, `DOODLE` by title slug; the owner is keeping these, not drawing their own). Earlier: courting card, DIY section, Habits.
+  Also a PWA now: installs to the home screen and works offline.
 - **Next steps:**
   1. Build the DIY instruments and the zoetrope for real and fix any instructions that don't work.
   2. Check it on a real phone and a real computer.
@@ -26,7 +27,9 @@ Live at **https://shalonely.com/scratch/**
 ## How it's built
 
 The page is one static file, `public/scratch/index.html` (HTML, CSS and JS inline; fonts from
-Google Fonts), plus `icon.svg`, `icon-180.png` and the link preview `og.png`. Links use the part
+Google Fonts), plus icons, the link preview `og.png`, and
+`manifest.webmanifest` and `sw.js`, which make it installable and usable offline (the page is fetched
+fresh whenever there's a connection, so updates need no version bump). Links use the part
 after `#`, such as `#music/group-jam`, `#solo/art/corner-flipbook`, `#pantry/inst/wind`,
 `#habits/save` and `#why/courting`; recipe links come from titles, so renaming a recipe changes its link. Content lives in data arrays near the top of the script, such as `RECIPES`,
 `MORE_GROUP`, `SOLO_RECIPES`, `DIY_INSTRUMENTS`, `SPICE_PROMPTS`, `AMP_GEAR`, `BAG`, `SAVING` and
