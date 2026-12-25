@@ -16,12 +16,12 @@ Live at **https://shalonely.com/scratch/**
   screens down to about 4), every tab and recipe has its own link and Back works, Why and Habits
   fold (Why leads with "What scratch quietly fixes"), category icons, a real desktop layout with the
   menu on top, darker terracotta for contrast, tab icon and link preview image. Same day: flipbooks,
-  zoetrope, thaumatrope, two Why cards, seventh source. Earlier: courting card, DIY section, Habits.
+  zoetrope, thaumatrope, two Why cards, seventh source. Every recipe has its own doodle
+  (`ICON` per category, `DOODLE` by title slug; the owner is keeping these, not drawing their own). Earlier: courting card, DIY section, Habits.
 - **Next steps:**
-  1. Replace the placeholder category icons (`ICON` in the script) with the family's own doodles.
-  2. Build the DIY instruments and the zoetrope for real and fix any instructions that don't work.
-  3. Check it on a real phone and a real computer.
-  4. Owner is still deciding how much electronic gear belongs in the Cafe.
+  1. Build the DIY instruments and the zoetrope for real and fix any instructions that don't work.
+  2. Check it on a real phone and a real computer.
+  3. Owner is still deciding how much electronic gear belongs in the Cafe.
 
 ## How it's built
 
