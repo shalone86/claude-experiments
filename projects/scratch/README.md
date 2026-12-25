@@ -19,8 +19,9 @@ Live at **https://shalonely.com/scratch/**
   zoetrope, thaumatrope, two Why cards, seventh source. Every recipe has its own doodle
   (`ICON` per category, `DOODLE` by title slug; the owner is keeping these, not drawing their own). Earlier: courting card, DIY section, Habits.
   Also a PWA now: installs to the home screen and works offline.
-  Then new Obstacles and Abilities rules: shared Ability pile (hold 3), the writer explains their
-  Obstacle, debate one no-voter, and a 5-space board. Not play-tested yet.
+  Then new Obstacles and Abilities rules, set by the owner: own 7 secret Abilities, the writer explains
+  their Obstacle, a tied vote fails, debate one no-voter, keep beaten Obstacles as points, tie-breaker
+  round. Shared Ability pile and race board are optional spices.
 - **Next steps:**
   1. Build the DIY instruments and the zoetrope for real and fix any instructions that don't work.
   2. Check it on a real phone and a real computer.

@@ -247,29 +247,29 @@ ul{padding-left:20px}
         ingredients: [
           '14 cheap index cards (or torn slips of scrap paper) per player—7 for Obstacles and 7 for Abilities—plus pens or pencils.',
           'Zero rules booklet or pre-printed box required—everyone invents the deck on the spot.',
-          'A token each (a button or a coin) and a quick board: draw a path of 5 spaces from start to finish. No board? Just keep score.'
+          'Optional: a play mat and a token each, for the Race Board spice.'
         ],
-        cook: 'Write your own cards, then talk your way past whatever Obstacles your friends dreamed up. Clear one and move a space on the board.',
+        cook: 'Write your own cards, then talk your way past whatever Obstacles your friends dreamed up. Beat an Obstacle and you keep the card as a point.',
         cookSteps: [
           ['Set up', [
             'Everyone writes 7 Obstacles on separate cards (a brick wall, a huge utility bill, an angry mother, a flat tire), with their initials on the back.',
-            'Everyone writes 7 Abilities on separate cards.',
-            'Shuffle all the Obstacles into one pile and all the Abilities into another.',
-            'Everyone draws 3 Abilities. You’ll be playing with powers other people invented.'
+            'Everyone writes 7 Abilities on separate cards and keeps them secret in their hand.',
+            'Shuffle all the Obstacles into one pile in the middle.'
           ]],
           ['Play', [
             'On your turn, flip the top Obstacle.',
             'Whoever wrote it explains exactly how it works, and you can ask them questions.',
-            'Play one Ability and explain how it gets you past. Then draw a new one.',
-            'Everyone else votes thumbs up or thumbs down. Is it a fair solution, too weak or too overpowered? A tie goes to you.',
+            'Play one of your Abilities and explain how it gets you past. Each Ability is used once.',
+            'Everyone else votes thumbs up or thumbs down. Is it a fair solution, too weak or too overpowered? A tied vote goes against you.',
             'Voted down? Pick one person who voted against you and debate them. If you change their mind, their vote changes too.',
-            'If you pass, move forward one space.'
+            'If you pass, keep the Obstacle card. It’s worth one point. If not, set it aside.'
           ]],
-          ['Win', ['First to the finish wins. If the Obstacles run out first, whoever is furthest ahead wins.']]
+          ['Win', ['When all the Obstacles are gone, whoever holds the most Obstacle cards wins.', 'Tied for first? Play a tie-breaker round. Each tied player writes one new Ability, the others write one new Obstacle, and each tied player tries to get past it. If everyone is tied, write the Obstacle together. Repeat until someone wins.']]
         ],
         spice: [
-          'Secret Hand: skip the Ability pile. Keep the 7 Abilities you wrote and choose from those all game.',
-          'Wild Draw: hold no cards. Flip an Obstacle, flip an Ability, and make that one work.',
+          'Shared Ability Pile: shuffle everyone’s Abilities together. Hold 3 at a time and draw a new one after each turn, so you play with powers other people invented.',
+          'Wild Draw: mix the Abilities but hold no cards. Flip an Obstacle, flip an Ability, and make that one work.',
+          'Race Board: draw a path of 5 spaces and move forward one for every Obstacle you beat. First to the finish wins.',
           'Theme-Locked Decks (endless possibilities): Run Sci-Fi only, Horror only, Fantasy only, Outer Space only, or Colonial Times only—every Obstacle and Ability must fit the world.',
           'Catechism Decks: Only write Patron Saints as your 7 Abilities, or only use the 12 Apostles!',
           'Roguelike Mode: If the group votes your Ability too weak, discard it permanently. Clear 3 Obstacles in a row to write one brand-new “Upgrade” Ability card.',
@@ -961,7 +961,7 @@ const SOLO_RECIPES = {
 };
 // Game-board builds (no cost or build time listed yet).
 const DIY_GAME_BUILDS = [
-  { name: 'Race-Track Play Mat', cost: '$0', time: '3 min', materials: 'A sheet of cardboard or paper, a marker, your tokens', how: 'Draw a path of spaces from a start to a finish. Each time a player gets past an Obstacle, they move their token forward one space. The first to reach the end wins. Five spaces makes a quick game of Obstacles and Abilities.' },
+  { name: 'Race-Track Play Mat', cost: '$0', time: '3 min', materials: 'A sheet of cardboard or paper, a marker, your tokens', how: 'Draw a path of spaces from a start to a finish. Each time a player gets past an Obstacle, they move their token forward one space. The first to reach the end wins. Five spaces makes a quick Race Board for Obstacles and Abilities.' },
   { name: 'Claim-a-Space Play Mat', cost: '$0', time: '3 min', materials: 'A sheet of cardboard or paper, a marker, your tokens', how: 'Draw a board of spaces. When a player overcomes an obstacle, they claim a space and write a rule for what anyone who lands there has to do.' }
 ];
 const MORE_GROUP = {
