@@ -20,8 +20,9 @@ Live at **https://shalonely.com/scratch/**
   (`ICON` per category, `DOODLE` by title slug; the owner is keeping these, not drawing their own). Earlier: courting card, DIY section, Habits.
   Also a PWA now: installs to the home screen and works offline.
   Then new Obstacles and Abilities rules, set by the owner: own 7 secret Abilities, the writer explains
-  their Obstacle, a tied vote fails, debate one no-voter, Abilities are reusable, unbeaten Obstacles go back in the pile, keep beaten Obstacles as points, tie-breaker
-  round. Shared Ability pile and race board are optional spices.
+  their Obstacle, a tied vote fails, debate one no-voter, Abilities are reusable, unbeaten Obstacles go back in the pile (out after 3 tries), keep beaten Obstacles as points, tie-breaker
+  round. Shared Ability pile and race board are optional spices. Owner wants these rules kept short:
+  put new ideas in the spices, not the main steps.
 - **Next steps:**
   1. Build the DIY instruments and the zoetrope for real and fix any instructions that don't work.
   2. Check it on a real phone and a real computer.
