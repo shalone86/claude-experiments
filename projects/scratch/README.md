@@ -12,22 +12,23 @@ Live at **https://shalonely.com/scratch/**
 ## Status and next steps
 
 - **Status:** Live on its own Cloudflare Worker `scratch` at `shalonely.com/scratch*`.
-- **Last worked on:** 2026-12-25. Added animation: Pass-Along Flipbook (group, with twists), Corner
-  Flipbook (solo), and zoetrope (with sketch) and thaumatrope builds. Two Why cards, "What scratch
-  quietly fixes" and "When the canning factory automates"; a video games answer on Habits; the 1930s
-  musicians' union "canned music" campaign as a seventh source. Dec 21: courting card. Dec 19: DIY
-  section with sketches, Habits tab, new recipes, design fixes.
+- **Last worked on:** 2026-12-25. Design pass: Pantry ideas fold and load 30 at a time (62 phone
+  screens down to about 4), every tab and recipe has its own link and Back works, Why and Habits
+  fold (Why leads with "What scratch quietly fixes"), category icons, a real desktop layout with the
+  menu on top, darker terracotta for contrast, tab icon and link preview image. Same day: flipbooks,
+  zoetrope, thaumatrope, two Why cards, seventh source. Earlier: courting card, DIY section, Habits.
 - **Next steps:**
-  1. Build the new instruments for real and fix any instructions that don't work as written
-     (none have been test-built; the straw pan flute lengths are calculated, not measured).
-  2. Check the pantry family chips and new recipes on a real phone.
-  3. Owner is still deciding how much electronic gear belongs in the Cafe; the rules currently
-     allow it but put homemade first for little kids.
+  1. Replace the placeholder category icons (`ICON` in the script) with the family's own doodles.
+  2. Build the DIY instruments and the zoetrope for real and fix any instructions that don't work.
+  3. Check it on a real phone and a real computer.
+  4. Owner is still deciding how much electronic gear belongs in the Cafe.
 
 ## How it's built
 
-Everything is one static file, `public/scratch/index.html` (HTML, CSS and JS inline; fonts from
-Google Fonts). Content lives in data arrays near the top of the script, such as `RECIPES`,
+The page is one static file, `public/scratch/index.html` (HTML, CSS and JS inline; fonts from
+Google Fonts), plus `icon.svg`, `icon-180.png` and the link preview `og.png`. Links use the part
+after `#`, such as `#music/group-jam`, `#solo/art/corner-flipbook`, `#pantry/inst/wind`,
+`#habits/save` and `#why/courting`; recipe links come from titles, so renaming a recipe changes its link. Content lives in data arrays near the top of the script, such as `RECIPES`,
 `MORE_GROUP`, `SOLO_RECIPES`, `DIY_INSTRUMENTS`, `SPICE_PROMPTS`, `AMP_GEAR`, `BAG`, `SAVING` and
 `HOUSE_RULES`. Edit those to
 add ideas.
