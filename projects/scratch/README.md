@@ -12,7 +12,7 @@ Live at **https://shalonely.com/scratch/**
 ## Status and next steps
 
 - **Status:** Live on its own Cloudflare Worker `scratch` at `shalonely.com/scratch*`.
-- **Last worked on:** 2026-12-25. Design pass: Pantry ideas fold and load 30 at a time (62 phone
+- **Last worked on:** 2026-12-26. On 12-25: Design pass: Pantry ideas fold and load 30 at a time (62 phone
   screens down to about 4), every tab and recipe has its own link and Back works, Why and Habits
   fold (Why leads with "What scratch quietly fixes"), category icons, a real desktop layout with the
   menu on top, darker terracotta for contrast, tab icon and link preview image. Same day: flipbooks,
@@ -23,6 +23,7 @@ Live at **https://shalonely.com/scratch/**
   their Obstacle, a tied vote fails, debate one no-voter, Abilities are reusable, unbeaten Obstacles go back in the pile (out after 3 tries), keep beaten Obstacles as points, tie-breaker
   round. Shared Ability pile and race board are optional spices. Owner wants these rules kept short:
   put new ideas in the spices, not the main steps.
+  2026-12-26: added the owner's Crowd Story recipe (Stories), with its own doodle and spices.
 - **Next steps:**
   1. Build the DIY instruments and the zoetrope for real and fix any instructions that don't work.
   2. Check it on a real phone and a real computer.
