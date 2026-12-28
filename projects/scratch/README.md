@@ -25,7 +25,7 @@ Live at **https://shalonely.com/scratch/**
   put new ideas in the spices, not the main steps.
   2026-12-26: added the owner's Crowd Story recipe (Stories), with its own doodle and spices.
   2026-12-28: Why card "What if AI gets really good?" (`#why/ai`), a closeness line, and two questions
-  (is this site canned, what about artists) in Habits. Says openly that AI helped make the site.
+  (is this site canned, what about artists) in Habits, and a Magnifica humanitas quote (section 100, checked against vatican.va). Says openly that AI helped make the site.
 - **Next steps:**
   1. Build the DIY instruments and the zoetrope for real and fix any instructions that don't work.
   2. Check it on a real phone and a real computer.
