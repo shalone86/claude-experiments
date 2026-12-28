@@ -790,6 +790,8 @@ const CANNED = [
   ['Is there a middle ground?', 'Sure. Some movies are fine, especially when you’re too worn out to entertain yourself. The more scratch living you do, the easier it gets to stay entertained even when you’re tired. Or you’ll simply go to sleep.'],
   ['What about subscriptions?', 'Go easy. More streaming and creator subscriptions mean more canned media, and more fuel for imposter syndrome and GAS. A subscription that sends handmade, one-of-a-kind things is another matter.'],
   ['What about video games?', 'If your kids ask you to play, play. That’s time together. Better still, make up a game with them or get out a tabletop card game. You may find you miss the screen less than you expected.'],
+  ['Isn’t this site canned?', 'Yes, and AI helped make it. The recipe is canned. The meal isn’t.'],
+  ['What about artists?', 'Training AI on artists’ work without asking or paying them was wrong. If you refuse to use it for that reason, more power to you. Whatever you decide, nobody can scrape a night in your living room.'],
   ['Too tired for any of it?', 'Take a walk. A walk is scratch entertainment.']
 ];
 const COURT_INTRO = [
@@ -810,7 +812,13 @@ const FIXES = [
   ['Doomscrolling', 'Once I started making things, especially with other people, the feeds stopped being as satisfying. The pull fades slowly.'],
   ['Expensive software', 'Paper has no subscription. Neither does a pencil, a harmonica or a deck of index cards. That goes for hobbyists first, but professionals might enjoy the break too.'],
   ['Proving a human made it', 'What you make is a real thing you can hold, and other people were in the room when you made it. That’s hard to fake.'],
-  ['Gear and comparison', 'When the point is fun with the people in front of you, there’s less reason to buy more gear or to measure yourself against strangers.']
+  ['Gear and comparison', 'When the point is fun with the people in front of you, there’s less reason to buy more gear or to measure yourself against strangers.'],
+  ['Feeling far from people', 'Scratch may not make you more friends, but it can bring you closer to the ones you have.']
+];
+const AI_GOOD = [
+  'It probably will. “AI can’t do that” keeps going out of date, so we’re not betting on it.',
+  'There can be soul in a can. Annie’s makes delicious canned meals, and they still aren’t a scratch dinner. We’re not against canning. We just think a lot of us forgot how to cook.',
+  'If you’re only half watching a show, it may not matter who made it. But you can’t half play a game with someone. The table is waiting for you.'
 ];
 const FACTORY = 'Plenty of us had good jobs in the canning factory, making polished media for other people to consume. Now the machines are learning to run the line. It happened to farmhands, can makers and theater musicians before us, and nobody can say exactly where everyone goes next. This isn’t career advice. But a machine can’t be in the room with you. Singing with people, teaching a child to draw, telling a story across a table: those are worth practicing, whether or not anyone ever pays you for them.';
 const AMP_INTRO = 'Tiny synth speakers can be made louder with no electricity at all. A passive shape can’t add watts, so it won’t keep up with a loud drum kit, but it gathers scattered sound and aims it forward. The trick is horn geometry: a narrow throat behind the speaker that flares gradually toward the opening.';
@@ -1326,6 +1334,7 @@ function nRender(s) {
       <h2 class="n-h2">Why scratch?</h2>
       ${[
         ['fixes', 'Side effects', 'What scratch quietly fixes', FIXES.map(([h, t]) => `<p style="margin:10px 0 0"><b>${h}.</b> ${t}</p>`).join('')],
+        ['ai', 'Canned vs. scratch', 'What if AI gets really good?', AI_GOOD.map(x => `<p style="margin:10px 0 0">${x}</p>`).join('')],
         ['factory', 'Work &amp; machines', 'When the canning factory automates', `<p style="margin:10px 0 0">${FACTORY}</p>`],
         ['courting', 'For young adults &amp; parents', 'Scratch for courting', `${COURT_INTRO.map(x => `<p style="margin:10px 0 0">${x}</p>`).join('')}${COURT.map(([h, t]) => `<p style="margin:10px 0 0"><b>${h}.</b> ${t}</p>`).join('')}<blockquote>${COURT_PARENTS}</blockquote>`],
         ['thesis', 'Abstract &amp; thesis', ABS_TITLE, ABS.map(x => `<p style="margin:10px 0 0">${x}</p>`).join('')]
