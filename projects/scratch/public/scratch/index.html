@@ -644,12 +644,12 @@ ul{padding-left:20px}
         url: 'https://ocw.mit.edu/courses/21m-380-music-and-technology-contemporary-history-and-aesthetics-fall-2009/18ab3aba9fe7aa1502a55cd049333659_MIT21M_380F09_read02_sousa.pdf',
         linkLabel: 'Read Essay (MIT OCW PDF)',
         note: 'Writing right as phonographs entered homes, Sousa warned that machine-made music was already causing families to stop buying home instruments and threatening everyday amateur singing and lullabies.',
+        extra: '<p><b>They fought this in 1906, too.</b> Player-piano and record companies used composers’ songs without paying them. Sousa told Congress he had “yet to receive the first penny.” In 1908 the Supreme Court sided with the piano-roll makers: a roll was part of a machine, not a copy. In 1909 Congress gave composers two cents a copy, but once they’d allowed one recording, anyone could make another. Composers got paid. The machines stayed.</p><blockquote>“When I was a boy... in front of every house in the summer evenings you would find young people together singing the songs of the day or the old songs. To-day you hear these infernal machines going night and day. We will not have a vocal chord left.”</blockquote><p>Sousa to Congress, June 1906. <a style="color:#b84a32" href="https://www.gutenberg.org/files/40613/40613-h/40613-h.htm" target="_blank" rel="noopener">Read the hearing</a></p>',
         mainQuote: 'Let us not hamper it with a machine that tells the story day by day, without variation, without soul, barren of the joy, the passion, the ardor that is the inheritance of man alone.',
         moreQuotes: [
           'The cheaper of these instruments of the home are no longer being purchased as formerly, and all because the automatic music devices are usurping their places.',
           'When a mother can turn on the phonograph with the same ease that she applies to the electric light, will she croon her baby to slumber with sweet lullabys, or will the infant be put to sleep by machinery?',
-          'It is at the fireside that we look for virtue and patriotism; for songs that stir the blood and fire the zeal; for songs of home, of mother, and of love, that touch the heart and brighten the eye.',
-          'When I was a boy... in front of every house in the summer evenings you would find young people together singing the songs of the day or the old songs. Today you hear these infernal machines going night and day. We will not have a vocal chord left.'
+          'It is at the fireside that we look for virtue and patriotism; for songs that stir the blood and fire the zeal; for songs of home, of mother, and of love, that touch the heart and brighten the eye.'
         ]
       },
       {
@@ -845,7 +845,7 @@ const pool = c => c === 'all' ? SPICE_PROMPTS : SPICE_PROMPTS.filter(p => p.cat 
 const recs = f => f === 'all' ? RECIPES : RECIPES.filter(r => r.id === f);
 const li = a => a.map(x => `<li>${x}</li>`).join('');
 const chips = (list, cur, act, cls) => list.map(([k, l]) => `<button type="button" class="${cls}${k === cur ? ' on' : ''}" data-a="${act}" data-v="${k}" aria-pressed="${k === cur}">${l}</button>`).join('');
-const more = (s, p) => `<div data-acc class="${p}-more"><button type="button" class="${p}-more-b" data-a="acc" data-show="Show 4 more quotes" data-hide="Hide 4 more quotes" aria-expanded="false"><span class="acc-lbl">Show 4 more quotes</span> <span aria-hidden="true">▾</span></button><div class="acc-body" hidden>${s.moreQuotes.map(q => `<blockquote>“${q}”</blockquote>`).join('')}</div></div>`;
+const more = (s, p) => `<div data-acc class="${p}-more"><button type="button" class="${p}-more-b" data-a="acc" data-show="Show ${s.moreQuotes.length} more quotes" data-hide="Hide ${s.moreQuotes.length} more quotes" aria-expanded="false"><span class="acc-lbl">Show ${s.moreQuotes.length} more quotes</span> <span aria-hidden="true">▾</span></button><div class="acc-body" hidden>${s.moreQuotes.map(q => `<blockquote>“${q}”</blockquote>`).join('')}</div></div>`;
 const ext = (s, cls) => `<a class="${cls}" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.linkLabel} ↗</a>`;
 
 // Doodles: one per category here, one per variation in DOODLE below.
@@ -1341,7 +1341,7 @@ function nRender(s) {
         ['thesis', 'Abstract &amp; thesis', ABS_TITLE, ABS.map(x => `<p style="margin:10px 0 0">${x}</p>`).join('')]
       ].map(([k, tag, h, inner]) => fold(k, tag, h, inner, (s.open || 'fixes') === k)).join('')}
       <h2 class="n-h2">The spark &amp; further reading</h2><p style="margin:0">Seven sources. Open one for its key quotes and a link.</p>
-      ${SOURCES.map(x => fold(x.id, x.badge, x.author, `<p class="work">${x.work}</p><blockquote>“${x.mainQuote}”</blockquote><p>${x.note}</p>${ext(x, 'n-ext')}${more(x, 'n')}`, s.open === x.id)).join('')}
+      ${SOURCES.map(x => fold(x.id, x.badge, x.author, `<p class="work">${x.work}</p><blockquote>“${x.mainQuote}”</blockquote><p>${x.note}</p>${ext(x, 'n-ext')}${more(x, 'n')}${x.extra || ''}`, s.open === x.id)).join('')}
       ${standalone() ? '' : `<article class="n-card" style="margin-top:16px"><h3>Keep it handy</h3><p style="margin-top:6px">Put Scratch on your home screen like an app. After that it opens even without internet. On iPhone or iPad, tap Share, then Add to Home Screen. On Android or a computer, look for Install in the browser menu.</p>${installer ? '<button type="button" class="n-btn" data-a="install">Install Scratch</button>' : ''}</article>`}
       <article class="n-card" style="margin-top:16px"><h3>Have a Spice idea?</h3><p style="margin-top:6px">${IDEA}</p><button type="button" class="n-btn" data-a="copy">Copy submission template</button></article>
       <p style="font-size:14px;color:#555;margin-top:18px">${FOOT}</p>
