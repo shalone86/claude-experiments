@@ -28,7 +28,8 @@ Live at **https://shalonely.com/scratch/**
   (is this site canned, what about artists) in Habits, and a Magnifica humanitas quote (section 100, checked against vatican.va). Says openly that AI helped make the site.
   2026-12-30: Sousa card gained the 1906 to 1909 copyright fight, checked against the hearing transcript,
   the 1908 ruling and the 1909 act; the "infernal machines" quote is now credited to the hearing.
-  2026-12-31: added "Having to be good" to What scratch quietly fixes.
+  2026-12-31: added "Having to be good" to What scratch quietly fixes, and reworded "Too tired
+  for any of it?" in Habits to say it's tiring at first and gets easier.
 - **Next steps:**
   1. Build the DIY instruments and the zoetrope for real and fix any instructions that don't work.
   2. Check it on a real phone and a real computer.
