@@ -12,7 +12,7 @@ Live at **https://shalonely.com/scratch/**
 ## Status and next steps
 
 - **Status:** Live on its own Cloudflare Worker `scratch` at `shalonely.com/scratch*`.
-- **Last worked on:** 2026-12-30. On 12-25: Design pass: Pantry ideas fold and load 30 at a time (62 phone
+- **Last worked on:** 2026-12-31. On 12-25: Design pass: Pantry ideas fold and load 30 at a time (62 phone
   screens down to about 4), every tab and recipe has its own link and Back works, Why and Habits
   fold (Why leads with "What scratch quietly fixes"), category icons, a real desktop layout with the
   menu on top, darker terracotta for contrast, tab icon and link preview image. Same day: flipbooks,
@@ -28,6 +28,7 @@ Live at **https://shalonely.com/scratch/**
   (is this site canned, what about artists) in Habits, and a Magnifica humanitas quote (section 100, checked against vatican.va). Says openly that AI helped make the site.
   2026-12-30: Sousa card gained the 1906 to 1909 copyright fight, checked against the hearing transcript,
   the 1908 ruling and the 1909 act; the "infernal machines" quote is now credited to the hearing.
+  2026-12-31: added "Having to be good" to What scratch quietly fixes.
 - **Next steps:**
   1. Build the DIY instruments and the zoetrope for real and fix any instructions that don't work.
   2. Check it on a real phone and a real computer.
