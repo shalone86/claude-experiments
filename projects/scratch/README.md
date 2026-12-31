@@ -36,6 +36,15 @@ Live at **https://shalonely.com/scratch/**
   2. Check it on a real phone and a real computer.
   3. Owner is still deciding how much electronic gear belongs in the Cafe.
 
+## What gets added (owner's rule)
+
+The owner brings notes to chat; push back, whittle them down, and check whether the site already says it.
+Add something only if it's new, helps people build a scratch habit, and doesn't balloon the site.
+
+- **New original recipes and spices:** yes. Keep a recipe's main steps short; extras go in the spices.
+- **Thoughts and ideas:** not always. At most one line in an existing card, ideally replacing a weaker one.
+- Nothing goes on the site until the owner says to add it.
+
 ## How it's built
 
 The page is one static file, `public/scratch/index.html` (HTML, CSS and JS inline; fonts from
